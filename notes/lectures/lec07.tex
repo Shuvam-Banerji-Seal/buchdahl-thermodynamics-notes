@@ -1,0 +1,453 @@
+% =====================================================================
+\chapter{Entropy Revisited: Metrical Entropy and Absolute Temperature}\label{lec:7}
+% =====================================================================
+
+\section{The task}\label{sec:7-task}
+Entropy, as a physical quantity, is the formal counterpart of the existence of
+irreversible processes, and in \Lec{4} it was seen to quantify the relative
+adiabatic accessibility of states. What has not yet been shown is how an
+empirical entropy function $s$ can actually be found for a given system, nor
+whether among all admissible functions $\sigma(s)$ one is preferred. Both
+questions are now taken up, with the First Law (\Lec{5}) and the Zeroth Law
+(\Lec{6}) available as additional tools. Neither of these is logically needed
+for the Second Law to hold, but without them the empirical determination of
+$s$ would be awkward.
+
+\section{A direct but wasteful construction of \texorpdfstring{$s$}{s}}\label{sec:7-direct}
+Once the energy function $U$ is known, the following procedure works, though
+it is redundant; it is instructive nonetheless.
+
+Pick a convenient reference state $\St_1$ of $\K$. Given any other state
+$\St$, vary the d-coordinates reversibly and adiabatically until they have the
+values they have in $\St_1$, letting the h-coordinate follow as it will. Call
+the state reached $\St^*$; it is isometric with $\St_1$, and $s(\St^*)=s(\St)$
+since the transition was reversible and adiabatic. Among the states isometric
+with $\St_1$ (a one-parameter family, labelled by the h-coordinate) the
+entropy may be taken numerically equal to the energy, $s^*=U^*$: along such a
+family adiabatic transitions (stirring) can only raise $U$ and only raise $s$
+(compare Problem~5.3 and \cref{eq:6-convention}). Hence
+\begin{equation}\label{eq:7-sU}
+  s(\St)=U(\St^*),
+\end{equation}
+which defines a particular empirical entropy function of $\K$
+(Buchdahl here refers back to \BNote{18}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=9cm,height=6.4cm,xmin=0,xmax=4.4,ymin=0,ymax=4.1,
+  xlabel={$x$ (d-coordinate)},ylabel={$U$},xtick={1},xticklabels={$x_1$},ytick=\empty,
+  domain=0.45:4.2]
+  \addplot[softgray,thin] {0.6*x^(-2/3)};
+  \addplot[softblue,thin] {1.0*x^(-2/3)};
+  \addplot[softblue,very thick] {1.6*x^(-2/3)};
+  \addplot[softblue,thin] {2.4*x^(-2/3)};
+  \draw[dashed,thick,softred] (axis cs:1,0) -- (axis cs:1,4.0);
+  \addplot[only marks,mark=*,mark size=1.7pt] coordinates {(3,0.7691) (1,1.6) (1,0.6)};
+  \node[lbl,anchor=south west] at (axis cs:3,0.77) {$\St$};
+  \node[lbl,anchor=south west] at (axis cs:1,1.62) {$\St^*$};
+  \node[lbl,anchor=north west] at (axis cs:1,0.58) {$\St_1$};
+  \draw[->,thick,accent,decorate,decoration={snake,amplitude=0.6mm,segment length=2.5mm,post length=2mm}]
+     (axis cs:0.85,0.7) -- (axis cs:0.85,1.5);
+  \node[lbl,accent,anchor=east,align=right] at (axis cs:0.8,1.1) {stirring};
+  \draw[->,thick,softblue!70!black] (axis cs:2.6,0.95) -- (axis cs:1.35,1.38);
+  \node[lbl,anchor=south,align=center] at (axis cs:3.2,1.55) {reversible adiabatic\\ (along an isentrope)};
+  \node[lbl,softred,anchor=west] at (axis cs:1.05,3.6) {states isometric with $\St_1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The construction~\eqref{eq:7-sU} of an empirical entropy, drawn in
+the $x$--$U$ plane of a two-coordinate system. Curves: isentropes, the thick one through $\St$ (here those
+of a monatomic gas, $U\propto x^{-2/3}$, for definiteness). From $\St$ one
+moves reversibly and adiabatically to the line $x=x_1$ (dashed); the energy
+$U^*$ of the point $\St^*$ reached there is taken as the entropy of $\St$.
+Along the dashed line both $s$ and $U$ can only increase adiabatically (by
+stirring), so $U$ itself is an admissible entropy label there.}
+\label{fig:7-construction}
+\end{figure}
+
+Why redundant? Because no use has been made of what is known about the
+detailed behaviour of $\K$, which is contained in the forces $P_k$. Nor could
+it be: every transition used was adiabatic, and transitions such as
+$\St_1\to\St^*$ along the dashed line in \cref{fig:7-construction} are
+necessarily irreversible (except in the trivial case $\St^*=\St_1$).
+Conversely, a detailed quantitative description of a transition requires it to
+be reversible, and then it cannot in general also be adiabatic. So the
+condition of adiabatic isolation is now dropped.
+
+\section{The element of heat}\label{sec:7-heat}
+A finite reversible transition is a succession of transitions between
+neighbouring states (\BNote{5}). For one such step let $\dd U$ be the change of
+energy, $\dbar Q$ the heat absorbed by $\K$ and
+$\dbar W=\sum_{k=1}^{n-1}P_k\,\dd x_k$ the work done by $\K$. Here $\dd U$ is a
+genuine total differential, but writing $\dbar Q$, $\dbar W$ is only a
+mnemonic for ``a small amount of heat (work)'' (\BNote{19}). The relation
+$Q=\Delta U+W$ of \Lec{5} becomes $\dbar Q=\dd U+\dbar W$, i.e.
+\begin{equation}\label{eq:7-dQ}
+  \dbar Q=\sum_{k=1}^{n}X_k\,\dd x_k,\qquad
+  X_k=P_k+\pd{U}{x_k}\ (k\ne n),\qquad X_n=\pd{U}{x_n},
+\end{equation}
+$x_n$ being the h-coordinate. In the same step the empirical entropy changes by
+\begin{equation}\label{eq:7-ds}
+  \dd s=\sum_{k=1}^{n}s_k\,\dd x_k,\qquad s_k=\pd{s}{x_k}.
+\end{equation}
+\recon{Eq.~\eqref{eq:7-dQ}: the summation limits and the symbol $X_k$ were
+garbled (``$\dbar Q=IT^*\dd x_k$''); restored from $\dbar Q=\dd U+\sum_{k<n}
+P_k\dd x_k$.}
+
+\begin{bnote}{19}{$\dbar Q$ is a composite symbol}
+A symbol like $\dbar Q$ must be read as a whole; in general it is not an
+operator $\dd$ acting on a function $Q$. Example:
+$\dbar Q=y\,\dd x+z\,\dd y+x\,\dd z$. If this were $\dd R$ we would need
+$R_x=y$, $R_y=z$, $R_z=x$; then $R_{xy}=1$ from the first and $R_{yx}=0$ from
+the second, a contradiction. In general one cannot even find functions
+$w$, $R$ with $\dbar Q=w\,\dd R$; the example just given is such a case (its
+coefficient vector $\bm A=(y,z,x)$ has $\bm A\cdot\nabla\times\bm A
+=-(x+y+z)\neq0$).
+\end{bnote}
+
+\section{The Second Law makes \texorpdfstring{$\dbar Q$}{dQ} integrable}\label{sec:7-integrable}
+A reversible \emph{adiabatic} transition is one for which $\dbar Q=0$ in
+every element. But reversible adiabatic transitions leave $s$ unchanged, so
+$\dd s=0$ in every such element too. Whenever the ratios
+$\dd x_1:\dots:\dd x_n$ make $\dbar Q$ vanish they make $\dd s$ vanish, and it
+follows that the two linear forms are proportional (\BNote{20}). Whatever the
+explicit form of $\dbar Q$, the Second Law guarantees functions $\lambda(x)$
+and $s(x)$ (\BNote{21}) such that identically
+\begin{equation}\label{eq:7-lambda}
+  \dbar Q=\lambda\,\dd s .
+\end{equation}
+Provided two given states $\St'$, $\St''$ can be connected reversibly at all,
+their empirical entropies differ by
+\begin{equation}\label{eq:7-Deltas}
+  \Delta s=\int_{\St'}^{\St''}\sum_{k=1}^{n}\frac{X_k}{\lambda}\,\dd x_k ,
+\end{equation}
+and the path is irrelevant, since $\Delta s$ is the difference of two values of
+a state function.
+
+\begin{bnote}{20}{Why $\dbar Q$ and $\dd s$ are proportional}
+Assume, without loss of generality, $X_n\neq0$. Then $\dbar Q=0$ means
+$\dd x_n=-\sum_{k<n}(X_k/X_n)\,\dd x_k$, and substituting in $\dd s$ gives
+$\dd s=\sum_{k<n}(s_k-s_nX_k/X_n)\,\dd x_k$. This must vanish for every choice
+of the independent $\dd x_1,\dots,\dd x_{n-1}$, so $s_k=s_nX_k/X_n$, i.e.
+$X_k/s_k=X_n/s_n$ for all $k$. The common value of these ratios is $\lambda$.
+\end{bnote}
+
+\begin{bnote}{21}{Every $\dbar Q$ is of the special kind}
+Thus, in contrast with the generic linear form of \BNote{19}, every element of
+heat belongs to the ``special'' class that can be written $\lambda\,\dd s$.
+The pair $(\lambda,s)$ is not unique: if $f$ is any good monotonic function,
+$s^*=f(s)$ and $\lambda^*=\lambda\,[\dd f/\dd s]^{-1}$ do equally well; the
+freedom in $f$ is just the freedom of the empirical entropy scale. A factor
+such as $\lambda$ is called an \term{integrating denominator}.
+\end{bnote}
+
+\section{Two systems in thermal contact: the absolute temperature}\label{sec:7-absolute}
+So far the empirical temperature has not been used. Since it concerns pairs of
+systems, consider standard systems $\K_A$ (coordinates $x$) and $\K_B$
+(coordinates $y$) in diathermic contact, making up a compound standard system
+$\K_C$. Suppose empirical temperature and entropy functions $\tau_A(x)$,
+$\tau_B(y)$, $s_A(x)$, $s_B(y)$ have been found. Choose coordinates cleverly:
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item take $\tau_A$ as the h-coordinate of $\K_A$ and $\tau_B$ as that of
+$\K_B$; since $\tau_A=\tau_B$ always (\Lec{6}), write $t$ for both;
+\item replace one of the $n-1$ d-coordinates of $\K_A$ by $s_A$, and one of the
+$m-1$ d-coordinates of $\K_B$ by $s_B$.
+\end{itemize}
+$\K_C$ then has $n+m-1$ coordinates: $s_A$, $s_B$, $t$ and the remaining
+$(n-2)+(m-2)=n+m-4$ d-coordinates. Being a standard system, $\K_C$ has an
+empirical entropy $s_C$ and an integrating denominator $\lambda_C$ of its own.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \fill[softblue!8] (0,0) rectangle (4,2.4);
+  \fill[softred!8] (4,0) rectangle (8,2.4);
+  \draw[thick] (0,0) rectangle (8,2.4);
+  \draw[white,line width=2pt] (4,0.05) -- (4,2.35);
+  \draw[diathermic,line width=1.3pt] (4,0) -- (4,2.4);
+  \node at (2,1.75) {$\K_A$};
+  \node[lbl,align=center] at (2,0.9) {coordinates\\ $t,\ s_A,\ x_3,\dots,x_{n}$};
+  \node at (6,1.75) {$\K_B$};
+  \node[lbl,align=center] at (6,0.9) {coordinates\\ $t,\ s_B,\ y_3,\dots,y_{m}$};
+  \node[lbl,fill=white,inner sep=1pt] at (4,2.75) {diathermic wall: common $t$};
+  \draw[->,thick,softorange] (1.3,-0.8) -- (1.6,-0.05) node[pos=0,below,lbl,black]{$\dbar Q_A=\lambda_A\,\dd s_A$};
+  \draw[->,thick,softorange] (6.7,-0.8) -- (6.4,-0.05) node[pos=0,below,lbl,black]{$\dbar Q_B=\lambda_B\,\dd s_B$};
+  \node[lbl] at (4,-1.8) {$\K_C$: \ $\dbar Q_C=\lambda_C\,\dd s_C=\dbar Q_A+\dbar Q_B$};
+\end{tikzpicture}
+\caption{The compound system used to find the absolute temperature. The
+coordinates of $\K_A$ and $\K_B$ are chosen so that the common empirical
+temperature $t$ is the h-coordinate of both and each empirical entropy
+replaces one d-coordinate. Heat, like energy, is additive for standard
+systems (\Lec{5}).}
+\label{fig:7-compound}
+\end{figure}
+
+\paragraph{Step 1: $s_C$ depends on $s_A$, $s_B$ only.}
+Heat is additive (end of \Lec{5}), $\dbar Q_C=\dbar Q_A+\dbar Q_B$, so by
+\eqref{eq:7-lambda}
+\begin{equation}\label{eq:7-dsC}
+  \dd s_C=\frac{\lambda_A}{\lambda_C}\,\dd s_A+\frac{\lambda_B}{\lambda_C}\,\dd s_B .
+\end{equation}
+If $s_C$ depended on any coordinate other than $s_A$, $s_B$, the differential of
+that coordinate would appear on the right. Hence $s_C=s_C(s_A,s_B)$, and the
+ratios $\lambda_A/\lambda_C=\partial s_C/\partial s_A$ and
+$\lambda_B/\lambda_C=\partial s_C/\partial s_B$ are functions of $s_A$, $s_B$
+alone.
+\recon{Eq.~\eqref{eq:7-dsC}: the integrating denominators $\lambda_A$,
+$\lambda_B$, $\lambda_C$ are printed as ``$X_A$'', ``$2_C$'', ``$)_A$'' etc.\ in
+the scan; restored as $\lambda$'s from \eqref{eq:7-lambda}.}
+
+\paragraph{Step 2: which coordinates the $\lambda$'s can contain.}
+$\lambda_A$ depends only on the coordinates of $\K_A$ ($t$, $s_A$, $x_3,\dots$)
+and $\lambda_B$ only on those of $\K_B$. If $\lambda_C$ contained a coordinate
+other than $s_A$, $s_B$, $t$, say $x_3$, then for $\lambda_B/\lambda_C$ to be
+free of $x_3$ the coordinate $x_3$ would have to occur in $\lambda_B$ too, which
+is impossible; similarly for the $y$'s. Hence
+$\lambda_C=\lambda_C(t,s_A,s_B)$, and then, since the ratios are free of
+$x_3,\dots$ and $y_3,\dots$, also $\lambda_A=\lambda_A(t,s_A)$ and
+$\lambda_B=\lambda_B(t,s_B)$.
+
+\paragraph{Step 3: $t$ enters only through a common factor.}
+The ratios do not contain $t$, so
+\begin{equation}\label{eq:7-tlog}
+  \pd{\ln\lambda_A(t,s_A)}{t}=\pd{\ln\lambda_C(t,s_A,s_B)}{t}
+  =\pd{\ln\lambda_B(t,s_B)}{t}.
+\end{equation}
+The first member does not involve $s_B$, the last does not involve $s_A$;
+being equal, each is a function $g(t)$ of $t$ alone. Integrating,
+\begin{equation}\label{eq:7-factor}
+  \lambda_A=T(t)\,\varphi_A(s_A),\qquad \lambda_B=T(t)\,\varphi_B(s_B),\qquad
+  \lambda_C=T(t)\,\varphi_C(s_A,s_B),\qquad T(t)=\exp\!\int g(t)\,\dd t .
+\end{equation}
+
+\paragraph{Step 4: the metrical entropies.}
+Put $S_A(s_A)=\int\varphi_A\,\dd s_A$ and $S_B(s_B)=\int\varphi_B\,\dd s_B$.
+Then
+\begin{equation}\label{eq:7-TdS}
+  \dbar Q_A=T(t)\,\dd S_A(s_A),\qquad \dbar Q_B=T(t)\,\dd S_B(s_B),
+\end{equation}
+and $\dbar Q_C=T(t)\,\dd(S_A+S_B)$. Comparing with
+$\dbar Q_C=T\varphi_C\,\dd s_C$ shows that $S_A+S_B$ is a function of $s_C$
+alone; calling it $S_C$,
+\begin{equation}\label{eq:7-additive}
+  S_C=S_A+S_B ,
+\end{equation}
+apart from an additive constant of integration that has no experimental
+significance.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm,
+  b/.style={draw,thick,rounded corners=2pt,align=center,font=\small,fill=softblue!6,minimum height=9mm},
+  r/.style={draw,thick,rounded corners=2pt,align=center,font=\small,fill=resbg,draw=resframe,minimum height=9mm}]
+  \node[b] (a) {$\dbar Q_C=\dbar Q_A+\dbar Q_B$\\ (additivity of heat)};
+  \node[b,right=of a] (b) {$s_C=s_C(s_A,s_B)$\\ $\lambda_A/\lambda_C,\ \lambda_B/\lambda_C$\\ depend on $s_A,s_B$ only};
+  \node[b,right=of b] (c) {$\lambda_A(t,s_A)$, $\lambda_B(t,s_B)$,\\ $\lambda_C(t,s_A,s_B)$};
+  \node[b,below=8mm of c] (d) {$\partial_t\ln\lambda_A=\partial_t\ln\lambda_B$\\ $=g(t)$ only};
+  \node[r,left=of d] (e) {$\lambda=T(t)\,\varphi(s)$\\ for every system};
+  \node[r,left=of e] (f) {$\dbar Q=T\,\dd S$,\\ $S_C=S_A+S_B$};
+  \draw[->,thick] (a) -- (b); \draw[->,thick] (b) -- (c);
+  \draw[->,thick] (c) -- (d); \draw[->,thick] (d) -- (e); \draw[->,thick] (e) -- (f);
+\end{tikzpicture}
+\caption{The logic that makes $T$ universal. Only the additivity of heat, the
+equality of empirical temperatures of systems in diathermic contact, and the
+fact that each $\lambda$ can depend only on the coordinates of its own system
+are used. Since $\K_B$ could be any system at all, the same function $T(t)$
+serves every system whose temperature is measured on the scale $t$.}
+\label{fig:7-logic}
+\end{figure}
+
+\section{Absolute temperature and metrical entropy}\label{sec:7-metrical}
+One and the same function $T(t)$ is an integrating denominator for the element
+of heat of \emph{every} system whose temperature is read on the common scale
+$t$ (\BNote{22}). This universality singles it out:
+
+\begin{bquote}{Absolute temperature and metrical entropy}{Lecture 7}
+\ldots\ it is therefore called the absolute temperature (function). \ldots\
+$S$ is called the metrical entropy (function) of $\K$. It is characterized by
+its additivity in the sense expressed by the equation $S_C=S_A+S_B$.
+\end{bquote}
+
+So a preferred temperature function has emerged and, for each system, a
+preferred entropy function $S(x)$, the \term{metrical entropy}, whose total
+differential is $\dbar Q/T$; $T$ is the \term{absolute temperature}:
+\begin{equation}\label{eq:7-dS}
+  \dd S=\frac{\dbar Q}{T}=\frac{\dd U+\sum_{k<n}P_k\,\dd x_k}{T}.
+\end{equation}
+
+\begin{bnote}{22}{Any coordinates will do}
+The statement means that $\dbar Q/T$ is a total differential (cf.\ \BNote{21}).
+There is no need to use $t$ as h-coordinate: if $\tau_A(x)$, $\tau_B(y)$,
+\dots\ are empirical temperature functions of $\K_A,\K_B,\dots$ on a common
+scale, then in any coordinates $\dbar Q_A/T(\tau_A(x))$,
+$\dbar Q_B/T(\tau_B(y))$, \dots\ are total differentials of functions
+$S_A(x)$, $S_B(y)$, \dots
+\end{bnote}
+
+\paragraph{Scale and sign conventions.}
+The absolute scale is fixed only up to a constant factor, since
+$T\,\dd S=(a^{-1}T)\,\dd(aS)$ for any constant $a$ (this is the integration
+constant in \eqref{eq:7-factor}). Once and for all the \emph{sign} of $a$ is
+chosen so that $\dd(aS)/\dd s>0$; the magnitudes $|a|^{-1}$, $|a|$ are simply
+absorbed into $T$ and $S$. Then $S$ is an increasing function of the empirical
+entropy, and the Entropy Principle of \Lec{4} holds unchanged with $S$ in place
+of $s$. The actual sign of $T$ is settled in \Lec{9}.
+
+\section{Compound systems that are not standard; the Clausius inequality}\label{sec:7-inequality}
+Additivity was derived for compound \emph{standard} systems. If $\K_A$ and
+$\K_B$ are adiabatically isolated from each other, $\K_C$ is not a standard
+system; then $S_C=S_A+S_B$ is taken as the \emph{definition} of its metrical
+entropy, and $S_C$ again obeys the Entropy Principle (\BNote{23}).
+
+\begin{bnote}{23}{The Entropy Principle for an adiabatically partitioned compound}
+While the partition stays adiabatic the claim is obvious, as $S_A$ and $S_B$
+separately cannot decrease. It holds far more widely: also when, during the
+transition, the adiabatic partition is replaced by a diathermic one or removed
+altogether. Suppose instead that such a manipulation could lower $S_C$. All
+d-coordinates being freely variable, with $S_C$ unchanged when they are varied
+reversibly, one could then arrange for $S_A$ and $S_B$ \emph{both} to have
+decreased; and there are certainly irreversible transitions in which both
+increase. Hence every state $(\St_A,\St_B)$ in a neighbourhood of the initial
+state would be adiabatically accessible from it. That is incompatible with the
+existence of any non-constant entropy function for $\K_C$, i.e.\ with the
+Second Law; so the supposition was false.
+\end{bnote}
+
+Now let $\K$ undergo an arbitrary transition, while its surroundings $\Ksur$
+undergo theirs; the two together form an adiabatically isolated whole, so
+$\Delta(S+\bar S)\ge0$ (bars refer to $\Ksur$). Suppose, hopefully, that the
+transition of $\Ksur$ can be arranged to be reversible. The heat absorbed by
+$\Ksur$ is the negative of that absorbed by $\K$, so
+\begin{equation}\label{eq:7-Sbar}
+  \Delta\bar S=\int\frac{\dbar\bar Q}{\bar T}=-\int\frac{\dbar Q}{\bar T},
+  \qquad\text{hence}\qquad
+  \Delta S\ \ge\ \int\frac{\dbar Q}{\bar T}.
+\end{equation}
+This inequality is often written with $T$ in place of $\bar T$; but during an
+irreversible transition $\K$ has no temperature, so the meaning of $T$ is then
+obscure at best.
+\recon{Eq.~\eqref{eq:7-Sbar}: the bars distinguishing the surroundings were
+lost in the scan (it reads ``$\Delta S=\int\dbar Q/T=-\int\dbar Q/T$'', and
+``the transition of $\K$'' where $\Ksur$ is meant); restored from the
+argument.}
+
+\section{Perpetual motion of the second kind}\label{sec:7-pmm2}
+A \term{perpetual motion machine of the second kind} would be an adiabatically
+isolated system whose d-coordinates vary cyclically and which keeps doing work
+on its surroundings at the expense of its own energy. After any number of
+cycles the d-coordinates are back to their initial values while $U$ is lower.
+Since in isometric transitions $S$ increases with $U$, $S$ would have
+decreased in an adiabatic process, which the Entropy Principle forbids
+(\BNote{24}). The failure of all attempts to build such machines is thus
+empirical support for the Second Law. The term ``perpetual motion'' is in any
+case a misnomer here, since $U$ is bounded below: such a machine could not run
+for ever even if it worked.
+
+\begin{bnote}{24}{Kelvin's principle; the r\^ole of unbounded energy}
+One may instead \emph{postulate} the impossibility of such a machine as a form
+of the Second Law and build $S$ from it; this is a traditional route, based on
+the ``principle of Kelvin''. The argument above also uses the assumption that
+$U$ has no upper bound, which is needed to conclude that $S$ increases with $U$
+in isometric transitions. For systems whose energy is bounded above, Kelvin's
+principle may well fail (taken up at the end of the course, Problem~20.4).
+\end{bnote}
+
+\begin{result}[Summary of Lecture 7]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item With $U$ known, $s(\St)=U(\St^*)$ (reach the isometric family of a
+reference state reversibly and adiabatically) gives an empirical entropy, but
+wastefully.
+\item In a reversible element $\dbar Q=\dd U+\sum P_k\dd x_k=\sum X_k\dd x_k$.
+Because $\dbar Q=0\Rightarrow\dd s=0$, the Second Law gives $\dbar Q=\lambda\,
+\dd s$.
+\item For two systems in diathermic contact, additivity of heat and equality
+of temperature force $\lambda=T(t)\varphi(s)$ with a \emph{universal} $T(t)$:
+the absolute temperature. Then $\dbar Q=T\,\dd S$, and the metrical entropy is
+additive, $S_C=S_A+S_B$.
+\item $T$ and $S$ are fixed up to $T\to T/a$, $S\to aS$; $a$ is chosen with
+$\dd S/\dd s>0$ so the Entropy Principle holds for $S$.
+\item $\Delta S\ge\int\dbar Q/\bar T$ with $\bar T$ the temperature of the
+(reversibly behaving) surroundings.
+\item No perpetual motion machine of the second kind.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:7-1}
+For a certain substance the isothermals are found to be $PV=t$ and the energy
+is $U=(\alpha+\beta\ln V)\,t$, with $\alpha$, $\beta$ positive constants. Show
+that its absolute temperature function is $T=a\,t^{1/(1+\beta)}$, $a$ a
+constant.
+\end{problem}
+\recon{The exponent in the stated answer is illegible in the scan
+(``$T=at'^{w+}$''); it was re-derived below as $1/(1+\beta)$.}
+\begin{solution}
+Use $V$ and $t$ as coordinates. With $P=t/V$ and $U_V=\beta t/V$, $U_t=\alpha+
+\beta\ln V$,
+\[
+  \dd S=\frac{\dd U+P\,\dd V}{T}
+  =\underbrace{\frac{(1+\beta)\,t}{VT}}_{A}\,\dd V
+   +\underbrace{\frac{\alpha+\beta\ln V}{T}}_{B}\,\dd t ,
+\]
+where $T=T(t)$. Integrability requires $\partial A/\partial t=\partial
+B/\partial V$:
+\[
+  \frac{1+\beta}{V}\,\frac{T-tT'}{T^2}=\frac{\beta}{VT}
+  \quad\Longrightarrow\quad (1+\beta)\,tT'=T
+  \quad\Longrightarrow\quad \frac{\dd\ln T}{\dd\ln t}=\frac{1}{1+\beta},
+\]
+so $T=a\,t^{1/(1+\beta)}$. (Check: for $\beta=0$, $U=\alpha t$, an ideal gas
+with $T\propto t$, as expected.)
+\end{solution}
+
+\begin{problem}\label{prob:7-2}
+Only the irreversibility of adiabatic transitions has been discussed. Are such
+transitions also irreversible in the wider sense of \Lec{3}: after $\K$ has been
+brought back to its initial state by a further (necessarily non-adiabatic)
+transition, must some change remain in the surroundings $\Ksur$?
+\end{problem}
+\begin{solution}
+Yes, provided $\K$ and $\Ksur$ together can be treated as an adiabatically
+isolated compound system $\K^*$ with an entropy $S^*=S+\bar S$. In the
+irreversible adiabatic transition $S$ increases while $\bar S$ is unchanged
+($\Ksur$ only exchanges work), so $S^*$ increases. In the restoring transition
+$S^*$ cannot decrease. Overall $S^*$ has increased; but $S$ is back at its
+initial value, so $\bar S$ has increased: $\Ksur$ is not in its initial state.
+(The argument presumes that the surroundings form a thermodynamic system with
+an entropy. That is realistic: how else could one decide in general whether
+changes in $\Ksur$ have occurred, or whether visible ones matter?)
+\end{solution}
+
+\begin{problem}\label{prob:7-3}
+Name a physical quantity $q$ that obeys a ``one-sided'' conservation law,
+$\Delta q\ge0$ always (or $\Delta q\le0$ always), in contrast with the
+two-sided law $\Delta m=0$ for the mass of an isolated system.
+\end{problem}
+\begin{solution}
+The (metrical) entropy of an adiabatically isolated system: $\Delta S\ge0$.
+One should not rephrase this as ``the entropy of the universe increases'':
+hardly any of the basic concepts used here are defined, or even definable, for
+a system of cosmic extent.
+\end{solution}
+
+\begin{problem}\label{prob:7-4}
+A classical ideal gas has the equation of state $PV=RT$, $R$ a constant. Find
+its metrical entropy $S(V,T)$.
+\end{problem}
+\begin{solution}
+With coordinates $V$, $T$,
+$\dd S=[(P+U_V)\,\dd V+U_T\,\dd T]/T$. Integrability,
+$\partial_T[(P+U_V)/T]=\partial_V[U_T/T]$, gives
+$(P_T+U_{VT})/T-(P+U_V)/T^2=U_{TV}/T$, i.e.
+\begin{equation}\label{eq:7-UV}
+  U_V=TP_T-P .
+\end{equation}
+For $P=RT/V$, $TP_T=P$, so $U_V=0$: $U$ depends on $T$ alone. Then
+$\dd S=U'(T)\,\dd T/T+R\,\dd V/V$ and
+\[
+  S(V,T)=\int_{T_1}^{T}\frac{1}{T'}\frac{\dd U}{\dd T'}\,\dd T'+R\ln V+S_1 ,
+\]
+$T_1$ being an arbitrary reference temperature and $S_1$ a constant.
+\end{solution}

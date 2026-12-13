@@ -1,0 +1,138 @@
+\documentclass[11pt,openany,twoside]{book}
+\input{preamble}
+
+\hypersetup{
+  pdftitle={Study notes on H. A. Buchdahl, Twenty Lectures on Thermodynamics},
+  pdfsubject={Phenomenological and statistical thermodynamics},
+  pdfkeywords={thermodynamics, entropy, Caratheodory, statistical mechanics, Buchdahl}
+}
+
+\begin{document}
+\frontmatter
+\pdfbookmark[0]{Title}{title}
+\begin{titlepage}
+  \centering
+  \vspace*{2.5cm}
+  {\scshape\large Personal study notes on\par}
+  \vspace{0.6cm}
+  {\Huge\bfseries Twenty Lectures on\\[4pt] Thermodynamics\par}
+  \vspace{0.4cm}
+  {\Large H.\,A.\ Buchdahl\par}
+  {\normalsize (Pergamon Press, 1975)\par}
+  \vspace{1.2cm}
+  \begin{tikzpicture}[scale=1.15]
+    % entropy surfaces motif: a family of adiabats in the V-P plane
+    \draw[axis line] (0,0) -- (5.2,0) node[below] {$V$};
+    \draw[axis line] (0,0) -- (0,3.6) node[left] {$P$};
+    \foreach \c/\col in {0.6/softblue,1.0/softblue!80!softred,1.5/softblue!55!softred,2.1/softred!80!softblue,2.8/softred}{
+      \draw[thick,\col,domain=0.55:5,samples=60] plot (\x,{\c/(\x^1.4)});
+    }
+    \node[state,label=above right:{$\St$}] at (1.6,{1.5/(1.6^1.4)}) {};
+    \draw[->,accent,thick] (1.6,{1.5/(1.6^1.4)}) -- (1.6,{2.8/(1.6^1.4)});
+    \node[font=\scriptsize,accent,align=left,right] at (1.65,1.75) {stirring:\\ $s$ increases};
+  \end{tikzpicture}
+  \vfill
+  {\small These notes follow the structure and notation of Buchdahl's book
+  lecture by lecture. Short formal statements (definitions and laws) are
+  quoted and marked as such; everything else is a summary and commentary in
+  the note-taker's own words. They are meant to be read \emph{alongside} the
+  book, not instead of it.\par}
+  \vspace{0.8cm}
+  {\small Compiled \today\par}
+\end{titlepage}
+
+\chapter*{How to read these notes}
+\addcontentsline{toc}{chapter}{How to read these notes}
+\markboth{How to read these notes}{}
+Buchdahl's course is unusual in its order: the Second Law and entropy come
+\emph{first}, defined purely through adiabatic accessibility, and only then
+the First and Zeroth Laws, absolute temperature and the Third Law. The
+statistical theory is then built, heuristically, as the simplest mechanical
+model that must reproduce the phenomenological relations. These notes keep
+that order exactly, one chapter per lecture, with the same section sequence,
+symbols and equation logic.
+
+\paragraph{Colour code.}
+\begin{bquote}{Quoted definition}{Lecture $n$}
+A box like this contains a short formal statement copied word for word from
+the book (a definition, a law, a principle).
+\end{bquote}
+\begin{blaw}{Law of thermodynamics}{Lecture $n$}
+The four laws are quoted in boxes like this.
+\end{blaw}
+\begin{result}[Key result (own words)]
+Green boxes collect the main relations derived in a lecture, stated in the
+note-taker's words.
+\end{result}
+\begin{bnote}{0}{Ancillary Note}
+Grey boxes summarise the relevant one of Buchdahl's 75 ancillary Notes, which
+in the book are collected at the end; here they are placed where the lecture
+refers to them.
+\end{bnote}
+\recon{Orange boxes flag an equation that had to be rebuilt because the scan
+was damaged (see the list at the end of the notes).}
+
+\paragraph{Problems.} Each lecture of the book ends with problems, and the
+book gives full solutions. Here each problem is stated briefly in paraphrase
+and followed by a worked solution written out step by step.
+
+\paragraph{Interactive companion.} The repository also contains a small
+website (folder \texttt{docs/}) with one page per lecture and interactive
+diagrams for the main constructions.
+
+\section*{Notation at a glance}
+\addcontentsline{toc}{section}{Notation at a glance}
+\begin{center}
+\small
+\begin{tabular}{@{}>{$}l<{$}p{0.27\textwidth}>{$}l<{$}p{0.27\textwidth}@{}}
+\toprule
+K & a system & K_0 & $K$ adiabatically isolated\\
+\bar K & surroundings of $K$ & \St,\ \St[x] & a state (set of values $x$ of the coordinates)\\
+x_1,\dots,x_n & coordinates ($x$ for short) & P_k & generalised force belonging to $x_k$\\
+s & empirical entropy & S & metrical entropy\\
+t & empirical temperature & T & absolute temperature\\
+U & internal energy & Q,\ W & heat absorbed by, work done by, $K$\\
+F=U-TS & Helmholtz potential & G=F+PV & Gibbs potential\\
+X=PV & grand potential & H=U+PV & enthalpy (Lect.\ 8)\\
+n_{\alpha j} & moles of $C_j$ in phase $\alpha$ & \mu_j & chemical potential\\
+\varphi,\ z & number of phases, of constituents & f & thermodynamic degrees of freedom\\
+\Ens & representative ensemble & \dd\Gamma & element of extension in phase\\
+\varphi(p,q) & probability in phase & \varphi_j & probability of state\\
+Z,\ \Zg & canonical, grand canonical partition function & \lambda=\e^{\mu/kT} & absolute activity\\
+k & Boltzmann's constant & \beta=1/kT & \\
+l & thermal wavelength, $(2\pi m h^{-2}kT)^{-1/2}$ & \omega & spin degeneracy of a one-particle state\\
+\bottomrule
+\end{tabular}
+\end{center}
+Partial derivatives are often written as subscripts, $U_V=\partial U/\partial
+V$, $P_T=\partial P/\partial T$, the independent variables being stated at
+the outset of each argument (Buchdahl's convention; see his Note~27).
+
+\tableofcontents
+
+\mainmatter
+\input{lectures/lec01}
+\input{lectures/lec02}
+\input{lectures/lec03}
+\input{lectures/lec04}
+\input{lectures/lec05}
+\input{lectures/lec06}
+\input{lectures/lec07}
+\input{lectures/lec08}
+\input{lectures/lec09}
+\input{lectures/lec10}
+\input{lectures/lec11}
+\input{lectures/lec12}
+\input{lectures/lec13}
+\input{lectures/lec14}
+\input{lectures/lec15}
+\input{lectures/lec16}
+\input{lectures/lec17}
+\input{lectures/lec18}
+\input{lectures/lec19}
+\input{lectures/lec20}
+
+\backmatter
+\listofreconstructions
+\printindex
+\end{document}

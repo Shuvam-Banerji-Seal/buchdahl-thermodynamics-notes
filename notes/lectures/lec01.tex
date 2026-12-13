@@ -1,0 +1,136 @@
+% =====================================================================
+\chapter{Preliminary Remarks}\label{lec:1}
+% =====================================================================
+
+\section{Aim and method of the course}
+The course gives a compact ``bird's-eye'' view of both
+\term{phenomenological thermodynamics} and \term{statistical thermodynamics},
+treated strictly in that order. Buchdahl's stated method is pragmatic: where
+a logical or mathematical difficulty would stall progress, it is settled by
+physical insight (``cutting the Gordian knot'') rather than by axiomatics.
+Finer points that would interrupt the flow are moved into ancillary
+\emph{Notes} (summarised in grey boxes in these notes).
+
+The central concept is \term{entropy}. Its reason for existing is the
+presence in nature of \emph{irreversible processes}, and Buchdahl insists on
+meeting it immediately, \emph{before} temperature, energy or heat are
+introduced, so that its meaning is not obscured by heat-engine arguments.
+
+\section{What thermodynamics is about}
+Thermodynamics concerns certain general limitations on the behaviour of
+\emph{large-scale} systems: bodies that can be seen and handled (a liquid in
+a container, a motor, a piece of glass). Depending on which features we want
+to describe we speak of a mechanical system, a physico-chemical system, and
+so on, and build a theory for each. \emph{Thermodynamics} is the body of
+theory appropriate to \emph{thermodynamic} systems, whose characterising
+features are found in \Lec{2}.
+
+All quantitative statements are restricted to systems in
+\term{equilibrium}: systems on which large-scale observation reveals no
+change in the course of time.
+
+\begin{bnote}{1}{What ``equilibrium'' can mean in practice}
+Taken literally the definition is empty, since every system changes in time
+(tides, the evolution of the sun, \dots). Glass may show no measurable change
+for years, yet it can crystallise spontaneously, so it was never strictly in
+equilibrium. The only workable rule is pragmatic: a system that has every
+appearance of equilibrium is \emph{assumed} to be in equilibrium. If theory
+and experiment later clash, one of the first things to question is whether
+this initial assumption was correct.
+\end{bnote}
+
+\section{Two thermodynamic theories}
+Within this compass there are two distinct theories.
+
+\begin{description}[leftmargin=1.2em,style=nextline]
+\item[Phenomenological thermodynamics] deals only with bulk properties as
+revealed by large-scale observation. It ignores microscopic structure and
+treats it as irrelevant whether matter is ultimately atomic or continuous.
+Little detailed information goes in, so little detail comes out: it yields
+\emph{general relations} between parameters (specific heats,
+compressibilities, \dots) but cannot say why these have the values they do.
+\item[Statistical thermodynamics] regards the system from the start as made
+of a very large number of atomic constituents, and takes the large-scale
+behaviour to be the outward manifestation of the laws governing the
+particles. Since the motions cannot be followed in detail, one computes
+suitable averages, whence ``statistical''. Some of these averages obey
+relations formally identical to those of the phenomenological theory.
+\end{description}
+
+So there are, strictly, two sets of corresponding quantities, one
+phenomenological and one statistical; the second is a \emph{mechanical model}
+(realisation) of the first. It is tempting to identify them, but conceptually
+the identification must be handled with care. Because far more information
+goes into the statistical theory (how the particles are built and what forces
+act between them), it gives far more out, in particular actual values of
+parameters that the phenomenological theory must take from experiment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm and 10mm,
+  box/.style={draw,thick,rounded corners=3pt,align=center,minimum width=3.4cm,minimum height=1.0cm},
+  io/.style={align=center,font=\small}]
+  \node[box,fill=softblue!10] (ph) {Phenomenological\\ theory};
+  \node[box,fill=softred!10,right=4.2cm of ph] (st) {Statistical\\ theory};
+  \node[io,above=7mm of ph] (phin) {\textbf{Input:} a few laws;\\ bulk observations only};
+  \node[io,below=7mm of ph] (phout) {\textbf{Output:} general relations\\ (e.g.\ between $C$, $\alpha$, $\kappa$)};
+  \node[io,above=7mm of st] (stin) {\textbf{Input:} particles, their\\ structure and mutual forces};
+  \node[io,below=7mm of st] (stout) {\textbf{Output:} actual values\\ of the parameters};
+  \draw[->,thick] (phin) -- (ph); \draw[->,thick] (ph) -- (phout);
+  \draw[->,thick] (stin) -- (st); \draw[->,thick] (st) -- (stout);
+  \draw[<->,thick,dashed,accent] (ph) -- node[above,font=\small,align=center]{must reproduce}
+     node[below,font=\scriptsize,align=center]{(``mechanical model''\\ of the former)} (st);
+\end{tikzpicture}
+\caption{The relationship between the two theories as Buchdahl sets it up.
+The statistical theory is constructed so that it necessarily reproduces the
+general relations of the phenomenological theory.}
+\label{fig:1-two-theories}
+\end{figure}
+
+\section{Plan of the course}
+The lectures first develop the phenomenological theory alone: its laws are
+few, well established, easily understood, and place overriding limitations
+on what thermodynamic systems can do. Afterwards the statistical theory is
+\emph{constructed so that it must reproduce} the general relations of the
+phenomenological theory. Buchdahl takes the view that a statistical theory
+failing this test is doomed from the outset; conversely, consistency alone
+does not prove it correct, which only experiment can establish.
+
+\begin{result}[Summary of Lecture 1]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Entropy, rooted in irreversibility, is the heart of thermodynamics and is
+introduced first, before temperature, energy and heat.
+\item Quantitative statements refer only to equilibrium.
+\item Phenomenological theory: little in, general relations out.
+Statistical theory: detailed microscopic input, numerical values out; it is a
+mechanical model of the former and is required to reproduce it.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+Both theories speak of ``entropy'', as if the two quantities were the same.
+Why is this unsatisfactory in principle?
+\end{problem}
+\begin{solution}
+A physical quantity is fixed by a definite routine of operations and
+calculations that produces a number. Different routines define different
+quantities, even when they are expected to agree (compare ``distance''
+measured with rods and ``distance'' measured by radar: there is no a priori
+reason for them to be equal). Phenomenological entropy and statistical
+entropy are each defined by their own routine, so they are two distinct
+quantities; their equality is something to be established, not assumed.
+\end{solution}
+
+\begin{problem}
+An axiomatic text calls a system in equilibrium if any change affecting it
+alone can be undone only at the cost of some permanent change in its
+surroundings. Is this a better definition than the one used here?
+\end{problem}
+\begin{solution}
+No. Whether a given system meets that condition can no more be tested
+directly by experiment than the simple criterion ``no observable change in
+time''; nothing is gained in operational content.
+\end{solution}

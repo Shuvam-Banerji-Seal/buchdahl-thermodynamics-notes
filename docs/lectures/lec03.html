@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 3 · States and Transitions. Adiabatic Isolation. Irreversibility · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .wall { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
+  svg .wallthick { fill: none; stroke: var(--text); }
+  svg .gas { fill: var(--blue-soft); opacity: .22; }
+  svg .piston { fill: var(--muted); }
+  svg .ice { fill: var(--surface); stroke: var(--blue-soft); stroke-width: 1.5; }
+  svg .water { fill: var(--blue-soft); opacity: .35; }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  table.simple td.y { color: var(--green); font-weight: 600; }
+  table.simple td.n { color: var(--muted); }
+</style>
+</head>
+<body data-lecture="3">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 3</div>
+  <h1>States and Transitions. Adiabatic Isolation. Irreversibility</h1>
+  <p class="lede">A state exists only in equilibrium. Transitions are classified by how
+  closely they stay in equilibrium, by the walls that enclose the system, and, most
+  importantly, by whether they can be undone.</p>
+</header>
+
+<h2>States exist only in equilibrium</h2>
+<p>A <strong>state</strong> of a system $K$ is a set of values of its coordinates, which is why
+these are also called variables of state. But h-coordinates have definite values only in
+equilibrium: a gas in turbulent motion has no single pressure. Buchdahl draws the strict
+consequence that a system out of equilibrium is <em>in no state at all</em>. "Non-equilibrium
+state" is a phrase from other theories (fluid dynamics, for instance), where "state" means
+something else. So thermodynamics can say only qualitative things about what happens
+during non-equilibrium processes.</p>
+
+<h2>Kinds of transition</h2>
+<p>A <strong>transition</strong> is a change of $K$ from one state to another. Buchdahl's
+vocabulary, which is finer than most books', is:</p>
+<ul>
+  <li><strong>pseudo-static</strong>: $K$ passes through a continuous sequence of states, which in
+  practice means it proceeds so slowly that no waves or turbulence are noticeable;</li>
+  <li><strong>quasi-static</strong>: pseudo-static, <em>and</em> the only work done is that of the
+  generalized forces $P_k$ (slowly moving a piston is quasi-static; slowly turning a stirrer
+  is pseudo-static but not quasi-static);</li>
+  <li><strong>non-static</strong>: during at least part of it $K$ is not in equilibrium.</li>
+</ul>
+<p>Further labels: <em>isometric</em> (all d-coordinates held fixed throughout), <em>weakly
+isometric</em> (d-coordinates end where they began), and <em>infinitesimal</em> (every state
+visited stays in a small neighbourhood of the first).</p>
+
+<figure class="interactive" id="fig-classify">
+  <div class="controls" id="cl-buttons">
+    <button data-k="0" class="primary">Piston moved very slowly</button>
+    <button data-k="1">Stirrer turned very slowly</button>
+    <button data-k="2">Piston pulled out suddenly</button>
+    <button data-k="3">Piston out and back, fast</button>
+    <button data-k="4">Heated very slowly through a wall</button>
+  </div>
+  <div class="readout" id="cl-readout"></div>
+  <figcaption>Pick a process applied to the gas of the sample system (walls adiabatic except
+  in the last case). The table classifies it in Buchdahl's terms. Note how the slowly turned
+  stirrer passes through states, so it is pseudo-static, yet it is not quasi-static and it
+  cannot be undone.</figcaption>
+</figure>
+
+<h2>Adiabatic enclosures</h2>
+<p>Ice and water in an aluminium can freeze in a refrigerator and melt over a flame within
+minutes. In a good thermos flask the same things happen, but over days. Buchdahl imagines
+better and better flasks, in the limit an enclosure inside which the ice cannot be melted
+merely by changing the surroundings. Then only mechanical means (shaking, stirring, moving
+a piston, passing an electric current) can change the contents.</p>
+<div class="box quote"><div class="box-title">Definition</div>
+An enclosure is called adiabatic if the equilibrium of a system contained within it can only
+be disturbed by mechanical means.
+<span class="cite">Buchdahl, Lecture 3</span></div>
+<p>An enclosure that is not adiabatic is <strong>diathermic</strong>. A system in an adiabatic
+enclosure is <strong>adiabatically isolated</strong>, written $K_0$; its transitions are
+<strong>adiabatic transitions</strong>, whether quasi-static or not. Adiabatic isolation is
+weaker than isolation: $K_0$ can still exchange work with its surroundings, and its
+d-coordinates can be varied at will. So there are two kinds of interaction: <em>mechanical</em>,
+which always involves large-scale observable motion in the surroundings (levers, pistons), and
+<em>thermal</em> (diathermic), which need not.</p>
+
+<figure class="interactive" id="fig-walls">
+  <svg id="svg-walls" viewBox="0 0 640 300" role="img" aria-label="Ice and water in an enclosure with selectable walls and surroundings"></svg>
+  <div class="controls" id="wl-wall">
+    <span>Wall:</span>
+    <button data-w="al" class="primary">aluminium</button>
+    <button data-w="th">thermos flask</button>
+    <button data-w="id">ideal adiabatic</button>
+  </div>
+  <div class="controls" id="wl-env">
+    <span>Surroundings:</span>
+    <button data-e="-18">freezer, −18 °C</button>
+    <button data-e="20" class="primary">room, 20 °C</button>
+    <button data-e="90">hot plate, 90 °C</button>
+  </div>
+  <div class="controls">
+    <label>Time speed (log<sub>10</sub> min per second)
+      <input type="range" id="wl-speed" min="0" max="4" step="0.1" value="0.5"><span class="val"></span></label>
+    <button id="wl-stir">Stir</button>
+    <button id="wl-reset">Reset</button>
+  </div>
+  <div class="readout" id="wl-readout"></div>
+  <figcaption>Half ice, half water at 0 °C. With aluminium walls the surroundings take over
+  in minutes; with the thermos the same happens, only over days (raise the time speed); with
+  the ideal adiabatic wall nothing the surroundings do has any effect. Then only the stirrer,
+  a mechanical means, can melt the ice. The bars show how much energy entered thermally
+  (through the wall) and mechanically (by stirring). Heat-flow constants are illustrative.</figcaption>
+</figure>
+
+<h2>Reversible and irreversible</h2>
+<p>For an adiabatic transition from $\mathfrak S$ to $\mathfrak S'$, <em>reversal</em> means a
+later adiabatic transition that brings $K_0$ back to $\mathfrak S$. If no such transition
+exists the original one is <strong>irreversible</strong>; otherwise it is
+<strong>reversible</strong>. Without adiabatic isolation getting $K$ back is always possible
+(let it exchange heat suitably), so reversal must also leave <em>no net change in the
+surroundings</em>. That irreversible transitions exist at all is not obvious; it is a law of
+nature and the subject of the next lecture.</p>
+<p>Quasi-static transitions of a standard system are reversible. The converse, that every
+reversible transition is quasi-static, holds for almost all systems as a matter of experiment;
+"abnormal" exceptions come at the end of the course.</p>
+
+<figure class="interactive" id="fig-expand">
+  <svg id="svg-expand" viewBox="0 0 640 320" role="img" aria-label="Gas volume doubled and restored at different speeds, shown in the V-P plane"></svg>
+  <div class="controls">
+    <label>Speed of the expansion
+      <input type="range" id="ex-u" min="0" max="1" step="0.01" value="0"><span class="val"></span></label>
+    <button id="ex-run" class="primary">Run</button>
+  </div>
+  <div class="readout" id="ex-readout"></div>
+  <figcaption>Problem 3.1. A monatomic ideal gas in an adiabatic cylinder has its volume
+  doubled and then slowly restored. Speed 0: the piston moves very slowly, the gas follows the
+  adiabat $PV^{5/3}=\text{const}$ both ways and ends exactly where it began. Speed 1: the
+  piston is snatched away, the gas does no work while it rushes after it, and the slow
+  compression then leaves it at a higher pressure. Intermediate speeds use a crude model in
+  which the gas pushes on a receding piston with only a fraction $1-u$ of its pressure
+  (schematic). The dotted stretch is drawn only as a guide: during a non-static stage the gas
+  has no state, so there is no curve of states to draw.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>A gas in an enclosure is stirred by a clockwork motor driven by a spring. How many
+coordinates make up its state at a given moment?</p>
+<details><summary>Answer</summary>Unless the stirrer turns infinitely slowly the question has no
+answer: the gas is not in equilibrium and so is in no state. If it is turned pseudo-statically,
+two.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Only equilibrium configurations are states. Transitions are pseudo-static (through states),
+quasi-static (through states, work by the $P_k$ only) or non-static. An adiabatic enclosure lets
+only mechanical interaction through. An adiabatic transition is irreversible if no adiabatic
+transition can restore the initial state; in general, reversal must also leave the surroundings
+unchanged.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- Classifier ---------- */
+  (function () {
+    const read = document.getElementById("cl-readout");
+    const cols = ["pseudo-static", "quasi-static", "non-static", "adiabatic", "isometric", "weakly isometric", "reversible"];
+    const rows = [
+      [1, 1, 0, 1, 0, 0, 1, "The gas passes through states and work is done only by the pressure on the piston. Pushing back slowly retraces the path."],
+      [1, 0, 0, 1, 1, 1, 0, "States all the way, but the stirring work is not done by a generalized force $P_k$. The pressure only ever rises: no adiabatic process brings it back down at this volume."],
+      [0, 0, 1, 1, 0, 0, 0, "While the gas rushes after the piston it has no pressure and no state. It does no work, and its initial state cannot be restored adiabatically."],
+      [0, 0, 1, 1, 0, 1, 0, "Volume ends where it began (weakly isometric), but the gas ends at a higher pressure: see the last figure at speed 1."],
+      [1, 1, 0, 0, 1, 1, 1, "States throughout and no work at all, so quasi-static. Diathermic, hence not adiabatic; with surroundings only infinitesimally hotter it can be reversed by cooling just as slowly."],
+    ];
+    function show(k) {
+      const r = rows[k];
+      read.innerHTML = `<table class="simple"><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr><tr>` +
+        cols.map((c, i) => `<td class="${r[i] ? "y" : "n"}">${r[i] ? "yes" : "no"}</td>`).join("") +
+        `</tr></table>${r[7]}`;
+      BK.renderMath(read);
+    }
+    document.querySelectorAll("#cl-buttons button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#cl-buttons button").forEach((x) => x.classList.toggle("primary", x === b));
+      show(+b.dataset.k);
+    }));
+    show(0);
+  })();
+
+  /* ---------- Walls: ice and water ---------- */
+  (function () {
+    const svg = document.getElementById("svg-walls");
+    const read = document.getElementById("wl-readout");
+    // energy variable E (units of the latent heat of the whole sample):
+    // E<0 all ice at T = E/cIce; 0<=E<=1 mixture at 0 C with ice fraction 1-E; E>1 water at T=(E-1)/cW
+    const cIce = 0.0063, cW = 0.0125;      // per degC, in latent-heat units (c/L for ice and water)
+    const K = { al: 0.004, th: 0.004 / 2000, id: 0 };   // per degC per minute
+    let wall = "al", Ts = 20, E = 0.5, t = 0, Qth = 0, Wm = 0, speed = Math.pow(10, 0.5);
+    const temp = (e) => e < 0 ? e / cIce : e > 1 ? Math.min(100, (e - 1) / cW) : 0;
+    function fmtTime(m) {
+      if (m < 120) return m.toFixed(1) + " min";
+      if (m < 2880) return (m / 60).toFixed(1) + " h";
+      return (m / 1440).toFixed(1) + " days";
+    }
+    function step(dtMin) {
+      // sub-steps for stability
+      const n = Math.max(1, Math.ceil(dtMin * K[wall] * 2 / Math.min(cIce, cW)));
+      for (let i = 0; i < n; i++) {
+        const q = K[wall] * (Ts - temp(E)) * dtMin / n;
+        E += q; Qth += q;
+        if (E > 1 + 100 * cW) E = 1 + 100 * cW;
+      }
+      t += dtMin;
+    }
+    const anim = BK.animator((dt) => { step(dt * speed); draw(); });
+    function draw() {
+      BK.clear(svg);
+      const T = temp(E);
+      // surroundings label
+      BK.el("text", { x: 20, y: 26, text: `Surroundings at ${Ts} °C`, class: "muted" }, svg);
+      // enclosure
+      const x0 = 40, y0 = 50, w = 220, h = 200;
+      const thick = { al: 2, th: 10, id: 18 }[wall];
+      BK.el("rect", { x: x0, y: y0, width: w, height: h, rx: 8, class: "wallthick", "stroke-width": thick, opacity: wall === "al" ? 1 : 0.7 }, svg);
+      const lvl = y0 + 50;
+      BK.el("rect", { x: x0 + 10, y: lvl, width: w - 20, height: y0 + h - 10 - lvl, class: "water" }, svg);
+      // ice cubes: number proportional to ice fraction
+      const ice = BK.num.clamp(1 - E, 0, 1);
+      const nIce = Math.round(ice * 12);
+      for (let i = 0; i < nIce; i++) {
+        const cx = x0 + 25 + (i % 4) * 46, cy = lvl + 10 + Math.floor(i / 4) * 44;
+        BK.el("rect", { x: cx, y: cy, width: 34, height: 34, rx: 4, class: "ice" }, svg);
+      }
+      BK.el("text", { x: x0 + w / 2, y: y0 + h + 30, "text-anchor": "middle", text: `${(ice * 100).toFixed(0)} % ice,  T = ${T.toFixed(1)} °C` }, svg);
+      // energy bars
+      const F = BK.frame(svg, { x: [0, 3], y: [-1, 1], margin: { l: 360, r: 20, t: 40, b: 40 }, xticks: false, yticks: [-1, -0.5, 0, 0.5, 1], ylabel: "energy in (units of latent heat)", axisAtZero: true });
+      const bar = (i, v, cls, lab) => {
+        const yv = BK.num.clamp(v, -1, 1);
+        BK.el("rect", { x: F.sx(i + 0.25), width: F.sx(0.5) - F.sx(0), y: Math.min(F.sy(0), F.sy(yv)), height: Math.abs(F.sy(yv) - F.sy(0)), class: cls }, F.layer);
+        BK.el("text", { x: F.sx(i + 0.5), y: F.sy(-1) + 18, "text-anchor": "middle", text: lab }, F.g);
+      };
+      bar(0, Qth, "f-red", "thermal");
+      bar(1, Wm, "f-blue", "mechanical");
+      bar(2, Qth + Wm, "f-green", "total");
+      read.innerHTML = `Elapsed ${fmtTime(t)}. Energy received thermally ${Qth.toFixed(3)}, mechanically ${Wm.toFixed(3)}. ` +
+        (wall === "id" ? `<span class="ok">Adiabatic:</span> the surroundings have no influence; only stirring changes the contents.`
+                       : wall === "th" ? `The thermos slows heat exchange enormously but does not stop it: raise the time speed.`
+                                       : `Diathermic wall: the contents follow the surroundings quickly.`);
+    }
+    const group = (sel, attr, f) => document.querySelectorAll(sel + " button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(sel + " button").forEach((x) => x.classList.toggle("primary", x === b));
+      f(b.dataset[attr]); draw();
+    }));
+    group("#wl-wall", "w", (v) => { wall = v; });
+    group("#wl-env", "e", (v) => { Ts = +v; });
+    BK.slider("wl-speed", (v) => { speed = Math.pow(10, v); }, (v) => "×" + Math.pow(10, v).toFixed(v < 1 ? 1 : 0));
+    document.getElementById("wl-stir").addEventListener("click", () => {
+      E += 0.06; Wm += 0.06; if (E > 1 + 100 * cW) E = 1 + 100 * cW; draw();
+    });
+    document.getElementById("wl-reset").addEventListener("click", () => { E = 0.5; t = 0; Qth = 0; Wm = 0; draw(); });
+    draw(); anim.start();
+  })();
+
+  /* ---------- Expansion at different speeds (Problem 3.1) ---------- */
+  (function () {
+    const svg = document.getElementById("svg-expand");
+    const read = document.getElementById("ex-readout");
+    const G = 5 / 3, V0 = 1, P0 = 1, U0 = P0 * V0 / (G - 1);
+    let u = 0, prog = 2;                   // prog: 0..1 expansion, 1..2 compression
+    // expansion: dU = -(1-u) P dV with P = (G-1)U/V  =>  U = U0 (V/V0)^{-(G-1)(1-u)}
+    const Uexp = (V) => U0 * Math.pow(V / V0, -(G - 1) * (1 - u));
+    const U1 = () => Uexp(2 * V0);
+    const Ucomp = (V) => U1() * Math.pow(V / (2 * V0), -(G - 1));   // slow adiabatic compression
+    const Pof = (U, V) => (G - 1) * U / V;
+    let anim;
+    function stateAt(p) {
+      if (p <= 1) { const V = V0 * (1 + p); return [V, Pof(Uexp(V), V)]; }
+      const V = 2 * V0 - V0 * (p - 1); return [V, Pof(Ucomp(V), V)];
+    }
+    function draw() {
+      BK.clear(svg);
+      // cylinder
+      const [Vn, Pn] = stateAt(prog);
+      const x0 = 20, y0 = 110, L = 200, h = 80;
+      BK.el("rect", { x: x0, y: y0, width: L, height: h, class: "wall", rx: 4 }, svg);
+      const xp = x0 + 4 + (Vn / 2.2) * (L - 20);
+      BK.el("rect", { x: x0 + 2, y: y0 + 2, width: xp - x0 - 2, height: h - 4, class: "gas" }, svg);
+      BK.el("rect", { x: xp, y: y0 - 8, width: 8, height: h + 16, class: "piston" }, svg);
+      BK.el("text", { x: x0, y: y0 - 20, text: prog < 1 ? (u > 0 ? "expanding (non-static)" : "expanding slowly") : prog < 2 ? "compressing slowly" : "finished", class: "muted" }, svg);
+      const F = BK.frame(svg, { x: [0.8, 2.2], y: [0, 1.8], margin: { l: 300, r: 16, t: 18, b: 40 }, xlabel: "V", ylabel: "P" });
+      // reference adiabat through the initial state
+      F.plot((V) => P0 * Math.pow(V0 / V, G), "c-muted dashed", [0.85, 2.2]).setAttribute("stroke-width", 1.2);
+      // expansion
+      const pe = Math.min(prog, 1);
+      const ptsE = BK.num.linspace(0, pe, 60).map(stateAt);
+      if (pe > 0) {
+        const pth = F.path(ptsE, u > 0 ? "curve c-red" : "curve c-blue");
+        if (u > 0) pth.setAttribute("stroke-dasharray", "2 5");
+      }
+      if (prog > 1) F.path(BK.num.linspace(1, Math.min(prog, 2), 60).map(stateAt), "curve c-blue");
+      const S1 = stateAt(1), S2 = stateAt(2);
+      const lab = (p, t, dx, dy) => { BK.el("circle", { cx: F.sx(p[0]), cy: F.sy(p[1]), r: 5, class: "f-blue dot" }, F.layer); BK.el("text", { x: F.sx(p[0]) + dx, y: F.sy(p[1]) + dy, text: t }, F.layer); };
+      lab([V0, P0], "S₀", -26, -6);
+      if (prog >= 1) lab(S1, "S₁", 8, -6);
+      if (prog >= 2) lab(S2, "S₂", 8, -8);
+      BK.el("circle", { cx: F.sx(Vn), cy: F.sy(Pn), r: 7, class: "f-orange dot" }, F.layer);
+      // work bookkeeping (work done BY the gas)
+      const W1 = U0 - U1(), W2 = U1() - Ucomp(V0);
+      const P2 = Pof(Ucomp(V0), V0);
+      read.innerHTML = `Work done by the gas: expansion $W_1=${W1.toFixed(3)}$, compression $W_2=${W2.toFixed(3)}$, ` +
+        `net $W=${(W1 + W2).toFixed(3)}$. Final pressure $P_2/P_0 = ${P2.toFixed(3)}$. ` +
+        (u < 0.005 ? `<span class="ok">Back in the initial state</span>, and the surroundings got back all the work: reversible.`
+                   : `<span class="bad">Irreversible:</span> same volume, higher pressure. Stirring could only raise $P$ further, so no adiabatic process returns the gas to $\\mathfrak S_0$; net work ${(-(W1 + W2)).toFixed(3)} was done on it.`);
+      BK.renderMath(read);
+    }
+    BK.slider("ex-u", (v) => { u = v; prog = 2; if (anim) anim.stop(); draw(); }, (v) => v.toFixed(2));
+    anim = BK.animator((dt) => {
+      const rate = prog < 1 ? 1 / (0.25 + 2.5 * (1 - u)) : 1 / 2.5;
+      prog = Math.min(2, prog + dt * rate);
+      draw();
+      if (prog >= 2) anim.stop();
+    });
+    document.getElementById("ex-run").addEventListener("click", () => { prog = 0; anim.start(); });
+    draw();
+  })();
+});
+</script>
+</body>
+</html>

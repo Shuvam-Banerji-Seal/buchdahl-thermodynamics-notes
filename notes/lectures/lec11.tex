@@ -1,0 +1,610 @@
+% =====================================================================
+\chapter{The Idea of ``Applications of Thermodynamics''}\label{lec:11}
+% =====================================================================
+
+\section{What is meant by an application?}\label{sec:11-meaning}
+The course aims at the underlying notions, so a catalogue of applications
+would be out of place; many books supply them (\BNote{35}). Instead Buchdahl
+first clarifies what ``application'' should mean, and then shows by a few
+typical examples how simple everything is in principle.
+
+The phase rule, for instance, is often presented as an ``application'',
+whereas in \Lec{10} it was treated as part of the theory itself. One may of
+course declare at some stage that the basic part of a theory is finished and
+call everything after it an application, whatever further assumptions were
+needed; but this is arbitrary and invites conceptual confusion. Buchdahl's
+criterion is sharper: the \emph{theory proper} contains all results that can
+be derived without any information about the properties of specific systems,
+that is, without knowing the actual form which functions such as the
+thermodynamic potentials happen to have in a particular case.
+
+\begin{bquote}{Formal and proper applications}{Lecture 11}
+If we nevertheless insist on calling some results of this kind
+`applications'---for the sake of tradition---we shall wisely refer to them as
+`formal applications'; whereas `proper applications' will be concerned with
+specific systems, or specific classes of systems.
+\end{bquote}
+
+\noindent \term{Formal applications} therefore rest only on:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item the mere \emph{existence} of certain functions (guaranteed by the
+Zeroth, First and Second Laws), together with the fundamental relation
+$T\,\dd S=\dd U+\dbar W$ connecting them;
+\item the generic restrictions placed on their behaviour by the Third Law;
+\item the Entropy Principle, in particular in the form of the equilibrium
+conditions of \Lec{10}.
+\end{enumerate}
+\term{Proper applications} use, in addition, the specific forms of these
+functions for a particular system or class of systems.
+
+\begin{bnote}{35}{Where to find applications}
+Many texts, oriented towards physics, chemistry or engineering, are full of
+applications. Buchdahl lists those he found most useful in preparing the
+lectures: the thermodynamics books of Bazarov, Callen, Wilson and his own
+\emph{Concepts of Classical Thermodynamics} (1966); the axiomatic article by
+Falk and Jung and the statistical-mechanics article by M\"unster in the
+\emph{Encyclopaedia of Physics} (vol.\ III/2); and the statistical-mechanics
+texts of Huang, Kittel, Pathria, Schr\"odinger, Terletskii and Tolman.
+\end{bnote}
+
+For illustration it suffices to take systems with two external coordinates,
+one being the volume $V$ with the pressure $P$ as corresponding force.
+
+\section{Formal applications}\label{sec:11-formal}
+
+\subsection{Consequences of the mere existence of state functions}
+On the most rudimentary level, the existence of an empirical temperature
+function $t=t(V,P)$ alone implies a relation between the
+\term{isometric pressure coefficient} $\beta$, the \term{isobaric coefficient
+of expansion} $\alpha$ and the \term{isothermal compressibility} $\kappa$:
+\begin{equation}\label{eq:11-alphabeta}
+\beta=\frac{\alpha}{P\kappa}.
+\end{equation}
+\recon{Eq.~\eqref{eq:11-alphabeta}: printed as ``$p=a/Px$''; restored as
+$\beta=\alpha/(P\kappa)$, which is what the identity of \BNote{36} gives.}
+
+\begin{bnote}{36}{The relation between $\alpha$, $\beta$ and $\kappa$}
+By definition $\alpha=\partial\ln V(P,t)/\partial t$,
+$\beta=\partial\ln P(V,t)/\partial t$, $\kappa=-\partial\ln V(P,t)/\partial P$,
+where the equation of state $t=t(V,P)$ has been solved for $V$ and for $P$
+in turn. Differentiating the identity $V\bigl(P(V,t),t\bigr)=V$ with respect to
+$t$ at fixed $V$ gives the purely mathematical identity
+$V_P\,P_t=-V_t$, and this is \eqref{eq:11-alphabeta} in other symbols:
+$P\beta\cdot(-V\kappa)=-V\alpha$. The arguments shown make clear which
+variable is held fixed in each derivative. (Since $\alpha$ and $\beta$ both
+contain one temperature derivative, the relation holds for any temperature
+scale, in particular for $T$.)
+\end{bnote}
+
+Again, \term{Joule expansion}, the adiabatic expansion of a fluid without
+performance of work (into a vacuum), has $Q=W=0$ and hence constant $U$. It is
+therefore described by the algebraic relation
+\begin{equation}\label{eq:11-joule}
+U(V+\Delta V,\,T+\Delta T)-U(V,T)=0
+\end{equation}
+between $\Delta V$ and $\Delta T$.
+
+\subsection{Integrability conditions: Maxwell's relations}
+Next come the differential relations that merely express the fact that
+$(\dd U+\dbar W)/T$ is a total differential. Let the coordinates (not
+necessarily all external) be denoted indiscriminately by $y_1,y_2,\dots$,
+and let $J$ be some function of them. Rewriting $\dd J$ with the help of
+$\dd U+\dbar W-T\,\dd S=0$ brings it to the form $\dd J=\sum_kY_k\,\dd y_k$.
+The integrability conditions (\BNote{28})
+\begin{equation}\label{eq:11-integrability}
+\frac{\partial Y_i}{\partial y_j}=\frac{\partial Y_j}{\partial y_i}\qquad(i,j=1,2,\dots)
+\end{equation}
+are the differential relations in question. Take $J=U,F,G,H$ in turn, with
+\[
+(y_1,y_2)=(S,V),\ (T,V),\ (T,P),\ (S,P)
+\]
+respectively:
+\begin{align*}
+\dd U&=T\,\dd S-P\,\dd V, & \dd F&=-S\,\dd T-P\,\dd V,\\
+\dd G&=-S\,\dd T+V\,\dd P, & \dd H&=T\,\dd S+V\,\dd P,
+\end{align*}
+and \eqref{eq:11-integrability} gives at once \term{Maxwell's relations}
+\begin{equation}\label{eq:11-maxwell}
+P_S=-T_V,\qquad P_T=S_V,\qquad V_T=-S_P,\qquad V_S=T_P ,
+\end{equation}
+the subscripts denoting partial derivatives with respect to the indicated
+member of the corresponding pair of independent variables.
+\recon{Eq.~\eqref{eq:11-maxwell}: the second and fourth relations are garbled
+in the scan (``$F_t=S_v$'', ``$V_s=7j>$''); restored by re-deriving all four
+from $\dd U$, $\dd F$, $\dd G$, $\dd H$.}
+
+Similarly, take $J=F/T$ with $(y_1,y_2)=(V,T)$. Since
+\[
+\dd\Bigl(\frac FT\Bigr)=\frac{-S\,\dd T-P\,\dd V}{T}-\frac{F\,\dd T}{T^2}
+=-\frac PT\,\dd V-\frac{U}{T^2}\,\dd T ,
+\]
+integrability gives
+\begin{equation}\label{eq:11-UV}
+\frac{U_V}{T^2}=\Bigl(\frac PT\Bigr)_T,\qquad\text{i.e.}\qquad U_V=TP_T-P,
+\end{equation}
+a result met earlier. Applied to Joule expansion: for small changes
+\eqref{eq:11-joule} reads $C\,\Delta T+U_V\,\Delta V=0$ with $C=U_T$, whence
+\begin{equation}\label{eq:11-jouleT}
+\frac{\Delta T}{\Delta V}=\frac{P-TP_T}{C}.
+\end{equation}
+
+\subsection{Phase changes: the Clapeyron--Clausius equation}
+Another kind of formal application concerns the discontinuities of
+characteristic functions that accompany phase changes. Suppose a substance at
+pressure $P$ changes reversibly from a first to a second phase at the
+temperature $T_v(P)$. Denote molar quantities by lower-case letters. By
+\Lec{10} the molar Gibbs functions are equal in coexistence:
+\begin{equation}\label{eq:11-Deltag}
+\Delta g\equiv g_1\bigl(P,T_v(P)\bigr)-g_2\bigl(P,T_v(P)\bigr)=0 .
+\end{equation}
+This holds all along the coexistence curve, so its total derivative with
+respect to $P$ vanishes. Using $\partial g/\partial P=v$,
+$\partial g/\partial T=-s$,
+\[
+\frac{\dd\,\Delta g}{\dd P}=0=\Delta v-\Delta s\,\frac{\dd T_v}{\dd P}.
+\]
+With $\lambda=T_v\,\Delta s$ the \term{latent heat} of the phase change (the
+heat absorbed per mole in the passage $2\to1$, for which the volume change is
+$\Delta v$; the ratio below does not depend on which direction is chosen),
+\begin{equation}\label{eq:11-clapeyron}
+\boxed{\;\frac{\dd P}{\dd T_v}=\frac{\lambda}{T_v\,\Delta v}\;}
+\end{equation}
+which is the \term{Clapeyron--Clausius equation}.
+\recon{Eq.~\eqref{eq:11-clapeyron}: subscripts and the $\Delta$ are garbled in
+the scan (``$dP/dT_v=A/(T,Av)$''); restored by differentiating
+\eqref{eq:11-Deltag}.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.47\textwidth,height=5cm,name=left,
+  xmin=0.55,xmax=1.5,ymin=0,ymax=4.6,
+  xlabel={$T_v$},ylabel={$P$},xtick=\empty,ytick=\empty]
+  \addplot[very thick,softred,domain=0.6:1.42] {exp(5*(1-1/x))};
+  \addplot[thick,softblue,domain=0.86:1.22] {1+5*(x-1)};
+  \addplot[only marks,mark=*,mark size=1.8pt] coordinates {(1,1)};
+  \node[font=\scriptsize,softblue,anchor=north west] at (axis cs:1.08,0.95) {slope $\lambda/T_v\Delta v$};
+  \node[font=\scriptsize,softred,anchor=east] at (axis cs:1.3,3.9) {coexistence curve};
+\end{axis}
+\begin{axis}[buch,width=0.47\textwidth,height=5cm,at={(left.east)},anchor=west,xshift=1.6cm,
+  xmin=0.65,xmax=1.75,ymin=-3.8,ymax=2,
+  xlabel={$1/T_v$},ylabel={$\ln P$},xtick=\empty,ytick=\empty]
+  \addplot[very thick,softred,domain=0.7:1.65] {5*(1-x)};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1.15,-0.6) {slope $-\lambda/R$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a liquid--vapour coexistence curve
+$P=P_0\exp[-(\lambda/R)(1/T_v-1/T_0)]$ (here $\lambda/RT_0=5$) with the
+tangent whose slope is given by the Clapeyron--Clausius equation. Right: the
+same curve as $\ln P$ against $1/T_v$, a straight line when $\lambda$ is
+constant and the vapour ideal (\hyperref[prob:11-4]{Problem~11.4}).}
+\label{fig:11-vapour}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.62\textwidth,height=6cm,clip mode=individual,
+  xmin=0.45,xmax=1.55,ymin=-1.45,ymax=1.3,
+  xlabel={$T$},ylabel={$g$},
+  xtick={1},xticklabels={$T_v(P)$},ytick=\empty]
+  % phase 1 (small s) and phase 2 (large s)
+  \addplot[very thick,softblue,domain=0.5:1] {-1.0*(x-1)-0.5*(x-1)^2};
+  \addplot[thick,softblue,dashed,domain=1:1.5] {-1.0*(x-1)-0.5*(x-1)^2};
+  \addplot[very thick,softred,domain=1:1.5] {-2.5*(x-1)-0.3*(x-1)^2};
+  \addplot[thick,softred,dashed,domain=0.55:1] {-2.5*(x-1)-0.3*(x-1)^2};
+  \addplot[densely dotted,softgray,sharp plot] coordinates {(1,-1.45) (1,0)};
+  \addplot[only marks,mark=*,mark size=1.8pt] coordinates {(1,0)};
+  \node[font=\small,softblue,anchor=west] at (axis cs:1.51,-0.62) {phase with small $s$};
+  \node[font=\small,softred,anchor=west] at (axis cs:1.51,-1.32) {phase with large $s$};
+  \node[font=\scriptsize,anchor=north west] at (axis cs:0.5,0.05) {slope $-s$ of each phase};
+  \node[font=\scriptsize,align=left,anchor=north west] at (axis cs:0.5,-0.55)
+     {thick: stable\\ dashed: metastable};
+\end{axis}
+\end{tikzpicture}
+\caption{Molar Gibbs functions of two phases at fixed $P$ (schematic:
+concave curves with slopes $-s_1$, $-s_2$). The phase of lower $g$ is the
+stable one; the curves cross at $T_v(P)$, where $\Delta g=0$. The equilibrium
+$g$ is continuous there but has a kink, since $\Delta s\ne0$: a first-order
+transition.}
+\label{fig:11-gkink}
+\end{figure}
+
+Here $g(P,T)$ is continuous while its first derivatives jump ($\Delta s\ne0$,
+$\Delta v\ne0$): a \term{first-order transition}. More generally:
+
+\begin{bquote}{Order of a transition}{Lecture 11}
+In an $s$th order transition $g$ and its derivatives to order $s-1$ are
+continuous but those of order $s$ are not.
+\end{bquote}
+
+\subsection{Formal applications involving the Third Law}
+Formal applications drawing on the Third Law were already met before the law
+was stated. The differential relations above, typically the second and third
+Maxwell relations, at once give statements about the behaviour as $T\to0$ of
+functions other than $S$: since $S$ becomes independent of $V$ and of $P$ as
+$T\to0$, both $P_T=S_V$ and $V_T=-S_P$ must vanish there (pressure
+coefficient and thermal expansion tend to zero). Further, the independence of
+$S$ of degrees of reaction as $T\to0$ is a necessary ingredient in the
+theoretical determination of actual chemical equilibria (see
+\cref{sec:11-calorimetric}). Formal applications using the equilibrium
+conditions, finally, are adequately illustrated by the phase rule and its
+companions in \Lec{10}.
+
+\section{Proper applications: ideal gases}\label{sec:11-ideal}
+Proper applications are inferences about particular systems, whose structure
+and constitution are reflected in the specific forms of the functions that
+enter the formal applications only generically. Their range is limitless;
+Buchdahl confines himself to a few examples, all concerning gases, mostly
+ideal or nearly ideal.
+
+\paragraph{One ideal gas.}
+For $n$ moles of one \term{ideal gas} $C_1$ the equation of state is
+$PV=nRT$, and the Gibbs function has the form
+\begin{equation}\label{eq:11-Gideal}
+G=n\bigl[\chi(T)+RT\ln P\bigr].
+\end{equation}
+Indeed, writing a dot for $\dd/\dd T$, differentiation gives
+\begin{equation}\label{eq:11-idealVSU}
+V=G_P=\frac{nRT}{P},\qquad S=-G_T=-n(\dot\chi+R\ln P),\qquad
+U=G+TS-PV=n(\chi-T\dot\chi-RT).
+\end{equation}
+\recon{Eq.~\eqref{eq:11-idealVSU}: the expression for $U$ is garbled in the
+scan (``$U=n(j-TX-RT)$''); restored as $G+TS-PV$ computed from
+\eqref{eq:11-Gideal}.}
+The correct equation of state is reproduced, and $U$ depends on $T$ only, so
+the relation $U_V=T^2(P/T)_T$ of \eqref{eq:11-UV} is respected ($(P/T)_T=0$ at
+constant $V$). The function $\chi$ is fixed by the equation of state and the
+measured heat capacity only to within an additive linear function of $T$:
+the molar heat capacity at constant pressure is $c^*=T(\partial s/\partial
+T)_P=-T\ddot\chi$, which determines $\chi$ up to $a+bT$, and these two
+constants merely shift the zero points of energy ($U\to U+na$) and of entropy
+($S\to S-nb$).
+
+Real gases are nearly ideal under ``normal'' conditions, all with the same
+$R$. But no substance can be strictly ideal, since $P_T=nR/V$ does not vanish
+as $T\to0$, in conflict with the Third Law (which requires $P_T=S_V\to0$).
+
+\paragraph{Mixtures of ideal gases.}
+A mixture of $z$ ideal gases has the equation of state $PV=nRT$ ($n=\sum
+n_j$), and its energy is the sum of the energies of the separate
+constituents. One may therefore take it that each constituent behaves as if
+the others were absent, $C_j$ being in the mixture at temperature $T$ and at
+its \term{partial pressure} $P_j=c_jP$, where $c_j=n_j/n$ is its
+concentration. Then
+\begin{equation}\label{eq:11-Gmix}
+G=\sum_jn_j\bigl[\chi_j(T)+RT\ln P_j\bigr]
+\end{equation}
+and the chemical potential of $C_j$ in the mixture is
+\begin{equation}\label{eq:11-muideal}
+\mu_j=\frac{\partial G}{\partial n_j}=g_j(P,T)+RT\ln c_j ,
+\end{equation}
+$g_j(P,T)=\chi_j+RT\ln P$ being the molar Gibbs function of pure $C_j$.
+(In the differentiation the terms coming from the $n_j$-dependence of all the
+$c_k$ add up to $RT\sum_kn_k(\delta_{kj}/n_k-1/n)=0$.)
+\recon{Eq.~\eqref{eq:11-muideal}: subscripts garbled in the scan; restored by
+differentiating \eqref{eq:11-Gmix}.}
+
+\begin{bnote}{37}{Entropy of mixing}
+From \eqref{eq:11-Gmix}, $S=-G_T=\sum_jn_js_j-R\sum_jn_j\ln c_j$, where $s_j$
+is the molar entropy of pure $C_j$ at $P,T$. Let the gases first occupy
+separate compartments of an adiabatic enclosure, all at the same $P$ and $T$:
+the entropy is $\sum_jn_js_j$. Remove the partitions; the gases diffuse into
+one another. Overall $Q=W=0$, so $U$ and hence (ideal gases) $T$ stay constant,
+and so does $P$. The diffusion is therefore accompanied by the entropy increase
+$-R\sum_jn_j\ln c_j>0$, explicitly confirming that it is irreversible. (The
+usual derivation instead separates the mixture reversibly by semi-permeable
+membranes.)
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.55\textwidth,height=4.6cm,
+  xmin=0,xmax=1.12,ymin=0,ymax=0.85,
+  xlabel={$c_1$},ylabel={$\Delta S/nR$},
+  xtick={0,0.5,1},ytick={0.693},yticklabels={$\ln 2$}]
+  \addplot[very thick,softgreen,domain=0.002:0.998,samples=200]
+     {-(x*ln(x)+(1-x)*ln(1-x))};
+  \addplot[densely dotted,softgray,sharp plot] coordinates {(0,0.693) (0.5,0.693) (0.5,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Entropy of mixing of two ideal gases (\BNote{37}),
+$\Delta S=-nR\,[c_1\ln c_1+c_2\ln c_2]$ with $c_2=1-c_1$. It is positive for
+every composition and largest, $nR\ln2$, for equal amounts.}
+\label{fig:11-mixing}
+\end{figure}
+
+\paragraph{Ideal phases.}
+More generally a phase is called an \term{ideal phase} if
+\begin{equation}\label{eq:11-idealphase}
+\mu_j=g_j^*(P,T)+RT\ln c_j\qquad\text{for every } j,
+\end{equation}
+where $g_j^*$ need no longer depend solely on the properties of $C_j$. A
+heterogeneous \term{ideal system} consists of ideal phases only.
+
+\section{Non-ideal gases}\label{sec:11-nonideal}
+A non-ideal gas may have its equation of state written as a power series, for
+example the \term{virial expansion}
+\begin{equation}\label{eq:11-virial}
+\frac{PV}{RT}=1+\sum_{r=1}^{\infty}B_{r+1}(T)\,V^{-r},
+\end{equation}
+$V$ here being the molar volume and $B_{r+1}$ the $(r+1)$th virial
+coefficient. Occasionally closed forms are used, such as the
+\term{van der Waals equation}
+\begin{equation}\label{eq:11-vdw}
+\Bigl(P+\frac{a}{V^2}\Bigr)(V-b)=RT ,
+\end{equation}
+with positive constants $a$, $b$; such equations are useful chiefly for their
+heuristic value (\BNote{38}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.85\textwidth,height=6.6cm,clip mode=individual,
+  xmin=0.3,xmax=4.4,ymin=0,ymax=1.75,
+  xlabel={$V/V_c$},ylabel={$P/P_c$},
+  restrict y to domain=-2:4,samples=300,
+  legend style={draw=none,fill=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east},
+  legend cell align=left]
+  \addplot[thick,softblue!60,domain=0.45:4.1] {8*1.2/(3*x-1)-3/x^2};
+  \addlegendentry{$T=1.2\,T_c$}
+  \addplot[thick,softblue!80!black,domain=0.45:4.1] {8*1.1/(3*x-1)-3/x^2};
+  \addlegendentry{$T=1.1\,T_c$}
+  \addplot[very thick,black,domain=0.45:4.1] {8*1.0/(3*x-1)-3/x^2};
+  \addlegendentry{$T=T_c$}
+  \addplot[very thick,softred,domain=0.47:0.6034] {8*0.9/(3*x-1)-3/x^2};
+  \addlegendentry{$T=0.9\,T_c$}
+  % T=0.9: loop and tie line
+  \addplot[name path=loop,thick,softred,domain=0.6034:2.3488,forget plot] {8*0.9/(3*x-1)-3/x^2};
+  \addplot[name path=line,draw=none,domain=0.6034:2.3488,forget plot] {0.6470};
+  \addplot[softred!25,forget plot] fill between[of=loop and line,soft clip={domain=0.6034:1.0905}];
+  \addplot[softorange!35,forget plot] fill between[of=loop and line,soft clip={domain=1.0905:2.3488}];
+  \addplot[very thick,softred,domain=2.3488:4.1,forget plot] {8*0.9/(3*x-1)-3/x^2};
+  \addplot[very thick,softred,forget plot] coordinates {(0.6034,0.6470) (2.3488,0.6470)};
+  \addplot[only marks,mark=*,mark size=2pt,forget plot] coordinates {(1,1)};
+  \addplot[only marks,mark=*,mark size=1.6pt,softred,forget plot] coordinates {(0.6034,0.6470) (2.3488,0.6470)};
+  \draw[thin] (axis cs:1.03,0.98) -- (axis cs:1.33,0.82);
+  \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (axis cs:1.3,0.758) {critical point};
+  \node[font=\scriptsize,softred,anchor=east] at (axis cs:0.56,0.6) {liquid};
+  \node[font=\scriptsize,softred,anchor=north west] at (axis cs:2.45,0.55) {vapour};
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.2,0.2) {equal areas: $\int_{\mathrm{liq}}^{\mathrm{vap}}V\,\dd P=0$ along the curve};
+\end{axis}
+\end{tikzpicture}
+\caption{Van der Waals isotherms in reduced variables,
+$P/P_c=8(T/T_c)/(3V/V_c-1)-3(V_c/V)^2$, computed from \eqref{eq:11-vdw}. Above
+$T_c$ the isotherms fall monotonically; at $T_c$ there is an inflection with
+horizontal tangent. Below $T_c$ (here $T=0.9\,T_c$) the curve has a loop
+whose middle part has $\partial P/\partial V>0$ and violates the stability
+condition of \hyperref[prob:10-3]{Problem~10.3}. The physical isotherm follows the
+horizontal tie line at $P/P_c=0.647$ between $V/V_c=0.603$ (liquid) and
+$2.349$ (vapour), placed so that the two shaded areas are equal (computed
+numerically).}
+\label{fig:11-vdw}
+\end{figure}
+
+\begin{bnote}{38}{A good fit at one point proves little}
+An equation that reproduces a few experimental results well need not
+represent the substance faithfully. Take the \term{critical point} $\St_c$,
+where $\partial P/\partial V$ and $\partial^2P/\partial V^2$ both vanish. The
+van der Waals equation accommodates it and predicts $PV/RT=3/8$ there, not
+far from the values near $0.29$ found for common gases. The virial series
+truncated after its third term gives $PV/RT=1/3$ at $\St_c$, which is even
+better, although truncating the series is hardly justified near $\St_c$,
+where the gas is far from ideal. The critical value of $PV/RT$ is simply
+remarkably insensitive to the form of the equation, so agreement with it is
+no criterion for whether an equation of state is satisfactory.
+\end{bnote}
+
+\begin{remark}
+The two numbers in \BNote{38} are easily checked. For van der Waals,
+$P_V=0=P_{VV}$ gives $V_c=3b$, $P_c=a/27b^2$, $RT_c=8a/27b$, hence
+$P_cV_c/RT_c=3/8$. For $P=RT(V^{-1}+BV^{-2}+B_3V^{-3})$ the two conditions
+read $V^2+2BV+3B_3=0$ and $V^2+3BV+6B_3=0$; subtracting, $B_3=-BV_c/3$, then
+$V_c=-B$ and $B_3=B^2/3$, so $P_cV_c/RT_c=1+B/V_c+B_3/V_c^2=1/3$.
+\end{remark}
+
+
+\begin{remark}
+The equal-area rule in \cref{fig:11-vdw} is not discussed by Buchdahl here,
+but it is a direct use of the equilibrium condition of \Lec{10}: the coexisting
+liquid and vapour must have equal molar $g$, and along an isotherm
+$\dd g=v\,\dd P$, so $\int v\,\dd P$ taken along the van der Waals curve from
+the liquid to the vapour end must vanish. That is exactly the statement that
+the areas cut off above and below the tie line are equal.
+\end{remark}
+
+Every result obtained by inserting one equation of state or another into the
+generic relations constitutes a proper application. For example, keeping only
+the first two terms of the virial series, $P=RT(1+B_2/V)/V$, so
+$TP_T-P=RT^2V^{-2}\,\dd B_2/\dd T$, and \eqref{eq:11-jouleT} gives the
+temperature change in a small Joule expansion
+\begin{equation}\label{eq:11-joulevirial}
+\Delta T=-\frac{RT^2}{V^2C}\,\frac{\dd B_2}{\dd T}\,\Delta V ,
+\end{equation}
+$C$ being the molar heat capacity at constant volume.
+
+\section{Chemical equilibrium in an ideal system}\label{sec:11-massaction}
+A richer illustration: the consequences of the equilibrium conditions for a
+chemically active ideal system. Take a single phase with a single reaction
+$\sum_i\nu_iC_i=0$. The reaction condition of \Lec{10},
+$\sum_i\nu_i\mu_i=0$, with the ideal form \eqref{eq:11-idealphase}, gives
+$\sum_i\nu_i\ln c_i=-\sum_i\nu_ig_i^*/RT$, that is:
+
+\begin{result}[Law of Mass Action]
+\begin{equation}\label{eq:11-massaction}
+\prod_ic_i^{\nu_i}=K_c(P,T),\qquad K_c=\exp\Bigl(-\sum_i\nu_ig_i^*/RT\Bigr),
+\end{equation}
+the \term{equilibrium constant} $K_c$ depending on $P$ and $T$ only.
+\end{result}
+\recon{Eq.~\eqref{eq:11-massaction}: product, exponents and the argument of
+the exponential are garbled in the scan; restored from $\sum_i\nu_i\mu_i=0$
+with $\mu_i=g^*_i+RT\ln c_i$.}
+
+For a mixture of ideal gases, $g_i^*=g_i=\chi_i(T)+RT\ln P$, so
+\begin{equation}\label{eq:11-Kcgas}
+K_c=P^{-\nu}\exp\Bigl(-\sum_i\nu_i\chi_i/RT\Bigr),\qquad \nu=\sum_i\nu_i .
+\end{equation}
+In a range of temperature where the gases have constant heat capacities,
+integrating $\ddot\chi_i=-c_i^*/T$ twice gives
+$\chi_i=-c_i^*T\ln T+a_iT+b_i$ (with $b_i$ the molar energy constant, since
+then $u_i=(c_i^*-R)T+b_i$), and therefore the remarkably detailed result
+\begin{equation}\label{eq:11-Kcconst}
+K_c=k_0\,P^{-\nu}\,T^{a}\,\e^{-b/T},\qquad a=\sum_i\nu_ic_i^*/R,\quad b=\sum_i\nu_ib_i/R,
+\end{equation}
+$k_0$ being another constant.
+\recon{Eq.~\eqref{eq:11-Kcconst}: printed as ``$K_c=kP^{-'}T^ae^{1}$''; the
+form and the value of $a$ were restored by integrating $\ddot\chi_i=-c^*_i/T$.
+The letters used in the book for the three constants could not be read with
+certainty ($k_0$, $a$, $b$ here); the expression for $b$ is ours.}
+
+\section{Calorimetric determination of the equilibrium constant}\label{sec:11-calorimetric}
+One would like to determine $K_c$ by calorimetric measurements alone. First,
+once $c_i^*$ has been measured, the molar entropy $s_i$ can be computed to
+within an unknown additive constant $s_{0i}$ (\BNote{39}):
+\begin{equation}\label{eq:11-s}
+s_i=s_{0i}+\int_0^T\frac{c_i^*}{T'}\,\dd T' .
+\end{equation}
+Next, by definition and with $g_i=u_i+Pv_i-Ts_i$,
+\begin{equation}\label{eq:11-RlnK}
+R\ln K_c=-\sum_i\nu_i\frac{g_i}{T}=\sum_i\nu_i\Bigl[s_i-\frac{u_i+Pv_i}{T}\Bigr].
+\end{equation}
+In a reaction in which $\nu_1,\dots,\nu_z$ moles of the various gases appear,
+an amount of heat $\Lambda$, the \term{heat of reaction}, is produced; since the
+process takes place at constant pressure,
+$\Lambda=-\sum_i\nu_i(u_i+Pv_i)$. Hence
+\begin{equation}\label{eq:11-RlnK2}
+R\ln K_c=\frac{\Lambda}{T}+\sum_i\nu_i\int_0^T\frac{c_i^*}{T'}\,\dd T'+\sum_i\nu_is_{0i}.
+\end{equation}
+\recon{Eqs.~\eqref{eq:11-s}--\eqref{eq:11-RlnK2}: integrals, the symbol for the
+heat of reaction and the brackets are garbled in the scan; restored by
+re-deriving from $g_i=u_i+Pv_i-Ts_i$. The symbol $\Lambda$ is a best reading.}
+Only $\sum_i\nu_is_{0i}$ appears to be unknown. But, as the discussion leading
+to the Third Law showed, that law requires this value to be \emph{zero}, so
+$K_c$ can indeed be found calorimetrically.
+
+\begin{bnote}{39}{Low temperatures are no obstacle}
+That $C_i$ is not even approximately an ideal gas at low temperatures does
+not matter here, provided the integral in \eqref{eq:11-s} includes the heats
+of evaporation, melting and the like met on the way up from $T=0$.
+\end{bnote}
+
+Measuring equilibrium concentrations allows the Law of Mass Action to be
+checked, and it often turns out that a non-zero value must be attached to
+$\sum_i\nu_is_{0i}$. This is to be expected: in specific-heat measurements at
+low temperatures substances are frequently not in equilibrium, although they
+appear to be (the point discussed at the end of \Lec{9}). What we now have is a
+practical method of measuring the differences between the values of $s_{0i}$
+corresponding to the different modifications in which $C_i$ may end up as
+$T\to0$.
+
+\begin{result}[Summary of Lecture 11]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item The theory contains everything derivable without specific information on
+the forms of the potentials (``formal applications''): consequences of the
+existence of state functions, of $T\dd S=\dd U+\dbar W$, of the Third Law and
+of the equilibrium conditions. ``Proper applications'' use the specific
+functions of particular systems.
+\item Formal examples: $\beta=\alpha/P\kappa$; Joule expansion
+$\Delta T/\Delta V=(P-TP_T)/C$; Maxwell's relations $P_S=-T_V$, $P_T=S_V$,
+$V_T=-S_P$, $V_S=T_P$; $U_V=TP_T-P$; Clapeyron--Clausius
+$\dd P/\dd T_v=\lambda/T_v\Delta v$; the order of a transition.
+\item Proper examples: ideal gas $G=n[\chi(T)+RT\ln P]$; ideal mixture and ideal
+phase $\mu_j=g_j^*+RT\ln c_j$; virial and van der Waals equations; Joule
+effect from $B_2$; Law of Mass Action $\prod c_i^{\nu_i}=K_c(P,T)$.
+\item With the Third Law ($\sum\nu_is_{0i}=0$) $K_c$ follows from calorimetric
+data alone; deviations measure frozen-in differences of $s_{0i}$.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:11-1}
+With $C$ and $C^*$ the heat capacities at constant volume and at constant
+pressure, show that $C^*-C=TP_TV_T$, which can also be written
+$TV\alpha^2/\kappa$.
+\end{problem}
+\begin{solution}
+With $(V,T)$ as variables, $C=TS_T(V,T)$. At constant pressure $V$ changes
+with $T$ at the rate $V_T(P,T)$, so
+\[
+C^*=T\Bigl(\frac{\partial S}{\partial T}\Bigr)_P=T\bigl[S_T(V,T)+S_V(V,T)\,V_T(P,T)\bigr].
+\]
+Hence $C^*-C=TS_VV_T=TP_TV_T$ by the second Maxwell relation $S_V=P_T$. In
+terms of the coefficients of \BNote{36}: $V_T=\alpha V$ and
+$P_T=P\beta=\alpha/\kappa$, so $C^*-C=TV\alpha^2/\kappa$ (positive whenever
+$\kappa>0$).
+\end{solution}
+
+\begin{problem}\label{prob:11-2}
+Derive the third Maxwell relation, and show also that $\partial\mu_j/\partial
+T=-\partial S/\partial n_j$.
+\end{problem}
+\begin{solution}
+For an open system
+\[
+\dd G=\dd(U-TS+PV)=\dd U-T\dd S-S\dd T+P\dd V+V\dd P=V\dd P-S\dd T+\sum_j\mu_j\dd n_j ,
+\]
+using $T\dd S=\dd U+P\dd V-\sum_j\mu_j\dd n_j$. With
+$(y_1,y_2,\dots)=(P,T,n_1,n_2,\dots)$ the integrability conditions read off by
+inspection: $\partial V/\partial T=-\partial S/\partial P$ (the third
+Maxwell relation), $\partial\mu_j/\partial T=-\partial S/\partial n_j$, and
+also $\partial\mu_j/\partial P=\partial V/\partial n_j$ and
+$\partial\mu_j/\partial n_k=\partial\mu_k/\partial n_j$; in each derivative
+all the other variables of the set are held fixed.
+\end{solution}
+
+\begin{problem}\label{prob:11-3}
+Derive Clausius' equation for the difference of the molar heat capacities at
+constant pressure, $\Delta c^*=c_1^*-c_2^*$, of a substance in two coexisting
+phases.
+\end{problem}
+\begin{solution}
+By definition $\Delta c^*=T\,\partial(\Delta s)/\partial T$ at constant $P$.
+Along the coexistence curve $\Delta s=\lambda/T$, and its total temperature
+derivative there is
+$\dd(\Delta s)/\dd T=\partial(\Delta s)/\partial T+[\partial(\Delta s)/\partial P]\,\dd P/\dd T$.
+Solving for the isobaric derivative and using the third Maxwell relation,
+$\partial(\Delta s)/\partial P=-\partial(\Delta v)/\partial T$, and the
+Clapeyron--Clausius equation $\dd P/\dd T=\lambda/T\Delta v$:
+\[
+\Delta c^*=T\Bigl[\frac{\dd}{\dd T}\Bigl(\frac{\lambda}{T}\Bigr)
++\frac{\partial(\Delta v)}{\partial T}\,\frac{\lambda}{T\,\Delta v}\Bigr]
+=T\frac{\dd}{\dd T}\Bigl(\frac{\lambda}{T}\Bigr)+\lambda\,\frac{\partial\ln\Delta v}{\partial T},
+\]
+where $\dd/\dd T$ is taken along the coexistence curve and $\partial/\partial
+T$ at constant pressure. Equivalently
+$\Delta c^*=\dd\lambda/\dd T-\lambda/T+\lambda\,\partial\ln\Delta v/\partial T$.
+Check: for evaporation with an ideal vapour and negligible liquid volume,
+$\Delta v\approx RT/P$, $\partial\ln\Delta v/\partial T=1/T$, and
+$\Delta c^*=\dd\lambda/\dd T$.
+\end{solution}
+
+\begin{problem}\label{prob:11-4}
+Show that if the latent heat $\lambda$ is constant and the molar volume of the
+liquid is negligible compared with that of the vapour, the saturated vapour
+pressure varies as $P=\text{const}\times\exp(-\lambda/RT_v)$.
+\end{problem}
+\begin{solution}
+Put $\Delta v=v=RT_v/P$ (the ideal vapour) in the Clapeyron--Clausius
+equation: $\dd P/\dd T_v=\lambda P/RT_v^2$, i.e.\ $\dd\ln P=(\lambda/R)\,
+\dd T_v/T_v^2$. With $\lambda$ constant this integrates to
+$\ln P=-\lambda/RT_v+\text{const}$, the stated result. A plot of $\ln P$
+against $1/T_v$ is a straight line of slope $-\lambda/R$
+(\cref{fig:11-vapour}).
+\end{solution}
+
+
+\begin{problem}\label{prob:11-5}
+One mole of hydrogen combines with one mole of iodine to give two moles of
+hydrogen iodide. How does the equilibrium constant $K_c$ of this reaction
+depend on the pressure?
+\end{problem}
+\begin{solution}
+It does not. For $\mathrm{H_2}+\mathrm{I_2}\rightleftharpoons2\,\mathrm{HI}$,
+$\nu_1=-1$, $\nu_2=-1$, $\nu_3=2$, so $\nu=\sum\nu_i=0$, and by
+\eqref{eq:11-Kcgas} the factor $P^{-\nu}$ is unity: treating the gases as
+ideal, $K_c$ depends on $T$ alone. (The number of moles does not change in
+the reaction, so pressure cannot shift the equilibrium.)
+\end{solution}

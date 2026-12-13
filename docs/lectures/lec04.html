@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4 · The Second Law. Entropy and the Entropy Principle · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .hit { fill: transparent; }
+  svg .f-muted { fill: var(--muted); }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .nb { fill: none; stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; }
+  table.acc { border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  table.acc th, table.acc td { border: 1px solid var(--border); padding: 3px 8px; text-align: center; }
+  table.acc td.irr { color: var(--green); }
+  table.acc td.imp { color: var(--accent-2); }
+  table.acc td.rev { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body data-lecture="4">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 4</div>
+  <h1>The Second Law. Entropy and the Entropy Principle</h1>
+  <p class="lede">Irreversibility is turned into an ordering of states. Entropy is nothing
+  more, at this stage, than a numerical label of that order, and the entropy principle
+  is the second law restated.</p>
+</header>
+
+<h2>Why restrict to adiabatic transitions</h2>
+<p>Irreversibility is taken to be a property of the system itself, not of how it interacts
+with its surroundings. So Buchdahl looks only at the simplest interactions, the mechanical
+ones: from here on in this lecture all transitions are adiabatic.</p>
+
+<h2>An irreversible transition of the sample system</h2>
+<p>Stir the adiabatically enclosed gas $K_0$ at fixed volume: its pressure rises. To undo
+this we need the original $P$ at the original $V$. Stirring again, in either direction, only
+raises $P$ further. Withdrawing the piston lowers $P$ but changes $V$; pushing it back gives
+the intermediate pressure again (if done slowly) or something higher (if not; compare Problem
+3.1). The initial state cannot be recovered: the transition is irreversible.</p>
+<p>Put the other way round: starting from a state $\mathfrak S=(V,P)$, every state $(V,P')$ with
+$P'&lt;P$ is adiabatically inaccessible, however close $P'$ is to $P$. Two observations,
+confirmed for standard systems of every kind, sum this up:</p>
+<ul>
+  <li>in every neighbourhood of any state there are states inaccessible from it (this is
+  essentially <strong>Carathéodory's principle</strong>, Note 8);</li>
+  <li>if $\mathfrak S'$ is inaccessible from $\mathfrak S$, then $\mathfrak S$ is accessible from
+  $\mathfrak S'$.</li>
+</ul>
+
+<figure class="interactive" id="fig-access">
+  <svg id="svg-access" viewBox="0 0 640 360" role="img" aria-label="V-P plane of an ideal gas with the adiabatically accessible region shaded"></svg>
+  <div class="controls" id="ac-sfun">
+    <span>Label states by $s=$</span>
+    <button data-f="0" class="primary">$PV^\gamma$</button>
+    <button data-f="1">$\ln PV^\gamma$</button>
+    <button data-f="2">$(PV^\gamma)^{1/\gamma}$</button>
+    <button data-f="3">$-1/(PV^\gamma)$</button>
+  </div>
+  <div class="controls">
+    <label>$\gamma$ <input type="range" id="ac-g" min="1.1" max="1.8" step="0.01" value="1.667"><span class="val"></span></label>
+    <button id="ac-snap">Put S₁ on S₀'s adiabat</button>
+  </div>
+  <div class="readout" id="ac-readout"></div>
+  <figcaption>Problem 4.1. For this gas $PV^\gamma$ stays constant in a reversible adiabatic
+  transition. Drag the initial state S₀ (blue) and a second state S₁ (orange). Green: states
+  that can be reached from S₀ adiabatically (go along the adiabat to the right volume, then
+  stir); red: those that cannot. The dashed circle is a small neighbourhood of S₀: however
+  small you imagine it, it contains red states. Changing the entropy label changes the numbers
+  but never the shading.</figcaption>
+</figure>
+
+<h2>From an ordering to a function</h2>
+<p>If $\mathfrak S$ is inaccessible from $\mathfrak S'$, then $\mathfrak S'$ must come later in
+time: the pair carries an arrow. Buchdahl turns this into a picture. Take a selection of states
+$\mathfrak S_1,\mathfrak S_2,\dots$ and represent each by a point on a line, placed so that
+$p_k$ lies to the right of $p_j$, to its left, or on it, according as the transition from
+$\mathfrak S_j$ to $\mathfrak S_k$ is irreversible, impossible, or reversible. Then attach numbers
+to the points, increasing from left to right; otherwise the numbers are entirely free.</p>
+<p>That assignment is a function of the state, the <strong>empirical entropy</strong>
+$s(\mathfrak S)=s(x_1,\dots,x_n)$, with the defining property that a transition
+$\mathfrak S_j\to\mathfrak S_k$ is possible if and only if $s_j\le s_k$, equality meaning
+reversibility.</p>
+
+<figure class="interactive" id="fig-line">
+  <svg id="svg-line" viewBox="0 0 640 400" role="img" aria-label="Five states in the V-P plane and their representative points on a line ordered by entropy"></svg>
+  <div class="controls" id="ln-sfun">
+    <span>Numbering:</span>
+    <button data-f="0" class="primary">$s=PV^\gamma$</button>
+    <button data-f="1">$\ln PV^\gamma$</button>
+    <button data-f="2">$\arctan(PV^\gamma)$</button>
+    <button id="ln-snap">Put E on A's adiabat</button>
+  </div>
+  <div class="readout" id="ln-readout"></div>
+  <figcaption>Buchdahl's construction. Drag the five states A to E (monatomic gas, $\gamma=5/3$);
+  their points on the line below are placed by entropy. The table says whether the transition
+  from the row state to the column state is irreversible, impossible or reversible, and it
+  agrees with the left-to-right order on the line. A different numbering stretches the line but
+  never reorders it. States on one adiabat land on one point.</figcaption>
+</figure>
+
+<h2>The Second Law</h2>
+<p>The states form a continuum, so they cannot literally be enumerated. Buchdahl regards the
+difference between a continuum and a large enough finite selection as physically empty and
+simply postulates that a suitable well-behaved function exists. This is his form of the second
+law:</p>
+<div class="box law"><div class="box-title">Second Law (Buchdahl, Lecture 4)</div>
+There exists an ordering amongst the states of any thermodynamic system K, reflected in the
+existence of a function s of the coordinates of K such that if s′, s″ are the values of s for
+arbitrarily selected states S′, S″ of K, then S″ is adiabatically inaccessible from S′ if and
+only if s″ &lt; s′.
+<span class="cite">Buchdahl, Lecture 4</span></div>
+<p>The function $s$ is far from unique: if $s$ will do, so will $\sigma(s)$ for any
+well-behaved increasing function $\sigma$, exactly as the numbers on the line could be chosen
+freely as long as they increased. Preferred choices exist, but they need the first and zeroth
+laws (Lecture 7). Strictly, one should add that $s$ is not a constant (Problem 4.3), since
+otherwise the ordering is empty.</p>
+<p>The law puts irreversibility first and gives entropy a meaning without any reference to
+energy, heat or temperature. The familiar principle follows at once.</p>
+<div class="box quote"><div class="box-title">Entropy Principle</div>
+the entropy of the final state of an adiabatic transition is never less than that of the
+initial state.
+<span class="cite">Buchdahl, Lecture 4</span></div>
+$$ \text{adiabatic } \mathfrak S'\to\mathfrak S'':\qquad s'' \ge s' .$$
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>Could the inequality in the second law be reversed, so that $\mathfrak S''$ is inaccessible
+from $\mathfrak S'$ if and only if $s''&gt;s'$?</p>
+<details><summary>Answer</summary>Yes, nothing of substance changes: replace $s$ by $-s$. Every
+later statement flips with it, and the entropy principle becomes a principle of decrease.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Adiabatic inaccessibility orders the states of a system. The second law asserts that a state
+function $s$ represents this order: $\mathfrak S''$ is adiabatically reachable from $\mathfrak S'$
+exactly when $s''\ge s'$. Any increasing function of $s$ is an equally good empirical entropy.
+The entropy principle is this law in other words.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  function handle(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 8, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 11, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  const fmt = (v) => Math.abs(v) >= 100 || (Math.abs(v) < 0.01 && v !== 0) ? v.toExponential(2) : v.toFixed(3);
+
+  /* ---------- Figure 1: accessible region ---------- */
+  (function () {
+    const svg = document.getElementById("svg-access");
+    const read = document.getElementById("ac-readout");
+    let G = 5 / 3, S0 = [1.2, 1.5], S1 = [2.6, 1.2], fsel = 0;
+    const sfun = [(c) => c, (c) => Math.log(c), (c) => Math.pow(c, 1 / G), (c) => -1 / c];
+    const F = BK.frame(svg, { x: [0.2, 4], y: [0, 4], xlabel: "V", ylabel: "P", margin: { l: 46, r: 16, t: 16, b: 38 } });
+    const dyn = BK.el("g", {}, F.layer);
+    const h0 = handle(F.g, "f-blue", "S₀"), h1 = handle(F.g, "f-orange", "S₁");
+    const c = (S) => S[1] * Math.pow(S[0], G);
+    function draw() {
+      BK.clear(dyn);
+      const c0 = c(S0);
+      const Vs = BK.num.linspace(0.2, 4, 240);
+      const curve = Vs.map((V) => [V, Math.min(50, c0 * Math.pow(V, -G))]);
+      const toPix = (p) => `${F.sx(p[0]).toFixed(1)},${F.sy(p[1]).toFixed(1)}`;
+      BK.el("polygon", { points: [...curve, [4, 50], [0.2, 50]].map(toPix).join(" "), class: "region-ok" }, dyn);
+      BK.el("polygon", { points: [...curve, [4, 0], [0.2, 0]].map(toPix).join(" "), class: "region-bad" }, dyn);
+      const pa = F.path(curve, "curve c-blue"); dyn.appendChild(pa);
+      // neighbourhood of S0
+      BK.el("circle", { cx: F.sx(S0[0]), cy: F.sy(S0[1]), r: 22, class: "nb" }, dyn);
+      // route: adiabat to V1 then stir
+      const c1 = c(S1), acc = c1 >= c0 * (1 - 1e-3);
+      if (acc) {
+        const route = BK.num.linspace(S0[0], S1[0], 60).map((V) => [V, c0 * Math.pow(V, -G)]);
+        const r = F.path(route, "curve c-green dashed"); dyn.appendChild(r);
+        const v = F.path([[S1[0], c0 * Math.pow(S1[0], -G)], [S1[0], S1[1]]], "curve c-green dashed"); dyn.appendChild(v);
+      }
+      h0.setAttribute("transform", `translate(${F.sx(S0[0])},${F.sy(S0[1])})`);
+      h1.setAttribute("transform", `translate(${F.sx(S1[0])},${F.sy(S1[1])})`);
+      const s0 = sfun[fsel](c0), s1 = sfun[fsel](c1);
+      const same = Math.abs(c1 - c0) / c0 < 1e-3;
+      read.innerHTML = `$s(\\mathfrak S_0)=${fmt(s0)}$, $s(\\mathfrak S_1)=${fmt(s1)}$. ` +
+        (same ? `<span class="ok">Mutually accessible</span>: same adiabat, so each can be reached from the other reversibly.`
+          : acc ? `<span class="ok">S₁ is accessible from S₀</span> (dashed route: slow adiabatic change of volume, then stirring); the reverse is impossible, so the transition is irreversible.`
+                : `<span class="bad">S₁ is inaccessible from S₀</span>, because $s_1&lt;s_0$. But S₀ is accessible from S₁.`);
+      BK.renderMath(read);
+    }
+    const clampS = (x, y) => [BK.num.clamp(x, 0.25, 3.95), BK.num.clamp(y, 0.05, 3.95)];
+    BK.draggable(h0, svg, F, (x, y) => { S0 = clampS(x, y); draw(); });
+    BK.draggable(h1, svg, F, (x, y) => { S1 = clampS(x, y); draw(); });
+    BK.slider("ac-g", (v) => { G = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("ac-snap").addEventListener("click", () => {
+      S1 = [S1[0], c(S0) * Math.pow(S1[0], -G)];
+      if (S1[1] > 3.95 || S1[1] < 0.05) { S1[1] = BK.num.clamp(S1[1], 0.05, 3.95); S1[0] = Math.pow(c(S0) / S1[1], 1 / G); }
+      draw();
+    });
+    document.querySelectorAll("#ac-sfun button").forEach((b) => b.addEventListener("click", () => {
+      fsel = +b.dataset.f;
+      document.querySelectorAll("#ac-sfun button").forEach((x) => x.classList.toggle("primary", x === b));
+      draw();
+    }));
+    draw();
+  })();
+
+  /* ---------- Figure 2: points on a line ---------- */
+  (function () {
+    const svg = document.getElementById("svg-line");
+    const read = document.getElementById("ln-readout");
+    const G = 5 / 3, names = ["A", "B", "C", "D", "E"];
+    const cls = ["f-blue", "f-red", "f-green", "f-orange", "f-muted"];
+    let S = [[0.8, 1.6], [1.6, 2.4], [2.6, 0.7], [3.3, 2.0], [2.2, 1.2]], fsel = 0;
+    const sfun = [(c) => c, (c) => Math.log(c), (c) => Math.atan(c)];
+    const F = BK.frame(svg, { x: [0.3, 4], y: [0, 3], ylabel: "P", margin: { l: 46, r: 16, t: 14, b: 140 } });
+    BK.el("text", { x: 624, y: 288, "text-anchor": "end", "font-style": "italic", text: "V" }, F.g);
+    const dyn = BK.el("g", {}, F.layer);
+    const lineG = BK.el("g", {}, svg);
+    const hs = S.map((p, i) => handle(F.g, cls[i], names[i]));
+    const c = (p) => p[1] * Math.pow(p[0], G);
+    function draw() {
+      BK.clear(dyn); BK.clear(lineG);
+      S.forEach((p) => { const cc = c(p); const a = F.plot((V) => cc * Math.pow(V, -G), "c-muted dashed"); a.setAttribute("stroke-width", 1); dyn.appendChild(a); });
+      S.forEach((p, i) => hs[i].setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`));
+      // the line
+      const sv = S.map((p) => sfun[fsel](c(p)));
+      const lo = Math.min(...sv), hi = Math.max(...sv), pad = (hi - lo) * 0.08 || 1;
+      const L = BK.scale(lo - pad, hi + pad, 60, 600), y = 330;
+      BK.el("line", { x1: 40, x2: 620, y1: y, y2: y, class: "axis" }, lineG);
+      BK.el("text", { x: 620, y: y + 62, "text-anchor": "end", class: "muted", "font-size": 12, text: "entropy increases →" }, lineG);
+      const order = sv.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+      let lastX = -99, stack = 0;
+      order.forEach(([v, i]) => {
+        const x = L(v);
+        stack = Math.abs(x - lastX) < 14 ? stack + 1 : 0; lastX = x;
+        BK.el("circle", { cx: x, cy: y, r: 7, class: cls[i] + " dot" }, lineG);
+        BK.el("text", { x: x, y: y - 14 - stack * 15, "text-anchor": "middle", text: names[i], "font-weight": 600 }, lineG);
+        BK.el("text", { x: x, y: y + 22 + stack * 13, "text-anchor": "middle", class: "muted", "font-size": 11, text: fmt(v) }, lineG);
+      });
+      // accessibility table: from row j to column k
+      const rel = (j, k) => {
+        const cj = c(S[j]), ck = c(S[k]);
+        if (Math.abs(cj - ck) / cj < 1e-3) return ["rev", "reversible"];
+        return ck > cj ? ["irr", "irreversible"] : ["imp", "impossible"];
+      };
+      let t = `<table class="acc"><tr><th>from \\ to</th>${names.map((n) => `<th>${n}</th>`).join("")}</tr>`;
+      names.forEach((nj, j) => {
+        t += `<tr><th>${nj}</th>` + names.map((nk, k) => j === k ? `<td>·</td>` : (() => { const [cl, w] = rel(j, k); return `<td class="${cl}">${w}</td>`; })()).join("") + "</tr>";
+      });
+      read.innerHTML = t + "</table>";
+    }
+    hs.forEach((h, i) => BK.draggable(h, svg, F, (x, y) => { S[i] = [BK.num.clamp(x, 0.35, 3.95), BK.num.clamp(y, 0.05, 2.95)]; draw(); }));
+    document.getElementById("ln-snap").addEventListener("click", () => {
+      const cA = c(S[0]); let V = S[4][0], P = cA * Math.pow(V, -G);
+      if (P > 2.95 || P < 0.05) { P = BK.num.clamp(P, 0.05, 2.95); V = Math.pow(cA / P, 1 / G); }
+      S[4] = [V, P]; draw();
+    });
+    document.querySelectorAll("#ln-sfun button[data-f]").forEach((b) => b.addEventListener("click", () => {
+      fsel = +b.dataset.f;
+      document.querySelectorAll("#ln-sfun button[data-f]").forEach((x) => x.classList.toggle("primary", x === b));
+      draw();
+    }));
+    draw();
+  })();
+});
+</script>
+</body>
+</html>

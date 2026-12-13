@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 12 · Pseudo-States Revisited: Phenomenological Theory of Fluctuations. Ensembles · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="12">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 12</div>
+  <h1>Pseudo-States Revisited: Phenomenological Theory of Fluctuations. Ensembles</h1>
+  <p class="lede">A system in equilibrium is never perfectly quiet: it keeps exploring
+  neighbouring pseudo-states. Taking that seriously turns the entropy deficit of a pseudo-state
+  into a probability, $\psi \propto e^{-\sigma/k}$, and introduces the idea of an ensemble.</p>
+</header>
+
+<h2>How does a system “know” its neighbours?</h2>
+<p>Pseudo-states were introduced so that stability could be tied to the Entropy Principle: a
+state $\mathfrak S$ is stable because every neighbouring pseudo-state $\mathfrak S^*$ has
+smaller entropy. But a system left alone is not aware of what would happen under other
+circumstances. Nature resolves the puzzle: on close inspection no system is quiescent. The
+density of a gas near a point, or the energy of a part of a system, <em>fluctuates</em> about
+a mean. The system itself keeps visiting neighbouring conditions, and each such condition is
+equivalent to a pseudo-state.</p>
+<p>Does this ruin the very notion of a state? Only if we refuse to reinterpret “the value of a
+quantity”. From now on the value of a fluctuating quantity $A$ is the <em>mean</em> $\bar A$
+of many repeated measurements, not a single result. It is safest to talk only about
+fluctuations of extensive quantities.</p>
+
+<h2>Ensembles</h2>
+<p>Rather than a time average over many successive measurements on one system $K$, it is
+conceptually simpler to imagine a very large number of copies of $K$, each prepared consistently
+with what is known about $K$ (same volume, same composition, same surrounding temperature, and
+so on). This collection is a <strong>representative ensemble</strong>. The value of $A$ is the
+mean over all members measured at once; a “single measurement” is one on a randomly chosen
+member. Time and ensemble means are taken to agree.</p>
+
+<h2>Probability from entropy</h2>
+<p>Let $K$ sit in thermal contact with its surroundings $K^\dagger$, and let a single
+measurement give the value $A$. We say the member, with its surroundings, was then exploring a
+pseudo-state $\mathfrak S^*_\dagger$ with entropy $S^*_\dagger$ below the equilibrium value
+$S_\dagger$. The deficit</p>
+$$\sigma = S_\dagger - S^*_\dagger \;\ge 0$$
+<p>vanishes only in the absence of fluctuations, which suggests:</p>
+<div class="box quote"><div class="box-title">Basic assumption</div>
+… that $\psi$ depends upon $A, B, \dots$ only through $\sigma$, that is to say, that there
+exists a function $p$ of $\sigma$ such that $\psi = p(\sigma)$.
+<span class="cite">Buchdahl, Lecture 12</span></div>
+<p>Now take a composite of two sub-systems whose fluctuations are statistically independent,
+so probabilities multiply, while entropy deficits add. Hence
+$p_1(\sigma_1)\,p_2(\sigma_2) = p(\sigma_1+\sigma_2)$, and the only solution falling off with
+$\sigma$ is the exponential:</p>
+<div class="box law"><div class="box-title">Fluctuation law</div>
+$$\psi = \kappa\, e^{-\sigma/k},$$
+with $\kappa$ a normalising constant and $k$ a universal positive constant (later identified
+with Boltzmann's constant).</div>
+<p>For small fluctuations $a_i = A_i - \bar A_i$, the equilibrium conditions remove all linear
+terms from $\sigma$, so $\sigma/k \approx \sum a_{ij}a_i a_j$ and $\psi$ is Gaussian. The
+second moments $A_{ij} = \overline{a_i a_j}$ follow from the normalising integral
+$J = \int e^{-\sigma/k}\,da_1 da_2\cdots = (\pi^r/j)^{1/2}$, with $j = \det(a_{ik})$:
+$A_{ii} = -\partial\ln J/\partial a_{ii}$, and $\delta A_i = \sqrt{A_{ii}}$ is the r.m.s.
+fluctuation.</p>
+
+<h3>Energy fluctuations at fixed volume</h3>
+<p>Let $K$ (heat capacity $C$) pass energy $u$ to or from its surroundings (heat capacity
+$C_\dagger$). To second order the linear terms cancel because $T = T_\dagger$, and</p>
+$$\sigma = \tfrac12\left(\frac1C + \frac1{C_\dagger}\right)\frac{u^2}{T^2}.$$
+<p>With surroundings much larger than $K$, $1/C_\dagger$ drops out and</p>
+<div class="box result"><div class="box-title">Energy fluctuation</div>
+$$\delta U = (kC)^{1/2}\,T .$$</div>
+
+<figure class="interactive" id="fig-sigma">
+  <svg viewBox="0 0 640 210" role="img" aria-label="Entropy deficit sigma over k as a function of the energy transferred"></svg>
+  <svg viewBox="0 0 640 230" role="img" aria-label="Probability density of the energy fluctuation with a histogram of simulated measurements"></svg>
+  <div class="controls">
+    <label>Surroundings $C_\dagger/C$ (log scale)
+      <input type="range" id="sg-r" min="-1" max="3" step="0.05" value="0"><span class="val"></span></label>
+    <button id="sg-measure" class="primary">Measure 2000 members</button>
+    <button id="sg-clear">Clear</button>
+  </div>
+  <div class="readout" id="sg-read"></div>
+  <figcaption>Top: the entropy deficit $\sigma/k$ of the pseudo-state in which $K$ holds an extra
+  energy $u$, measured in units of $(kC)^{1/2}T$. Bottom: $\psi \propto e^{-\sigma/k}$ (blue),
+  and a histogram of simulated single measurements on randomly chosen ensemble members. Make
+  the surroundings small and both bodies share the fluctuation, so $K$ fluctuates less; make
+  them large and the width settles at exactly 1 in these units, i.e. $\delta U = (kC)^{1/2}T$.</figcaption>
+</figure>
+
+<h3>How small are they?</h3>
+<p>For a monatomic ideal gas, $C = \tfrac32 Nk$ and $U = \tfrac32 NkT$, so
+$\delta U/U = (2/3N)^{1/2}$. For a macroscopic sample this is far below any instrumental
+resolution, which is why the phenomenological theory could ignore fluctuations until now.</p>
+
+<figure class="interactive" id="fig-size">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Distribution of the energy of an ideal gas for different particle numbers"></svg>
+  <div class="controls">
+    <label>Number of particles $N = 10^{x}$
+      <input type="range" id="sz-n" min="0" max="24" step="0.1" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="sz-read"></div>
+  <figcaption>Distribution of the measured energy of an ideal monatomic gas in a heat bath,
+  plotted against $U/\bar U$ and scaled to unit peak height. Blue: the exact canonical result
+  (derived later, in Lecture 14). Orange dashed: the Gaussian of the phenomenological theory
+  with $\delta U = (kC)^{1/2}T$. For a handful of particles they differ, because the
+  fluctuations are not small; from a few hundred particles on they coincide, and the peak
+  narrows like $N^{-1/2}$ until it is a spike.</figcaption>
+</figure>
+
+<h3>Several fluctuating quantities</h3>
+<p>Since the surroundings are much larger than $K$, their intensive variables are unaffected,
+and the deficit can be written in terms of $K$ alone:</p>
+$$\sigma = -\Delta S + \frac{\Delta U + P\,\Delta V}{T}\;\left(=\frac{\Delta G}{T}\right).$$
+<p>Letting $T$ and $V$ fluctuate (any measurement is made after the member has been isolated,
+so $T$ is as good a variable as $U$), the cross term vanishes and</p>
+$$\delta T' = (k/C)^{1/2}\,T,\qquad \delta V' = (-kT\,V_P)^{1/2},\qquad \overline{\delta T'\,\delta V'} = 0 .$$
+<p>Translating back with $\Delta U = C\,\Delta T + U_V\,\Delta V$, when $V$ can fluctuate too
+the energy fluctuation picks up a second term:
+$(\delta U)^2 = kCT^2 - kT\,U_V^2\,V_P$ (positive, as $V_P &lt; 0$).</p>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>For an open one-constituent ideal gas the mole number $n$ fluctuates. Using
+$(\delta n)^2 = kT(\partial\mu/\partial n)^{-1}$ and $\mu = RT\ln(n/V) + f(T)$, find
+$\delta n/n$.</p>
+<details><summary>Answer</summary>$\partial\mu/\partial n = RT/n$, so $(\delta n)^2 = kn/R$ and
+$\delta n/n = (k/Rn)^{1/2}$, i.e. $N^{-1/2}$ in terms of the number of molecules $N = nR/k$.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Real systems fluctuate, which is how they “explore” pseudo-states. Values become means over a
+representative ensemble. Independence plus additivity of entropy force $\psi = \kappa e^{-\sigma/k}$
+with $\sigma = -\Delta S + (\Delta U + P\Delta V)/T$; for small fluctuations this is Gaussian, giving
+e.g. $\delta U = (kC)^{1/2}T$, negligible relative to $U$ for large systems.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const FL = {
+  /* sigma/k as a function of x = u/((kC)^(1/2) T), with r = C_dagger/C */
+  sigmaK(x, r) { return 0.5 * (1 + 1 / r) * x * x; },
+  width(r) { return 1 / Math.sqrt(1 + 1 / r); },
+  /* log of exact canonical density of y = U/Ubar for an ideal gas with shape k = 3N/2:
+     f(y) = k^k y^(k-1) e^(-k y) / Gamma(k); Stirling form, accurate for k >= 1 */
+  logGamma(y, k) {
+    const e = y - 1;
+    const L = Math.abs(e) < 1e-3 ? (-e * e / 2 + e * e * e / 3 - e * e * e * e / 4) : (Math.log1p(e) - e);
+    return 0.5 * Math.log(k) - 0.5 * Math.log(2 * Math.PI) - 1 / (12 * k) + k * L - Math.log1p(e);
+  },
+  logGauss(y, k) { const s = 1 / Math.sqrt(k); return -0.5 * ((y - 1) / s) ** 2 - Math.log(s * Math.sqrt(2 * Math.PI)); },
+  relWidth(N) { return Math.sqrt(2 / (3 * N)); },
+};
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- figure 1 ---------- */
+  const [svgA, svgB] = document.querySelectorAll("#fig-sigma svg");
+  const read = document.getElementById("sg-read");
+  let r = 1, samples = [];
+  const gauss = () => { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function draw() {
+    BK.clear(svgA); BK.clear(svgB);
+    const FA = BK.frame(svgA, { x: [-4, 4], y: [0, 6], xlabel: "u / (kC)½T", ylabel: "σ/k", yticks: [0, 2, 4, 6], margin: { b: 34 } });
+    FA.plot((x) => FL.sigmaK(x, 1e9), "c-muted dashed");
+    FA.plot((x) => FL.sigmaK(x, r), "c-red");
+    BK.el("text", { x: FA.sx(2.6), y: FA.sy(5.2), class: "muted", "font-size": 11, text: "dashed: infinite surroundings" }, FA.layer);
+    const FB = BK.frame(svgB, { x: [-4, 4], y: [0, 0.75], xlabel: "u / (kC)½T", ylabel: "ψ", yticks: [0, 0.25, 0.5, 0.75], margin: { b: 34 } });
+    const w = FL.width(r);
+    if (samples.length) {
+      const nb = 40, lo = -4, hi = 4, bw = (hi - lo) / nb, cnt = new Array(nb).fill(0);
+      samples.forEach((s) => { const x = s * w; const i = Math.floor((x - lo) / bw); if (i >= 0 && i < nb) cnt[i]++; });
+      cnt.forEach((c, i) => {
+        const h = c / (samples.length * bw);
+        BK.el("rect", { x: FB.sx(lo + i * bw) + 0.5, y: FB.sy(h), width: FB.sx(bw) - FB.sx(0) - 1, height: FB.sy(0) - FB.sy(h), class: "f-green", "fill-opacity": 0.45 }, FB.layer);
+      });
+    }
+    FB.plot((x) => Math.exp(-x * x / (2 * w * w)) / (w * Math.sqrt(2 * Math.PI)), "c-blue");
+    const sr = samples.length ? Math.sqrt(samples.reduce((a, s) => a + (s * w) ** 2, 0) / samples.length) : null;
+    read.innerHTML = `C<sub>†</sub>/C = ${r < 10 ? r.toFixed(2) : r.toFixed(0)}. Predicted r.m.s. fluctuation δU = ${w.toFixed(3)} × (kC)<sup>½</sup>T
+      ${sr !== null ? `; simulated (${samples.length} members): ${sr.toFixed(3)}` : ""}.
+      ${r > 100 ? "<span class='ok'>Large surroundings: δU → (kC)<sup>½</sup>T.</span>" : r < 1 ? "Small surroundings: the deficit rises steeply, so large u is improbable." : ""}`;
+  }
+  BK.slider("sg-r", (v) => { r = Math.pow(10, v); draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+  document.getElementById("sg-measure").addEventListener("click", () => { for (let i = 0; i < 2000; i++) samples.push(gauss()); draw(); });
+  document.getElementById("sg-clear").addEventListener("click", () => { samples = []; draw(); });
+
+  /* ---------- figure 2 ---------- */
+  const svg2 = document.querySelector("#fig-size svg");
+  const read2 = document.getElementById("sz-read");
+  function draw2(lg) {
+    const N = Math.pow(10, lg), k = 1.5 * N, s = 1 / Math.sqrt(k);
+    BK.clear(svg2);
+    const F = BK.frame(svg2, { x: [0, 3], y: [0, 1.1], xlabel: "U / Ū", ylabel: "ψ (peak = 1)", yticks: [0, 0.5, 1] });
+    // sample points: uniform grid plus a dense grid around the peak
+    const xs = [];
+    for (let i = 1; i <= 600; i++) xs.push(3 * i / 600);
+    for (let i = -400; i <= 400; i++) { const y = 1 + s * i / 50; if (y > 0 && y < 3) xs.push(y); }
+    xs.sort((a, b) => a - b);
+    const mode = (k - 1) / k;
+    const peakG = FL.logGamma(Math.max(mode, 1e-9), k), peakN = FL.logGauss(1, k);
+    const ex = xs.map((y) => [y, Math.exp(FL.logGamma(y, k) - peakG)]);
+    const ga = xs.map((y) => [y, Math.exp(FL.logGauss(y, k) - peakN)]);
+    F.path(ex, "curve c-blue");
+    F.path(ga, "curve c-orange dashed");
+    const rw = FL.relWidth(N);
+    read2.innerHTML = `N = ${N < 1e4 ? Math.round(N) : N.toExponential(1)}: relative fluctuation δU/Ū = (2/3N)<sup>½</sup> = ${rw < 1e-3 ? rw.toExponential(2) : rw.toFixed(3)}.
+      ${N < 30 ? "The fluctuations are not small, so the quadratic (Gaussian) approximation is visibly off." : N > 1e15 ? "<span class='ok'>Macroscopic: the distribution is a spike far narrower than any instrument can resolve.</span>" : ""}`;
+  }
+  BK.slider("sz-n", draw2, (v) => "10^" + v.toFixed(1));
+});
+</script>
+</body>
+</html>

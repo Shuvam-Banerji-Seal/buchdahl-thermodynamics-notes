@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 6 · The Zeroth Law · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .hit { fill: transparent; }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+</style>
+</head>
+<body data-lecture="6">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 6</div>
+  <h1>The Zeroth Law</h1>
+  <p class="lede">What it means for two systems to be in equilibrium with each other, why
+  that relation lets every system carry a temperature, and how much freedom there is in
+  choosing the temperature scale.</p>
+</header>
+
+<h2>Two systems in contact</h2>
+<p>Put two standard systems $K_A$ and $K_B$ side by side as a compound system $K_{AB}$. If
+the wall between them is adiabatic, any state of $K_B$ can coexist with any state of $K_A$:
+$K_{AB}$ then has two h-coordinates and is not a standard system. If the wall is diathermic,
+arbitrary pairs of states can no longer coexist. Which pairs can?</p>
+<p>Buchdahl first fixes the meaning of the words: "$K_A$ is in equilibrium with $K_B$" means
+that if they are brought into diathermic contact (d-coordinates held fixed) neither state
+changes. It does not matter which parts of the two systems touch.</p>
+
+<h2>The law</h2>
+<p>Suppose $K_A$ and $K_B$ are each found to be in equilibrium with a third system $K_C$.
+Whether $K_A$ and $K_B$ are then in equilibrium with each other is a question for experiment,
+and the answer is always yes.</p>
+<div class="box law"><div class="box-title">Zeroth Law (Buchdahl, Lecture 6)</div>
+if each of two standard systems is in equilibrium with a third standard system then they are
+in equilibrium with one another.
+<span class="cite">Buchdahl, Lecture 6</span></div>
+
+<h2>Empirical temperature</h2>
+<p>The third system can be chosen to be as simple as possible: a standard system with a single
+coordinate $z$, which in every adiabatic transition either always increases or always decreases.
+Helium in a rigid container, with $z=P$, is an example (stirring can only raise $P$). Fix $K_C$ in
+a state $z'$ and find, by experiment, all states of $K_A$ in equilibrium with it. They satisfy one
+condition $\tau_A(x_1,\dots,x_n)=z'$; similarly for $K_B$, $\tau_B(y_1,\dots,y_m)=z'$. By the zeroth
+law, $K_A$ and $K_B$ are in equilibrium with each other if and only if</p>
+$$\tau_A(x_1,\dots,x_n)=\tau_B(y_1,\dots,y_m).$$
+<p>The functions $\tau_A,\tau_B,\dots$ are <strong>empirical temperature functions</strong> and their
+values $t$ are <strong>empirical temperatures</strong>: two systems are in mutual equilibrium
+exactly when their temperatures agree. The set of states of $K$ with a common $t$ is an
+<strong>isotherm</strong>, and $\tau(x)=t$ (or anything equivalent) is the <strong>equation of
+state</strong>. It is often convenient to use $t$ itself as the h-coordinate.</p>
+
+<figure class="interactive" id="fig-zeroth">
+  <svg id="svg-zeroth" viewBox="0 0 640 340" role="img" aria-label="States of an ideal gas A and a van der Waals gas B with their isotherms"></svg>
+  <div class="controls">
+    <button id="zl-match">Bring B into equilibrium with A (keep $V_B$)</button>
+  </div>
+  <div class="readout" id="zl-readout"></div>
+  <figcaption>$A$ is an ideal gas, $PV=\tfrac83 t$; $B$ is a van der Waals gas in reduced units,
+  $(P+3/V^2)(3V-1)=8t$; $C$ is a constant-volume gas thermometer whose reading is $z=t$. Drag the
+  states of A and B. The solid curve in each panel is that system's own isotherm; the dashed curve
+  in B's panel is the set of states of B that would be in equilibrium with A as it is now. The two
+  systems have quite different isotherms, yet a single number decides equilibrium. (States are
+  kept above the critical temperature $t=1$ so that B stays a single phase.)</figcaption>
+</figure>
+
+<h2>Freedom of scale, and a convention</h2>
+<p>The temperature functions are not unique. The condition $\tau_A=\tau_B$ can equally be written
+$\theta(\tau_A)=\theta(\tau_B)$ with $\theta$ any well-behaved monotonic function, and the new
+functions $\theta(\tau_A),\theta(\tau_B),\dots$ serve just as well. This corresponds to using a
+different coordinate $\bar z=\theta(z)$ for the thermometer, and it is why Celsius, Fahrenheit and
+the rest can coexist. A preferred scale will emerge only later (Lecture 7).</p>
+<p>One convention narrows the choice. Starting from a state of $K_0$, a sequence of isometric
+transitions (stirring) raises $U$, and along it $t$ either rises or falls. Choose the scale so that
+it rises. Then</p>
+$$\frac{\partial U}{\partial t}>0,\qquad \frac{\partial s}{\partial t}>0$$
+<p>(the derivatives taken at fixed d-coordinates, since $s$ also grows along the stirring sequence).
+With this convention the system of higher temperature is the hotter one, and when two systems are
+brought into diathermic contact heat goes from the initially hotter to the initially colder.
+A thermometer is exactly a system like $K_C$; the constant-volume helium thermometer meets the
+convention if $z$ is an increasing function of $P$.</p>
+
+<figure class="interactive" id="fig-thermo">
+  <svg id="svg-thermo" viewBox="0 0 640 320" role="img" aria-label="Reading of a thermometer against temperature"></svg>
+  <div class="controls" id="th-pick">
+    <span>Thermometer:</span>
+    <button data-k="gas" class="primary">helium, constant volume</button>
+    <button data-k="hg">mercury in glass</button>
+    <button data-k="ntc">thermistor</button>
+    <button data-k="water">water in glass</button>
+  </div>
+  <div class="controls">
+    <label>Temperature of the body (°C)
+      <input type="range" id="th-t" min="0" max="20" step="0.05" value="2"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="th-readout"></div>
+  <figcaption>Any monotonic reading defines an empirical temperature. Slide the body's
+  temperature and read the thermometer; the orange marks show every temperature that gives the
+  same reading. Helium and mercury readings rise with temperature. The thermistor's resistance
+  falls (a good scale, but use $-R$ or $1/R$ to meet the convention $\partial U/\partial t&gt;0$).
+  Water in glass (Problem 6.3, rough fit $V=1+8\times10^{-6}(t-4)^2$ per gram) is useless between 0 and
+  8 °C: its reading is not a single-valued function of temperature there.</figcaption>
+</figure>
+
+<div class="box note"><div class="box-title">Temperature needs equilibrium</div>
+Temperature is defined only in equilibrium (Note 17). Strictly, "different temperatures at
+different points of a body" makes no sense, and neither does "the temperature in the sun"
+(Problem 6.2): two otherwise identical thermometers, one painted black and one white, read quite
+differently there. Pragmatically one can speak of local equilibrium when the readings do not
+depend on the instrument.</div>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>Give a simple non-standard system for which the zeroth law is plainly irrelevant.</p>
+<details><summary>Answer</summary>A standard system with an internal adiabatic partition. A
+thermometer can be in equilibrium with one part and not with the other, so the system as a whole
+has no single temperature.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Mutual equilibrium is transitive (the zeroth law), so each standard system has an empirical
+temperature function $\tau$ such that two systems are in equilibrium if and only if their values of
+$\tau$ agree. Any monotonic relabelling $\theta(\tau)$ is equally good; by convention $t$ increases with
+$U$ at fixed d-coordinates, so hotter means higher $t$. A thermometer is a one-coordinate system.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  function handle(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 8, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 11, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  const place = (h, F, p) => h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`);
+
+  /* ---------- Figure 1: zeroth law with two different gases ---------- */
+  (function () {
+    const svg = document.getElementById("svg-zeroth");
+    const read = document.getElementById("zl-readout");
+    const R = 8 / 3, TMIN = 1.05, TMAX = 3;
+    const tA = (V, P) => P * V / R, PA = (V, t) => R * t / V;
+    const tB = (V, P) => (P + 3 / (V * V)) * (3 * V - 1) / 8, PB = (V, t) => 8 * t / (3 * V - 1) - 3 / (V * V);
+    let A = [1.5, 2.6], B = [2.0, 1.2];
+    const FA = BK.frame(svg, { x: [0.4, 4], y: [0, 5], ylabel: "P", margin: { l: 40, r: 340, t: 26, b: 40 } });
+    const FB = BK.frame(svg, { x: [0.5, 4], y: [0, 5], ylabel: "P", margin: { l: 350, r: 30, t: 26, b: 40 } });
+    BK.el("text", { x: 300, y: 334, "text-anchor": "end", "font-style": "italic", text: "V" }, FA.g);
+    BK.el("text", { x: 610, y: 334, "text-anchor": "end", "font-style": "italic", text: "V" }, FB.g);
+    BK.el("text", { x: 170, y: 16, "text-anchor": "middle", "font-weight": 600, text: "A: ideal gas" }, svg);
+    BK.el("text", { x: 480, y: 16, "text-anchor": "middle", "font-weight": 600, text: "B: van der Waals gas" }, svg);
+    const dA = BK.el("g", {}, FA.layer), dB = BK.el("g", {}, FB.layer);
+    const hA = handle(FA.g, "f-blue", "A"), hB = handle(FB.g, "f-orange", "B");
+    function draw() {
+      BK.clear(dA); BK.clear(dB);
+      const ta = tA(...A), tb = tB(...B);
+      dA.appendChild(FA.plot((V) => PA(V, ta), "c-blue"));
+      dB.appendChild(FB.plot((V) => PB(V, ta), "c-blue dashed", [0.5, 4]));
+      dB.appendChild(FB.plot((V) => PB(V, tb), "c-orange", [0.5, 4]));
+      place(hA, FA, A); place(hB, FB, B);
+      const eq = Math.abs(ta - tb) < 0.01;
+      read.innerHTML = `Thermometer C on A reads $z=${ta.toFixed(3)}$; on B it reads $z=${tb.toFixed(3)}$. ` +
+        (eq ? `<span class="ok">A and B are in equilibrium with each other</span>: both are in equilibrium with C in the same state.`
+            : `<span class="bad">Not in equilibrium:</span> put in diathermic contact, their states would change. B would have to lie on the dashed curve.`);
+      BK.renderMath(read);
+    }
+    // keep each state within TMIN..TMAX by adjusting P at the dragged V
+    BK.draggable(hA, svg, FA, (x, y) => {
+      const V = BK.num.clamp(x, 0.6, 3.95); let P = BK.num.clamp(y, 0.05, 4.95);
+      P = BK.num.clamp(P, PA(V, TMIN), PA(V, TMAX)); A = [V, P]; draw();
+    });
+    BK.draggable(hB, svg, FB, (x, y) => {
+      const V = BK.num.clamp(x, 0.55, 3.95); let P = BK.num.clamp(y, 0.05, 4.95);
+      P = BK.num.clamp(P, PB(V, TMIN), PB(V, TMAX)); B = [V, P]; draw();
+    });
+    document.getElementById("zl-match").addEventListener("click", () => { B = [B[0], PB(B[0], tA(...A))]; draw(); });
+    draw();
+  })();
+
+  /* ---------- Figure 2: thermometers ---------- */
+  (function () {
+    const svg = document.getElementById("svg-thermo");
+    const read = document.getElementById("th-readout");
+    const T0 = 273.15;
+    const TH = {
+      gas:   { f: (t) => (t + T0) / T0, lab: "P / P(0 °C)", verdict: `<span class="ok">Good, increasing</span>: meets the convention $\\partial U/\\partial t&gt;0$.` },
+      hg:    { f: (t) => 1000 * 1.6e-4 * t, lab: "column length change (‰)", verdict: `<span class="ok">Good, increasing.</span>` },
+      ntc:   { f: (t) => Math.exp(3500 * (1 / (t + T0) - 1 / T0)), lab: "R / R(0 °C)", verdict: `<span class="ok">Good but decreasing</span>: one-to-one, so a fine temperature function; relabel by $\\theta=-R$ to meet the convention.` },
+      water: { f: (t) => 1e6 * 8e-6 * (t - 4) * (t - 4), lab: "volume change (ppm)", verdict: `<span class="bad">Not a good temperature function</span> below 8 °C: the same reading occurs at two temperatures.` },
+    };
+    let k = "gas", t = 2;
+    function draw() {
+      BK.clear(svg);
+      const th = TH[k], X = k === "water" ? 10 : 20;
+      const ys = BK.num.linspace(0, X, 201).map(th.f);
+      const lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.08;
+      const F = BK.frame(svg, { x: [0, X], y: [lo - pad, hi + pad], xlabel: "t (°C)", ylabel: th.lab, margin: { l: 62, r: 16, t: 18, b: 40 }, fmt: (v) => String(+v.toPrecision(4)) });
+      F.plot(th.f, "c-blue", [0, X]);
+      const z = th.f(t);
+      // all temperatures in range giving the same reading
+      const same = [];
+      for (let i = 0; i < 2000; i++) {
+        const a = X * i / 2000, b = X * (i + 1) / 2000;
+        const fa = th.f(a) - z, fb = th.f(b) - z;
+        if (fa === 0) same.push(a); else if (fa * fb < 0) same.push(BK.num.root((x) => th.f(x) - z, a, b));
+      }
+      if (Math.abs(th.f(X) - z) < 1e-12) same.push(X);
+      BK.el("line", { x1: F.sx(0), x2: F.sx(X), y1: F.sy(z), y2: F.sy(z), class: "curve c-orange dashed", "stroke-width": 1.2 }, F.layer);
+      same.forEach((s) => {
+        BK.el("line", { x1: F.sx(s), x2: F.sx(s), y1: F.sy(z), y2: F.sy(lo - pad), class: "curve c-orange dashed", "stroke-width": 1.2 }, F.layer);
+        BK.el("circle", { cx: F.sx(s), cy: F.sy(z), r: 5, class: "f-orange" }, F.layer);
+      });
+      BK.el("circle", { cx: F.sx(t), cy: F.sy(z), r: 7, class: "f-blue dot" }, F.layer);
+      const others = same.filter((s) => Math.abs(s - t) > 0.05);
+      read.innerHTML = `Reading ${z.toPrecision(5)}. ` +
+        (others.length ? `The same reading at ${others.map((s) => s.toFixed(2) + " °C").join(", ")}. ` : `No other temperature in range gives this reading. `) + th.verdict;
+      BK.renderMath(read);
+    }
+    document.querySelectorAll("#th-pick button").forEach((b) => b.addEventListener("click", () => {
+      k = b.dataset.k;
+      const inp = document.getElementById("th-t");
+      inp.max = k === "water" ? 10 : 20;
+      if (t > +inp.max) { t = +inp.max; inp.value = t; inp.dispatchEvent(new Event("input")); }
+      document.querySelectorAll("#th-pick button").forEach((x) => x.classList.toggle("primary", x === b));
+      draw();
+    }));
+    BK.slider("th-t", (v) => { t = v; draw(); }, (v) => v.toFixed(2) + " °C");
+    draw();
+  })();
+});
+</script>
+</body>
+</html>

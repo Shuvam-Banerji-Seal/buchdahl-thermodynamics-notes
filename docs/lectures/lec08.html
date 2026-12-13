@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 8 · Constitutive Coordinates. Characteristic Functions · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .hit { fill: transparent; }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .area { fill: var(--orange); opacity: .18; }
+  svg .node { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; cursor: pointer; }
+  svg .node.sel { stroke: var(--accent); stroke-width: 3; }
+  svg .edge { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+</style>
+</head>
+<body data-lecture="8">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 8</div>
+  <h1>Constitutive Coordinates. Characteristic Functions</h1>
+  <p class="lede">Mole numbers enter as internal coordinates, chemical potentials as their
+  forces. Then the thermodynamic potentials: functions that, in the right variables, contain
+  everything there is to know about a system.</p>
+</header>
+
+<h2>Phases, constituents, internal coordinates</h2>
+<p>A system $K$ generally consists of $\varphi$ <strong>phases</strong> (physically homogeneous parts,
+each with a visible boundary) and contains $z$ chemically distinct substances, its
+<strong>constituents</strong>. To the $n$ external coordinates $x_k$ one adds the $\varphi z$
+<strong>constitutive</strong> (internal) coordinates $n_{\alpha j}$, the number of moles of constituent
+$C_j$ in phase $\alpha$. The $x_k$ make up the external state, the $n_{\alpha j}$ the internal state.</p>
+<div class="box quote"><div class="box-title">Definition</div>
+Each such part, called a phase, has visibly a definite boundary.
+<span class="cite">Buchdahl, Lecture 8</span></div>
+
+<h2>Open systems and chemical potentials</h2>
+<p>To make mole numbers variable, let a single inert phase be <strong>open</strong>: constituent $C_j$
+can be fed in reversibly through a tube closed by a membrane permeable to $C_j$ alone. Adding $dn_j$,
+other d-coordinates fixed, takes work $\mu_j\,dn_j$ done on the phase; $\mu_j$ is the
+<strong>chemical potential</strong>, a function of all the coordinates. The work done by the phase
+in a general reversible step is then</p>
+$$dW=\sum_k P_k\,dx_k-\sum_j\mu_j\,dn_j .$$
+<p>Reading $dn_j$ as the amount of $C_j$ that appears in the phase, the same expression is kept when
+reactions occur. The three laws carry over unchanged, so for a system of several phases</p>
+$$T\,dS=dU+\sum_{k=1}^{n-1}P_k\,dx_k-\sum_{\alpha=1}^{\varphi}\sum_{j=1}^{z}\mu_{\alpha j}\,dn_{\alpha j}.$$
+<p>For a <em>closed</em> system the last sum must vanish, because $T\,dS$ cannot refer to the internal
+make-up: the internal state is then fixed by the external one. For one phase with one reaction,
+$dn_j=\nu_j\,d\xi$ ($\nu_j$ the stoichiometric numbers, $\xi$ the degree of advancement), and the
+condition becomes $\sum_j\mu_j\nu_j=0$, an equation for $\xi$. Whether its solutions are physically
+realised is left open until Lecture 10.</p>
+
+<h2>Characteristic functions</h2>
+<div class="box quote"><div class="box-title">Characteristic functions</div>
+any one of them, taken as a function of variables appropriate to it, completely characterizes the
+behaviour of the system.
+<span class="cite">Buchdahl, Lecture 8</span></div>
+<p>With a single d-coordinate $V$, Buchdahl's main examples are the Helmholtz potential $F=U-TS$, the
+Gibbs potential $G=U-TS+PV$ and the grand potential $X=PV$ (note his sign: many books use
+$\Omega=-PV$). For one phase,</p>
+$$dF=-S\,dT-P\,dV+\sum_j\mu_j\,dn_j,$$
+<p>so if $F$ is known as a function of $T$, $V$, $n_j$, then $S=-\partial F/\partial T$,
+$P=-\partial F/\partial V$, $\mu_j=\partial F/\partial n_j$, and $U=F-T\,\partial F/\partial T$
+(Gibbs-Helmholtz). Passing from $U(S,\dots)$ to $F(T,\dots)$ trades the variable $S$ for its slope
+$T=\partial U/\partial S$: a <em>Legendre transformation</em>.</p>
+
+<figure class="interactive" id="fig-legendre">
+  <svg id="svg-legendre" viewBox="0 0 640 330" role="img" aria-label="Energy against entropy with a tangent line, and the Helmholtz potential against temperature"></svg>
+  <div class="readout" id="lg-readout"></div>
+  <figcaption>Monatomic ideal gas at fixed volume ($C_V=\tfrac32$, units with $T=1$ at $S=0$):
+  $U(S)=\tfrac32e^{2S/3}$, convex. Drag the point along the curve. Its tangent has slope
+  $T=\partial U/\partial S$ and meets the $U$ axis at $U-TS=F$. As you drag, the matching point moves along
+  $F(T)=\tfrac32T(1-\ln T)$ in the right panel: a concave curve whose slope there (dashed) is $-S$. The tangent lines of one curve encode
+  the other: no information is lost. (Shifting the zero of $S$ shifts $F$ by a multiple of $T$.)</figcaption>
+</figure>
+
+<h3>Isothermal transitions and free energy</h3>
+<p>The temperature of a system undergoing an irreversible transition is undefined, so Buchdahl calls
+such a transition <strong>isothermal</strong> if the <em>surroundings</em> stay at a fixed temperature
+$T$. From $\Delta S\ge\int dQ/T$ with $T$ constant, $T\,\Delta S\ge Q=\Delta U+W$, i.e.</p>
+$$W\le-\Delta F .$$
+<p>Hence the name free energy. Unlike $W=-\Delta U$ for every adiabatic transition, $W=-\Delta F$ holds
+only for reversible isothermal ones.</p>
+
+<figure class="interactive" id="fig-free">
+  <svg id="svg-free" viewBox="0 0 640 320" role="img" aria-label="Isothermal expansion in steps against a stepped external pressure"></svg>
+  <div class="controls">
+    <label>Number of steps $N$
+      <input type="range" id="fr-n" min="1" max="40" step="1" value="2"><span class="val"></span></label>
+    <label>Final volume $V_2$
+      <input type="range" id="fr-v" min="1.5" max="4" step="0.05" value="3"><span class="val"></span></label>
+    <button id="fr-mode">Switch to compression</button>
+  </div>
+  <div class="readout" id="fr-readout"></div>
+  <figcaption>An ideal gas ($nRT=1$) in contact with surroundings at fixed $T$ goes between $V_1=1$ and
+  $V_2$ in $N$ jerks: each time the external pressure (orange) is dropped (or raised) to the value the
+  gas will have at the end of that step, and the gas, starting out of equilibrium, settles there. The
+  work done by the gas is the shaded area under the staircase, $-\Delta F=nRT\ln(V_2/V_1)$ the area under
+  the isotherm. For every $N$, $W&lt;-\Delta F$; only as $N\to\infty$ (the reversible limit) do they meet.
+  In compression $W$ is negative and the same inequality says you must do at least $\Delta F$ of work.</figcaption>
+</figure>
+
+<h3>Gibbs potential and the Gibbs-Duhem identity</h3>
+<p>Since $G=F+PV$,</p>
+$$dG=-S\,dT+V\,dP+\sum_j\mu_j\,dn_j,\qquad S=-\frac{\partial G}{\partial T},\ V=\frac{\partial G}{\partial P},\ \mu_j=\frac{\partial G}{\partial n_j}.$$
+<p>Split a phase notionally into parts with fractions $1-\varepsilon$ and $\varepsilon$ of its volume and
+mole numbers, at the same $P$ and $T$. $U$, $S$, $V$ are additive, so $G$ is too, and the small part has
+$G_B=\varepsilon G$. But for small $\varepsilon$ the difference $G_A-G$ is just $dG$ with $dP=dT=0$ and
+$dn_j=-\varepsilon n_j$. Comparing gives</p>
+$$G=\sum_j\mu_j n_j,\qquad\text{and then}\qquad S\,dT-V\,dP+\sum_j n_j\,d\mu_j=0\quad\text{(Gibbs-Duhem)}.$$
+<p>$G$ is homogeneous of degree one in the $n_j$, so the $\mu_j$ depend only on the concentrations
+$c_j=n_j/n$.</p>
+
+<h3>The grand potential</h3>
+<p>With $X=\sum_j\mu_jn_j-F$ (which equals $PV$),</p>
+$$dX=S\,dT+P\,dV+\sum_j n_j\,d\mu_j,\qquad S=\frac{\partial X}{\partial T},\ P=\frac{\partial X}{\partial V},\ n_j=\frac{\partial X}{\partial \mu_j}.$$
+<p>Since $X=PV$, the middle relation shows that $P$, as a function of $T$, $V$, $\mu_j$, does not depend
+on $V$ at all (Problem 8.3: it depends on the $\mu_j$). Other potentials, like the enthalpy
+$H(S,P,n_j)=U+PV$, are built the same way; the list is endless, and memorising it is pointless. For a
+system of several phases each potential is the sum of those of its phases.</p>
+
+<figure class="interactive" id="fig-map">
+  <svg id="svg-map" viewBox="0 0 640 250" role="img" aria-label="Map of the characteristic functions and the Legendre transformations between them"></svg>
+  <div class="readout" id="mp-readout"></div>
+  <figcaption>Click a potential to see its natural variables, its differential and what its derivatives
+  give. Each arrow is a Legendre transformation, labelled by the term added (single d-coordinate $V$,
+  Buchdahl's sign for $X$).</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>1. Can $U$ itself be a characteristic function? 2. Given $F$ of a closed system, how do you get its
+equation of state?</p>
+<details><summary>Answer</summary>1. Yes, as a function of $S$, $V$ and the $n_j$, since
+$dU=T\,dS-P\,dV+\sum\mu_j\,dn_j$. 2. Nothing to do: $P=-\partial F/\partial V$ is already the equation of
+state.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Mole numbers $n_{\alpha j}$ are internal coordinates with forces $\mu_{\alpha j}$:
+$T\,dS=dU+\sum P_k\,dx_k-\sum\mu_{\alpha j}\,dn_{\alpha j}$. Characteristic functions ($U(S,V,n)$, $F(T,V,n)$,
+$G(T,P,n)$, $X(T,V,\mu)$, $H(S,P,n)$) generate all thermodynamic properties by differentiation and are
+related by Legendre transformations. For isothermal transitions $W\le-\Delta F$; $G=\sum\mu_jn_j$ and the
+Gibbs-Duhem identity follow from additivity.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  function handle(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 8, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 11, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+
+  /* ---------- Figure 1: Legendre transform U(S) -> F(T) ---------- */
+  (function () {
+    const svg = document.getElementById("svg-legendre");
+    const read = document.getElementById("lg-readout");
+    const Cv = 1.5;
+    const Uof = (S) => Cv * Math.exp(S / Cv), Tof = (S) => Math.exp(S / Cv);
+    const Fof = (T) => Cv * T * (1 - Math.log(T));
+    let S0 = 1.2;
+    const L = BK.frame(svg, { x: [-1.5, 2.5], y: [-6, 9], axisAtZero: true, xlabel: "S", ylabel: "U", margin: { l: 30, r: 340, t: 16, b: 34 }, xticks: [-1, 1, 2], yticks: [-5, 5] });
+    const R = BK.frame(svg, { x: [0, 5.5], y: [-6, 2], axisAtZero: true, xlabel: "T", ylabel: "F", margin: { l: 360, r: 14, t: 16, b: 34 }, xticks: [1, 2, 3, 4, 5], yticks: [-4, -2, 2] });
+    L.plot(Uof, "c-blue", [-1.5, 2.5]);
+    R.plot(Fof, "c-red", [0.01, 5.5]);
+    const dL = BK.el("g", {}, L.layer), dR = BK.el("g", {}, R.layer);
+    const h = handle(L.g, "f-orange", "");
+    function draw() {
+      BK.clear(dL); BK.clear(dR);
+      const T = Tof(S0), U0 = Uof(S0), F = U0 - T * S0;
+      // tangent line in the U-S panel
+      dL.appendChild(L.plot((S) => U0 + T * (S - S0), "c-orange"));
+      BK.el("circle", { cx: L.sx(0), cy: L.sy(F), r: 6, class: "f-red dot" }, dL);
+      BK.el("text", { x: L.sx(0) + 8, y: L.sy(F) + (F > 0 ? -8 : 16), text: "F = U − TS", "font-size": 12 }, dL);
+      h.setAttribute("transform", `translate(${L.sx(S0)},${L.sy(U0)})`);
+      dR.appendChild(R.plot((t) => F - S0 * (t - T), "c-orange dashed", [Math.max(0.01, T - 1.2), T + 1.2]));
+      BK.el("circle", { cx: R.sx(T), cy: R.sy(F), r: 6, class: "f-red dot" }, dR);
+      // numerical check of dF/dT = -S
+      const e = 1e-5, slope = (Fof(T + e) - Fof(T - e)) / (2 * e);
+      read.innerHTML = `$S=${S0.toFixed(3)}$, slope $T=\\partial U/\\partial S=${T.toFixed(3)}$, $U=${U0.toFixed(3)}$, ` +
+        `intercept $F=U-TS=${F.toFixed(3)}$. Back again: slope of $F(T)$ here is ${slope.toFixed(3)} $=-S$.`;
+      BK.renderMath(read);
+    }
+    BK.draggable(h, svg, L, (x) => { S0 = BK.num.clamp(x, -1.45, 2.45); draw(); });
+    draw();
+  })();
+
+  /* ---------- Figure 2: W <= -dF for isothermal transitions ---------- */
+  (function () {
+    const svg = document.getElementById("svg-free");
+    const read = document.getElementById("fr-readout");
+    let N = 2, V2 = 3, expand = true;
+    const V1 = 1, P = (V) => 1 / V;                          // nRT = 1
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.6, 4.3], y: [0, 1.3], xlabel: "V", ylabel: "P", margin: { l: 46, r: 16, t: 16, b: 38 } });
+      const Vs = BK.num.linspace(0, N, N + 1).map((k) => V1 * Math.pow(V2 / V1, k / N));
+      // staircase of external pressure
+      const stair = [];
+      let W = 0;
+      if (expand) {
+        stair.push([Vs[0], 0]);
+        for (let k = 1; k <= N; k++) { const pe = P(Vs[k]); stair.push([Vs[k - 1], pe], [Vs[k], pe]); W += pe * (Vs[k] - Vs[k - 1]); }
+        stair.push([Vs[N], 0]);
+      } else {
+        stair.push([Vs[N], 0]);
+        for (let k = N; k >= 1; k--) { const pe = P(Vs[k - 1]); stair.push([Vs[k], pe], [Vs[k - 1], pe]); W -= pe * (Vs[k] - Vs[k - 1]); }
+        stair.push([Vs[0], 0]);
+      }
+      const poly = stair.map((q) => `${F.sx(q[0]).toFixed(1)},${F.sy(q[1]).toFixed(1)}`).join(" ");
+      BK.el("polygon", { points: poly, class: "area" }, F.layer);
+      F.path(stair.slice(1, -1), "curve c-orange");
+      F.plot(P, "c-blue", [0.65, 4.3]);
+      F.path([[V1, 0], [V1, P(V1)]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      F.path([[V2, 0], [V2, P(V2)]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      Vs.forEach((v) => BK.el("circle", { cx: F.sx(v), cy: F.sy(P(v)), r: 4, class: "f-blue" }, F.layer));
+      BK.el("text", { x: F.sx(V1) - 4, y: F.sy(P(V1)) - 8, "text-anchor": "end", text: "V₁" }, F.layer);
+      BK.el("text", { x: F.sx(V2) + 6, y: F.sy(P(V2)) - 8, text: "V₂" }, F.layer);
+      const mdF = (expand ? 1 : -1) * Math.log(V2 / V1);       // -Delta F = nRT ln(Vfinal/Vinitial)
+      read.innerHTML = `${expand ? "Expansion" : "Compression"} in ${N} step${N > 1 ? "s" : ""}: work done by the gas $W=${W.toFixed(4)}$, ` +
+        `$-\\Delta F=${mdF.toFixed(4)}$, difference $-\\Delta F-W=${(mdF - W).toFixed(4)}$ ` +
+        `<span class="ok">(≥ 0)</span>. ` + (expand ? `The gas could have done more work.` : `You had to do ${(-W).toFixed(4)} of work, more than $\\Delta F=${(-mdF).toFixed(4)}$.`);
+      BK.renderMath(read);
+    }
+    BK.slider("fr-n", (v) => { N = Math.round(v); draw(); }, (v) => String(Math.round(v)));
+    BK.slider("fr-v", (v) => { V2 = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("fr-mode").addEventListener("click", (e) => {
+      expand = !expand;
+      e.currentTarget.textContent = expand ? "Switch to compression" : "Switch to expansion";
+      draw();
+    });
+    draw();
+  })();
+
+  /* ---------- Figure 3: map of potentials ---------- */
+  (function () {
+    const svg = document.getElementById("svg-map");
+    const read = document.getElementById("mp-readout");
+    const nodes = {
+      U: { x: 90, y: 50, vars: "S, V, n_j", def: "U", d: "dU = T\\,dS - P\\,dV + \\sum_j\\mu_j\\,dn_j", der: "T=\\partial U/\\partial S,\\ P=-\\partial U/\\partial V,\\ \\mu_j=\\partial U/\\partial n_j" },
+      F: { x: 330, y: 50, vars: "T, V, n_j", def: "F = U - TS", d: "dF = -S\\,dT - P\\,dV + \\sum_j\\mu_j\\,dn_j", der: "S=-\\partial F/\\partial T,\\ P=-\\partial F/\\partial V,\\ \\mu_j=\\partial F/\\partial n_j" },
+      G: { x: 330, y: 200, vars: "T, P, n_j", def: "G = U - TS + PV = \\sum_j \\mu_j n_j", d: "dG = -S\\,dT + V\\,dP + \\sum_j\\mu_j\\,dn_j", der: "S=-\\partial G/\\partial T,\\ V=\\partial G/\\partial P,\\ \\mu_j=\\partial G/\\partial n_j" },
+      H: { x: 90, y: 200, vars: "S, P, n_j", def: "H = U + PV", d: "dH = T\\,dS + V\\,dP + \\sum_j\\mu_j\\,dn_j", der: "T=\\partial H/\\partial S,\\ V=\\partial H/\\partial P,\\ \\mu_j=\\partial H/\\partial n_j" },
+      X: { x: 560, y: 50, vars: "T, V, \\mu_j", def: "X = \\sum_j\\mu_j n_j - F = PV", d: "dX = S\\,dT + P\\,dV + \\sum_j n_j\\,d\\mu_j", der: "S=\\partial X/\\partial T,\\ P=\\partial X/\\partial V,\\ n_j=\\partial X/\\partial\\mu_j" },
+    };
+    const edges = [["U", "F", "− TS"], ["U", "H", "+ PV"], ["F", "G", "+ PV"], ["H", "G", "− TS"], ["F", "X", "Σμn − F"]];
+    edges.forEach(([a, b, lab]) => {
+      const A = nodes[a], B = nodes[b];
+      const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const x1 = A.x + ux * 58, y1 = A.y + uy * 30, x2 = B.x - ux * 58, y2 = B.y - uy * 30;
+      BK.el("line", { x1, y1, x2, y2, class: "edge" }, svg);
+      BK.el("polygon", { points: `${x2},${y2} ${x2 - 9 * ux - 5 * uy},${y2 - 9 * uy + 5 * ux} ${x2 - 9 * ux + 5 * uy},${y2 - 9 * uy - 5 * ux}`, class: "f-orange" }, svg);
+      BK.el("text", { x: (x1 + x2) / 2 + (dy === 0 ? 0 : 10), y: (y1 + y2) / 2 + (dy === 0 ? -8 : 4), "text-anchor": dy === 0 ? "middle" : "start", class: "muted", "font-size": 12, text: lab }, svg);
+    });
+    const rects = {};
+    Object.entries(nodes).forEach(([k, nd]) => {
+      const g = BK.el("g", { tabindex: 0, role: "button", "aria-label": "Potential " + k }, svg);
+      rects[k] = BK.el("rect", { x: nd.x - 56, y: nd.y - 26, width: 112, height: 52, rx: 10, class: "node" }, g);
+      BK.el("text", { x: nd.x, y: nd.y - 3, "text-anchor": "middle", "font-size": 18, "font-weight": 700, text: k, "pointer-events": "none" }, g);
+      BK.el("text", { x: nd.x, y: nd.y + 16, "text-anchor": "middle", class: "muted", "font-size": 12, text: "(" + nd.vars.replace(/\\mu_j/, "μⱼ").replace(/n_j/, "nⱼ") + ")", "pointer-events": "none" }, g);
+      const pick = () => show(k);
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      g.style.cursor = "pointer";
+    });
+    function show(k) {
+      Object.entries(rects).forEach(([j, r]) => r.setAttribute("class", "node" + (j === k ? " sel" : "")));
+      const nd = nodes[k];
+      read.innerHTML = `<b>${k}</b>, natural variables $${nd.vars}$: $\\;${nd.def}$<br>$${nd.d}$<br>$${nd.der}$`;
+      BK.renderMath(read);
+    }
+    show("F");
+  })();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+% =====================================================================
+\chapter{The First Law. Energy and Heat}\label{lec:5}
+% =====================================================================
+
+\section{The energy of a mechanical system}\label{sec:5-mech}
+Return for a moment to mechanical systems. For any configuration we know all
+the forces holding the system in equilibrium (gravity, elastic forces in the
+rods, and so on). Deforming the system from one configuration to another
+generally requires work to be done against these forces, and this work
+depends only on the initial and final configurations (\BNote{12}).
+Equivalently: for every mechanical system there is a function $E$ of its
+coordinates such that
+\begin{equation}\label{eq:5-mechE}
+\text{work done \emph{on} the system in a change of configuration}
+= E(\text{final}) - E(\text{initial}).
+\end{equation}
+$E$ is the \term{energy} of the system; it is defined only up to an additive
+constant. If in some change the work done happens to be zero, the initial and
+final values of $E$ are equal: this is what \term{conservation of energy}
+means here. Thus the energy of every mechanical system is conserved, with the
+proviso that $E$ is a function of d-coordinates alone (\BNote{13}).
+
+\begin{bnote}{12}{Perfect elasticity, and the danger of circularity}
+In practice the statement that the work depends only on the end
+configurations is not rigorously true. It holds in the idealisation in which
+all elastic materials of the system are \emph{perfectly elastic}. Care is
+needed (as in \BNote{6}) because one risks a circular statement that is true
+whenever it is true. The way out: \emph{define} a perfectly elastic substance
+as one on which the work done depends only on the deformation it has
+undergone; whether a given substance is perfectly elastic (to within
+experimental error) is then a matter for experiment. Moreover, the system must
+be at rest both initially and finally; the change must be slow, or else
+vibrations are set up which can only be stopped by friction, and then the
+statement fails again.
+\end{bnote}
+
+\begin{bnote}{13}{What a conservation law says}
+A conservation law for a quantity $q$ states that $q$ keeps the same value as
+the system evolves, or, more weakly, that its value in the remote future
+equals that in the remote past. Knowing the initial value one then knows the
+later value without knowing the details of the evolution, which may be
+unavailable in practice or even in principle. The ``dissipative (or
+non-conservative) mechanical systems'' of other texts do not contradict the
+conservation of mechanical energy stated here: they are really thermodynamic
+systems. A similar apparent difficulty with time-dependent constraints is
+easily removed. In both cases one is dealing with something more general than
+the systems of interest here, since dynamical histories are involved.
+\end{bnote}
+
+\section{Work on a thermodynamic system}\label{sec:5-thermo}
+Work is done on a thermodynamic system, too, when its d-coordinates change.
+But here the work in a transition is \emph{not} determined by the
+deformation alone, i.e.\ by how much the d-coordinates have changed. Work can
+be done on the sample system simply by stirring, while the d-coordinate $V$
+does not change at all, and there is no general reason why the final values
+of the h-coordinates must differ from their initial ones. As far as the
+system is concerned the work done on it seems simply to have ``disappeared'',
+and at first sight no useful energy function can be ascribed to a
+thermodynamic system.
+
+The rescue comes, once again, from excluding thermal interaction. A
+thermodynamic system interacts with its surroundings mechanically and
+thermally; if we consider only \emph{adiabatic} transitions, the results of
+innumerable experiments show something simple.
+
+\section{The First Law}\label{sec:5-law}
+
+\begin{blaw}{The First Law of Thermodynamics}{Lecture 5}
+The amount of work done by a system in an adiabatic transition depends on the
+terminal states alone.
+\end{blaw}
+
+To leave no doubt: according to the \term{First Law} the work $W$ done by
+$\Kad$ between given states does not depend on the manner in which the
+transition proceeds, in particular not on whether it is reversible or not,
+and not on any intermediate states through which $\Kad$ may pass (a non-static
+transition has none).
+
+\Cref{fig:5-paths} illustrates this for the sample system. From $\St'$ to a
+state $\St''$ lying above the adiabat through $\St'$ one may (a) move the
+piston slowly along the adiabat to the volume $V''$ and then stir, or (b) stir
+first at the volume $V'$ and then move the piston slowly along the adiabat
+through $\St''$, or (c) proceed in some violent, non-static way. In (a) and
+(b) the gas does work $\int P\,\dd V$ on the piston (along different curves)
+while the stirrer does work on the gas (in different amounts); the First Law
+asserts that the \emph{net} work done by the gas is the same for all routes.
+In particular
+\begin{equation}\label{eq:5-stirdiff}
+W_{\text{stir}}^{(b)}-W_{\text{stir}}^{(a)}
+=\int_{V'}^{V''}\bigl[P_{s''}(V)-P_{s'}(V)\bigr]\dd V,
+\end{equation}
+where $W_{\text{stir}}$ is the work done \emph{on} the gas by the stirrer and
+$P_{s'}(V)$, $P_{s''}(V)$ are the pressures along the two adiabats: the extra
+stirring work in route (b) is exactly the area between the adiabats.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10.5cm,height=7.6cm,xmin=0,xmax=3.9,ymin=0,ymax=5.2,
+  xlabel={$V$},ylabel={$P$},xtick={1,3},xticklabels={$V'$,$V''$},ytick=\empty,clip=false]
+  % adiabats s' (c=2.6) and s'' (c=3^1.4 = 4.6555)
+  \addplot[name path=lo,thick,softblue,domain=1:3] {2.6*x^(-1.4)};
+  \addplot[name path=hi,thick,softred,domain=1:3] {4.6555*x^(-1.4)};
+  \addplot[softorange!25] fill between[of=lo and hi];
+  \addplot[thick,softblue,domain=0.8:3.8] {2.6*x^(-1.4)};
+  \addplot[thick,softred,domain=0.95:3.8] {4.6555*x^(-1.4)};
+  \addplot[very thick,softblue,domain=1:3,->] {2.6*x^(-1.4)};
+  \addplot[very thick,softred,domain=1:3,->] {4.6555*x^(-1.4)};
+  % stirring legs
+  \draw[very thick,softblue,->,densely dashed] (axis cs:3,{2.6*3^(-1.4)}) -- (axis cs:3,0.97);
+  \draw[very thick,softred,->,densely dashed] (axis cs:1,2.65) -- (axis cs:1,4.58);
+  % states
+  \node[state,label={[lbl]left:$\St'$}] at (axis cs:1,2.6) {};
+  \node[state,label={[lbl]right:$\St''$}] at (axis cs:3,1) {};
+  \node[state] at (axis cs:1,4.6555) {};
+  \node[state] at (axis cs:3,{2.6*3^(-1.4)}) {};
+  % labels
+  \node[lbl,softblue,anchor=north,align=center] at (axis cs:2.05,0.6) {(a) slow expansion along $s=s'$, then stir};
+  \node[lbl,softred,anchor=west] at (axis cs:1.1,4.8) {(b) stir at $V'$, then slow expansion along $s=s''$};
+  \node[lbl,text=softorange!60!black,anchor=west,align=left] (ar) at (axis cs:3.2,1.75) {area $=$ extra\\ stirring work};
+  \draw[softorange!60!black] (ar.west) -- (axis cs:2.0,1.4);
+  % non-static route (symbolic: no states in between)
+  \draw[->,thick,softgreen!60!black,decorate,decoration={snake,amplitude=1.3pt,segment length=7pt,post length=2mm}]
+    (axis cs:1.05,2.62) .. controls (axis cs:1.7,3.0) and (axis cs:2.6,2.6) .. (axis cs:2.98,1.08);
+  \node[lbl,softgreen!50!black,anchor=west] at (axis cs:2.72,2.62) {(c) non-static};
+  \node[lbl,anchor=west,align=left] at (axis cs:2.4,3.55) {$W_0^{(a)}=W_0^{(b)}=W_0^{(c)}$\\[1pt] $=U(\St')-U(\St'')$};
+\end{axis}
+\end{tikzpicture}
+\caption{Three adiabatic transitions of the sample system between the same
+terminal states $\St'$ and $\St''$ (adiabats drawn as $PV^{1.4}=\text{const}$
+for definiteness). Solid: slow piston motion; dashed: stirring at constant
+volume; wavy: a non-static route with no intermediate states. By the First
+Law the net work done by the gas is the same for all three. Route (b) gets
+more work out of the gas on the piston (area under the upper adiabat), and
+correspondingly needs more stirring work, the difference being the shaded
+area, \cref{eq:5-stirdiff}.}
+\label{fig:5-paths}
+\end{figure}
+
+\section{Internal energy}\label{sec:5-U}
+Write $x$ for the whole set $x_1,\dots,x_n$ (and $y$ for $y_1,\dots,y_n$,
+etc.), and $\St'[x']$ for the state with coordinate values $x'$. By the First
+Law the work done by $\Kad$ in any adiabatic transition from $\St^*[x^*]$ to
+$\St^{**}[x^{**}]$ is a function of the two states only,
+\begin{equation}\label{eq:5-F}
+W_0 = F(x^*,x^{**}),
+\end{equation}
+$F$ depending on the structure of the system. If $\Kad$ goes from
+$\St'[x']$ to $\St''[x'']$ and then on to $\St'''[x''']$, the total work is
+$F(x',x'')+F(x'',x''')$; but the combined transition is itself an adiabatic
+transition from $\St'$ to $\St'''$, so the First Law demands
+\begin{equation}\label{eq:5-identity}
+F(x',x'')+F(x'',x''')=F(x',x''')\qquad\text{for all intermediate } x''.
+\end{equation}
+The intermediate $x''$ must cancel on the left. Buchdahl concludes that $F$
+must have the form
+\begin{equation}\label{eq:5-FU}
+F(x',x'') = U(x') - U(x'')
+\end{equation}
+for some good function $U$. Spelled out:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item With $x'=x''=x'''$, \eqref{eq:5-identity} gives $2F(x,x)=F(x,x)$, so
+$F(x,x)=0$.
+\item With $x'''=x'$ it gives $F(x',x'')+F(x'',x')=0$: $F$ is antisymmetric.
+This is also how $F$ is assigned when only one direction is possible, as is
+typically the case for an irreversible transition: one measures the work in
+the possible direction and changes its sign (\BNote{14}). By the Second Law at
+least one direction is always possible, so $F$ is defined for every pair of
+states.
+\item Fix a reference state $x_0$ and put $x''=x_0$ in
+\eqref{eq:5-identity}. Using (ii),
+$F(x',x''')=F(x',x_0)-F(x''',x_0)$, which is \eqref{eq:5-FU} with
+$U(x)\coloneqq F(x,x_0)+\text{const}$.
+\end{enumerate}
+\recon{Eq.~\eqref{eq:5-FU}: scanned as ``$F(x',x'')-U(x')-U(x'')$'', the
+equality sign and the sign of the second term being garbled; restored from
+the requirement that $x''$ cancel in \eqref{eq:5-identity}.}
+
+\begin{bquote}{Internal energy}{Lecture 5}
+[$U$] is called the internal energy function of $K$ or, more briefly, its
+energy. It is defined, i.e.\ can be measured, only to within an arbitrary
+additive constant.
+\end{bquote}
+
+The arbitrary constant corresponds to the choice of reference state $x_0$.
+With $\Delta U = U(\text{final})-U(\text{initial})$, the First Law says that in
+any adiabatic transition the work $W_0$ done \emph{by} the system equals the
+\emph{decrease} $-\Delta U$ of its \term{internal energy}:
+\begin{equation}\label{eq:5-adiab}
+W_0+\Delta U=0 .
+\end{equation}
+\recon{Eq.~\eqref{eq:5-adiab}: scanned as ``$K + At\!f\text{-}O$''; restored
+as $W_0+\Delta U=0$ from the preceding sentence (work done by the system
+equals the decrease of its energy) and from \eqref{eq:5-FU}.}
+The situation is strongly reminiscent of \eqref{eq:5-mechE} for mechanical
+systems, with $-W_0$ (work done \emph{on} the system) in the role of the work
+done on the mechanical system.
+
+\section{Heat}\label{sec:5-heat}
+Now drop the adiabatic isolation. When $K$ undergoes a transition between
+given states $\St'$ and $\St''$, all one can do is measure the work $W$
+actually done by $K$; there is no reason why it should equal $W_0$, so
+$W+\Delta U$ will in general not vanish. One introduces the abbreviation
+\begin{equation}\label{eq:5-Q}
+Q = W + \Delta U ,
+\end{equation}
+and, for historical reasons, rather quaintly calls $Q$ the
+\term{heat absorbed by $K$} in the transition.
+\recon{Eq.~\eqref{eq:5-Q}: scanned as ``$Q - W + \pounds\backslash U$'';
+restored as $Q=W+\Delta U$, consistent with \eqref{eq:5-adiab} (for which
+$Q=0$) and with the description of $Q$ in the text.}
+
+\begin{result}[Buchdahl's sign convention]
+$W$ is the work done \emph{by} the system on its surroundings; $Q$ is the heat
+\emph{absorbed by} the system; $\Delta U=U(\text{final})-U(\text{initial})$.
+Hence
+\[
+\Delta U = Q - W,\qquad\text{and for an adiabatic transition } \Delta U=-W_0.
+\]
+(Texts that count work done \emph{on} the system write $\Delta U=Q+W$; the
+physics is the same.)
+\end{result}
+
+Since $\Delta U=-W_0$ for the same terminal states,
+\begin{equation}\label{eq:5-QW}
+Q = W - W_0 .
+\end{equation}
+So heat is not a new primitive: it is the difference between two mechanical
+quantities, the work done by the system in the actual transition and the work
+it would do in an adiabatic transition between the same states
+(\BNote{14}; \cref{fig:5-heat}). In particular a transition is adiabatic if
+and only if $Q=0$. This is not a definition of ``adiabatic'' but a rather
+trivial consequence of the First Law; to state that law we already had to
+know what an adiabatic transition is.
+
+\begin{bnote}{14}{When the adiabatic transition is impossible}
+The adiabatic transition from $\St'$ to $\St''$ needed to find $W_0$ may be
+impossible (\Lec{4}). This does not matter, since only the value of $W_0$ is
+needed: interchange the terminal states, measure the work done in any
+adiabatic transition from $\St''$ to $\St'$, and change its sign.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10cm,height=7cm,xmin=0,xmax=3.9,ymin=0,ymax=3.2,
+  xlabel={$V$},ylabel={$P$},xtick={1,3},xticklabels={$V'$,$V''$},ytick=\empty,clip=false]
+  % actual (non-adiabatic, quasi-static) path P = 2.6/V and the area under it
+  \addplot[name path=act,draw=none,domain=1:3] {2.6/x};
+  \path[name path=axisv] (axis cs:1,0) -- (axis cs:3,0);
+  \addplot[softgreen!25] fill between[of=act and axisv];
+  \addplot[very thick,softgreen!60!black,domain=1:3,->] {2.6/x};
+  % adiabatic route: adiabat through S' then stirring
+  \addplot[thick,softblue,densely dashed,domain=1:3] {2.6*x^(-1.4)};
+  \draw[thick,softblue,densely dashed,->] (axis cs:3,{2.6*3^(-1.4)}) -- (axis cs:3,0.83);
+  \node[state,label={[lbl]above right:$\St'$}] at (axis cs:1,2.6) {};
+  \node[state,label={[lbl]right:$\St''$}] at (axis cs:3,0.8667) {};
+  \node[lbl,align=center] at (axis cs:1.75,0.55) {$W=\displaystyle\int_{V'}^{V''}\!P\,\dd V$\\ (shaded)};
+  \node[lbl,softgreen!50!black,anchor=south west,align=left] at (axis cs:1.75,1.5) {actual transition of $K$\\ (not adiabatic)};
+  \node[lbl,softblue,anchor=west,align=left] at (axis cs:3.08,0.45) {adiabatic route:\\ $W_0=-\Delta U$};
+  \node[lbl,anchor=west,align=left,draw=black!40,fill=white,rounded corners=2pt] at (axis cs:2.45,2.7) {$Q=W-W_0=W+\Delta U$};
+\end{axis}
+\end{tikzpicture}
+\caption{Heat as a difference of two works. Along the actual quasi-static but
+non-adiabatic path (green) the gas does the work $W$, the shaded area. Any
+adiabatic transition between the same states (blue dashed: slow expansion,
+then stirring; or the reverse transition, \BNote{14}) yields $W_0=-\Delta U$.
+The heat absorbed is $Q=W-W_0$; it depends on the path, unlike $\Delta U$.}
+\label{fig:5-heat}
+\end{figure}
+
+For an infinitesimal quasi-static transition, where the only work is that of
+the generalised forces, \eqref{eq:5-Q} takes the form used constantly from now
+on,
+\begin{equation}\label{eq:5-dQ}
+\delta Q=\dd U+\sum_{k=1}^{n-1}P_k\,\dd x_k ,
+\end{equation}
+where $\delta Q$ is merely a notation for a small amount of heat, not the
+differential of a function: $Q$, like $W$, depends on the path.
+
+\section{Properties of the energy}\label{sec:5-bounds}
+$U$ has been assumed good (\BNote{11}). Beyond this, experiment shows that the
+energy of any system has a lower bound (a least value), while for the vast
+majority of systems it has no upper bound. Unless stated otherwise it is
+assumed throughout that the energy of any system can be increased without
+limit, and that this can be done by \emph{isometric} processes alone (e.g.\
+by stirring, which by \eqref{eq:5-adiab} raises $U$ by the work done on the
+system while all d-coordinates stay fixed).
+
+\section{Perpetual motion of the first kind}\label{sec:5-pm}
+A \term{perpetual motion machine of the first kind} would be some cyclic
+mechanism, however complex, interacting with its surroundings only
+mechanically, that continues indefinitely to do work on them. At the end of
+any whole number of cycles it is back in its initial state, so $\Delta U=0$;
+since the interaction is purely mechanical, $Q=0$; hence by \eqref{eq:5-Q}
+$W=0$. No such mechanism exists, and the failure of every attempt to build
+one is simply evidence for the First Law, or, as one also says, for the
+conservation of energy (\BNote{15}).
+
+\begin{bnote}{15}{Conservation of energy, in this setting}
+Here conservation of energy says no more than this: if no net work is done
+in an adiabatic transition, then $U$ is unchanged ($\Delta U=0$), whatever the
+details of the transition. In the present context the law of conservation of
+energy thus essentially amounts to the possibility of defining $U$ (and, for
+mechanical systems, $E$) at all.
+\end{bnote}
+\recon{\BNote{15}: ``$\Delta U=0$'' scanned as ``$U = 0$'' (the $\Delta$
+lost); restored from the sense.}
+
+\section{Additivity of energy and heat}\label{sec:5-add}
+Let $K_A$ and $K_B$ be regarded together as a compound system $K_C$; whether
+they touch or not is immaterial. If both are standard systems, the work done
+by $K_C$ in any transition is the sum of the works done separately by $K_A$
+and $K_B$: there are no surface forces to account for where they touch, and
+their relative position is irrelevant since there are no long-range
+interactions between them. Energy changes, and then heat, are defined purely
+in terms of work done under suitable conditions, so it follows at once that
+\begin{equation}\label{eq:5-add}
+U_C=U_A+U_B,\qquad Q_C=Q_A+Q_B
+\end{equation}
+(for $U$ up to the additive constants). In this sense energy and heat are
+additive, but only for standard systems (\cref{fig:5-sign}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.6mm]}]
+  % left panel: sign convention
+  \node[sysbox,minimum width=2.6cm,minimum height=1.7cm,align=center] (K) at (0,0) {$K$\\[2pt] \small$\Delta U=Q-W$};
+  \draw[->,very thick,softred] ([xshift=-2.3cm]K.west) -- node[above,lbl]{$Q>0$: heat} node[below,lbl]{absorbed by $K$} (K.west);
+  \draw[->,very thick,softblue] (K.east) -- node[above,lbl]{$W>0$: work} node[below,lbl]{done by $K$} ([xshift=2.3cm]K.east);
+  \node[lbl,align=center] at (0,-1.45) {Buchdahl's convention};
+  % right panel: compound system
+  \begin{scope}[shift={(8.5,0)}]
+    \draw[thick,dashed,rounded corners=4pt] (-2.35,-1.05) rectangle (2.35,1.25);
+    \node[lbl,anchor=north east] at (2.3,1.22) {$K_C$};
+    \node[sysbox,minimum width=1.6cm,minimum height=1.1cm] (A) at (-1.0,-0.05) {$K_A$};
+    \node[sysbox,minimum width=1.6cm,minimum height=1.1cm] (B) at (1.0,-0.05) {$K_B$};
+    \node[lbl,align=center] at (0,-1.6) {$U_C=U_A+U_B$,\quad $Q_C=Q_A+Q_B$\\ $W_C=W_A+W_B$ (standard systems)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the sign convention of the book, $Q=W+\Delta U$ with $W$ the
+work done \emph{by} $K$ and $Q$ the heat absorbed \emph{by} $K$. Right:
+additivity for a compound system made of two standard systems, in contact or
+not; no surface forces and no long-range interactions means the works simply
+add, and so do energy changes and heats.}
+\label{fig:5-sign}
+\end{figure}
+
+\begin{result}[Summary of Lecture 5]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item A mechanical system has an energy $E$ of its d-coordinates: the work done
+on it equals the increase of $E$.
+\item For a thermodynamic system the work is not fixed by the deformation
+(stirring); but the \emph{First Law} states that the work done in an
+\emph{adiabatic} transition depends only on the terminal states.
+\item Hence $F(x',x'')=U(x')-U(x'')$ and $W_0+\Delta U=0$: $U$ is the internal
+energy, defined up to an additive constant.
+\item Heat absorbed: $Q=W+\Delta U=W-W_0$, a difference of two works; $W$ is
+work done \emph{by} $K$. Adiabatic $\iff Q=0$.
+\item $U$ is bounded below, not above, and can be raised by isometric
+processes; no perpetual motion machine of the first kind; $U$ and $Q$ are
+additive for standard systems.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+On any reasonable time scale the earth goes on revolving around the sun in a
+nearly elliptical orbit. Is this a perpetual motion machine?
+\end{problem}
+\begin{solution}
+No. A perpetual motion machine (of the first kind) must go on doing work on
+its surroundings indefinitely. In one revolution the earth returns to
+(essentially) the same position and velocity and does no net work on anything:
+it merely keeps its (conserved) mechanical energy. If one tried to extract
+work from it continually, its energy would decrease and the mean distance
+from the sun would shrink from one revolution to the next; the motion would
+not continue unchanged.
+\end{solution}
+
+\begin{problem}
+A rigid adiabatic enclosure is divided by a partition into two compartments,
+one containing a gas, the other evacuated. The partition is removed and the
+gas fills the whole enclosure. What can be said about $\Delta U$?
+\end{problem}
+\begin{solution}
+The enclosure is adiabatic, so $Q=0$. It is rigid and nothing in the
+surroundings moves, so the gas does no work on the surroundings, $W=0$. By
+\eqref{eq:5-Q}, $\Delta U=Q-W=0$: the energy of the gas in the final state
+equals that in the initial state. This holds although the transition is
+non-static (no states in between) and irreversible; the First Law refers only
+to the terminal states.
+\end{solution}
+
+\begin{problem}
+Consider (artificially) a system consisting of a fluid in a rigid adiabatic
+enclosure, so that there are no deformation coordinates, but with the usual
+stirrer. Find an empirical entropy function.
+\end{problem}
+\begin{solution}
+The system has a single coordinate (an h-coordinate). Its only possible
+adiabatic transitions are produced by stirring, and in turning the stirrer
+the surroundings must do work on the system; the system can never do work on
+the stirrer. So in any adiabatic transition $W_0<0$ and, by
+\eqref{eq:5-adiab}, $\Delta U=-W_0>0$: only states of greater energy can be
+reached, and every such state can be reached by stirring long enough. Every
+non-trivial transition is therefore irreversible. Since $U$ increases
+strictly along every possible transition, it distinguishes all states and can
+itself serve as the coordinate. The Second Law's requirement, ``$\St''$ is
+inaccessible from $\St'$ iff $s''<s'$'', is then met by
+\[
+s=U,\qquad\text{or more generally } s=f(U)
+\]
+with $f$ any good, monotonically increasing function.
+\end{solution}

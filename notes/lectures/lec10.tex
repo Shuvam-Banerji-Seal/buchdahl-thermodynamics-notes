@@ -1,0 +1,590 @@
+% =====================================================================
+\chapter{Pseudo-States. Equilibrium Conditions. The Phase Rule}\label{lec:10}
+% =====================================================================
+
+\section{Two outstanding questions}\label{sec:10-questions}
+With the laws and the Entropy Principle in hand, the basic issues of the
+phenomenological theory are settled. Two related questions raised earlier are
+still open:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item given the \emph{external} state of a closed physico-chemical system $\K$,
+how is its \emph{internal} state (the distribution of the constituents over
+phases, the extent of chemical reactions) to be found?
+\item how many degrees of freedom does such a system have when it is regarded
+as \emph{open}?
+\end{enumerate}
+Both are answered by comparing a state of $\K$ with fictitious ``nearby''
+conditions, made precise as \emph{pseudo-states}.
+
+\section{Pseudo-states}\label{sec:10-pseudo}
+Alongside a given isolated standard system $\K$ consider a second isolated
+system $\K^*$ which is identical with $\K$ except that it contains
+additional internal partitions of some kind, and possibly
+\term{anti-catalysts}: substances whose only job is to block chemical
+reactions that could otherwise proceed. Let $\K^*$ be in some state $\St^*$.
+Removing the extra partitions and anti-catalysts turns $\K^*$ in effect back
+into $\K$, which then settles into some state $\St$.
+
+\begin{bquote}{Pseudo-state}{Lecture 10}
+Upon removing the additional partitions and anti-catalysts we effectively end
+up with the system $\K$ and this will be in a certain state $\St$. Then $\St^*$
+was a pseudo-state of $\K$ corresponding to the state $\St$ of $\K$.
+\end{bquote}
+
+\noindent So a \term{pseudo-state} is not a state of $\K$ at all: it is a
+genuine state of the \emph{modified} system $\K^*$, labelled by the state of
+$\K$ into which it relaxes once the extra constraints are lifted. Because
+$\K^*$ has more constraints than $\K$, it needs more coordinates; the extra
+ones (called \emph{internal parameters} in these notes) are exactly the
+quantities that $\K$ itself would fix spontaneously.
+
+\paragraph{Example: the sample system.}
+Take the sample system (a fluid) with coordinates $V$, $T$, and let $\K^*$
+differ from it by a fixed, rigid, \emph{adiabatic} internal partition
+dividing it into compartments $\K_A$, $\K_B$ of fixed volumes $V_A$, $V_B$
+($V_A+V_B=V$). With the volumes fixed, the state of $\K^*$ is given by the two
+temperatures, $\St^*[T_A,T_B]$. When the partition is removed the
+compartments exchange energy until a common temperature $T$ is reached, and
+since the whole is isolated, its energy does not change. Hence
+$\St^*[T_A,T_B]$ is a pseudo-state corresponding to $\St[V,T]$ if and only if
+\begin{equation}\label{eq:10-energy}
+U_A(V_A,T_A)+U_B(V_B,T_B)=U(V,T).
+\end{equation}
+\recon{Eq.~\eqref{eq:10-energy}: the arguments of $U_A$, $U_B$, $U$ are
+garbled in the scan; restored from the statement that the isolated composite
+keeps its energy when the partition is removed.}
+\noindent For a given $\St$ there is thus a one-parameter family of
+pseudo-states; it may be labelled by $U_A$, with $U_B=U-U_A$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  % K* : composite with partition
+  \fill[softblue!8] (0,0) rectangle (4,2.2);
+  \draw[adiabatic] (0,0) rectangle (4,2.2);
+  \draw[adiabatic] (1.6,0) -- (1.6,2.2);
+  \node[lbl,align=center] at (0.8,1.1) {$\K_A$\\[2pt]$V_A,\ T_A$};
+  \node[lbl,align=center] at (2.8,1.1) {$\K_B$\\[2pt]$V_B,\ T_B$};
+  \node[font=\small] at (2,2.55) {$\K^*$ in pseudo-state $\St^*[T_A,T_B]$};
+  % arrow
+  \draw[->,very thick,accent] (4.4,1.1) -- node[above,font=\small,align=center]{remove the}
+     node[below,font=\small,align=center]{partition} (6.4,1.1);
+  % K : single
+  \fill[softblue!8] (6.8,0) rectangle (10.8,2.2);
+  \draw[adiabatic] (6.8,0) rectangle (10.8,2.2);
+  \node[lbl,align=center] at (8.8,1.1) {$\K$\\[2pt]$V=V_A+V_B,\ T$};
+  \node[font=\small] at (8.8,2.55) {$\K$ in state $\St[V,T]$};
+  \node[font=\small,align=center] at (5.4,-0.6) {isolated throughout:\quad
+     $U_A(V_A,T_A)+U_B(V_B,T_B)=U(V,T)$};
+\end{tikzpicture}
+\caption{The pseudo-states of the sample system used in the lecture. $\K^*$
+differs from $\K$ only by a rigid adiabatic partition (thick line). Every
+pair $(T_A,T_B)$ obeying the energy condition is a pseudo-state of $\K$
+corresponding to the same state $\St[V,T]$.}
+\label{fig:10-pseudo}
+\end{figure}
+
+\section{The equilibrium conditions}\label{sec:10-equilibrium}
+The transition $\St^*\to\St$ (removal of partitions in an isolated system) is
+an adiabatic process, so by the Entropy Principle the entropies obey
+$S^*\le S$. This suggests the general characterisation of equilibrium:
+
+\begin{bquote}{Principle for the characterisation of equilibria}{Lecture 10}
+The entropy of any state of an isolated system is not less than the entropy
+of any corresponding neighbouring pseudo-state.
+\end{bquote}
+
+\noindent ``Neighbouring'' means that $|S^*-S|$ is sufficiently small (why
+only neighbouring pseudo-states are admitted: \BNote{33}). Because $\K$ is
+isolated, every pseudo-state has the same energy as the state, $U^*=U$. Write
+$\delta S^*$ and $\delta^2 S^*$ for the first- and second-order parts of
+$S^*-S$ in the small deviations of the internal parameters. The
+\term{equilibrium conditions} are then
+\begin{equation}\label{eq:10-Scond}
+\delta S^*=0,\qquad \delta^2S^*<0\qquad (U^*\ \text{and the deformation coordinates fixed}),
+\end{equation}
+together with all constraints that express the closedness of $\K$ and the
+stoichiometry of any chemical reactions.
+\recon{Eq.~\eqref{eq:10-Scond}: the variation symbols $\delta$, $\delta^2$ are
+garbled in the scan (``$dS^*=0$, $cPS^*<0$''); restored as first- and
+second-order variations.}
+Sometimes only the extremum requirement $\delta S^*=0$ is called the
+equilibrium condition, and the inequality, which makes the extremum a
+maximum, is called the \term{stability condition}. Should $\delta^2S^*$ happen
+to vanish when $\delta S^*=0$, the requirement is that the lowest-order
+non-vanishing term of $S^*-S$ be negative for all sufficiently close
+pseudo-states.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.6cm,
+  xmin=0,xmax=3.45,ymin=-2.6,ymax=0.6,
+  xlabel={$U_A$},ylabel={$S^*-S$},
+  xtick={1,3},xticklabels={$U_A^{\mathrm{eq}}$,$U$},
+  ytick={0},yticklabels={$0$}]
+  \addplot[very thick,softblue,domain=0.12:2.75] {ln(x)+2*ln(3-x)-2*ln(2)};
+  \addplot[dashed,softgray,domain=0:3.3] {0};
+  \addplot[only marks,mark=*,mark size=2pt,accent] coordinates {(1,0)};
+  \addplot[densely dotted,softgray,sharp plot] coordinates {(1,-2.6) (1,0)};
+  \node[font=\small,accent,anchor=south] at (axis cs:1,0.05) {state $\St$: $T_A=T_B$};
+  \node[font=\small] at (axis cs:0.5,-1.6) {$T_A<T_B$};
+  \node[font=\small] at (axis cs:2.6,-0.85) {$T_A>T_B$};
+  \draw[<->,softred,thick] (axis cs:0.65,-0.4) -- (axis cs:1.35,-0.4);
+  \node[font=\scriptsize,softred,anchor=north] at (axis cs:1,-0.45) {neighbouring};
+\end{axis}
+\end{tikzpicture}
+\caption{Entropy $S^*=S_A(U_A)+S_B(U-U_A)$ of the pseudo-states of
+\cref{fig:10-pseudo}, plotted against the internal parameter $U_A$ for two
+compartments with constant heat capacities $C_B=2C_A$ (so $S_A=C_A\ln U_A$,
+$S_B=C_B\ln U_B$ up to constants, and $T=U/C$). The curve is computed from
+these formulas. Its unique maximum lies where $\partial S_A/\partial
+U_A=\partial S_B/\partial U_B$, i.e.\ $T_A=T_B$: the equilibrium state $\St$
+of $\K$ is the pseudo-state of greatest entropy.}
+\label{fig:10-Sstar}
+\end{figure}
+
+\begin{bnote}{33}{Why only neighbouring pseudo-states}
+When the rules are used in a calculation (say, to find the internal state
+from the external state), values of $S^*$ are compared for various trial
+values of the coordinates of $\K^*$. A trial set chosen far from the actual
+state might be such that, were $\K^*$ really in it, lifting the constraints
+would lead to a state of $\K$ \emph{other} than the one of interest; then it
+would not be a pseudo-state corresponding to $\St$ at all. Restricting
+attention to infinitesimal variations removes this danger. Mechanical
+analogy: a ball resting at the bottom of a valley gains energy in every small
+(virtual) displacement, but a large displacement may carry it into an
+adjacent, deeper valley. Likewise a thermodynamic system in equilibrium,
+pushed hard enough, may end up in a different state.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5cm,
+  xmin=0,xmax=10,ymin=0,ymax=3.6,xtick=\empty,ytick=\empty,
+  xlabel={internal parameter $\xi$},ylabel={$S^*$}]
+  \addplot[very thick,softblue,domain=0.3:9.7,samples=200]
+     {1.6*exp(-((x-2.6)^2)/1.3)+2.9*exp(-((x-7.2)^2)/1.8)+0.25};
+  \addplot[line width=2.6pt,accent!70,domain=2.05:3.15,samples=40]
+     {1.6*exp(-((x-2.6)^2)/1.3)+2.9*exp(-((x-7.2)^2)/1.8)+0.25};
+  \addplot[only marks,mark=*,mark size=2pt,accent] coordinates {(2.6,1.85)};
+  \addplot[only marks,mark=*,mark size=2pt,softgreen] coordinates {(7.2,3.15)};
+  \node[font=\small,accent,anchor=south] at (axis cs:2.6,1.92) {state $\St$};
+  \node[font=\small,softgreen,anchor=south] at (axis cs:7.2,3.18) {a different state};
+  \node[font=\scriptsize,accent,align=center] at (axis cs:2.6,0.85) {small\\variations};
+  \draw[->,thick,softgray,dashed] (axis cs:3.55,1.3) to[bend left=25]
+     node[above,font=\scriptsize,black,pos=0.45]{large perturbation} (axis cs:6.3,2.4);
+\end{axis}
+\end{tikzpicture}
+\caption{Schematic illustration of \BNote{33}. The equilibrium conditions
+\eqref{eq:10-Scond} test only the immediate neighbourhood of $\St$: a local
+maximum of $S^*$ suffices. A large perturbation can carry the system over to
+another, quite different, state (the thermodynamic analogue of a ball rolling
+into a deeper adjacent valley).}
+\label{fig:10-local}
+\end{figure}
+
+\section{Other characteristic functions}\label{sec:10-FG}
+So far all pseudo-states were required to have the same energy as $\St$
+($U^*=U$), which corresponds to adiabatic isolation of $\K$. Instead one may
+keep $T^*=T$ fixed, by which is meant precisely that $\K$ is in diathermic
+contact with surroundings at the fixed temperature $T$. Modifying $\K$ and
+then restoring its structure again lets us contemplate transitions
+$\St^*\to\St$ between pseudo-states and the corresponding state.
+
+In \Lec{8} it was shown that for a system in diathermic contact with
+surroundings at constant temperature the change of the Helmholtz potential
+cannot exceed the work done \emph{on} the system. Briefly: the surroundings
+supply heat $Q$ at temperature $T$, the Entropy Principle applied to $\K$
+together with its surroundings gives $Q\le T\Delta S^*$, and with the First Law
+$\Delta U^*=Q-W$ this yields
+\begin{equation}\label{eq:10-Fineq}
+\Delta F^*=\Delta(U^*-TS^*)\le -W .
+\end{equation}
+Here the deformation coordinates are held fixed, so no work is done, $W=0$,
+and $F^*$ can only decrease in the transition $\St^*\to\St$. The equilibrium
+conditions become
+\begin{equation}\label{eq:10-Fcond}
+\delta F^*=0,\qquad \delta^2F^*>0\qquad (T^*=T \text{ and the deformation coordinates fixed}),
+\end{equation}
+subject to the same side conditions as before, with constancy of $T^*$
+replacing constancy of $U^*$. Buchdahl notes that, since only small
+variations are contemplated, these conditions are equivalent to the old ones.
+
+\begin{remark}
+For the stationarity part the equivalence is easy to see. Let $\xi$ be an
+internal parameter. At fixed $T$ the energy of $\K^*$ adjusts so that
+$\partial S^*/\partial U^*=1/T$, and then $\partial F^*/\partial\xi\big|_T=
+-T\,\partial S^*/\partial\xi\big|_{U^*}$, so $\delta F^*=0$ exactly when
+$\delta S^*=0$. For the second-order part, a minimum of $F^*$ at fixed $T$
+implies a maximum of $S^*$ at fixed $U^*$ (restrict the comparison to
+pseudo-states with $U^*=U$); the converse also needs $S^*$ to be concave
+jointly in $U^*$ and $\xi$, which is part of what stability of $\K$ against
+heat exchange means. Buchdahl does not go into this; for the standard systems
+of the course the two formulations select the same equilibria.
+\end{remark}
+
+In effect we have passed from the characteristic function $S$ to the
+characteristic function $F$, and nothing prevents passing to any other.
+In practice the Gibbs function $G$ is the most useful: $\K$ is in diathermic
+contact with its surroundings (as for $F$) while the generalised forces $P_k$
+are held fixed. Then, equivalently,
+\begin{equation}\label{eq:10-Gcond}
+\delta G^*=0,\qquad \delta^2G^*>0\qquad (T \text{ and the forces } P_k \text{ fixed}).
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\caption{Equilibrium conditions in terms of the various characteristic
+functions. In each case the inequality is the stability condition.}
+\label{tab:10-conditions}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Situation of $\K$ & held fixed for the pseudo-states & conditions\\
+\midrule
+adiabatically isolated & $U^*$, deformation coordinates & $\delta S^*=0$, $\delta^2S^*<0$ (max.)\\
+diathermic contact at $T$ & $T^*$, deformation coordinates & $\delta F^*=0$, $\delta^2F^*>0$ (min.)\\
+diathermic contact at $T$ & $T^*$, forces $P_k$ & $\delta G^*=0$, $\delta^2G^*>0$ (min.)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Equilibrium between phases}\label{sec:10-phases}
+We can now count the degrees of freedom of a system $\K$. Although $\K$ is
+open, it must be treated as \emph{closed} while the consequences of the
+equilibrium conditions are worked out, since it is in a definite state only
+while it is left to itself. For the moment let $\K$ be inert (no chemical
+reactions). It has $\varphi$ phases and $z$ constituents $C_1,\dots,C_z$,
+$n_{\alpha j}$ moles of $C_j$ being in phase $\alpha$.
+
+Take as pseudo-states those that differ from $\St$ only in that the
+$n_{\alpha j}$ do not have their equilibrium values (in $\K^*$ the phases are
+separated by partitions impermeable to matter). With $T$ and the $P_k$ fixed,
+$G^*=\sum_\alpha G_\alpha$ and
+\begin{equation}\label{eq:10-dG}
+\delta G^*=\sum_{\alpha}\sum_{j}\mu_{\alpha j}\,\delta n_{\alpha j}=0 ,
+\end{equation}
+where $\mu_{\alpha j}=\partial G_\alpha/\partial n_{\alpha j}$ is the
+chemical potential of $C_j$ in phase $\alpha$. Because $\K$ is closed, the
+total amount of each constituent is fixed, giving $z$ restrictions
+\begin{equation}\label{eq:10-closed}
+\sum_\alpha \delta n_{\alpha j}=0\qquad (j=1,\dots,z).
+\end{equation}
+Attach a Lagrange multiplier $\lambda_j$ to the $j$th restriction and
+subtract: the condition becomes
+\begin{equation}\label{eq:10-lagrange}
+\sum_\alpha\sum_j(\mu_{\alpha j}-\lambda_j)\,\delta n_{\alpha j}=0 ,
+\end{equation}
+in which the $\delta n_{\alpha j}$ may now be treated as independent. Hence
+\begin{equation}\label{eq:10-mueq}
+\mu_{\alpha j}=\lambda_j\qquad\text{for all }\alpha\text{ and }j .
+\end{equation}
+\recon{Eqs.~\eqref{eq:10-dG}--\eqref{eq:10-mueq}: summation signs, indices and
+the multipliers $\lambda_j$ are badly garbled in the scan; restored by
+re-deriving the Lagrange-multiplier argument.}
+
+\begin{result}[Phase equilibrium]
+In equilibrium the chemical potential of each constituent has the same value
+in all the phases.
+\end{result}
+
+\section{The phase rule}\label{sec:10-phaserule}
+A state of an \emph{open} system is prepared by adjusting its $n$ external
+coordinates and injecting suitable amounts of each constituent. Any state so
+prepared must satisfy the $z(\varphi-1)$ equations contained in
+\eqref{eq:10-mueq} (for each $j$, $\varphi$ equal values). Altogether
+$n+z\varphi$ variables (the $x$'s and the $n_{\alpha j}$) describe $\K$.
+Hence only $n+z$ of them can be prescribed at will: in that sense $\K$ has
+$n+z$ degrees of freedom.
+
+One is, however, normally not interested in the total masses of the
+individual phases (\BNote{34}). By convention, then, the $\varphi$ phase masses
+are left out of the count of the \term{degrees of freedom} $f$, and
+\begin{equation}\label{eq:10-phaserule}
+\boxed{\,f=z-\varphi+n\,}
+\end{equation}
+which is the (Gibbs) \term{phase rule}.
+\recon{Eq.~\eqref{eq:10-phaserule}: printed as ``$/=2-(p+n$''; restored as
+$f=z-\varphi+n$ from the counting $n+z-\varphi$ in the text.}
+Put differently: of the $n+(z-1)\varphi$ \emph{intensive} variables, namely
+the $n-1$ forces $P_k$, the temperature $T$, and the $z-1$ independent
+concentrations $c_{\alpha j}$ in each phase, only $z-\varphi+n$ may be given
+arbitrary values, because the $z(\varphi-1)$ conditions \eqref{eq:10-mueq}
+link them. (Check: $n+(z-1)\varphi-z(\varphi-1)=z-\varphi+n$.)
+
+\begin{bnote}{34}{The phase masses are free}
+The masses of the phases are independent of each other in the sense that the
+equilibrium conditions do not fix their relative values. The chemical
+potentials depend only on the concentrations (besides $T$ and the forces), so
+changing the amount of a phase while keeping its composition fixed leaves the
+equations $\mu_{\alpha j}=\lambda_j$ untouched.
+\end{bnote}
+
+\section{Chemical reactions}\label{sec:10-reactions}
+Now admit chemical reactions. A reaction in phase $\alpha$ has the equation
+$\sum_j\nu_{\alpha j}C_j=0$, the $\nu_{\alpha j}$ being stoichiometric
+coefficients. Suppose there are $R$ \term{independent reactions} in all,
+\begin{equation}\label{eq:10-reactions}
+\sum_j\nu^{(r)}_{\alpha j}C_j=0\qquad (r=1,\dots,R);
+\end{equation}
+independence means that there are no numbers $\gamma_1,\dots,\gamma_R$, not
+all zero, with $\sum_r\gamma_r\nu^{(r)}_{\alpha j}=0$ simultaneously for all
+$j$ (and $\alpha$). The $r$th reaction on its own changes the mole numbers by
+$\delta n_{\alpha j}=\nu^{(r)}_{\alpha j}\,\delta\xi^{(r)}$, where
+$\xi^{(r)}$ is its degree of advancement. Any $\delta n_{\alpha j}$ is
+therefore the sum of $R$ such contributions and a part
+$\hat\delta n_{\alpha j}$ which describes mere \emph{transfer} of $C_j$
+between phases:
+\begin{equation}\label{eq:10-split}
+\delta n_{\alpha j}=\sum_r\nu^{(r)}_{\alpha j}\,\delta\xi^{(r)}+\hat\delta n_{\alpha j},
+\qquad \sum_\alpha\hat\delta n_{\alpha j}=0 .
+\end{equation}
+The restrictions on the transfer parts are handled by multipliers $\lambda_j$
+as before, and $\delta G^*=0$ becomes
+\begin{equation}\label{eq:10-dGreact}
+\sum_\alpha\sum_j\Bigl[\mu_{\alpha j}\sum_r\nu^{(r)}_{\alpha j}\,\delta\xi^{(r)}
++(\mu_{\alpha j}-\lambda_j)\,\hat\delta n_{\alpha j}\Bigr]=0 ,
+\end{equation}
+with the $\delta\xi^{(r)}$ and $\hat\delta n_{\alpha j}$ independent. So
+besides the $z(\varphi-1)$ equations $\mu_{\alpha j}=\lambda_j$ the $R$
+reaction conditions
+\begin{equation}\label{eq:10-reactcond}
+\sum_\alpha\sum_j\mu_{\alpha j}\,\nu^{(r)}_{\alpha j}=0\qquad (r=1,\dots,R)
+\end{equation}
+must hold, and the phase rule becomes
+\begin{equation}\label{eq:10-phaserule-R}
+f=z-\varphi+n-R .
+\end{equation}
+\recon{Eqs.~\eqref{eq:10-split}--\eqref{eq:10-reactcond}: the superscripts
+$(r)$, the transfer symbol and the double sums are largely illegible in the
+scan; restored by re-deriving the variation with the reactions included.
+The symbol $\hat\delta$ for the transfer part is ours (the printed symbol could
+not be read).}
+
+Sometimes the concentrations must satisfy further conditions, as in
+electrolytic dissociation. If there are $R'$ such conditions as well as the
+$R$ reactions, one may say that only $z'=z-R-R'$ of the $z$ constituents are
+independent, and then
+\begin{equation}\label{eq:10-phaserule-indep}
+f=z'-\varphi+n .
+\end{equation}
+
+\section{One constituent: the triple point}\label{sec:10-triple}
+For a single inert constituent $C_1$ with the two external coordinates $P$,
+$T$, we have $z=1$, $n=2$ and so $f=3-\varphi$. Therefore:
+\begin{itemize}[nosep]
+\item one phase: $f=2$, $P$ and $T$ both free (regions of the $P$--$T$ plane);
+\item two phases: $f=1$, coexistence only along curves $P=P(T)$;
+\item three phases: $f=0$, coexistence only in one definite state, the
+\term{triple point}, the pair $(P,T)$ that solves the two simultaneous
+equations
+\begin{equation}\label{eq:10-triple}
+\mu_{11}(P,T)=\mu_{21}(P,T)=\mu_{31}(P,T);
+\end{equation}
+\item more than three phases can never coexist.
+\end{itemize}
+(The triple point of water is the fixed point used to define the Kelvin
+scale, cf.\ \BNote{29}.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[axis line] (0,0) -- (6.4,0) node[below] {$T$};
+  \draw[axis line] (0,0) -- (0,5.2) node[left] {$P$};
+  % sublimation curve
+  \draw[very thick,softblue,domain=1.05:2.2,samples=60]
+     plot (\x,{exp(8*(1/2.2-1/\x))});
+  % vaporisation curve to critical point
+  \draw[very thick,softred,domain=2.2:5.0,samples=60]
+     plot (\x,{exp(5.03*(1/2.2-1/\x))});
+  % fusion curve
+  \draw[very thick,softgreen] (2.2,1) -- (2.75,4.9);
+  \node[state,label={[font=\small]below right:triple point}] (tp) at (2.2,1) {};
+  \node[state,label={[font=\small]right:critical point}] at (5.0,3.6) {};
+  \node[font=\small] at (1.4,2.2) {solid};
+  \node[font=\small] at (3.6,3.9) {liquid};
+  \node[font=\small] at (4.6,0.8) {vapour};
+  % degrees of freedom annotations
+  \node[draw,rounded corners=2pt,fill=white,font=\scriptsize,align=left,anchor=north west] at (5.4,5.5)
+     {one phase: $f=2$ (area)\\ two phases: $f=1$ (curve)\\ three phases: $f=0$ (point)};
+  \node[font=\scriptsize,softred,rotate=33] at (3.4,2.8) {$\mu_{\mathrm{l}}=\mu_{\mathrm{v}}$};
+  \node[font=\scriptsize,softgreen,rotate=82] at (2.12,3.3) {$\mu_{\mathrm{s}}=\mu_{\mathrm{l}}$};
+  \node[font=\scriptsize,softblue,rotate=30] at (1.25,0.8) {$\mu_{\mathrm{s}}=\mu_{\mathrm{v}}$};
+\end{tikzpicture}
+\caption{Schematic $P$--$T$ phase diagram of a single inert constituent,
+illustrating $f=3-\varphi$. Along each coexistence curve one equation
+$\mu_{\alpha1}=\mu_{\beta1}$ removes one degree of freedom; at the triple point
+two equations fix both $P$ and $T$. (The fusion curve is drawn with positive
+slope; for water it is slightly negative.)}
+\label{fig:10-phasediagram}
+\end{figure}
+
+\section{Stability must be verified}\label{sec:10-stability}
+Whole treatises are devoted to the consequences of the phase rule, so more
+complicated cases are not pursued. One point must not be forgotten: finding an
+actual equilibrium requires checking that the stability condition holds as
+well. That is, one must show that
+\begin{equation}\label{eq:10-stab}
+\sum\frac{\partial^2G^*}{\partial n_{\alpha i}\,\partial n_{\beta k}}\,
+\delta n_{\alpha i}\,\delta n_{\beta k}>0
+\end{equation}
+(summed over $\alpha,\beta,i,k$) for all variations $\delta n_{\gamma l}$
+compatible with closedness and with the chemical reactions. Among these
+variations must be those in which a phase \emph{absent} from the state
+satisfying $\delta G^*=0$ makes its appearance.
+\recon{Eq.~\eqref{eq:10-stab}: the second-derivative symbols and indices are
+garbled in the scan; restored as the second variation of $G^*$ in the mole
+numbers.}
+
+\begin{result}[Summary of Lecture 10]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item A pseudo-state of $\K$ is a state of a modified system $\K^*$ (extra
+partitions, anti-catalysts) that relaxes to a given state $\St$ of $\K$ when
+the extra constraints are removed.
+\item Equilibrium principle: the entropy of a state of an isolated system is
+not less than that of any neighbouring corresponding pseudo-state, i.e.\
+$\delta S^*=0$, $\delta^2S^*<0$ at fixed $U^*$ and deformation coordinates.
+Equivalently $F^*$ is a minimum at fixed $T$ and deformation coordinates, and
+$G^*$ a minimum at fixed $T$ and forces.
+\item Phase equilibrium: $\mu_{\alpha j}=\lambda_j$, the same in all phases.
+\item Phase rule: $f=z-\varphi+n$; with $R$ independent reactions
+$f=z-\varphi+n-R$; with $R'$ further conditions $f=z'-\varphi+n$,
+$z'=z-R-R'$.
+\item One constituent ($n=2$): $f=3-\varphi$, at most three coexisting phases,
+three only at the triple point.
+\item Every equilibrium found from $\delta G^*=0$ must also be checked for
+stability, including against the appearance of new phases.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:10-1}
+A single inert constituent fills an enclosure that has no internal
+partitions. Is it possible, in principle, for four phases to coexist?
+\end{problem}
+\begin{solution}
+Yes. The conclusion ``at most three phases'' came from $f=3-\varphi$, which
+assumed $n=2$ external coordinates. If the substance has further external
+coordinates, $n$ is larger. For instance, if it is magnetic and placed in an
+external magnetic field, its magnetic moment along the field is a second
+deformation coordinate, so $n=3$ and $f=4-\varphi$. Four phases can then
+coexist in isolated states ($f=0$), and three along curves.
+\end{solution}
+
+\begin{problem}\label{prob:10-2}
+For the pseudo-states of the sample system described in the lecture (rigid
+adiabatic partition, fixed $V_A$, $V_B$), show that the stability condition
+is always satisfied.
+\end{problem}
+\begin{solution}
+$S^*=S_A+S_B$. Use the energies $U_A$, $U_B$ as variables instead of $T_A$,
+$T_B$ (the volumes are fixed); isolation gives $\delta U_B=-\delta U_A$. At
+constant volume $\partial S/\partial U=1/T$ and
+\[
+\frac{\partial^2S}{\partial U^2}=\frac{\partial(1/T)}{\partial U}
+=-\frac{1}{T^2}\frac{\partial T}{\partial U}=-\frac{1}{CT^2},
+\]
+$C$ being the heat capacity at constant volume. Expanding to second order,
+\[
+S^*-S=\Bigl(\frac1{T_A}-\frac1{T_B}\Bigr)\delta U_A
+-\frac12\Bigl(\frac{1}{C_AT_A^2}+\frac{1}{C_BT_B^2}\Bigr)(\delta U_A)^2+\cdots .
+\]
+$\delta S^*=0$ gives $T_A=T_B\,(=T)$, and then
+\[
+\delta^2S^*=-\frac{1}{2T^2}\bigl(C_A^{-1}+C_B^{-1}\bigr)(\delta U_A)^2<0,
+\]
+since heat capacities are positive. (Read the other way round, the stability
+condition is what demands $C>0$.)
+\end{solution}
+
+\begin{problem}\label{prob:10-3}
+An enclosure of volume $V$ containing a single inert fluid is divided by a
+movable, rigid, diathermic partition into parts of volumes $V_A$, $V_B$.
+Using pseudo-states at fixed $V$ and $T$ that correspond to different
+positions of the partition, work out what $\delta F^*=0$ and $\delta^2F^*>0$
+imply, assuming a single phase.
+\end{problem}
+\begin{solution}
+$F^*=F_A(V_A,T)+F_B(V_B,T)$ with $\delta V_B=-\delta V_A$ (total volume fixed)
+and $\partial F/\partial V=-P$. To first order
+\[
+\delta F^*=-P_A\,\delta V_A-P_B\,\delta V_B=(P_B-P_A)\,\delta V_A=0
+\quad\Longrightarrow\quad P_A=P_B ,
+\]
+the expected mechanical equilibrium. To second order
+\[
+\delta^2F^*=\frac12\Bigl(\frac{\partial^2F_A}{\partial V_A^2}+\frac{\partial^2F_B}{\partial V_B^2}\Bigr)(\delta V_A)^2
+=-\frac12\Bigl(\frac{\partial P_A}{\partial V_A}+\frac{\partial P_B}{\partial V_B}\Bigr)(\delta V_A)^2>0 .
+\]
+Since the two parts are the same fluid at the same $T$ and $P$ in a single
+phase, they have the same molar volume, so the condition is that the fluid's
+equation of state satisfy $(\partial P/\partial V)_T<0$: the isothermal
+compressibility must be positive. More weakly, if $\partial P/\partial V$
+vanishes in the state in question, stability requires that the first
+non-vanishing derivative $\partial^rP/\partial V^r$ be of odd order $r$ and
+negative (the $(r+1)$th-order term of $F^*-F$ is then positive and of even
+degree in $\delta V_A$).
+\end{solution}
+
+\begin{problem}\label{prob:10-4}
+$\K$ is a single phase of $z$ constituents with one chemical reaction among
+them. Writing $g_{ij}=\partial^2G/\partial n_i\partial n_j$, first show that
+$\sum_j g_{ij}n_j=0$ identically. Then show that the stability condition
+certainly holds if $g_{ij}<0$ for all $i\ne j$, but that this is not
+necessary for stability.
+\end{problem}
+\begin{solution}
+At fixed $P$, $T$, $G$ is homogeneous of degree one in the $n_i$, so
+$G=\sum_in_i\mu_i$ with $\mu_i=\partial G/\partial n_i$. Differentiating with
+respect to $n_j$:
+$\mu_j=\mu_j+\sum_in_i\,\partial\mu_i/\partial n_j$, i.e.
+$\sum_ig_{ij}n_i=0$ (equivalently $\sum_jg_{ij}n_j=0$, as $g$ is symmetric).
+
+With one reaction, $\delta n_i=\nu_i\delta\xi$. $\delta G^*=0$ gives
+$\sum_i\mu_i\nu_i=0$, and
+\[
+\delta^2G^*=\tfrac12\sum_{i,j}g_{ij}\nu_i\nu_j\,(\delta\xi)^2 .
+\]
+Now use the identity
+\[
+\sum_{i,j}g_{ij}\nu_i\nu_j=-\frac12\sum_{i,j}g_{ij}n_in_j
+\Bigl(\frac{\nu_i}{n_i}-\frac{\nu_j}{n_j}\Bigr)^2 ,
+\]
+which follows on expanding the square: the two terms
+$\sum_{i,j}g_{ij}n_j\,\nu_i^2/n_i$ and $\sum_{i,j}g_{ij}n_i\,\nu_j^2/n_j$
+vanish by $\sum_jg_{ij}n_j=0$, leaving $\sum g_{ij}\nu_i\nu_j$. The diagonal
+terms $i=j$ drop out of the right-hand side, so
+\[
+\delta^2G^*=-\frac14\sum_{i\ne j}g_{ij}\,n_in_j\Bigl(\frac{\nu_i}{n_i}-\frac{\nu_j}{n_j}\Bigr)^2(\delta\xi)^2 ,
+\]
+which is positive if every $g_{ij}<0$ ($i\ne j$) (strictly, unless all
+$\nu_i/n_i$ are equal, when the reaction does not alter the composition).
+
+The condition is not necessary: what stability requires is only that the
+single number $\sum g_{ij}\nu_i\nu_j$ be positive for the actual
+stoichiometric vector $\nu$, and this can hold with some $g_{ij}>0$. Example
+($z=3$, $n=(1,1,1)$, reaction $C_1+C_2\rightleftharpoons2C_3$, $\nu=(-1,-1,2)$):
+the matrix
+\[
+g=\begin{pmatrix}2&1&-3\\1&2&-3\\-3&-3&6\end{pmatrix}
+\]
+satisfies $gn=0$ and has $g_{12}=+1>0$, yet $\nu^{\mathsf T}g\,\nu=54>0$.
+\end{solution}
+
+\begin{problem}\label{prob:10-5}
+A solution of rock salt in water is boiled at constant pressure while salt
+crystallises out. Show that the concentration $c$ and the temperature $T$
+stay constant during the process.
+\end{problem}
+\begin{solution}
+With $P$ fixed, the only external coordinate left is $T$: $n=1$. There are
+two constituents (water, salt), $z=2$; three phases (the liquid solution,
+water vapour, solid salt), $\varphi=3$; no reaction, $R=0$. The phase rule
+gives $f=z-\varphi+n-R=2-3+1=0$. No intensive variable can change while the
+three phases coexist, so $c$ and $T$ remain fixed: the boiling proceeds at a
+fixed temperature with a saturated solution of fixed concentration, the
+evaporated water being matched by salt crystallising out.
+\end{solution}

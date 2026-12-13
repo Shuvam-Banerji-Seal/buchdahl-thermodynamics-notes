@@ -1,0 +1,488 @@
+% =====================================================================
+\chapter{The Quantum-Statistical Canonical and Grand Canonical Ensembles}\label{lec:17}
+% =====================================================================
+
+\section{From probability in phase to probability of state}\label{sec:17-ansatz}
+In \Lec{14} the canonical ensemble $\Ens$ representing a closed system $K$
+in diathermic equilibrium with its surroundings (d-coordinates fixed) was
+characterised by a probability in phase $\varphi(p,q)$. Since the classical
+description of mechanical systems has now been abandoned (\Lec{16}), this
+must be replaced by a \term{canonical probability of state} $\varphi_j$: the
+probability that a randomly chosen member of $\Ens$ is found in its $j$th
+stationary state, of energy $E_j$.
+
+As before, the decisive requirement is that the formalism accommodate the
+central relation
+\begin{equation}\label{eq:17-central}
+T\,\delta S-\delta U-\delta W=0 .
+\end{equation}
+At the same time the improved theory must contain the classical one as an
+approximation, so a close formal resemblance is to be expected. Buchdahl
+therefore takes a shortcut: write down the most ``obvious'' form of
+$\varphi_j$ and then check that it meets the generic requirements.
+
+All information about the structure of $K$ is still contained in its
+Hamiltonian $H$, now an operator. Classically the dynamical variables entered
+$\varphi$ only through the value of $H$; the natural quantum counterpart is
+that $\varphi_j$ depends on the state $j$ only through the eigenvalue $E_j$
+of $H$ (and of course on the thermodynamic coordinates). Guided by the
+classical form one tries
+\begin{equation}\label{eq:17-phij}
+\varphi_j=\gamma\,\e^{(F-E_j)/kT},
+\end{equation}
+with $\gamma$ a constant, the presence of the Helmholtz potential $F$
+strongly suggesting that \eqref{eq:17-central} will follow at once.
+
+\paragraph{Verification.} The probabilities are normalised,
+$\sum_j\varphi_j=1$, the sum running over \emph{all} states (a level of
+weight $g_j$ contributes $g_j$ equal terms). Vary the thermodynamic
+coordinates and $T$. Since $\delta\bigl[(F-E_j)/kT\bigr]=k^{-1}\bigl[\delta(F/T)
++E_jT^{-2}\delta T-T^{-1}\delta E_j\bigr]$,
+\begin{equation}\label{eq:17-var}
+\delta(F/T)+T^{-2}\,\delta T\sum_j E_j\varphi_j-T^{-1}\sum_j(\delta E_j)\,\varphi_j=0 .
+\end{equation}
+Here $\sum_jE_j\varphi_j=U$, the ensemble mean of the energy. Further,
+$\delta E_j$ is the expectation value in the $j$th state of the change
+$\delta H$ of the Hamiltonian (\BNote{62}), so that
+\begin{equation}\label{eq:17-work}
+\sum_j(\delta E_j)\,\varphi_j=\sum_j(\delta H)_j\,\varphi_j=\avg{\delta H}=-\delta W ,
+\end{equation}
+exactly as $\sum_kP_k\,\delta x_k=-\avg{\delta H}$ in the classical theory.
+
+\begin{bnote}{62}{Why $\delta E_j$ is the expectation value of $\delta H$}
+Vary the d-coordinates in the eigenvalue equation $(H-E_j)\lvert j\rangle=0$:
+$(\delta H-\delta E_j)\lvert j\rangle+(H-E_j)\,\delta\lvert j\rangle=0$. Take the scalar
+product with $\langle j\rvert$. Because $H$ is hermitian, $\langle j\rvert(H-E_j)=0$, so the
+second term drops out and $\langle j\rvert\delta H\lvert j\rangle=\delta E_j$ (for a
+normalised $\lvert j\rangle$). This is the result now usually called the
+Hellmann--Feynman theorem.
+\end{bnote}
+
+Multiplying \eqref{eq:17-var} by $T$ and inserting \eqref{eq:17-work},
+\begin{equation}\label{eq:17-check}
+T\,\delta(F/T)+U\,\delta T/T+\delta W=0 .
+\end{equation}
+With $F=U-TS$ one has $T\,\delta(F/T)=\delta F-F\,\delta T/T=\delta U-T\,\delta S
+-U\,\delta T/T$, and \eqref{eq:17-check} becomes precisely
+\eqref{eq:17-central}. So all thermodynamic quantities may be computed from
+\begin{equation}\label{eq:17-FZ}
+F=-kT\ln Z,\qquad Z=\gamma\sum_j\e^{-E_j/kT},
+\end{equation}
+the \term{sum over states} now playing the part of the partition function.
+Incidentally, taking logarithms of \eqref{eq:17-phij},
+\begin{equation}\label{eq:17-S}
+S=-k\sum_j\varphi_j\ln(\varphi_j/\gamma),
+\end{equation}
+since $-k\sum_j\varphi_j(F-E_j)/kT=(U-F)/T=S$.
+
+\section{The Entropy Principle}\label{sec:17-entropy}
+The Entropy Principle is accommodated by $\varphi_j$ just as it was by
+$\varphi$ in \Lec{16}: a pseudo-state at given volume and temperature is
+represented by a non-canonical distribution, and its Helmholtz function
+exceeds that of the canonical one (\BNote{63}).
+
+\begin{bnote}{63}{The extremal property of $F$ in quantum statistics}
+Let $\varphi_j^*=\varphi_j\,\e^{\eta_j}$ be a non-canonical distribution,
+the numbers $\eta_j$ being arbitrary apart from normalisation. Its Helmholtz
+function is the mean of $E_j+kT\ln(\varphi^*_j/\gamma)$, i.e.\
+$F^*=\sum_j[E_j+kT\ln(\varphi_j^*/\gamma)]\varphi_j^*$. Because
+$\ln(\varphi_j^*/\gamma)=(F-E_j)/kT+\eta_j$, this gives
+$F^*-F=kT\sum_j\eta_j\e^{\eta_j}\varphi_j$. Both distributions are
+normalised, so $\sum_j(\e^{\eta_j}-1)\varphi_j=0$ may be subtracted:
+\[
+\Delta F=F^*-F=kT\sum_j\bigl[(\eta_j-1)\e^{\eta_j}+1\bigr]\varphi_j .
+\]
+The bracket is positive except at $\eta_j=0$ (it falls from $1$ to $0$ as
+$\eta$ goes from $-\infty$ to $0$ and then rises without bound). Hence
+$\Delta F>0$ unless all $\eta_j=0$: the same argument as in the classical
+case, with sums for integrals.
+\end{bnote}
+
+\section{The Third Law restored}\label{sec:17-third}
+The real test is the Third Law, whose conflict with the classical formalism
+proved fatal in \Lec{16}. Label the distinct energy levels
+$E_0'<E_1'<E_2'<\cdots$ and let $g_j$ be the weight of $E_j'$. With
+$\beta=1/kT$,
+\begin{equation}\label{eq:17-Zlevels}
+Z=\gamma\sum_j g_j\,\e^{-\beta E_j'} .
+\end{equation}
+For sufficiently small $T$ the numbers $\beta E_0',\beta E_1',\dots$ form a
+rapidly increasing sequence, so all terms but the first may be dropped:
+$Z\simeq\gamma g_0\,\e^{-\beta E_0'}$. Then $kT\ln Z\simeq kT\ln(\gamma g_0)-E_0'$
+and
+\begin{equation}\label{eq:17-S0}
+\lim_{T\to0}S=\lim_{T\to0}\pd{(kT\ln Z)}{T}=k\ln(\gamma g_0).
+\end{equation}
+\recon{Eq.~\eqref{eq:17-S0}: the factor $k$ is missing from the right-hand
+side in the scan; restored by differentiating $kT\ln Z\simeq kT\ln(\gamma
+g_0)-E_0'$.}
+Thus $S$ tends to a \emph{finite} limit as $T\to0$, independent of the other
+thermodynamic coordinates (granted that the weight $g_0$ of the ground level
+does not depend on them). There is no longer any conflict with the Third Law.
+Formally this is due to the \emph{discreteness} of the spectrum: in the
+classical theory the integration over phase produced a factor depending on
+$T$ (a power of $T$ for each quadratic term in $H$), and it was this factor
+that made $S$ diverge logarithmically. \Cref{fig:17-levels} shows how the
+distribution over the levels collapses onto the ground level as $T\to0$,
+and \cref{fig:17-osc} contrasts the two behaviours for a set of oscillators
+(Problems~17.1--17.3).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+  % levels E_j = (j+1/2) h nu, nondegenerate oscillator
+  \foreach \j in {0,...,6}{
+    \draw[thick] (0,\j+0.5) -- (2.2,\j+0.5);
+    \node[lbl,anchor=east] at (-0.1,\j+0.5) {$E_{\j}$};
+  }
+  \draw[axis line] (-0.9,0) -- (-0.9,7.6) node[above,lbl] {$E/h\nu$};
+  \foreach \y in {0,2,4,6}{\draw (-0.98,\y) -- (-0.82,\y); \node[lbl,anchor=east,font=\scriptsize] at (-1.0,\y) {$\y$};}
+  % bars: phi_j = (1-e^{-x}) e^{-jx}, x = h nu/kT
+  \foreach \x/\col/\off/\name in {2/softblue/2.8/{kT=0.5\,h\nu},0.5/softred/7.6/{kT=2\,h\nu}}{
+    \draw[->,thin] (\off,0) -- (\off,7.4);
+    \foreach \j in {0,...,6}{
+      \pgfmathsetmacro{\p}{(1-exp(-\x))*exp(-\j*\x)}
+      \fill[\col!70] (\off,\j+0.5-0.22) rectangle ++({3.0*\p},0.44);
+      \pgfmathsetmacro{\pp}{100*\p}
+      \node[font=\scriptsize,anchor=west] at ({\off+3.0*\p+0.05},\j+0.5) {\pgfmathprintnumber[fixed,precision=1]{\pp}\%};
+    }
+    \node[lbl,anchor=south] at (\off+1.2,7.5) {$\name$};
+  }
+\end{tikzpicture}
+\caption{Canonical probability of state $\varphi_j\propto\e^{-E_j/kT}$ for a
+single harmonic oscillator, $E_j=(j+\frac12)h\nu$, at two temperatures. At
+low temperature nearly the whole ensemble sits in the ground state, so
+$S\to k\ln(\gamma g_0)$ and $C\to0$; at higher temperature many levels are
+populated and the classical description becomes adequate.}
+\label{fig:17-levels}
+\end{figure}
+
+\section{The grand canonical ensemble}\label{sec:17-grand}
+The transition to the grand canonical ensemble goes as in \Lec{15}. For a
+single constituent:
+
+\begin{bquote}{Grand canonical probability of state}{Lecture 17}
+[$\varphi_{Nj}$] is the probability that a randomly selected member $K_u$ of
+the ensemble $\Ens$ representing a system $K$ with prescribed values of the
+d-coordinates and in diathermic equilibrium with its surroundings will be
+found to contain $N$ particles and be in the $j$th stationary state (that
+is, the $j$th eigenstate of the Hamiltonian $H_N$ of $K_u$).
+\end{bquote}
+
+If $E_{Nj}$ is the energy of this state, the counterpart of the classical
+result is
+\begin{equation}\label{eq:17-phiNj}
+\varphi_{Nj}=\gamma^*_N\,\e^{(-X+\mu N-E_{Nj})/kT},
+\end{equation}
+the $\gamma^*_N$ being numerical constants. The thermodynamic behaviour of
+$K$ is contained in the grand potential
+\begin{equation}\label{eq:17-X}
+X=kT\ln\Zg,\qquad
+\Zg=\sum_N\sum_j\gamma^*_N\,\lambda^N\e^{-E_{Nj}/kT},
+\end{equation}
+where $\lambda=\e^{\mu/kT}$ is the absolute activity.
+
+\section{The ideal gas in the classical limit}\label{sec:17-ideal}
+To fix the constants and to check that the earlier classical results are
+recovered, Buchdahl considers $N$ like particles under three conditions:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item they are structureless, except that they may have intrinsic spin;
+\item they do not interact ($H$ contains no potential energy term);
+\item the temperature is ``sufficiently high'' (made precise in \Lec{19}).
+\end{enumerate}
+In short, a one-constituent ideal gas under conditions where the classical
+description ought to be adequate.
+
+\paragraph{Occupation numbers.} We need $Z_N'=\sum_j\e^{-\beta E_{Nj}}$ over
+all states of $K$. Without interactions the energy of $K$ is the sum of the
+one-particle energies, and a state of $K$ of energy $E_{Nj}$ is specified by
+its \term{occupation numbers} $n_{j0},n_{j1},\dots$, the numbers of particles
+in the one-particle levels of energies $\varepsilon_0,\varepsilon_1,\dots$:
+\begin{equation}\label{eq:17-occ}
+E_{Nj}=\sum_i n_{ji}\,\varepsilon_i,\qquad \sum_i n_{ji}=N .
+\end{equation}
+This is all one can say, because the wave function of every allowed state of
+$K$ must be symmetric or antisymmetric (\Lec{16}), i.e.\ a symmetrised or
+antisymmetrised product of $N$ one-particle wave functions (\BNote{64}): it
+is meaningless to ask \emph{which} particle is in level $i$, only \emph{how
+many}.
+
+\begin{bnote}{64}{Symmetrised product wave functions}
+If $\psi_i(q_k)$ is a one-particle wave function, $q_k$ standing for the
+coordinates of the $k$th particle, the allowed wave functions of $K$ have the
+form
+$\psi(q_1,\dots,q_N)=\sum_P\eta_P\,P\{\psi_{i_1}(q_1)\psi_{i_2}(q_2)\cdots\psi_{i_N}(q_N)\}$,
+the sum running over all permutations $P$ of the indices $i_1,\dots,i_N$,
+with $\eta_P=1$ in the symmetric (boson) case and $\eta_P=$ sign of $P$ in the
+antisymmetric (fermion) case. Such a function is fixed, up to normalisation,
+by the set of occupation numbers alone.
+\end{bnote}
+
+\paragraph{High-temperature limit.} At high temperature the particles are
+spread over a very large number of distinct levels, so states in which some
+level is occupied more than once can be disregarded. Define the
+\term{one-particle partition function}
+\begin{equation}\label{eq:17-z}
+z=\sum_i\e^{-\beta\varepsilon_i}.
+\end{equation}
+Expanding $z^N$ as a product of $N$ such sums, every term of $Z_N'$ with all
+$n_{ji}\le1$ appears exactly $N!$ times (once for each assignment of the $N$
+distinct occupied levels to the $N$ factors), while terms with some $n_{ji}\ge2$
+are miscounted; but these have been discarded anyway
+(\cref{fig:17-count}). Hence, in the high-temperature limit,
+\begin{equation}\label{eq:17-ZNz}
+Z_N'=z^N/N! .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  \foreach \i in {0,...,3}{
+    \node[lbl] at (\i+0.5,4.35) {$\varepsilon_{\i}$};
+    \node[lbl] at (-0.4,3.5-\i) {$\varepsilon_{\i}$};
+  }
+  \node[lbl,align=center] at (2,5.0) {level of particle in 2nd factor of $z^2$};
+  \node[lbl,rotate=90,align=center] at (-1.1,2) {1st factor};
+  \foreach \i in {0,...,3}{\foreach \k in {0,...,3}{
+    \ifnum\i=\k
+      \filldraw[fill=softgray!35,draw=black!50] (\k,3-\i) rectangle ++(1,1);
+      \node[font=\scriptsize] at (\k+0.5,3.5-\i) {$\times$};
+    \else
+      \ifnum\i<\k
+        \filldraw[fill=softblue!25,draw=black!50] (\k,3-\i) rectangle ++(1,1);
+      \else
+        \filldraw[fill=softred!25,draw=black!50] (\k,3-\i) rectangle ++(1,1);
+      \fi
+      \node[font=\scriptsize] at (\k+0.5,3.5-\i) {$\{\i,\k\}$};
+    \fi
+  }}
+  \begin{scope}[xshift=5.6cm]
+    \filldraw[fill=softblue!25,draw=black!50] (0,3.2) rectangle ++(0.5,0.5);
+    \filldraw[fill=softred!25,draw=black!50] (0.5,3.2) rectangle ++(0.5,0.5);
+    \node[lbl,anchor=west,align=left] at (1.1,3.45) {same state of $K$ counted\\ twice ($=2!$ times)};
+    \filldraw[fill=softgray!35,draw=black!50] (0,2.0) rectangle ++(0.5,0.5);
+    \node[font=\scriptsize] at (0.25,2.25) {$\times$};
+    \node[lbl,anchor=west,align=left] at (1.1,2.25) {double occupancy:\\ miscounted, but\\ negligible at high $T$};
+    \node[lbl,anchor=west,align=left] at (0,0.7) {$\Rightarrow\ Z_2'\simeq z^2/2!$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why $Z_N'=z^N/N!$ in the high-temperature limit, shown for $N=2$
+and four one-particle levels. Each term of $z^2$ is a cell $(i,k)$. A state
+of $K$ is fixed by the \emph{set} $\{i,k\}$ of occupied levels, which appears
+in two cells; the diagonal cells (double occupancy) are wrongly weighted, but
+such states are rare when very many levels are accessible.}
+\label{fig:17-count}
+\end{figure}
+
+\paragraph{The constants.} Now $\Zg=\sum_N\gamma^*_NZ_N'\lambda^N
+=\sum_N\gamma^*_N(\lambda z)^N/N!$. The one-particle sum $z$ is proportional
+to $V$, because the density of states $g(\varepsilon)$ is (\Lec{16}). On the
+other hand $\Zg$ must be an exponential function of $V$ ($\ln\Zg=PV/kT$ is
+linear in $V$, as shown in \Lec{15}). The series $\sum_N(\lambda z)^N/N!$ is
+already exponential, so $\gamma^*_N$ must be independent of $N$. Its actual
+value is of no significance; take $\gamma^*_N=1$. Since, as in the classical
+case, the canonical constants $\gamma_N$ satisfy $\gamma^*_N/\gamma_N\to1$
+for $N\to\infty$, take also $\gamma_N=1$. Thus the canonical and grand
+canonical partition functions are simply
+\begin{equation}\label{eq:17-ZN}
+Z_N=\sum_j\e^{-\beta E_{Nj}},\qquad \Zg=\sum_NZ_N\lambda^N .
+\end{equation}
+
+\paragraph{Evaluating $z$.} For small $\beta$ the level spacing is tiny
+compared with $kT$, and the sum may be replaced by an integral over the
+density of states of \Lec{16}, $g(\varepsilon)=2\pi\omega(2mh^{-2})^{3/2}V
+\varepsilon^{1/2}$:
+\begin{equation}\label{eq:17-zint}
+z=\int_0^\infty g(\varepsilon)\,\e^{-\beta\varepsilon}\dd\varepsilon
+=2\pi\omega(2mh^{-2})^{3/2}V\int_0^\infty\varepsilon^{1/2}\e^{-\beta\varepsilon}\dd\varepsilon,
+\qquad
+\int_0^\infty\varepsilon^{1/2}\e^{-\beta\varepsilon}\dd\varepsilon=\tfrac12\sqrt{\pi}\,(kT)^{3/2}.
+\end{equation}
+Since $2\pi\cdot2^{3/2}\cdot\frac12\sqrt\pi=(2\pi)^{3/2}$, this gives
+$z=\omega(2\pi mh^{-2}kT)^{3/2}V$, and finally
+\begin{equation}\label{eq:17-ZNfinal}
+Z_N=\frac{\bigl[\omega(2\pi mh^{-2}kT)^{3/2}V\bigr]^N}{N!}.
+\end{equation}
+\recon{Eqs.~\eqref{eq:17-zint}--\eqref{eq:17-ZNfinal}: the value of the
+integral is missing from the scan and the exponent $3/2$ in $Z_N$ is
+illegible; both restored by evaluating the Gamma-function integral
+$\int_0^\infty\varepsilon^{1/2}\e^{-\beta\varepsilon}\dd\varepsilon=\Gamma(\tfrac32)\beta^{-3/2}$.}
+For structureless particles ($\omega=1$) this is formally identical with the
+classical result of Problem~14.2 (with $a_N=1/N!$). What has been gained is
+the knowledge that the hitherto unspecified constant $h$ in the element of
+extension in phase is \emph{Planck's constant}.
+
+\section{Is the factor \texorpdfstring{$1/N!$}{1/N!} a quantum effect?}\label{sec:17-Nfact}
+A widely held view is that the factor $1/N!$ in $Z_N$ can only be explained
+quantum mechanically and is inserted ``by hand'' into the classical theory.
+Buchdahl disputes this. In \Lec{15} the factor $1/N!$ in the grand canonical
+probability in phase was inferred, within the generic ensemble formalism,
+before quantum mechanics was mentioned. The very meaning of the numbers
+$N_1,N_2,\dots$ in the grand canonical ensemble presupposes several species
+of particles, the particles of any one species not being distinguished from
+one another. Indistinguishability is therefore not a purely quantum notion.
+
+To see the consistency, consider an ideal gas of $N$ structureless particles,
+all \emph{distinct} but of equal mass. Represent it by the sub-ensemble of a
+grand canonical ensemble of $N$ species in which every member has
+$N_1=N_2=\dots=N_N=1$. By Problem~15.1 the corresponding partition function
+is $Z_{1,1,\dots,1}=(\tau V)^N$, with no $1/N!$, where
+$\tau=(2\pi mh^{-2}kT)^{3/2}$. For $N$ \emph{like} particles one has instead
+$Z_N=(\tau V)^N/N!$. So for distinct particles one simply omits the $1/N!$,
+again in agreement with the quantum prescription.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,name=s,width=0.47\textwidth,height=5.2cm,
+  xlabel={$kT/h\nu$},ylabel={$S/Nk$},xmin=0,xmax=3,ymin=-2.2,ymax=2.3,
+  ytick={-2,-1,0,1,2},domain=0.04:3,samples=120]
+  \addplot[softred,thick,dashed] {1+ln(x)};
+  \addplot[softblue,thick] {(1/x)/(exp(1/x)-1)-ln(1-exp(-1/x))};
+  \draw[softgray,thin] (axis cs:0,0) -- (axis cs:3,0);
+  \node[font=\scriptsize,softred] at (axis cs:0.75,-1.6) {classical};
+  \node[font=\scriptsize,softblue] at (axis cs:2.05,0.9) {quantum};
+\end{axis}
+\begin{axis}[buch,at={(s.east)},anchor=west,xshift=1.4cm,width=0.47\textwidth,height=5.2cm,
+  xlabel={$kT/h\nu$},ylabel={$C/Nk$},xmin=0,xmax=3,ymin=0,ymax=1.25,
+  domain=0.02:3,samples=150]
+  \addplot[softred,thick,dashed] {1};
+  \addplot[softblue,thick] {(1/x)^2*exp(1/x)/(exp(1/x)-1)^2};
+  \node[font=\scriptsize,softred] at (axis cs:1.5,1.1) {classical (equipartition)};
+\end{axis}
+\end{tikzpicture}
+\caption{$N$ distinguishable linear oscillators (Problems~17.1--17.3).
+Left: the classical entropy $S'=Nk[1+\ln(kT/h\nu)]$ diverges to $-\infty$ as
+$T\to0$, whereas the quantum entropy tends to zero. Right: the classical
+specific heat is constant, the quantum one vanishes exponentially as
+$T\to0$. For $kT\gg h\nu$ the two descriptions agree.}
+\label{fig:17-osc}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.6cm,
+  xlabel={$y=\mu B/kT$},ylabel={$M/N\mu$},xmin=0,xmax=8,ymin=0,ymax=1.08,
+  domain=0.02:8,samples=120,legend style={draw=none,font=\scriptsize,at={(0.97,0.05)},anchor=south east},legend cell align=left]
+  \addplot[softblue,thick] {1-2/(exp(2*x)+1)};
+  \addlegendentry{$J=\frac12$}
+  \addplot[softgreen,thick] {1.5*(1+2/(exp(2*1.5*x)-1))-0.5*(1+2/(exp(2*0.5*x)-1))};
+  \addlegendentry{$J=1$}
+  \addplot[softorange,thick] {1.2*(1+2/(exp(2*1.2*x)-1))-0.2*(1+2/(exp(2*0.2*x)-1))};
+  \addlegendentry{$J=\frac52$}
+  \addplot[softred,thick,dashed] {(1+2/(exp(2*x)-1))-1/x};
+  \addlegendentry{classical (Langevin), $J\rightarrow\infty$}
+\end{axis}
+\end{tikzpicture}
+\caption{Magnetisation of the dilute paramagnetic gas of Problem~17.4,
+$M=NkT\,\partial\ln z_{\rm m}/\partial B$, plotted against $y=\mu B/kT$ with
+$\mu=J\kappa$ the maximum moment component. Quantisation of the moment
+(curves for $J=\frac12,1,\frac52$) gives the Brillouin functions; as $J$
+grows they approach the classical Langevin function $\coth y-1/y$ of
+Problem~14.4. All curves saturate at $M=N\mu$ and have initial slope
+$\propto J(J+1)/J^2$.}
+\label{fig:17-brillouin}
+\end{figure}
+
+\begin{result}[Summary of Lecture 17]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item The quantum canonical ensemble is described by the probability of
+state $\varphi_j=\gamma\,\e^{(F-E_j)/kT}$; it embodies
+$T\delta S-\delta U-\delta W=0$ (using $\delta E_j=\langle j\rvert\delta H\lvert j\rangle$)
+and the Entropy Principle ($\Delta F>0$ for non-canonical distributions).
+\item $F=-kT\ln Z$ with the sum over states $Z=\sum_j\e^{-E_j/kT}$; and
+$S=-k\sum_j\varphi_j\ln\varphi_j$ (with $\gamma=1$).
+\item Because the spectrum is discrete, $S\to k\ln g_0$ as $T\to0$:
+the Third Law is no longer violated.
+\item Grand canonical: $\varphi_{Nj}=\e^{(-X+\mu N-E_{Nj})/kT}$,
+$X=kT\ln\Zg$, $\Zg=\sum_N\lambda^NZ_N$.
+\item For a non-interacting gas at high temperature $Z_N=z^N/N!$ with
+$z=\omega V/l^3$, $l=(2\pi mh^{-2}kT)^{-1/2}$; the classical result is
+recovered and $h$ is identified with Planck's constant.
+\item The $1/N!$ expresses the sameness of particles of one species, already
+built into the classical grand canonical formalism.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+$K$ consists of $N$ fixed, distinguishable linear harmonic oscillators of
+common frequency $\nu$, coupled just strongly enough to reach equilibrium.
+Using classical statistics, find the canonical partition function and hence
+$S$, $U$ and $C$.
+\end{problem}
+\begin{solution}
+With $H=\sum_k(p_k^2+\kappa^2q_k^2)/2m$, $\kappa=2\pi\nu m$, and no $1/N!$
+(the oscillators are distinguishable), $Z=z^N$ with
+\[
+z=h^{-1}\!\int\!\!\int\exp\!\Big[-\frac{p^2+\kappa^2q^2}{2mkT}\Big]\dd p\,\dd q
+=h^{-1}\sqrt{2\pi mkT}\cdot\frac{\sqrt{2\pi mkT}}{\kappa}=\frac{2\pi mkT}{h\kappa}=\frac{kT}{h\nu}.
+\]
+Write $x=h\nu/kT$. Then $F=-NkT\ln(1/x)=NkT\ln x$, so
+$S=-\partial F/\partial T=Nk[1+\ln(kT/h\nu)]$, $U=F+TS=NkT$ and $C=Nk$; the
+last two agree with equipartition ($\tfrac12kT$ per quadratic term). There is
+no d-coordinate (unless one regards $\kappa$ as one, but $\partial U/\partial
+\kappa=0$).
+\end{solution}
+
+\begin{problem}
+Treat the same system by quantum statistics.
+\end{problem}
+\begin{solution}
+The levels are $\varepsilon_j=(j+\tfrac12)h\nu$, so
+$z=\sum_{j\ge0}\e^{-(j+1/2)x}=\e^{-x/2}/(1-\e^{-x})$ and
+$F=-NkT\ln z=N\bigl[\tfrac12h\nu+kT\ln(1-\e^{-x})\bigr]$. Using
+$T\,\partial x/\partial T=-x$:
+\[
+S=Nk\Big[\frac{x}{\e^x-1}-\ln(1-\e^{-x})\Big],\qquad
+U=Nh\nu\Big[\frac12+\frac1{\e^x-1}\Big],\qquad
+C=Nk\,\frac{x^2\e^x}{(\e^x-1)^2}.
+\]
+\end{solution}
+
+\begin{problem}
+Compare in detail the results of the two preceding problems.
+\end{problem}
+\begin{solution}
+Denote the classical results by primes. (i) As $T\to0$, $S'\sim Nk\ln T\to
+-\infty$, contradicting the Third Law; but $x\to\infty$ and $S\simeq
+Nk(1+x)\e^{-x}\to0$. (ii) Classically each of the two quadratic terms gives
+$\tfrac12kT$ to $U'$. Quantum mechanically equipartition fails: per degree
+of freedom $U$ exceeds $\tfrac12kT$ by $\tfrac12h\nu\bigl[\tfrac12+(\e^x-1)^{-1}
+-x^{-1}\bigr]$, which is positive (zero-point energy) and tends to zero only
+as $T\to\infty$. (iii) $C'=Nk$ is constant, whereas $C\sim Nkx^2\e^{-x}\to0$
+very rapidly as $T\to0$. (iv) For $kT\gg h\nu$, using
+$(\e^x-1)^{-1}=x^{-1}-\tfrac12+\tfrac{x}{12}-\dots$, one finds
+$U=NkT(1+x^2/12+\dots)$, $S=S'+O(x^2)$, $C=Nk(1-x^2/12+\dots)$: the two
+theories merge, with the \emph{same} additive constant in $S$ precisely
+because $h$ is Planck's constant (\cref{fig:17-osc}).
+\end{solution}
+
+\begin{problem}
+In Problem~14.4 (a dilute gas of particles with magnetic moments in a field
+$B$) suppose that quantum mechanics allows the component of the magnetic
+moment along the field only the values $\kappa m$, $m=-J,-J+1,\dots,J$, with
+$J$ one of $\tfrac12,1,\tfrac32,\dots$ and $\kappa$ a constant. Compare the
+magnetic factor of the sum over states with that of the classical partition
+function.
+\end{problem}
+\begin{solution}
+With $\zeta=\kappa B/kT$ each particle contributes the factor
+\[
+z_{\rm m}=\sum_{m=-J}^{J}\e^{m\zeta}
+=\frac{\e^{(J+1/2)\zeta}-\e^{-(J+1/2)\zeta}}{\e^{\zeta/2}-\e^{-\zeta/2}}
+=\frac{\sinh\bigl[(J+\tfrac12)\zeta\bigr]}{\sinh(\tfrac12\zeta)},
+\]
+which replaces the classical factor $y^{-1}\sinh y$, $y=\mu B/kT$. For small
+$\zeta$ (i.e.\ small $B/T$), expanding $\e^{m\zeta}$ and using $\sum m^2=
+J(J+1)(2J+1)/3$, $z_{\rm m}\simeq(2J+1)[1+\tfrac16J(J+1)\zeta^2]$. Since
+$M=NkT\,\partial\ln z_{\rm m}/\partial B$, the susceptibility is
+$\chi=NJ(J+1)\kappa^2/3kT$: Curie's law, with the classical $\mu^2$ replaced
+by $J(J+1)\kappa^2$. If $J\to\infty$ with $\mu=J\kappa$ fixed,
+$z_{\rm m}\to2J\,y^{-1}\sinh y$ and the classical result returns (up to a
+constant factor), see \cref{fig:17-brillouin}.
+\end{solution}
+

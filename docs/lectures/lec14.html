@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 14 · The Canonical Ensemble · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="14">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 14</div>
+  <h1>The Canonical Ensemble</h1>
+  <p class="lede">Demanding only that $T\,\delta S = \delta U + \delta W$ survive translation into
+  ensemble averages, Buchdahl arrives at $\varphi = a\,e^{(F-H)/kT}$, the partition function
+  $Z$, energy fluctuations, the equipartition theorem and Maxwell's velocity distribution.</p>
+</header>
+
+<h2>Translating the central relation</h2>
+<p>Consider a closed system $K$ in diathermic equilibrium with its surroundings, its volume (or
+each deformation coordinate) prescribed. The ensemble for this situation is called
+<strong>canonical</strong> (grand canonical if $K$ is open, next lecture). The guide is
+$T\,\delta S = \delta U + \delta W$, the distilled content of the Zeroth, First and Second Laws
+for reversible changes. Each term must become an ensemble mean:</p>
+<ul>
+  <li>$U$ is the mechanical energy, measured after a member is isolated:
+    $U = \bar H = \int H\varphi\,d\Gamma$.</li>
+  <li>In a quasi-static change of the coordinates the work done on a mechanical system equals
+    the change of its Hamiltonian: $\delta W = -\overline{\delta H}$.</li>
+  <li>$S$ cannot be an instantaneous property of one mechanical member; it must characterise the
+    ensemble as a whole. So $S = \bar w$ with $w$ a universal function of $\varphi$ alone.</li>
+</ul>
+<p>Inserting these and making the simplest <em>sufficient</em> assumptions (the bracket in the
+variational condition is independent of $p, q$; $\varphi'/\varphi$ is a constant) one is led
+to $A = F/T$ and, since $\varphi$ must not blow up as $H\to\infty$, to a negative constant,
+written $-1/k$ with $k > 0$, Boltzmann's constant:</p>
+<div class="box law"><div class="box-title">Canonical probability in phase</div>
+$$\varphi = a\,e^{(F-H)/kT},\qquad S = -k\,\overline{\ln(\varphi/a)} .$$</div>
+<p>Normalisation then <em>defines</em> the Helmholtz function through the
+<strong>canonical partition function</strong>:</p>
+$$e^{-F/kT} = a\int e^{-H/kT}\,d\Gamma \equiv Z,\qquad F = -kT\ln Z,$$
+$$P = kT\frac{\partial\ln Z}{\partial V},\qquad S = k\frac{\partial (T\ln Z)}{\partial T},\qquad U = kT^2\frac{\partial\ln Z}{\partial T}.$$
+<p>Given the Hamiltonian, the whole thermodynamics follows (however hard the integral). The
+constant $a$ may depend on the particle numbers; it is fixed in Lecture 15. Since $\varphi$
+depends on $p,q$ only through $H$, it is consistent with Liouville's theorem.</p>
+
+<h2>Energy fluctuations</h2>
+<p>With $\beta = 1/kT$, $U = -\partial\ln Z/\partial\beta$ and
+$\overline{H^2} = Z^{-1}\partial^2 Z/\partial\beta^2$, so</p>
+$$(\delta U)^2 = \overline{H^2} - U^2 = \frac{\partial^2\ln Z}{\partial\beta^2} = kT^2C,$$
+<p>exactly the result of the phenomenological theory of Lecture 12.</p>
+
+<h2>Equipartition</h2>
+<p>Let $x_i, x_j$ be any two dynamical variables, with $H\to\infty$ at both ends of the range
+of $x_j$. Writing $\partial H/\partial x_j\,\varphi = -kT\,\partial\varphi/\partial x_j$ and
+integrating by parts (the boundary term vanishes because $\varphi = 0$ there):</p>
+<div class="box law"><div class="box-title">General theorem of equipartition</div>
+$$\overline{x_i\frac{\partial H}{\partial x_j}} = \delta_{ij}\,kT .$$</div>
+<div class="box quote"><div class="box-title">Equipartition of energy</div>
+… if $x$ is any dynamical variable which enters into $H$ solely through an additive term
+$\tfrac12 g x^2$, where $g$ may depend on the other variables, then there is a corresponding
+contribution $\tfrac12 kT$ to $U$ …
+<span class="cite">Buchdahl, Lecture 14</span></div>
+<p>The general theorem holds for any term; only quadratic terms give exactly $\tfrac12 kT$.
+The next figure separates the two statements.</p>
+
+<figure class="interactive" id="fig-equi">
+  <svg viewBox="0 0 640 320" role="img" aria-label="A potential |q|^s and the Boltzmann distribution of q"></svg>
+  <div class="controls">
+    <label>Exponent $s$ in $V = |q|^s$
+      <input type="range" id="eq-s" min="0.5" max="8" step="0.1" value="2"><span class="val"></span></label>
+    <label>$kT$
+      <input type="range" id="eq-kt" min="0.2" max="3" step="0.05" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="eq-read"></div>
+  <figcaption>One coordinate with Hamiltonian $H = p^2/2m + |q|^s$. Grey: the potential. Blue
+  (shaded): the canonical distribution of $q$, proportional to $e^{-|q|^s/kT}$ (scaled to unit
+  peak). The green line marks the computed mean potential energy. Change $s$: the mean
+  potential energy is $kT/s$, equal to $\tfrac12kT$ only for $s = 2$, while
+  $\overline{q\,\partial H/\partial q} = kT$ for every $s$. The means are computed by numerical
+  integration, not from the formula.</figcaption>
+</figure>
+
+<h2>Maxwell's distribution</h2>
+<p>For $N$ particles of mass $m$ the centre-of-mass motion of each contributes
+$\tfrac12 m|\mathbf u|^2$ to $H$. Integrating over all other variables, the number of particles
+with velocity in $d^3u$ is</p>
+$$\delta N = N\left(\frac{m}{2\pi kT}\right)^{3/2}\exp\!\left[-\frac{m(u_x^2+u_y^2+u_z^2)}{2kT}\right]\delta u_x\,\delta u_y\,\delta u_z,$$
+<p>whatever the interactions between molecules or with external fields. The distribution of
+speeds is therefore $f(u) = 4\pi u^2 (m/2\pi kT)^{3/2} e^{-mu^2/2kT}$.</p>
+
+<figure class="interactive" id="fig-maxwell">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Maxwell speed distribution with characteristic speeds marked"></svg>
+  <div class="controls">
+    <label>Temperature (K)
+      <input type="range" id="mx-t" min="20" max="2000" step="10" value="300"><span class="val"></span></label>
+    <label>Molar mass (g/mol)
+      <input type="range" id="mx-m" min="2" max="200" step="1" value="28"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="mx-read"></div>
+  <figcaption>The speed distribution $f(u)$ (blue) with the most probable speed $(2kT/m)^{1/2}$,
+  the mean speed $(8kT/\pi m)^{1/2}$ and the root-mean-square speed $(3kT/m)^{1/2}$ marked; the
+  dashed grey curve is nitrogen at 300 K for reference. Raise $T$ or lower the mass: the curve
+  broadens and flattens, but only through the ratio $T/m$. The readout checks equipartition,
+  $\tfrac12 m\overline{u^2} = \tfrac32 kT$, by numerical integration of the curve.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>Someone applies the equipartition theorem to $H = \tfrac12(p^2+q^2) + \epsilon q^3$ and
+concludes $\overline{q^2 + 3\epsilon q^3} = kT$. What is wrong?</p>
+<details><summary>Answer</summary>The theorem needs $H\to\infty$ at both ends of the range of
+$q$. Here $H\to-\infty$ as $q\to-\infty$, the partition function diverges and there is no
+canonical distribution at all (quantum mechanically, no bound states).</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Embedding $T\delta S = \delta U + \delta W$ gives $\varphi = a e^{(F-H)/kT}$ and
+$F = -kT\ln Z$, $Z = a\int e^{-H/kT}d\Gamma$. It reproduces $(\delta U)^2 = kT^2C$, yields the
+equipartition theorem $\overline{x_i\partial H/\partial x_j} = \delta_{ij}kT$ (hence $\tfrac12kT$
+per quadratic term), and Maxwell's distribution of velocities.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const CAN = {
+  R: 8.314462618,
+  /* Maxwell speed density in s/m; M in kg/mol */
+  f(u, T, M) { const a = M / (2 * CAN.R * T); return 4 * Math.PI * u * u * Math.pow(a / Math.PI, 1.5) * Math.exp(-a * u * u); },
+  speeds(T, M) { const r = CAN.R * T / M; return { mp: Math.sqrt(2 * r), mean: Math.sqrt(8 * r / Math.PI), rms: Math.sqrt(3 * r) }; },
+  /* canonical means for V = |q|^s at temperature kT, by quadrature with q = x^4 */
+  means(s, kT) {
+    const qmax = Math.pow(40 * kT, 1 / s), xmax = Math.pow(qmax, 0.25), n = 2000;
+    const w = (x) => { const q = x ** 4; return Math.exp(-Math.pow(q, s) / kT) * 4 * x ** 3; };
+    const Z = BKint((x) => w(x), 0, xmax, n);
+    const V = BKint((x) => Math.pow(x ** 4, s) * w(x), 0, xmax, n) / Z;
+    return { V, qdH: s * V };
+  },
+};
+function BKint(f, a, b, n) { if (n % 2) n++; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- equipartition ---------- */
+  const svg1 = document.querySelector("#fig-equi svg");
+  const read1 = document.getElementById("eq-read");
+  let s = 2, kT = 1;
+  function draw1() {
+    BK.clear(svg1);
+    const F = BK.frame(svg1, { x: [-3, 3], y: [0, 3.2], xlabel: "q", ylabel: "energy  /  distribution", yticks: [0, 1, 2, 3] });
+    const rho = (q) => Math.exp(-Math.pow(Math.abs(q), s) / kT);
+    const pts = []; for (let i = 0; i <= 600; i++) { const q = -3 + 6 * i / 600; pts.push([q, rho(q)]); }
+    const area = F.path([[-3, 0]].concat(pts, [[3, 0]]), "f-blue", true); area.setAttribute("fill-opacity", 0.2);
+    F.path(pts, "curve c-blue");
+    F.plot((q) => Math.pow(Math.abs(q), s), "c-muted", [-3, 3], 600);
+    const m = CAN.means(s, kT);
+    F.path([[-3, m.V], [3, m.V]], "curve c-green dashed").setAttribute("stroke-width", 1.6);
+    F.path([[-3, kT], [3, kT]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    BK.el("text", { x: F.sx(2.95), y: F.sy(m.V) - 5, "text-anchor": "end", "font-size": 12, text: "mean V" }, F.layer);
+    BK.el("text", { x: F.sx(-2.95), y: F.sy(kT) - 5, "font-size": 11, class: "muted", text: "kT" }, F.layer);
+    read1.innerHTML = `Computed: mean potential energy = <b>${(m.V / kT).toFixed(4)} kT</b> (formula kT/s = ${(1 / s).toFixed(4)} kT);
+      mean of q ∂H/∂q = <span class="ok">${(m.qdH / kT).toFixed(4)} kT</span>; mean kinetic energy p²/2m = 0.5000 kT.
+      ${Math.abs(s - 2) < 0.05 ? "<span class='ok'>Quadratic term: ½kT, equipartition of energy.</span>" : "Not quadratic: the energy share differs from ½kT, but the general theorem still gives kT."}`;
+  }
+  BK.slider("eq-s", (v) => { s = v; draw1(); }, (v) => v.toFixed(1));
+  BK.slider("eq-kt", (v) => { kT = v; draw1(); }, (v) => v.toFixed(2));
+
+  /* ---------- Maxwell ---------- */
+  const svg2 = document.querySelector("#fig-maxwell svg");
+  const read2 = document.getElementById("mx-read");
+  let T = 300, Mg = 28;
+  function draw2() {
+    const M = Mg / 1000, umax = 3000;
+    const sp = CAN.speeds(T, M), ref = CAN.speeds(300, 0.028);
+    const peak = Math.max(CAN.f(sp.mp, T, M), CAN.f(ref.mp, 300, 0.028));
+    BK.clear(svg2);
+    const ytop = peak * 1.15 * 1000;
+    const F = BK.frame(svg2, { x: [0, umax], y: [0, ytop], xlabel: "speed u (m/s)", ylabel: "f(u)  (per km/s)", xticks: [0, 500, 1000, 1500, 2000, 2500, 3000] });
+    F.plot((u) => 1000 * CAN.f(u, 300, 0.028), "c-muted dashed", [0, umax], 400);
+    F.plot((u) => 1000 * CAN.f(u, T, M), "c-blue", [0, umax], 500);
+    [["most probable", sp.mp, "c-green"], ["mean", sp.mean, "c-orange"], ["rms", sp.rms, "c-red"]].forEach(([lab, u, c], i) => {
+      if (u > umax) return;
+      F.path([[u, 0], [u, 1000 * CAN.f(u, T, M)]], "curve " + c).setAttribute("stroke-width", 1.8);
+      BK.el("text", { x: F.sx(u) + 4, y: F.sy(ytop) + 14 + 14 * i, "font-size": 11, text: lab }, F.layer);
+    });
+    // numerical check of mean and mean square
+    const top = 12 * sp.mp;
+    const n0 = BKint((u) => CAN.f(u, T, M), 0, top, 2000);
+    const u1 = BKint((u) => u * CAN.f(u, T, M), 0, top, 2000);
+    const u2 = BKint((u) => u * u * CAN.f(u, T, M), 0, top, 2000);
+    const ke = 0.5 * M * u2 / (CAN.R * T);
+    read2.innerHTML = `u<sub>mp</sub> = ${sp.mp.toFixed(0)} m/s, ū = ${sp.mean.toFixed(0)} m/s (numerical: ${(u1 / n0).toFixed(0)}),
+      u<sub>rms</sub> = ${sp.rms.toFixed(0)} m/s. Ratios 1 : 1.128 : 1.225 always.
+      Numerically ½m⟨u²⟩ = <span class="ok">${ke.toFixed(4)} kT</span> (equipartition: 3 × ½kT).`;
+  }
+  BK.slider("mx-t", (v) => { T = v; draw2(); }, (v) => v.toFixed(0) + " K");
+  BK.slider("mx-m", (v) => { Mg = v; draw2(); }, (v) => v.toFixed(0));
+});
+</script>
+</body>
+</html>

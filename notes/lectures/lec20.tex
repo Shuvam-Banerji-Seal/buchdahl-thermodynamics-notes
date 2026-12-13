@@ -1,0 +1,438 @@
+% =====================================================================
+\chapter{Historical Remarks. Negative Absolute Temperatures}\label{lec:20}
+% =====================================================================
+
+\section{The ultraviolet catastrophe}\label{sec:20-history}
+Every course needs an historical reminder. In \Lec{19} the density of states
+of an isotropic radiation field was found to be $g(\nu)=8\pi c^{-3}V\nu^2$:
+it counts the standing electromagnetic waves with frequencies in
+$(\nu,\nu+\dd\nu)$ in a perfectly reflecting enclosure. Each such wave is
+formally a linear harmonic oscillator, and in equilibrium the classical
+Theorem of Equipartition gives it the energy $kT$. The total energy of the
+field would then be
+\begin{equation}\label{eq:20-RJ}
+U=kT\int_0^\infty g(\nu)\,\dd\nu=8\pi c^{-3}VkT\int_0^\infty\nu^2\dd\nu=\infty ,
+\end{equation}
+which is entirely unacceptable. Recognising that the classical laws must be
+modified gave rise to the beginnings of quantum theory (Planck's law,
+\cref{fig:19-planck}, removes the divergence). These lectures have followed
+an analogous route, only more easily, because quantum mechanics could be
+called upon as a finished theory; it is no surprise that the conflicts met
+on the way, such as that between the Third Law and $PV=RT$, could be
+resolved.
+
+\section{White dwarfs}\label{sec:20-dwarfs}
+Historically the first application of the theory of degenerate fermion gases
+was astrophysical. \term{White dwarf stars} are small, faint and very dense,
+and their observed properties could at first not be explained. They consist
+largely of fully ionised helium at temperatures of order $10^7\,$K, with
+electron densities of order $10^{30}\,\mathrm{cm^{-3}}$. The Fermi temperature
+of the electrons is then of order $10^{10}\,$K, far above the temperature of
+the stellar material, so the electron gas is almost completely degenerate.
+Its pressure is so large that the pressure of the helium nuclei can be
+neglected. The theory built on these features is entirely successful
+(Buchdahl does not develop it; at such densities the electrons are moreover
+relativistic, cf.\ Problem~19.4). \Cref{fig:20-timeline} puts these
+developments in order.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[y=-0.56cm]
+  \draw[thick,softgray] (0,0.4) -- (0,11.6);
+  \foreach \yr/\txt/\col [count=\n] in {
+     1900/{Planck's radiation law}/softblue,
+     1905/{Rayleigh and Jeans: equipartition gives $U=\infty$ for radiation}/softblue,
+     1907/{Einstein: quantum theory of the specific heat of solids}/softblue,
+     1924--25/{Bose; Einstein: Bose statistics and condensation}/softgreen,
+     1926/{Fermi; Dirac: statistics of particles obeying the exclusion principle}/softgreen,
+     1926/{Fowler: degenerate electron gas in white dwarfs}/softgreen,
+     1938/{superfluidity of $^4$He; F.~London links the $\lambda$-transition to Bose condensation}/softgreen,
+     1951/{Purcell and Pound: nuclear spin system at negative temperature}/accent,
+     1956/{Ramsey: thermodynamics and statistical mechanics at $T<0$}/accent,
+     1958/{Abragam and Proctor: spin temperature experiments (\BNote{73})}/accent,
+     1975/{Buchdahl, \emph{Twenty Lectures on Thermodynamics}}/black}{
+    \fill[\col] (0,\n) circle (2.6pt);
+    \node[font=\small,anchor=east] at (-0.25,\n) {\yr};
+    \node[font=\small,anchor=west] at (0.3,\n) {\txt};
+  }
+\end{tikzpicture}
+\caption{Orientation timeline for the topics of Lectures~17--20 (dates added
+by the note-taker; they are not in the book).}
+\label{fig:20-timeline}
+\end{figure}
+
+\section{Three assumptions re-examined}\label{sec:20-assumptions}
+To end the course Buchdahl returns to the phenomenological theory, now
+freely using the statistical picture for enlightenment, to re-examine three
+interrelated assumptions made earlier:
+
+\begin{bquote}{The assumptions under review}{Lecture 20}
+(i) that all reversible transitions must be quasi-static \dots; (ii) that
+any state of a given system $K$ (not adiabatically isolated) could always be
+reached quasi-statically from any other, with the conclusion that $T$ cannot
+be negative; (iii) that the energy of $K$ could be increased indefinitely by
+some weakly isometric process.
+\end{bquote}
+
+Assumption (i) led us to treat ``quasi-static'' and ``reversible'' as
+synonyms. What if, for special systems, any of these is false?
+
+\paragraph{The generic framework survives.} The existence of the empirical
+entropy merely expresses the \emph{relative adiabatic accessibility} of pairs
+of states (\Lec{4}); nothing in it requires mutually accessible
+states to be joined by a continuous sequence of equilibrium states. One must
+now sharply distinguish between \emph{reversible} and \emph{quasi-static}
+transitions, and likewise between \emph{non-static} and \emph{irreversible}
+ones.
+
+\paragraph{Abnormal systems.} Let $K^*$ be an \term{abnormal system}, one for
+which assumption (ii) fails. Its states fall into two classes such that two
+states are quasi-statically accessible from each other only if they belong to
+the same class. The argument of \Lec{9} showing that the sign of $T$ is fixed
+then applies to each class separately: if $T>0$ in one class, nothing
+prevents $T<0$ in the other. That the ideal-gas scale ``comes to an end'' at
+$T=0$ is irrelevant. That scale does not \emph{define} absolute temperature;
+it merely coincides with it for $T>0$. The function $T(t)$ enters the
+phenomenological theory only as an integrating denominator of $\dbar Q$
+(\Lec{7}). Equally irrelevant is the objection that increasing degrees of
+molecular motion exhaust the positive values of $T$, leaving no room for
+negative ones: all that follows is that systems with inherent ``molecular
+motions'' can only have $T>0$.
+
+\section{The statistical view}\label{sec:20-stat}
+Statistically, $T$ belongs not to the given system but to its representative
+ensemble as a whole, and there is no a priori reason for one sign rather than
+the other. Its sign is restricted only by the requirement that
+\begin{equation}\label{eq:20-Z}
+Z=\sum_j\e^{-E_j/kT}
+\end{equation}
+converge. If the levels $E_j$ increase without bound, convergence requires
+$T>0$. Hence $T$ can be negative only if the sequence of $E_j$ breaks off
+after a finite number of terms. But then $U$ is finite for all $T$ (bounded
+above by the highest level), so assumption (iii) fails as well.
+
+\section{Nuclear spin systems}\label{sec:20-spins}
+Are abnormal systems physically realisable? The number of states must be
+finite, which brings to mind a particle of given intrinsic spin $j$ and
+magnetic moment $\bm\mu$ in a fixed homogeneous magnetic field $\bm B$. Its
+moment can take only $g=2j+1$ orientations relative to $\bm B$, with energies
+$-\gamma mB$, where $\gamma$ is a constant, $B=|\bm B|$ and $m=-j,-j+1,\dots,j$.
+Each nucleus at a lattice site of a crystal is such a particle; all nuclei of
+one kind form a \term{nuclear spin system} $K^*$ with the finite set of
+magnetic energies $-\sum_mN_mm\gamma B$, $N_m$ being the number of spins with
+orientation $m$. The spin--spin interactions are too weak to contribute to
+the energy, but they exist, and through them the $N_m$ change until
+equilibrium is reached, in a time of order $\theta_m$. The usual statistical
+method then applies: $Z=z^N$, with
+\begin{equation}\label{eq:20-z}
+z=\sum_{m=-j}^{j}\e^{m\gamma B/kT}=\frac{\sinh g\xi}{\sinh\xi},\qquad
+\xi=\frac{\gamma B}{2kT},\quad g=2j+1 .
+\end{equation}
+From $F=-NkT\ln z$, using $T\,\partial\xi/\partial T=-\xi$ and
+$\dd\ln z/\dd\xi=g\coth g\xi-\coth\xi$:
+\begin{align}
+S&=Nk\Bigl\{\ln\frac{\sinh g\xi}{\sinh\xi}-\xi\bigl(g\coth g\xi-\coth\xi\bigr)\Bigr\},\label{eq:20-S}\\
+U&=-\tfrac12N\gamma B\bigl(g\coth g\xi-\coth\xi\bigr),\label{eq:20-U}\\
+C&=Nk\,\xi^2\bigl(\operatorname{cosech}^2\xi-g^2\operatorname{cosech}^2g\xi\bigr).\label{eq:20-C}
+\end{align}
+
+\paragraph{Spins and lattice.} At temperature $T_l$ the nuclei also perform
+thermal motions under the elastic restoring forces of the crystal, formally
+collective vibrations of the whole crystal, the \term{lattice vibrations}.
+Owing to the loose coupling between $K^*$ and the lattice vibrations, the
+temperature appearing in \eqref{eq:20-S}--\eqref{eq:20-C} is $T_l$,
+provided the crystal as a whole is in true overall equilibrium (a reservation
+re-examined below). As $T$ goes from $0$ to $\infty$, $S$ rises from $0$ to
+$Nk\ln g$, and $U$ rises from $-Nj\gamma B\equiv-U_0$ (all spins aligned with
+$\bm B$) to $0$ (all orientations equally represented).
+
+Nothing unusual so far, except that $U$ is bounded above by zero (for $T>0$).
+No amount of ``stirring'', say by radio-frequency pulses, can push $U$
+beyond this, even as $T\to\infty$. But we took $T>0$ only because we
+identified $T$ with the necessarily positive lattice temperature $T_l$,
+assuming overall equilibrium.
+
+\paragraph{Thermal isolation of the spins.} Compare a gas in an enclosure of
+a material such as polystyrene. Overall equilibrium is established only very
+slowly, so we regard the gas by itself as ``the system'' with a definite
+temperature, the surrounding material forming an ``adiabatic enclosure'' with
+a temperature of its own, which need not be the same. This is the usual
+idealisation, and it makes sense only because equilibrium between system and
+enclosure takes much longer than any quasi-static transition of interest,
+i.e.\ because the thermal coupling is weak. By analogy, regard the lattice
+vibrations $K_l$ of the crystal as the ``surroundings'' of the ``system''
+$K^*$. If equilibrium between $K_l$ and $K^*$ takes a time of order
+$\theta_l\gg\theta_m$, then $K^*$ is effectively adiabatically isolated, and
+during a time $\theta$ with $\theta_m\ll\theta\ll\theta_l$ a temperature $T$
+can be assigned to $K^*$ which need not equal $T_l$ (\BNote{73}).
+
+\begin{bnote}{73}{Time scales in practice}
+In typical experiments $\theta_m$ is of the order of microseconds and
+$\theta_l$ of minutes, so experiments lasting a few seconds are safely in
+between. A full account of what is observed needs a considerable theoretical
+apparatus and many complicating factors; see A.~Abragam and W.~G.~Proctor,
+\emph{Phys.\ Rev.}\ \textbf{109} (1958) 1441--1458.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=6cm,
+  xlabel={$U/U_0$},ylabel={$S/Nk\ln g$},xmin=-1.1,xmax=1.1,ymin=0,ymax=1.18,
+  xtick={-1,-0.5,0,0.5,1},ytick={0,0.5,1},
+  legend style={draw=none,font=\scriptsize,at={(0.5,0.03)},anchor=south},legend cell align=left]
+  \addplot[softblue,thick] coordinates {(-1,6.533e-08) (-1,1.858e-06) (-1,2.832e-05) (-1,0.0002587) (-0.9998,0.001552) (-0.9989,0.006589) (-0.9959,0.02106) (-0.9879,0.05329) (-0.9704,0.1111) (-0.9388,0.1975) (-0.89,0.3074) (-0.8243,0.4293) (-0.7456,0.5497) (-0.6598,0.6579) (-0.5731,0.748) (-0.4905,0.8187) (-0.415,0.8719) (-0.3483,0.9106) (-0.2905,0.9382) (-0.2413,0.9576) (-0.1999,0.971) (-0.1652,0.9802) (-0.1364,0.9865) (-0.1125,0.9909) (-0.09267,0.9938) (-0.07634,0.9958) (-0.06286,0.9971) (-0.05176,0.9981) (-0.04261,0.9987) (-0.03507,0.9991) (-0.02887,0.9994) (-0.02376,0.9996) (-0.01955,0.9997) (-0.01609,0.9998) (-0.01324,0.9999) (-0.0109,0.9999) (-0.00897,0.9999) (-0.007382,1) (-0.006075,1) (-0.005,1) (0,1) (0.005,1) (0.006075,1) (0.007382,1) (0.00897,0.9999) (0.0109,0.9999) (0.01324,0.9999) (0.01609,0.9998) (0.01955,0.9997) (0.02376,0.9996) (0.02887,0.9994) (0.03507,0.9991) (0.04261,0.9987) (0.05176,0.9981) (0.06286,0.9971) (0.07634,0.9958) (0.09267,0.9938) (0.1125,0.9909) (0.1364,0.9865) (0.1652,0.9802) (0.1999,0.971) (0.2413,0.9576) (0.2905,0.9382) (0.3483,0.9106) (0.415,0.8719) (0.4905,0.8187) (0.5731,0.748) (0.6598,0.6579) (0.7456,0.5497) (0.8243,0.4293) (0.89,0.3074) (0.9388,0.1975) (0.9704,0.1111) (0.9879,0.05329) (0.9959,0.02106) (0.9989,0.006589) (0.9998,0.001552) (1,0.0002587) (1,2.832e-05) (1,1.858e-06) (1,6.533e-08)};
+  \addlegendentry{$j=\frac12$}
+  \addplot[softred,thick,dashed] coordinates {(-1,3.266e-08) (-1,9.288e-07) (-1,1.416e-05) (-1,0.0001294) (-0.9999,0.0007761) (-0.9996,0.003298) (-0.9986,0.01057) (-0.9959,0.02695) (-0.9898,0.0571) (-0.9783,0.1044) (-0.9588,0.17) (-0.9292,0.2523) (-0.8875,0.3478) (-0.8328,0.4508) (-0.7663,0.5543) (-0.6907,0.6511) (-0.6104,0.7357) (-0.5303,0.8054) (-0.4541,0.8599) (-0.3845,0.9009) (-0.3229,0.9308) (-0.2695,0.9521) (-0.224,0.9671) (-0.1856,0.9775) (-0.1534,0.9846) (-0.1266,0.9896) (-0.1044,0.9929) (-0.08608,0.9952) (-0.07091,0.9967) (-0.05839,0.9978) (-0.04808,0.9985) (-0.03958,0.999) (-0.03258,0.9993) (-0.02682,0.9995) (-0.02207,0.9997) (-0.01816,0.9998) (-0.01495,0.9999) (-0.0123,0.9999) (-0.01013,0.9999) (-0.008333,1) (0,1) (0.008333,1) (0.01013,0.9999) (0.0123,0.9999) (0.01495,0.9999) (0.01816,0.9998) (0.02207,0.9997) (0.02682,0.9995) (0.03258,0.9993) (0.03958,0.999) (0.04808,0.9985) (0.05839,0.9978) (0.07091,0.9967) (0.08608,0.9952) (0.1044,0.9929) (0.1266,0.9896) (0.1534,0.9846) (0.1856,0.9775) (0.224,0.9671) (0.2695,0.9521) (0.3229,0.9308) (0.3845,0.9009) (0.4541,0.8599) (0.5303,0.8054) (0.6104,0.7357) (0.6907,0.6511) (0.7663,0.5543) (0.8328,0.4508) (0.8875,0.3478) (0.9292,0.2523) (0.9588,0.17) (0.9783,0.1044) (0.9898,0.0571) (0.9959,0.02695) (0.9986,0.01057) (0.9996,0.003298) (0.9999,0.0007761) (1,0.0001294) (1,1.416e-05) (1,9.288e-07) (1,3.266e-08)};
+  \addlegendentry{$j=\frac32$}
+  % tangents for j=1/2 at U/U0 = -0.5 and +0.5 : S/ln2 = ... slope dS/dU
+  \draw[->,thick,softgreen!70!black] (axis cs:-0.75,0.613) -- (axis cs:-0.25,1.009);
+  \draw[->,thick,softgreen!70!black] (axis cs:0.25,1.009) -- (axis cs:0.75,0.613);
+  \node[font=\scriptsize,align=center] at (axis cs:-0.5,0.45) {slope $\propto1/T>0$};
+  \node[font=\scriptsize,align=center] at (axis cs:0.5,0.45) {slope $\propto1/T<0$};
+  \node[font=\scriptsize,anchor=south] at (axis cs:0,1.0) {$T=\pm\infty$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:-1.05,0.03) {$T\to0^+$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:1.05,0.03) {$T\to0^-$};
+\end{axis}
+\end{tikzpicture}
+\caption{Entropy against energy for a spin system with $g$ equally spaced
+levels ($U_0=Nj\gamma B$). Since $1/T=\partial S/\partial U$ (field fixed),
+the left branch has $T>0$ and the right branch $T<0$; the maximum
+$S=Nk\ln g$ at $U=0$ corresponds to $T=\pm\infty$. States on the two branches
+are not quasi-statically accessible from one another.}
+\label{fig:20-SU}
+\end{figure}
+
+\section{Field reversal: negative temperatures}\label{sec:20-negative}
+After the crystal has been in the field for a time much longer than
+$\theta_l$, so that $T=T_l>0$, let the direction of the field suddenly be
+reversed (\BNote{74}). This has the same effect as notionally reversing all
+the spins: the populations $N_m$ are unchanged, but the energy of each level
+changes sign. The energy of $K^*$ has reversed its sign, and since
+equilibrium still obtains (\BNote{75}), the temperature of $K^*$ is now
+\emph{negative} (\cref{fig:20-pop}). In short, $K^*$ has undergone a
+\emph{non-static} transition from a state $\St'$ ($T'>0$) to a state $\St''$
+with
+\begin{equation}\label{eq:20-rev}
+T''=-T',\qquad U''=-U',\qquad S''=S' .
+\end{equation}
+Consistently with $S''=S'$ this transition is nevertheless
+\emph{reversible}: one need only reverse the field suddenly once more. Yet
+$\St'$ and $\St''$ are quasi-statically mutually inaccessible, since $T$
+can never change sign in a quasi-static transition.
+
+\begin{bnote}{74}{A ``sudden'' reversal}
+Strictly an instantaneous reversal is impossible. What is meant is a
+reversal in a time much shorter than $\theta_m$. Since that time is finite,
+the spin system is not in equilibrium immediately afterwards, but only a time
+of order $\theta_m$ later; results such as $S''=S'$ therefore hold only
+approximately. This complication can safely be ignored.
+\end{bnote}
+
+\begin{bnote}{75}{Why $j=\frac12$ is exceptional}
+For $j=\frac12$ the populations $N_{+1/2}$, $N_{-1/2}$ can never change
+through spin--spin interactions alone: energy conservation requires a flip
+$m=-\frac12\to\frac12$ of one nucleus to be accompanied by a flip
+$\frac12\to-\frac12$ of another. Whatever the populations are, the
+temperature is then simply \emph{defined} by $N_{+1/2}/N_{-1/2}=\e^{\gamma B/kT}$,
+which is rather trivial. For $j\ne\frac12$ it is otherwise: e.g.\ the
+simultaneous transitions $m'\to m'+1$ and $m'\to m'-1$ of two spins ($m'\ne\pm j$)
+conserve energy because the levels are equidistant, so the distribution
+over the $g$ levels really relaxes to the canonical form. That is why
+$S$ and $U$ were computed for general $j$.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+  % populations for j=3/2, gamma B/kT = 1 : weights e^{m}
+  \def\pa{0.644}\def\pb{0.237}\def\pc{0.087}\def\pd{0.032}
+  \foreach \X/\ttl/\pp in {0/{$T>0$ (field $\bm B$)}/{\pa,\pb,\pc,\pd},
+                          5/{$T=\pm\infty$}/{0.25,0.25,0.25,0.25},
+                          10/{$T<0$ (after reversal)}/{\pd,\pc,\pb,\pa}}{
+    \node[font=\small,anchor=south] at (\X+1.6,4.3) {\ttl};
+    \foreach \p [count=\i from 0] in \pp {
+      \draw[thick] (\X,\i+0.5) -- (\X+0.9,\i+0.5);
+      \fill[softblue!70] (\X+1.0,\i+0.5-0.25) rectangle ++({3.4*\p},0.5);
+    }
+  }
+  \draw[axis line] (-0.4,0) -- (-0.4,4.2) node[above,font=\scriptsize] {energy};
+  \foreach \m [count=\i from 0] in {\frac32,\frac12,-\frac12,-\frac32}{
+    \node[font=\scriptsize,anchor=east] at (-0.5,\i+0.5) {};}
+  \node[font=\scriptsize,align=left,anchor=north west] at (0,-0.1) {lowest level: $m=\frac32$\\ most populated};
+  \node[font=\scriptsize,align=left,anchor=north west] at (10,-0.1) {same populations, but the\\ field reversal has inverted\\ the order of the levels};
+\end{tikzpicture}
+\caption{Level populations of a $j=\frac32$ spin system (four equidistant
+levels, bars proportional to $N_m$). Left: canonical distribution at $T>0$
+($\gamma B/kT=1$). Middle: equal populations, $T=\pm\infty$. Right: immediately
+after a sudden field reversal the populations are unchanged but the levels
+are inverted; the distribution is again canonical, $N_m\propto\e^{-E_m/kT}$,
+now with $T<0$: the higher the level, the more populated.}
+\label{fig:20-pop}
+\end{figure}
+
+\paragraph{Which system is hotter?} For $T<0$ the energy of $K^*$ exceeds its
+energy at any positive temperature. Moreover, heat passes from a system at
+$T<0$ to one at $T>0$ when they are put in diathermic contact: if energy
+$\dd U$ passes to system 2 from system 1, the total entropy changes by
+$\dd U\,(1/T_2-1/T_1)$, which must be positive, and with $T_1<0<T_2$ this
+requires $\dd U>0$. It is therefore natural to use $-1/T$ as temperature
+variable:
+
+\begin{bquote}{Standard empirical temperature}{Lecture 20}
+It is therefore entirely natural to adopt a standard empirical temperature
+scale $t=-1/T$, for then, once and for all, that of two systems is the hotter
+which has the higher (standard) empirical temperature.
+\end{bquote}
+
+In terms of $t$ the entropy change above is $\dd U\,(t_1-t_2)>0$: energy
+always flows from higher to lower $t$. The order of hotness is
+$T=0^+,\dots,+\infty\equiv-\infty,\dots,0^-$, i.e.\ $t$ runs from $-\infty$
+through $0$ to $+\infty$. Both $S$ and $U$ depend continuously on $t$: $U$
+\emph{increases} monotonically from its minimum $-U_0$ to its maximum $U_0$
+as $t$ goes from $-\infty$ to $+\infty$ (indeed $\dd U/\dd t=CT^2>0$), while
+$S$ is an even function of $t$ with its maximum $Nk\ln g$ at $t=0$
+(\cref{fig:20-Ut}).
+\recon{The scan states that $U$ ``decreases monotonically from its maximum
+$U_0$ to its minimum $-U_0$ as $t$ ranges from $-\infty$ to $\infty$''. This
+contradicts the preceding paragraph ($T\to0^+$, i.e.\ $t\to-\infty$, is the
+ground state $U=-U_0$) and $\dd U/\dd t=CT^2>0$; presumably a sign of the
+range was lost in the scan. The statement has been corrected to an increase
+from $-U_0$ to $U_0$.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,name=ut,width=0.47\textwidth,height=5.4cm,
+  xlabel={$\gamma Bt/k$},ylabel={$U/U_0$},xmin=-12,xmax=12,ymin=-1.1,ymax=1.1,
+  xtick={-10,0,10},ytick={-1,0,1},
+  legend style={draw=none,font=\scriptsize,at={(0.03,0.97)},anchor=north west},legend cell align=left]
+  \addplot[softblue,thick] coordinates {(-12,-1) (-11.75,-1) (-11.5,-1) (-11.25,-1) (-11,-1) (-10.75,-1) (-10.5,-0.9999) (-10.25,-0.9999) (-10,-0.9999) (-9.75,-0.9999) (-9.5,-0.9999) (-9.25,-0.9998) (-9,-0.9998) (-8.75,-0.9997) (-8.5,-0.9996) (-8.25,-0.9995) (-8,-0.9993) (-7.75,-0.9991) (-7.5,-0.9989) (-7.25,-0.9986) (-7,-0.9982) (-6.75,-0.9977) (-6.5,-0.997) (-6.25,-0.9961) (-6,-0.9951) (-5.75,-0.9937) (-5.5,-0.9919) (-5.25,-0.9896) (-5,-0.9866) (-4.75,-0.9828) (-4.5,-0.978) (-4.25,-0.9719) (-4,-0.964) (-3.75,-0.954) (-3.5,-0.9414) (-3.25,-0.9253) (-3,-0.9051) (-2.75,-0.8798) (-2.5,-0.8483) (-2.25,-0.8093) (-2,-0.7616) (-1.75,-0.7039) (-1.5,-0.6351) (-1.25,-0.5546) (-1,-0.4621) (-0.75,-0.3584) (-0.5,-0.2449) (-0.25,-0.1244) (0,0) (0.25,0.1244) (0.5,0.2449) (0.75,0.3584) (1,0.4621) (1.25,0.5546) (1.5,0.6351) (1.75,0.7039) (2,0.7616) (2.25,0.8093) (2.5,0.8483) (2.75,0.8798) (3,0.9051) (3.25,0.9253) (3.5,0.9414) (3.75,0.954) (4,0.964) (4.25,0.9719) (4.5,0.978) (4.75,0.9828) (5,0.9866) (5.25,0.9896) (5.5,0.9919) (5.75,0.9937) (6,0.9951) (6.25,0.9961) (6.5,0.997) (6.75,0.9977) (7,0.9982) (7.25,0.9986) (7.5,0.9989) (7.75,0.9991) (8,0.9993) (8.25,0.9995) (8.5,0.9996) (8.75,0.9997) (9,0.9998) (9.25,0.9998) (9.5,0.9999) (9.75,0.9999) (10,0.9999) (10.25,0.9999) (10.5,0.9999) (10.75,1) (11,1) (11.25,1) (11.5,1) (11.75,1) (12,1)};
+  \addlegendentry{$j=\frac12$}
+  \addplot[softred,thick,dashed] coordinates {(-12,-1) (-11.75,-1) (-11.5,-1) (-11.25,-1) (-11,-1) (-10.75,-1) (-10.5,-1) (-10.25,-1) (-10,-1) (-9.75,-1) (-9.5,-1) (-9.25,-0.9999) (-9,-0.9999) (-8.75,-0.9999) (-8.5,-0.9999) (-8.25,-0.9998) (-8,-0.9998) (-7.75,-0.9997) (-7.5,-0.9996) (-7.25,-0.9995) (-7,-0.9994) (-6.75,-0.9992) (-6.5,-0.999) (-6.25,-0.9987) (-6,-0.9983) (-5.75,-0.9979) (-5.5,-0.9973) (-5.25,-0.9965) (-5,-0.9955) (-4.75,-0.9942) (-4.5,-0.9925) (-4.25,-0.9904) (-4,-0.9876) (-3.75,-0.9839) (-3.5,-0.9792) (-3.25,-0.9731) (-3,-0.9651) (-2.75,-0.9545) (-2.5,-0.9405) (-2.25,-0.9218) (-2,-0.8965) (-1.75,-0.8622) (-1.5,-0.8151) (-1.25,-0.7504) (-1,-0.6618) (-0.75,-0.5429) (-0.5,-0.3897) (-0.25,-0.2047) (0,0) (0.25,0.2047) (0.5,0.3897) (0.75,0.5429) (1,0.6618) (1.25,0.7504) (1.5,0.8151) (1.75,0.8622) (2,0.8965) (2.25,0.9218) (2.5,0.9405) (2.75,0.9545) (3,0.9651) (3.25,0.9731) (3.5,0.9792) (3.75,0.9839) (4,0.9876) (4.25,0.9904) (4.5,0.9925) (4.75,0.9942) (5,0.9955) (5.25,0.9965) (5.5,0.9973) (5.75,0.9979) (6,0.9983) (6.25,0.9987) (6.5,0.999) (6.75,0.9992) (7,0.9994) (7.25,0.9995) (7.5,0.9996) (7.75,0.9997) (8,0.9998) (8.25,0.9998) (8.5,0.9999) (8.75,0.9999) (9,0.9999) (9.25,0.9999) (9.5,1) (9.75,1) (10,1) (10.25,1) (10.5,1) (10.75,1) (11,1) (11.25,1) (11.5,1) (11.75,1) (12,1)};
+  \addlegendentry{$j=\frac32$}
+  \draw[softgray] (axis cs:0,-1.1) -- (axis cs:0,1.1);
+  \node[font=\scriptsize,anchor=south] at (axis cs:-6.5,-1.05) {$T>0$};
+  \node[font=\scriptsize,anchor=north] at (axis cs:6.5,1.05) {$T<0$};
+\end{axis}
+\begin{axis}[buch,at={(ut.east)},anchor=west,xshift=1.3cm,width=0.47\textwidth,height=5.4cm,
+  xlabel={$\gamma Bt/k$},ylabel={$S/Nk\ln g$},xmin=-12,xmax=12,ymin=0,ymax=1.1,
+  xtick={-10,0,10},ytick={0,0.5,1}]
+  \addplot[softblue,thick] coordinates {(-12,0.0001152) (-11.75,0.0001451) (-11.5,0.0001827) (-11.25,0.0002299) (-11,0.0002891) (-10.75,0.0003635) (-10.5,0.0004568) (-10.25,0.0005738) (-10,0.0007204) (-9.75,0.000904) (-9.5,0.001134) (-9.25,0.001421) (-9,0.00178) (-8.75,0.002229) (-8.5,0.002788) (-8.25,0.003486) (-8,0.004354) (-7.75,0.005435) (-7.5,0.006779) (-7.25,0.008447) (-7,0.01052) (-6.75,0.01308) (-6.5,0.01624) (-6.25,0.02016) (-6,0.02498) (-5.75,0.0309) (-5.5,0.03818) (-5.25,0.04709) (-5,0.05797) (-4.75,0.07121) (-4.5,0.08727) (-4.25,0.1067) (-4,0.13) (-3.75,0.1578) (-3.5,0.1909) (-3.25,0.2299) (-3,0.2754) (-2.75,0.3278) (-2.5,0.3874) (-2.25,0.4541) (-2,0.5271) (-1.75,0.6049) (-1.5,0.6854) (-1.25,0.7651) (-1,0.8399) (-0.75,0.9053) (-0.5,0.9563) (-0.25,0.9888) (0,1) (0.25,0.9888) (0.5,0.9563) (0.75,0.9053) (1,0.8399) (1.25,0.7651) (1.5,0.6854) (1.75,0.6049) (2,0.5271) (2.25,0.4541) (2.5,0.3874) (2.75,0.3278) (3,0.2754) (3.25,0.2299) (3.5,0.1909) (3.75,0.1578) (4,0.13) (4.25,0.1067) (4.5,0.08727) (4.75,0.07121) (5,0.05797) (5.25,0.04709) (5.5,0.03818) (5.75,0.0309) (6,0.02498) (6.25,0.02016) (6.5,0.01624) (6.75,0.01308) (7,0.01052) (7.25,0.008447) (7.5,0.006779) (7.75,0.005435) (8,0.004354) (8.25,0.003486) (8.5,0.002788) (8.75,0.002229) (9,0.00178) (9.25,0.001421) (9.5,0.001134) (9.75,0.000904) (10,0.0007204) (10.25,0.0005738) (10.5,0.0004568) (10.75,0.0003635) (11,0.0002891) (11.25,0.0002299) (11.5,0.0001827) (11.75,0.0001451) (12,0.0001152)};
+  \addplot[softred,thick,dashed] coordinates {(-12,5.762e-05) (-11.75,7.256e-05) (-11.5,9.134e-05) (-11.25,0.0001149) (-11,0.0001446) (-10.75,0.0001818) (-10.5,0.0002284) (-10.25,0.0002869) (-10,0.0003603) (-9.75,0.0004521) (-9.5,0.000567) (-9.25,0.0007107) (-9,0.0008903) (-8.75,0.001115) (-8.5,0.001395) (-8.25,0.001744) (-8,0.002179) (-7.75,0.00272) (-7.5,0.003393) (-7.25,0.004229) (-7,0.005267) (-6.75,0.006553) (-6.5,0.008145) (-6.25,0.01011) (-6,0.01255) (-5.75,0.01554) (-5.5,0.01923) (-5.25,0.02377) (-5,0.02934) (-4.75,0.03617) (-4.5,0.04452) (-4.25,0.05473) (-4,0.06717) (-3.75,0.08231) (-3.5,0.1007) (-3.25,0.1231) (-3,0.1502) (-2.75,0.183) (-2.5,0.2227) (-2.25,0.2707) (-2,0.3285) (-1.75,0.3979) (-1.5,0.4804) (-1.25,0.5762) (-1,0.6835) (-0.75,0.7953) (-0.5,0.8981) (-0.25,0.9726) (0,1) (0.25,0.9726) (0.5,0.8981) (0.75,0.7953) (1,0.6835) (1.25,0.5762) (1.5,0.4804) (1.75,0.3979) (2,0.3285) (2.25,0.2707) (2.5,0.2227) (2.75,0.183) (3,0.1502) (3.25,0.1231) (3.5,0.1007) (3.75,0.08231) (4,0.06717) (4.25,0.05473) (4.5,0.04452) (4.75,0.03617) (5,0.02934) (5.25,0.02377) (5.5,0.01923) (5.75,0.01554) (6,0.01255) (6.25,0.01011) (6.5,0.008145) (6.75,0.006553) (7,0.005267) (7.25,0.004229) (7.5,0.003393) (7.75,0.00272) (8,0.002179) (8.25,0.001744) (8.5,0.001395) (8.75,0.001115) (9,0.0008903) (9.25,0.0007107) (9.5,0.000567) (9.75,0.0004521) (10,0.0003603) (10.25,0.0002869) (10.5,0.0002284) (10.75,0.0001818) (11,0.0001446) (11.25,0.0001149) (11.5,9.134e-05) (11.75,7.256e-05) (12,5.762e-05)};
+  \node[font=\scriptsize,anchor=south] at (axis cs:0,1.0) {$T=\pm\infty$};
+\end{axis}
+\end{tikzpicture}
+\caption{Energy and entropy of the nuclear spin system against the standard
+empirical temperature $t=-1/T$ (scaled as $\gamma Bt/k=-\gamma B/kT$). $U$
+increases monotonically through $t=0$ ($T=\pm\infty$) from $-U_0$ to $U_0$;
+$S$ is even in $t$. The Third Law limit $T\to0$ splits into $t\to-\infty$
+and $t\to+\infty$, where in both cases $S\to0$.}
+\label{fig:20-Ut}
+\end{figure}
+
+\paragraph{The Third Law.} The limit $T\to0$ with which the Third Law is
+concerned splits into the two limits $t\to-\infty$ and $t\to+\infty$; in both
+$S$ must tend to a finite limit independent of the d-coordinates.
+
+\section{Conclusion}\label{sec:20-conclusion}
+Negative absolute temperatures may be somewhat ephemeral in practice, but the
+discussion settles one point once and for all: conceptually, absolute
+temperature is \emph{not} inevitably bound up with the ideal-gas scale. To
+believe otherwise is to cling to a prejudice that only breeds further
+prejudices. With this remark Buchdahl ends the course.
+
+\begin{result}[Summary of Lecture 20]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Equipartition applied to the modes of the radiation field gives
+$U=\infty$; the cure was the birth of quantum theory. Degenerate electron
+gases explained white dwarfs.
+\item ``Reversible'' and ``quasi-static'' must be distinguished. For an
+abnormal system the states split into classes that are not
+quasi-statically connected, and $T$ may have opposite signs in them; $T$ is
+only an integrating denominator, not the ideal-gas scale.
+\item Statistically $T<0$ requires a finite spectrum (convergence of $Z$),
+hence a bounded energy. Nuclear spin systems, weakly coupled to the lattice
+($\theta_m\ll\theta\ll\theta_l$), realise this: a sudden field reversal
+takes $T'\to-T'$, $U'\to-U'$ with $S$ unchanged, reversibly but not
+quasi-statically.
+\item Systems at $T<0$ are hotter than any at $T>0$; the scale $t=-1/T$
+orders hotness monotonically; $U(t)$ increases, $S(t)$ is even with maximum
+$Nk\ln g$ at $t=0$.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+Write down $S$, $U$ and $C$ of $K^*$ as functions of $T$ for $j=\frac12$.
+\end{problem}
+\begin{solution}
+Put $g=2$ in \eqref{eq:20-z}--\eqref{eq:20-C}. Then $z=\sinh2\xi/\sinh\xi=
+2\cosh\xi$, and since $2\coth2\xi=\coth\xi+\tanh\xi$, $g\coth g\xi-\coth\xi=
+\tanh\xi$. With $U_0=\frac12N\gamma B$ and $\xi=\gamma B/2kT$:
+\[
+S=Nk\bigl[\ln(2\cosh\xi)-\xi\tanh\xi\bigr],\qquad
+U=-U_0\tanh\xi,\qquad
+C=Nk\,\xi^2\operatorname{sech}^2\xi ,
+\]
+the last because $\operatorname{cosech}^2\xi-4\operatorname{cosech}^22\xi=\operatorname{sech}^2\xi$.
+These hold for either sign of $T$ (i.e.\ of $\xi$): $U$ is odd, $S$ and $C$
+are even in $\xi$.
+\end{solution}
+
+\begin{problem}
+For $j=\frac12$ find the extremum of the specific heat of $K^*$.
+\end{problem}
+\begin{solution}
+$C/Nk=(\xi\operatorname{sech}\xi)^2$ is extremal where $\xi\operatorname{sech}\xi$
+is, i.e.\ $\operatorname{sech}\xi(1-\xi\tanh\xi)=0$, so $\xi\tanh\xi=1$. The
+root is $\xi\simeq\pm1.200$ (one for each sign of $T$). There
+$\operatorname{sech}^2\xi=1-\tanh^2\xi=1-\xi^{-2}$, so $C/Nk=\xi^2-1\simeq0.439$,
+a maximum (a Schottky peak at $kT\simeq\pm0.417\,\gamma B$). Note that $C>0$
+also at negative temperature.
+\end{solution}
+
+\begin{problem}
+Could a system of very many particles fail to be describable by statistical
+mechanics, in the sense that its temperature could be neither positive nor
+negative?
+\end{problem}
+\begin{solution}
+Yes, in principle: if its energy were bounded neither above nor below, then
+$\sum_j\e^{-E_j/kT}$ would diverge for both signs of $T$, and no canonical
+ensemble, hence no temperature, would exist. (In Maxwell's non-quantal
+electrodynamics, for instance, the energy of a pair of opposite point charges
+is unbounded in both directions.)
+\end{solution}
+
+\begin{problem}
+\Lec{7} established the impossibility of a perpetual motion machine of the
+second kind. Is such a machine possible at negative temperatures?
+\end{problem}
+\begin{solution}
+Yes. The machine is an adiabatically isolated system whose d-coordinates
+change cyclically while it does work at the expense of its own energy. At the
+end of each cycle $U$ has decreased, the coordinates being the same. For
+$T>0$, $S$ increases with $U$ at fixed coordinates, so $S$ would have
+decreased, which the Entropy Principle forbids. For $T<0$, $S$ is a
+\emph{decreasing} function of $U$, so a decrease of $U$ means an increase of
+$S$, which is allowed. The remark that $U$ is bounded below is relevant: the
+machine can run only until $K^*$ reaches the state of maximum entropy
+($T=\pm\infty$); beyond that a further decrease of $U$ would lower $S$. So
+it is no more ``perpetual'' than the ordinary kind would be.
+\end{solution}
+
+\begin{problem}
+Paramagnetic salts are often cooled by adiabatic demagnetisation. Can a
+nuclear spin system be demagnetised in this way with (i) $T>0$, (ii) $T<0$?
+\end{problem}
+\begin{solution}
+In a quasi-static adiabatic process $S$ is constant, and by \eqref{eq:20-S}
+$S$ depends on $B$ and $T$ only through $\xi=\gamma B/2kT$; hence $B/T$ stays
+constant. (i) For $T>0$, reducing $B$ reduces $T$ in proportion: the system
+cools, so the method works. (ii) For $T<0$, reducing $B$ reduces $|T|$, i.e.\
+$T\to0^-$, so $t=-1/T$ \emph{increases}: the system heats up. As a cooling
+method, demagnetisation fails at negative temperature.
+\end{solution}

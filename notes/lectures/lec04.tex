@@ -1,0 +1,402 @@
+% =====================================================================
+\chapter{The Second Law. Entropy and the Entropy Principle}\label{lec:4}
+% =====================================================================
+
+\section{Irreversibility belongs to the system}\label{sec:4-adiab}
+Buchdahl regards the irreversibility of a transition as characteristic of the
+system itself, not of its surroundings. How the system interacts with its
+surroundings is then beside the point, and both on principle and for clarity
+he admits for the time being only the simplest interaction, the mechanical
+one. In short: \emph{only adiabatic transitions} are considered in this
+lecture, the system being $\Kad$ throughout.
+
+\section{Stirring the sample system is irreversible}\label{sec:4-stir}
+Let the surroundings do work on the adiabatically enclosed sample system for a
+while by turning the stirrer. Observation shows that the pressure of the gas
+rises while the volume stays the same: the state moves from $\St[V,P]$
+vertically upwards in the $V$--$P$ plane. To reverse this transition we would
+have to bring the pressure back down with the volume at its initial value.
+Every available means fails:
+\begin{itemize}[leftmargin=1.4em]
+\item turning the stirrer, in either sense, fast or slowly, does still more
+work on the gas and raises the pressure further;
+\item withdrawing the piston lowers the pressure, but at a larger volume;
+pushing it back to the original volume restores the intermediate pressure if
+the to-and-fro motion was infinitely slow, or yields an even higher pressure
+if it was not (Problem~3.1 of \Lec{3}).
+\end{itemize}
+So the original state cannot be restored adiabatically: the transition is
+\emph{irreversible}. Put differently, from $\St[V,P]$ \emph{none} of the states
+$\St'[V',P']$ with
+\begin{equation}\label{eq:4-below}
+V'=V,\qquad P'<P
+\end{equation}
+can be reached adiabatically, however small $|P'-P|$ may be
+(\cref{fig:4-access}).
+\recon{Eq.~\eqref{eq:4-below}: the scan reads ``$V'-V$''; the argument
+(states directly below $\St$ at the same volume) requires $V'=V$.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10.5cm,height=7.4cm,xmin=0,xmax=4.1,ymin=0,ymax=4,
+  xlabel={$V$},ylabel={$P$},xtick=\empty,ytick=\empty,clip=false]
+  % accessible region (above the adiabat) and inaccessible region (below, hatched)
+  \fill[pattern=north east lines,pattern color=softred!55] (axis cs:0,0) rectangle (axis cs:0.61,4);
+  \addplot[name path=ad,draw=none,domain=0.61:4] {2*x^(-1.4)};
+  \path[name path=top] (axis cs:0.61,4) -- (axis cs:4,4);
+  \path[name path=bot] (axis cs:0.61,0) -- (axis cs:4,0);
+  \addplot[softgreen!22] fill between[of=ad and top];
+  \addplot[pattern=north east lines,pattern color=softred!55] fill between[of=ad and bot];
+  \addplot[very thick,softblue,domain=0.61:4] {2*x^(-1.4)};
+  % S
+  \node[state,label={[lbl]right:$\St$}] at (axis cs:1.2,{2*1.2^(-1.4)}) {};
+  % vertical inaccessible segment below S
+  \draw[line width=2.2pt,accent] (axis cs:1.2,0.02) -- (axis cs:1.2,{2*1.2^(-1.4)-0.05});
+  \node[lbl,accent,anchor=east,align=right,fill=white,inner sep=1.5pt] at (axis cs:1.12,0.55) {$V'=V,\ P'<P$:\\ inaccessible};
+  % stirring arrow
+  \draw[->,thick,softred] (axis cs:1.2,{2*1.2^(-1.4)+0.08}) -- (axis cs:1.2,2.7);
+  \node[lbl,softred,anchor=west] at (axis cs:1.25,2.35) {stirring};
+  % quasi-static arrows along adiabat
+  \draw[<->,thick,softblue!70!black] (axis cs:1.55,{2*1.55^(-1.4)+0.12}) -- (axis cs:2.15,{2*2.15^(-1.4)+0.1});
+  \node[lbl,softblue!70!black,anchor=south west,align=left] at (axis cs:1.75,0.9) {piston moved slowly:\\ reversible, both ways};
+  % expand slowly then stir to reach S''
+  \node[state] at (axis cs:3.6,1.5) {};
+  \draw[densely dashed,thick,->,black!65] (axis cs:3.6,{2*3.6^(-1.4)}) -- (axis cs:3.6,1.45);
+  \node[lbl,anchor=west] at (axis cs:3.63,1.5) {$\St''$};
+  \node[lbl,text=softgreen!40!black,font=\small\bfseries,anchor=west] at (axis cs:2.6,3.2) {accessible from $\St$};
+  \node[lbl,softred,font=\small\bfseries,fill=white,inner sep=1.5pt] at (axis cs:2.3,0.2) {inaccessible from $\St$};
+  \node[lbl,softblue,anchor=west,fill=softgreen!22,inner sep=1pt] (adl) at (axis cs:1.05,3.65) {adiabat through $\St$};
+  \draw[softblue] (adl.west) -- (axis cs:0.72,{2*0.72^(-1.4)});
+\end{axis}
+\end{tikzpicture}
+\caption{Adiabatic accessibility for the sample system. The thick curve is
+traced out from $\St$ when the piston is moved infinitely slowly (drawn here as
+$PV^{1.4}=\text{const}$, the behaviour of a typical gas; cf.\ Problem~4.1).
+Stirring moves a state vertically up. Every state on or above the curve, such
+as $\St''$, can be reached (move the piston slowly to the right volume, then
+stir, dashed); no state below it (hatched) can, in particular none directly
+below $\St$.}
+\label{fig:4-access}
+\end{figure}
+
+\section{Inaccessible states in every neighbourhood}\label{sec:4-cara}
+The conclusion can be stated more formally, using the notion of
+neighbourhood of \BNote{5}.
+
+\begin{bquote}{Inaccessibility}{Lecture 4}
+In any neighbourhood of a given state $\St$ of $K_0$ there are states $\St'$
+inaccessible from $\St$.
+\end{bquote}
+
+For the sample system a second fact is equally plain: if $\St'$ is
+adiabatically inaccessible from $\St$, then $\St$ is (adiabatically)
+accessible from $\St'$. There are no pairs of mutually inaccessible states.
+Innumerable experiments confirm that \emph{both} conclusions hold quite
+generally, for standard systems of any complexity (\BNote{8}).
+
+\begin{bnote}{8}{Carath\'eodory's principle}
+The first conclusion is usually called the \term{principle of
+Carath\'eodory}; it is largely equivalent to the traditional statements of the
+Second Law. Its experimental support is mostly indirect: nobody would
+seriously propose to test it directly, but the same can be said of many laws
+of physics.
+\end{bnote}
+
+\section{Ordering states on a line}\label{sec:4-order}
+Let $\St$ and $\St'$ be states of $\Kad$ with $\St$ inaccessible from $\St'$
+(and hence $\St'$ accessible from $\St$). This contains a \emph{time order}:
+if $\Kad$ was in $\St$ at one time and in $\St'$ at another, then $\St'$ was
+necessarily the later state.
+
+Buchdahl uses this to order any chosen set of states
+$\St_1,\St_2,\dots$ of $\Kad$ by representing them as points on a straight
+line (\cref{fig:4-line}):
+\begin{enumerate}[leftmargin=2em]
+\item represent $\St_1$ by an arbitrarily placed point $p_1$;
+\item put $p_2$ to the right of $p_1$ if $\St_1$ is inaccessible from
+$\St_2$, to the left of $p_1$ if $\St_2$ is inaccessible from $\St_1$, and on
+$p_1$ if the two are mutually accessible. The three cases correspond to the
+transition $\St_1\to\St_2$ being irreversible, impossible, and reversible;
+\item continue with $p_3,p_4,\dots$ so that for \emph{any} two points
+$p_j,p_k$: $p_k$ lies to the right of, to the left of, or on $p_j$ according as
+the transition $\St_j\to\St_k$ is irreversible, impossible or reversible;
+\item finally attach to each point a number, chosen at will except that the
+numbers must increase monotonically from left to right (coincident points get
+the same number).
+\end{enumerate}
+That step 3 can always be carried out without contradiction rests on the two
+experimental conclusions above: any two states are comparable, and the
+relation ``accessible from'' behaves consistently, like ``lies not to the left
+of''.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm]
+  \draw[thick,->] (-0.4,0) -- (10.6,0);
+  \node[lbl,anchor=west] at (10.6,0) {later};
+  \foreach \x/\num in {0.6/0.3,2.2/1.1,4.6/2.0,7.0/3.7,9.4/5.2}{
+    \fill (\x,0) circle (2.2pt);
+    \node[lbl,above=3pt] at (\x,0) {$\num$};
+  }
+  \node[lbl,below=4pt] at (0.6,0) {$p_4$};
+  \node[lbl,below=4pt] at (2.2,0) {$p_2$};
+  \node[lbl,below=4pt] at (4.6,0) {$p_1=p_3$};
+  \node[lbl,below=4pt] at (7.0,0) {$p_5$};
+  \node[lbl,below=4pt] at (9.4,0) {$p_6$};
+  \node[lbl,anchor=east] at (-0.5,0.32) {$s$:};
+  % allowed transitions
+  \draw[->,thick,softgreen!70!black] (2.2,0.55) to[bend left=35] node[above,lbl]{irreversible} (4.6,0.55);
+  \draw[->,thick,softgreen!70!black] (4.6,0.55) to[bend left=35] node[above,lbl]{irreversible} (9.4,0.55);
+  \draw[<->,thick,softblue] (4.3,-0.7) to[out=-90,in=-90,looseness=1.6] (4.9,-0.7);
+  \node[lbl,softblue,anchor=north] at (4.6,-1.05) {$\St_1\leftrightarrow\St_3$ reversible};
+  \draw[->,thick,accent,dashed] (9.4,-0.6) to[bend left=30] node[below,lbl]{impossible} (7.0,-0.6);
+\end{tikzpicture}
+\caption{Buchdahl's construction. Each selected state $\St_j$ is a point
+$p_j$ on a line; adiabatic transitions can only go to the right (irreversibly)
+or stay on the same point (reversibly), never to the left. The numbers above
+the points are an empirical entropy: any monotonically increasing labelling
+would do equally well.}
+\label{fig:4-line}
+\end{figure}
+
+\section{Empirical entropy}\label{sec:4-emp}
+Each state is a set of values of the coordinates $x_1,\dots,x_n$, so the
+labelling just constructed defines a state function $s(x_1,\dots,x_n)$, or
+simply $s(\St)$: a correspondence between the states $\St_1,\St_2,\dots$ and
+numbers $s_1,s_2,\dots$ (\BNote{9}). Its fundamental property is
+\begin{equation}\label{eq:4-order}
+\begin{aligned}
+&\St_j\to\St_k\ \text{adiabatically possible} &&\iff\quad s_j\le s_k,\\
+&\St_j\to\St_k\ \text{reversible} &&\iff\quad s_j=s_k .
+\end{aligned}
+\end{equation}
+
+\begin{bquote}{Empirical entropy}{Lecture 4}
+We call $s_j$ the empirical entropy of $\St_j$ (or of $K$ in the state
+$\St_j$), and $s(\St_j)$ the empirical entropy function of $K$.
+\end{bquote}
+
+Thus in any transition of $\Kad$ from $\St_j$ to $\St_k$ the
+\term{empirical entropy} of the final state is never less than that of the
+initial state.
+
+\begin{bnote}{9}{The construction is not empty for thermodynamic systems}
+So far $s$ is defined only on a discrete set of states, so continuity or
+differentiability cannot yet be discussed. The same construction could be
+tried for other systems with ``states'', e.g.\ a dynamical system of
+particles whose state is the set of positions and velocities. There it is
+empty: every state can be reached from every other, all points coincide and
+$s$ is a constant. To a large extent the real content of the Second Law is
+that for thermodynamic states the construction is \emph{not} empty.
+\end{bnote}
+
+\section{The continuum of states and the Second Law}\label{sec:4-law}
+However large the selected set, even infinite, it does not exhaust the
+states of $\Kad$: they form a continuum (\BNote{10}), and the simple
+point-by-point labelling cannot be carried out for all of them. Physically,
+however, the difference between the continuum and a sufficiently dense
+selection is vacuous. Rather than give up the transparent route to entropy,
+Buchdahl cuts the Gordian knot: he \emph{declares} that a ``good'' function
+$s(x_1,\dots,x_n)$ (\BNote{11}) with the required properties always exists,
+and makes this a law.
+
+\begin{bnote}{10}{Continuous thermodynamic states, discrete quantum states}
+There is no conflict between the continuum of thermodynamic states and the
+discreteness of the quantum states of a bound system. Quantum states are not
+the states meant here; moreover a given quantum state depends continuously on
+the d-coordinates (which are among the coordinates of the thermodynamic state)
+when these are changed at an infinitesimal rate.
+\end{bnote}
+
+\begin{bnote}{11}{``Good'' functions}
+A good function is single-valued, continuous and differentiable as often as
+needed, at least in some finite neighbourhood of the state of interest. It is
+best simply to postulate that $s$ is good. From the existence of inaccessible
+states, the absence of mutually inaccessible pairs and assumptions about
+neighbourhoods one can prove, with sophisticated arguments, that a continuous
+$s$ exists, but not that it is differentiable, so the effort is in the end
+wasted. Functions in physics are routinely assumed to be good, a property that
+no direct experiment can test; apparent discontinuities have to be analysed
+by special arguments.
+\end{bnote}
+
+\begin{blaw}{The Second Law of Thermodynamics}{Lecture 4}
+There exists an ordering amongst the states of any thermodynamic system $K$,
+reflected in the existence of a function $s$ of the coordinates of $K$ such
+that if $s'$, $s''$ are the values of $s$ for arbitrarily selected states
+$\St'$, $\St''$ of $K$, then $\St''$ is adiabatically inaccessible from $\St'$
+if and only if $s''<s'$.
+\end{blaw}
+
+Spelled out, for any two states:
+\begin{equation}\label{eq:4-law}
+\St'\to\St'' \text{ adiabatically possible}\iff s''\ge s',\qquad
+\St'\leftrightarrow\St'' \text{ (reversible)}\iff s''=s'.
+\end{equation}
+The second statement follows from the first applied in both directions. The
+\term{Second Law} therefore contains both experimental conclusions of
+\cref{sec:4-cara}: of two states with $s''\neq s'$ exactly one is accessible
+from the other, and the reversible adiabatic transitions from $\St$ stay on
+the level set $s=s(\St)$. If $s$ is good with non-vanishing gradient at $\St$
+(i.e.\ not constant, cf.\ Problem~4.3), every neighbourhood of $\St$ contains
+states with $s<s(\St)$, which is Carath\'eodory's statement
+(\cref{fig:4-cara}).
+
+\paragraph{Non-uniqueness.}
+We still call $s$ an \term{empirical entropy function}, its goodness being
+understood. It is not unique: if $\sigma(s)$ is any good, monotonically
+increasing function, then
+\begin{equation}\label{eq:4-regrade}
+\tilde s=\sigma(s),\qquad \sigma'(s)>0,
+\end{equation}
+is an equally acceptable empirical entropy function, since $s''<s'$ if and
+only if $\sigma(s'')<\sigma(s')$. This is exactly the freedom of numbering the
+points on the line, the only requirement there being monotonic increase from
+left to right. There are nonetheless preferred choices of $\sigma$; they come
+later (metrical entropy, \Lec{7}).
+\recon{Eq.~\eqref{eq:4-regrade}: the symbol of the regraduating function is
+scanned as ``$o(s)$''; it is written here as $\sigma(s)$ (the letter is a
+reconstruction; the content, a good monotonically increasing function of $s$,
+is unambiguous).}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10cm,height=7cm,xmin=0,xmax=3.6,ymin=0,ymax=3.4,
+  xlabel={$V$},ylabel={$P$},xtick=\empty,ytick=\empty,clip mode=individual]
+  \foreach \c/\col in {0.45/softblue,0.75/softblue!75!softred,1.12/softblue!50!softred,1.6/softblue!25!softred,2.2/softred}{
+    \edef\temp{\noexpand\addplot[thick,\col,domain=0.3:3.6,restrict y to domain=0:3.4] {\c*x^(-1.4)};}\temp
+  }
+  \foreach \c/\k in {0.45/1,0.75/2,1.12/3,1.6/4,2.2/5}{
+    \edef\temp{\noexpand\node[lbl,anchor=south west,inner sep=1pt] at (axis cs:0.95,{\c*0.95^(-1.4)}) {$s_{\k}$};}\temp
+  }
+  \node[lbl,anchor=west,align=left] at (axis cs:2.3,2.6) {$s_1<s_2<s_3<s_4<s_5$};
+  % neighbourhood disc around S on c=1.12 curve at V=1.6
+  \pgfmathsetmacro{\PS}{1.12*1.6^(-1.4)}
+  \fill[softgray!25] (axis cs:1.6,\PS) circle[radius=0.5cm];
+  \begin{scope}
+    \clip (axis cs:1.6,\PS) circle[radius=0.5cm];
+    \addplot[pattern=north east lines,pattern color=accent,draw=none,domain=0.3:3.6] {1.12*x^(-1.4)} \closedcycle;
+    \addplot[thick,softblue!50!softred,domain=0.3:3.6] {1.12*x^(-1.4)};
+  \end{scope}
+  \draw[black!70] (axis cs:1.6,\PS) circle[radius=0.5cm];
+  \node[state,label={[lbl,yshift=1pt]above right:$\St$}] at (axis cs:1.6,\PS) {};
+\end{axis}
+\end{tikzpicture}
+\caption{The Carath\'eodory picture for the sample system. The level curves
+$s=\text{const}$ of an empirical entropy are the reversible adiabats (here
+drawn as $PV^{1.4}=c$). In every neighbourhood (grey disc) of a state $\St$,
+the part below the adiabat through $\St$ (hatched) consists of states
+inaccessible from $\St$; everything on or above it is accessible.
+Relabelling $s\mapsto\sigma(s)$ only renames the curves, keeping their
+order.}
+\label{fig:4-cara}
+\end{figure}
+
+The Second Law in this form puts the existence of irreversible processes in
+the foreground. It gives entropy an immediately intuitive meaning without
+reference to the other laws or to energy and heat, whose definitions come
+from those laws.
+
+\section{The Entropy Principle}\label{sec:4-principle}
+By the Second Law the transition $\St'\to\St''$ of $\Kad$ is possible only if
+$s''\ge s'$.
+
+\begin{bquote}{Principle of Increase of Entropy}{Lecture 4}
+The entropy of the final state of an adiabatic transition is never less than
+that of the initial state.
+\end{bquote}
+\recon{The inequality $s''\ge s'$ was scanned as ``$s''\,{}^\wedge\,s'$'';
+restored from the sense of the sentence.}
+
+This \term{Entropy Principle} appears here as little more than a rewording of
+the Second Law. Note that it refers to \emph{adiabatic} transitions: for a
+system that is not adiabatically isolated nothing prevents its entropy from
+decreasing.
+
+\begin{result}[Summary of Lecture 4]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Stirring the adiabatically enclosed sample system is irreversible:
+from $\St[V,P]$ no state $[V,P']$ with $P'<P$ can be reached.
+\item Experiment: every neighbourhood of a state of $\Kad$ contains
+inaccessible states (Carath\'eodory); if $\St'$ is inaccessible from $\St$,
+$\St$ is accessible from $\St'$.
+\item Hence states can be ordered on a line and labelled by an
+\emph{empirical entropy} $s$: $\St'\to\St''$ is adiabatically possible iff
+$s''\ge s'$, reversible iff $s''=s'$.
+\item \emph{Second Law}: such a good function $s$ of the coordinates exists
+for every thermodynamic system; it is determined only up to
+$s\mapsto\sigma(s)$, $\sigma'>0$.
+\item \emph{Entropy Principle}: in an adiabatic transition $s$ never
+decreases.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+For a certain gas experiment shows that $PV^{\gamma}$ stays constant in any
+reversible adiabatic transition, $\gamma>1$ being a given constant. Which
+states are adiabatically inaccessible from the state $\St_1[P_1,V_1]$?
+\end{problem}
+\begin{solution}
+\emph{Claim:} exactly the states $\St_2[P_2,V_2]$ with
+\begin{equation}\label{eq:4-p1}
+P_2V_2^{\gamma}<P_1V_1^{\gamma}.
+\end{equation}
+\emph{Accessible states.} From $\St_1$ first move the piston infinitely
+slowly to the desired volume $V_2$. This is a reversible adiabatic
+transition, so $PV^\gamma$ stays constant and the pressure becomes
+$P_1(V_1/V_2)^{\gamma}$. At fixed volume the pressure can then only be
+\emph{raised}, by stirring. Hence every state with
+$P_2\ge P_1(V_1/V_2)^\gamma$, i.e.\ $P_2V_2^\gamma\ge P_1V_1^\gamma$, is
+accessible.
+
+\emph{Inaccessible states.} To exclude all other routes, use the Second Law.
+Each curve $PV^\gamma=c$ can be traversed in both directions by slow piston
+motion, so all its states are mutually accessible and an empirical entropy
+$s(V,P)$ is constant along it: $s=\sigma(PV^\gamma)$ for some function
+$\sigma$. Stirring at fixed $V$ raises $P$ irreversibly, so $s$ increases
+with $P$ at fixed $V$; hence $\sigma$ is increasing. By the Second Law
+$\St_2$ is inaccessible from $\St_1$ iff $\sigma(P_2V_2^\gamma)<
+\sigma(P_1V_1^\gamma)$, i.e.\ iff \eqref{eq:4-p1} holds. In particular
+\begin{equation}\label{eq:4-sgas}
+s=PV^{\gamma}
+\end{equation}
+is an empirical entropy function of this gas (\cref{fig:4-access} shows the
+case $\gamma=1.4$).
+\end{solution}
+\recon{Eq.~\eqref{eq:4-p1}: the exponents $\gamma$ were lost in the scan of
+both the problem (``$PV_y$'') and the printed answer (``$P_2V_2<P_1V_1$'');
+restored by re-deriving the result as above.}
+
+\begin{problem}
+Is there any real reason why the inequality $s''<s'$ in the Second Law could
+not be replaced by $s''>s'$?
+\end{problem}
+\begin{solution}
+No. If $s$ satisfies the law as stated, $-s$ satisfies the version with the
+inequality reversed, and conversely: the content (the existence of an
+ordering) is the same, only the direction of labelling differs. Everything
+derived later would have to be rewritten accordingly; for instance the
+Entropy Principle would become a ``principle of decrease of entropy''. The
+choice made is a convention (in effect $\sigma(s)=-s$ is admitted as a
+monotonically \emph{decreasing} regraduation).
+\end{solution}
+
+\begin{problem}
+Strictly, our form of the Second Law has an omission. What is it? (Think of
+mechanical systems.)
+\end{problem}
+\begin{solution}
+The statement does not exclude that $s$ is a \emph{constant} for all values of
+the coordinates. Then the condition ``$s''<s'$'' never holds, no state is
+inaccessible from any other, all states are mutually accessible and the
+ordering is trivial, exactly as for a mechanical (dynamical) system
+(\BNote{9}). The law should therefore state explicitly that $s$ is not
+constant; more precisely, to recover Carath\'eodory's statement in every
+neighbourhood one needs $s$ to have no stationary points, i.e.\ to be
+non-constant in every neighbourhood.
+\end{solution}

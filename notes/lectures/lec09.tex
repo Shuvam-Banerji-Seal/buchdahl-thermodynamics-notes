@@ -1,0 +1,460 @@
+% =====================================================================
+\chapter{The Sign of T. The Third Law}\label{lec:9}
+% =====================================================================
+
+\section{The sign of \texorpdfstring{$T$}{T}: a direct argument}\label{sec:9-sign1}
+\Lec{7} left the sign of the absolute temperature open. Consider two
+alternative \emph{infinitesimal isometric} transitions of a system $\K$
+between the same two states $\St'$ and $\St''$ (\cref{fig:9-twopaths}).
+\begin{itemize}[leftmargin=1.2em]
+\item The first is adiabatic (by stirring, say). Being adiabatic and isometric
+it is necessarily irreversible, so $\dd S>0$; and, as already known
+(\Lec{5}), $\dd U>0$.
+\item The second is reversible, i.e.\ quasi-static, and therefore necessarily
+diathermic. No work is done ($\dd x_k=0$), so $\dd S=\dd U/T$, with the
+\emph{same} $\dd S$ and $\dd U$ as before, since they are differences between
+the same two states.
+\end{itemize}
+Hence
+\begin{equation}\label{eq:9-Tpos}
+  T=\frac{\dd U}{\dd S}>0 .
+\end{equation}
+Certain ``abnormal'' systems, for which some of the assumptions made here
+fail, are excluded (\Lec{20}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \draw[axis line] (0,0) -- (0,4.2) node[above,lbl]{$U$ (all $x_k$ fixed)};
+  \node[state,label={[lbl]left:$\St'$}] (a) at (0,1) {};
+  \node[state,label={[lbl]left:$\St''$}] (b) at (0,3.2) {};
+  \draw[->,thick,accent,decorate,decoration={snake,amplitude=0.7mm,segment length=3mm,post length=2.5mm}]
+    (0.15,1.1) .. controls (1.6,1.6) and (1.6,2.6) .. (0.15,3.1);
+  \node[lbl,accent,align=left,anchor=west] at (1.5,2.15)
+    {adiabatic (stirring)\\ irreversible: $\dd S>0$, $\dd U>0$};
+  \draw[->,thick,softblue] (-0.15,1.1) .. controls (-1.6,1.6) and (-1.6,2.6) .. (-0.15,3.1);
+  \node[lbl,softblue,align=right,anchor=east] at (-1.5,2.15)
+    {quasi-static, diathermic\\ reversible: $\dd S=\dd U/T$};
+  \node[lbl,align=center] at (0,-0.5) {same end states $\Rightarrow$ same $\dd S$, $\dd U$
+    $\Rightarrow$ $T>0$};
+\end{tikzpicture}
+\caption{The first argument for $T>0$: two isometric routes between the same
+pair of neighbouring states. Along the adiabatic route both $S$ and $U$ must
+increase; along the reversible route their changes are related by
+$\dd S=\dd U/T$.}
+\label{fig:9-twopaths}
+\end{figure}
+
+\section{A second route: invariance of the sign, then its value}\label{sec:9-sign2}
+\paragraph{The sign of $T$ cannot change.}
+In any element of a reversible transition $T\,\dd S=\dd U+P\,\dd x$, where $x$
+is one d-coordinate (any others being held fixed). Use $x$ and the empirical
+temperature $t$ as coordinates, so that $T=T(t)$:
+\[
+  \dd S=\frac{U_x+P}{T}\,\dd x+\frac{U_t}{T}\,\dd t ,
+\]
+with subscripts denoting partial derivatives (a notation used freely from now
+on). The integrability condition (\BNote{28}),
+$\partial_t[(U_x+P)/T]=\partial_x[U_t/T]$, gives
+$(U_{xt}+P_t)/T-(U_x+P)T^{-2}\,\dd T/\dd t=U_{tx}/T$, i.e.
+\begin{equation}\label{eq:9-dTdt}
+  \frac{1}{T}\frac{\dd T}{\dd t}=\frac{P_t}{P+U_x}.
+\end{equation}
+Integrating from a state $\St'$ (temperature $t'$) to a state $\St''$ ($t''$),
+\begin{equation}\label{eq:9-ratio}
+  \frac{T''}{T'}=\exp\int_{t'}^{t''}\frac{P_t}{P+U_x}\,\dd t .
+\end{equation}
+The right-hand side is positive, so the absolute temperatures of two
+arbitrarily chosen states have the same sign. Because $T(t)$ is universal, it
+suffices to find the sign of $T$ for one state of one system.
+\recon{Eq.~\eqref{eq:9-ratio}: printed ``$r/r=\exp\int'\,p_t\,\dd t/(p+u_x)$''
+with the primes and limits lost; restored by integrating
+\eqref{eq:9-dTdt}, itself re-derived from the integrability of $\dd S$.}
+
+\begin{bnote}{28}{Integrability conditions}
+If $\dd L=Z_1\,\dd z_1+\dots+Z_n\,\dd z_n$ is to be the total differential of a
+function $L$, then $\partial Z_j/\partial z_k=\partial Z_k/\partial z_j$ for all
+$j,k$ (cf.\ \BNote{19}).
+\end{bnote}
+
+\paragraph{The sign is positive.}
+Take an ordinary gas such as oxygen under everyday conditions. Experiment shows
+that $PV$ is (nearly enough) constant at constant $t$, so one may simply take
+$t=PV$; and $U$ depends on $t$ alone, $U_V=0$. With $x=V$: $P=t/V$,
+$P_t=1/V$, $P+U_V=t/V$, so \eqref{eq:9-dTdt} gives $\dd\ln T/\dd t=1/t$,
+\begin{equation}\label{eq:9-Tbt}
+  \frac{T''}{T'}=\frac{t''}{t'},\qquad\text{i.e.}\qquad T=bt\quad(b\text{ constant}).
+\end{equation}
+Then $\dd S=\dd U/T+P\,\dd V/T=\dd U/T+\dd V/(bV)$, so
+\begin{equation}\label{eq:9-Sgas}
+  S=\int\frac{\dd U(T)}{T}+b^{-1}\ln V .
+\end{equation}
+Now let the gas expand adiabatically into a vacuum, doing no work
+(\cref{fig:9-joule}). Then $Q=0$, $W=0$, so $\Delta U=0$ and, $U$ being a
+function of $t$ alone, $\Delta t=0$. By \eqref{eq:9-Sgas},
+\begin{equation}\label{eq:9-bDS}
+  b\,\Delta S=\Delta\ln V>0 .
+\end{equation}
+But the expansion is irreversible and adiabatic, so $\Delta S>0$. Hence $b>0$,
+and therefore $T>0$.
+\recon{Eqs.~\eqref{eq:9-Tbt}, \eqref{eq:9-bDS}: the ratio was lost
+(``$T''/T'=$ --'') and $\Delta\ln V$ printed ``$a\ln V$''; both re-derived from
+\eqref{eq:9-dTdt} with $t=PV$, $U_V=0$.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[softblue!15] (0,0) rectangle (1.8,1.6);
+    \draw[adiabatic] (0,0) rectangle (3.6,1.6);
+    \draw[thick] (1.8,0) -- (1.8,1.6);
+    \node[lbl] at (0.9,0.8) {gas, $V'$}; \node[lbl] at (2.7,0.8) {vacuum};
+    \node[lbl] at (1.8,-0.35) {before};
+  \end{scope}
+  \draw[->,thick] (4.0,0.8) -- node[above,lbl]{partition}node[below,lbl]{removed} (5.4,0.8);
+  \begin{scope}[xshift=5.8cm]
+    \fill[softblue!15] (0,0) rectangle (3.6,1.6);
+    \draw[adiabatic] (0,0) rectangle (3.6,1.6);
+    \node[lbl] at (1.8,0.8) {gas, $V''>V'$};
+    \node[lbl] at (1.8,-0.35) {after};
+  \end{scope}
+  \node[lbl,align=left,anchor=west] at (10.0,0.8)
+   {$Q=0,\ W=0$\\ $\Rightarrow\Delta U=0,\ \Delta t=0$\\
+    $\Rightarrow\Delta S=b^{-1}\ln(V''/V')$\\ irreversible: $\Delta S>0$\\ $\Rightarrow b>0$};
+\end{tikzpicture}
+\caption{The irreversible process that fixes the sign of $T$: free (Joule)
+expansion of an ordinary gas in a rigid adiabatic enclosure.}
+\label{fig:9-joule}
+\end{figure}
+
+The \emph{invariability} of the sign of $T$ follows from quasi-static
+processes alone; its actual \emph{value} can be found only by appeal to at
+least one specific irreversible process (\BNote{29}).
+
+\begin{bnote}{29}{Limits of the argument; the Kelvin scale}
+The conclusion that $T$ cannot change sign is not foolproof: it assumes that
+any state can be reached quasi-statically from any other. For a system in which
+this fails, the proof of $T''/T'>0$ breaks down for states $\St''$ not
+quasi-statically accessible from $\St'$, and their temperatures might have the
+opposite sign; this possibility returns later in the course.
+Also, only \emph{ratios} of absolute temperatures are measurable. To assign
+numbers one must fix, freely, the value for one state of one system; the usual
+choice is $273.16$ for the triple point of water (\Lec{10}), which defines the
+Kelvin scale ($^{\circ}$K).
+\end{bnote}
+
+\section{The absolute zero and the danger of extrapolation}\label{sec:9-zero}
+Since $T$ cannot be negative, the value $T=0$ is singled out from all others.
+On its face, the integrand of $\int\dbar Q/T$ might become singular there; yet
+it would be no great surprise if systems behaved so as to prevent this. If so,
+quantities such as the forces $P_k$ would have to behave very differently near
+$T=0$ from what experiments under ``ordinary'' conditions suggest.
+
+But when is a temperature ``low''? Low compared with what? Calling
+$10^{-3}\,^{\circ}$K ``extremely low'' presumably means that no new, unexpected
+phenomena appear on further cooling, an assumption that has repeatedly proved
+dangerous:
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item the specific heat $C$ (\BNote{30}) of a gas such as hydrogen, once thought
+constant, turned out to fall with $T$ below about $100\,^{\circ}$K;
+\item better refrigerators revealed the wholly unexpected phenomenon of
+superconductivity, with transition temperatures of many elements between about
+$1$ and $10\,^{\circ}$K;
+\item far lower again, the specific heats of certain magnetic salts show
+pronounced maxima at a few millidegrees.
+\end{itemize}
+Uncritical extrapolation to $T=0$ is therefore not to be trusted.
+
+\begin{bnote}{30}{Specific heats}
+A specific heat $C^*$ is the ratio $\dbar Q/\dd T$ for an infinitesimal
+transition subject to $n-1$ independent conditions that make the ratio unique.
+When the conditions are that all d-coordinates are fixed, one writes $C$. For
+$n=2$ with $V$ as d-coordinate, $C$ is the specific heat at constant volume,
+$C=U_T$.
+\end{bnote}
+
+\section{Trends at low temperature}\label{sec:9-trends}
+Is there a common trend in experiments at ever lower temperatures?
+
+\paragraph{Specific heats.} As $T\to0$ all specific heats tend to zero,
+intermediate maxima notwithstanding, and they do so at least linearly in $T$.
+This is consistent with $U$ being a good function in a neighbourhood of $T=0$.
+It also guarantees that the formal integral
+\begin{equation}\label{eq:9-Sint}
+  S=\int\frac{\dbar Q}{T}=\int\frac{C}{T}\,\dd T
+  \qquad(\text{d-coordinates fixed})
+\end{equation}
+converges at its lower limit $T=0$, since $C/T$ stays bounded (\BNote{31}).
+
+\begin{bnote}{31}{Why ``formal''}
+To read the integral as describing an actual process would presuppose that the
+temperature $T=0$ can be reached. Whether it can remains to be seen.
+\end{bnote}
+
+\paragraph{Adiabatic cooling.}
+Consider reversible adiabatic transitions in which only $T$ and one
+d-coordinate $x$ vary ($x$ might be the volume, or the component of a magnetic
+moment along an applied field). Then $\dbar Q=C\,\dd T+(U_x+P)\,\dd x=0$.
+Setting $t=T$ in \eqref{eq:9-dTdt} gives the identity
+\begin{equation}\label{eq:9-identity}
+  P+U_x=T\,P_T ,
+\end{equation}
+so that along the adiabat
+\begin{equation}\label{eq:9-dTdx}
+  \dd T=-\,\frac{T}{C}\,P_T\,\dd x .
+\end{equation}
+Now $T/C$ certainly does not tend to zero with $T$ ($C$ vanishes at least as
+fast as $T$). So if $P_T$ stayed away from zero, $|\dd T/\dd x|$ would stay
+bounded below and a \emph{finite} change of $x$ would carry the system to
+$T=0$. All attempts to cool systems to $T=0$ in this way have failed
+(\BNote{32}); hence $P_T$ must vanish in the limit. On the other hand the
+integrability condition on $\dd F=-S\,\dd T-P\,\dd x$ is $S_x=P_T$, and so
+\begin{equation}\label{eq:9-Sx}
+  S_x\to0\qquad\text{as}\qquad T\to0 .
+\end{equation}
+\Cref{fig:9-cooling} shows the geometry: unattainability goes together with the
+entropy curves for different values of $x$ meeting at $T=0$.
+
+\begin{bnote}{32}{Only adiabatic cooling counts; no ``finite number of steps''}
+Only adiabatic cooling need be considered; otherwise a system colder than the
+one of interest would already be needed. The frequent qualification that
+$T=0$ cannot be reached ``in a finite number of operations'' should be
+dropped: any asymptotic approach still leaves a non-zero temperature (and who
+is to say it is ``effectively zero''?), and nobody can perform infinitely many
+operations anyway.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=6.5cm,height=5.8cm,xmin=0,xmax=2.35,ymin=0,ymax=1.85,
+  xlabel={$T$},ylabel={$S$},xtick=\empty,ytick=\empty,domain=0:2.2,clip=false,title style={at={(0.62,1.0)},anchor=south},name=pa,title={\small (a) curves meet at $T=0$}]
+  \addplot[softblue,very thick] {ln(1+x/0.5)} node[pos=0.93,above left,lbl]{$x_a$};
+  \addplot[softred,very thick] {ln(1+x/0.8)} node[pos=0.93,below right,lbl]{$x_b$};
+  \addplot[black,thin,sharp plot] coordinates {(2.0000,1.6094) (2.0000,1.2528) (1.2500,1.2528) (1.2500,0.9410) (0.7812,0.9410) (0.7812,0.6814) (0.4883,0.6814) (0.4883,0.4765) (0.3052,0.4765) (0.3052,0.3231) (0.1907,0.3231) (0.1907,0.2138) (0.1192,0.2138) (0.1192,0.1389) (0.0745,0.1389)};
+  \node[lbl,anchor=north west,align=left] at (axis cs:0.95,0.5) {vertical: isothermal\\ horizontal: adiabatic};
+\end{axis}
+\begin{axis}[buch,width=6.5cm,height=5.8cm,xmin=0,xmax=2.35,ymin=0,ymax=1.85,
+  xlabel={$T$},ylabel={$S$},xtick=\empty,ytick=\empty,domain=0:2.2,clip=false,title style={at={(0.62,1.0)},anchor=south},at={($(pa.east)+(1.4cm,0)$)},anchor=west,title={\small (b) curves do not meet at $T=0$}]
+  \addplot[softblue,very thick] {0.3+ln(1+x/0.8)} node[pos=0.93,above left,lbl]{$x_a$};
+  \addplot[softred,very thick] {ln(1+x/0.8)} node[pos=0.93,below right,lbl]{$x_b$};
+  \addplot[black,thin,sharp plot] coordinates {(2.0000,1.5528) (2.0000,1.2528) (1.2743,1.2528) (1.2743,0.9528) (0.7367,0.9528) (0.7367,0.6528) (0.3384,0.6528) (0.3384,0.3528) (0.0433,0.3528) (0.0433,0.0528) (0,0.0528)};
+  \addplot[only marks,mark=*,mark size=1.8pt,accent] coordinates {(0,0.0528)};
+  \draw[<-,accent] (axis cs:0.04,0.07) -- (axis cs:0.5,0.16) node[right,lbl]{$T=0$ reached};
+\end{axis}
+\end{tikzpicture}
+\caption{Cooling by alternating reversible isothermal steps (vertical: $x$
+changed from $x_a$ to $x_b$ at constant $T$, heat given off) and reversible
+adiabatic steps (horizontal: $x$ changed back at constant $S$, $T$ falls).
+(a)~If $S(T,x_a)$ and $S(T,x_b)$ meet at $T=0$, each step lowers $T$ by a
+fixed fraction (curves $S=\ln(1+T/\theta)$, $\theta_a=0.5$, $\theta_b=0.8$:
+factor $0.625$), and $T=0$ is approached but never reached. (b)~If the curves
+did not meet, a finite sequence of steps (here five isothermal ones) would reach
+$T=0$. Unattainability thus requires $S_x\to0$ as $T\to0$.}
+\label{fig:9-cooling}
+\end{figure}
+
+\section{Internal coordinates: an example}\label{sec:9-internal}
+How does $S$ depend on the internal coordinates $n_j$ of a closed system? A
+three-constituent example suffices. Prepare $\K$ from one mole of iron ($C_1$)
+and one mole of sulphur ($C_2$), which react to form iron sulphide ($C_3$). In
+equilibrium $n_1=n_2=1-\xi$, $n_3=\xi$, the degree of advancement $\xi$ being
+fixed by the external state (\Lec{8}). To keep $\xi$ under control one must
+divide $\K$ physically into three compartments, separated by fully flexible
+diathermic partitions, holding $1-\xi$ moles of $C_1$, $1-\xi$ moles of $C_2$
+and $\xi$ moles of $C_3$ (\cref{fig:9-FeS}).
+
+The conversion of $C_1$ and $C_2$ into $C_3$ can be carried out reversibly: for
+instance, heat $C_3$ until it is sufficiently dissociated, separate $C_1$ and
+$C_2$ by semi-permeable membranes, and cool everything back to the initial
+temperature. From measured specific heats and heats of reaction one can thus
+compare experimentally the entropies of states of $\K$ with different $\xi$.
+The finding: \emph{as $T\to0$ the entropy of $\K$ becomes independent of
+$\xi$}. Here $\xi\ (=n_3)$ is the only ``free'' internal coordinate; so in the
+limit the entropy is independent both of it and of all d-coordinates.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.47\textwidth}\centering
+\begin{tikzpicture}
+  \draw[adiabatic,fill=softgray!8] (0,0) rectangle (5.4,1.8);
+  \fill[softorange!15] (0.06,0.06) rectangle (1.75,1.74);
+  \fill[softgreen!15] (1.85,0.06) rectangle (3.55,1.74);
+  \fill[softblue!15] (3.65,0.06) rectangle (5.34,1.74);
+  \draw[diathermic,line width=1pt,decorate,decoration={snake,amplitude=0.5mm,segment length=4mm}] (1.8,0) -- (1.8,1.8);
+  \draw[diathermic,line width=1pt,decorate,decoration={snake,amplitude=0.5mm,segment length=4mm}] (3.6,0) -- (3.6,1.8);
+  \node[lbl,align=center] at (0.9,0.9) {Fe\\ $1-\xi$};
+  \node[lbl,align=center] at (2.7,0.9) {S\\ $1-\xi$};
+  \node[lbl,align=center] at (4.5,0.9) {FeS\\ $\xi$};
+  \node[lbl,align=center] at (2.7,-0.55) {flexible diathermic partitions};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=6.0cm,height=5.0cm,xmin=0,xmax=2.3,ymin=0,ymax=2.0,
+  xlabel={$T$},ylabel={$S$},xtick=\empty,ytick={0.3},yticklabels={$S_0$},domain=0:2.1,clip=false]
+  \addplot[softorange,thick] {0.3+1.0*ln(1+x/0.35)} node[pos=1,right,lbl]{$\xi=0$};
+  \addplot[softgreen!70!black,thick] {0.3+0.85*ln(1+x/0.45)} node[pos=1,right,lbl]{$\xi=\tfrac12$};
+  \addplot[softblue,thick] {0.3+0.7*ln(1+x/0.55)} node[pos=1,right,lbl]{$\xi=1$};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0.3)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: the iron--sulphur system held at a chosen degree of advancement
+$\xi$ by subdividing it. Right: schematic of the experimental finding. The
+entropies of states with different $\xi$ differ at finite $T$ but converge to a
+common value $S_0$ as $T\to0$ (curves illustrative only).}
+\label{fig:9-FeS}
+\end{figure}
+
+\section{The Third Law}\label{sec:9-third}
+That the corresponding state of affairs holds universally for (standard)
+systems is the content of
+
+\begin{blaw}{The Third Law of Thermodynamics}{Lecture 9}
+The entropy function of a closed system has the same finite value for all
+states which have $T=0$.
+\end{blaw}
+
+The statement is formal: it concerns the behaviour of a function at $T=0$; the
+system itself cannot be at the absolute zero. Its more immediate consequences
+were in effect already met on the way to it (vanishing specific heats,
+$S_x\to0$, unattainability). One more remark: the Third Law does not require
+the variables that define a ``state'' to be the standard coordinates. The
+forces may be used instead of the d-coordinates. With $T$, $P$ as variables,
+$\dd G=-S\,\dd T+V\,\dd P$ gives $S_P=-V_T$; since $S$ becomes independent of
+$P$ as $T\to0$,
+\begin{equation}\label{eq:9-alpha}
+  \alpha=\bigl(\ln V\bigr)_T=\frac{V_T}{V}\ \to\ 0\qquad(T\to0),
+\end{equation}
+i.e.\ the \term{isobaric coefficient of expansion} vanishes at the absolute
+zero.
+
+\section{``Exceptions'' to the Third Law}\label{sec:9-exceptions}
+One sometimes reads of ``exceptions to the Third Law''. There are none; what is
+actually discussed is the unsurprising fact that the law fails where it does not
+claim to hold. Like the other laws it is a statement about \emph{states}, and so
+presupposes equilibrium. But it is precisely at low temperatures, where the
+Third Law matters most, that equilibrium may take so long to establish that in
+effect it never comes, and assuming it then produces discrepancies.
+
+A typical case: on cooling, some substances end up either amorphous or as a
+regular crystal, depending on uncontrollable details of the procedure. ``True''
+equilibrium is the crystal, but at low enough temperatures the amorphous form
+persists for all practical purposes. One might simply refuse to apply the Third
+Law to the amorphous substance; that would throw out the baby with the
+bathwater. Experiment shows that the law remains applicable provided the
+substance is still (or again) amorphous at the end of the experiment: it
+behaves \emph{as if} in equilibrium. But nothing says that its value $S_0$ at
+$T=0$ equals the value the crystal would have. Contradictions arise only from
+arbitrarily ignoring the difference $\Delta S_0$ between these two zero-point
+entropies, a difference that is certainly measurable.
+
+In effect one of the defining conditions of a standard system (\Lec{2}) is
+violated here: a substance is present whose properties depend on its past
+history, albeit only through a dichotomy (amorphous or crystalline). Special
+care in interpreting the experiments is then hardly surprising.
+
+\begin{result}[Summary of Lecture 9]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item $T>0$: two isometric routes between the same states (adiabatic:
+$\dd S>0$, $\dd U>0$; reversible: $\dd S=\dd U/T$).
+\item Alternatively, $T^{-1}\dd T/\dd t=P_t/(P+U_x)$ shows $T$ never changes
+sign (quasi-static argument); the free expansion of a gas ($T=bt$, $b\Delta
+S=\Delta\ln V$) shows the sign is positive (needs one irreversible process).
+Only ratios of $T$ are measurable; Kelvin scale fixed by $273.16$ at the triple
+point of water.
+\item Experiment: all specific heats $\to0$ at least linearly as $T\to0$, so
+$\int C\,\dd T/T$ converges. Adiabatic cooling $\dd T=-(T/C)P_T\dd x$ and
+unattainability give $P_T=S_x\to0$.
+\item Third Law: the entropy of a closed system has one and the same finite
+value for all states with $T=0$ (independent of d-coordinates and of free
+internal coordinates). Consequences: $S_P\to0$, $\alpha\to0$.
+\item ``Exceptions'' are failures of equilibrium (frozen-in amorphous states);
+zero-point entropy differences are real and measurable.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:9-1}
+Show that no substance can have exactly the equation of state $PV=RT$ ($R$
+constant).
+\end{problem}
+\begin{solution}
+With $V$, $T$ as coordinates, the integrability of $\dd F=-S\,\dd T-P\,\dd V$
+gives $S_V=P_T=R/V$, which does not tend to zero as $T\to0$. Indeed
+$S(V_2,T)-S(V_1,T)=R\ln(V_2/V_1)$ at every temperature, so $S$ cannot become
+independent of $V$ at $T=0$. Such a substance would contradict the Third Law.
+\end{solution}
+
+\begin{problem}\label{prob:9-2}
+A certain ``fluid'' has energy density $U/V$ equal to three times its pressure,
+and, unusually, $P(V,T)$ does not depend on $V$. Does it violate the Third Law?
+\end{problem}
+\begin{solution}
+No. With $U=3PV$ and $P=P(T)$, $U_V=3P$. The identity~\eqref{eq:9-identity}
+(equivalently \eqref{eq:7-UV}), $U_V=TP_T-P$, gives $3P=TP'-P$, i.e.
+$TP'=4P$, so $P=bT^4$ ($b$ constant) and $U=3bVT^4$. Then
+\[
+  \dd S=\frac{\dd U+P\,\dd V}{T}=\frac{12bVT^3\,\dd T+4bT^4\,\dd V}{T}
+  =\dd\bigl(4bVT^3\bigr),
+  \qquad S=4bVT^3
+\]
+(up to an irrelevant constant). Thus $S_V=4bT^3\to0$ as $T\to0$ for every $V$,
+and $S\to$ the same value at $T=0$ for all $V$: no violation. (Also
+$C=U_T=12bVT^3\to0$, faster than linearly. This is black-body radiation.)
+\end{solution}
+
+\begin{problem}\label{prob:9-3}
+Over a wide range of conditions the rare gases obey $U=\tfrac32PV$. Show that a
+gas obeying this relation exactly must have an equation of state
+$PV=T\,g(z)$ with $z=TV^{2/3}$ and $g$ an undetermined function (the ideal gas
+is the case $g=$ const). Show further that the Third Law is respected if the
+specific heat $C$ vanishes like a positive power $T^{n}$ of $T$ (so $n\ge1$ is
+not needed here), but that the mere vanishing of $C$ as $T\to0$ is not
+enough.
+\end{problem}
+\recon{Problem statement: the factor $\tfrac32$ in $U=\tfrac32PV$ and the
+exponent in $z=TV^{2/3}$ are lost in the scan (``$U=\backslash PV$'',
+``$z=TV^*$''); both were re-derived (the exponent $2/3$ is forced by the
+factor $\tfrac32$, and the solution's ``$\tfrac32(zg'+g)$'' confirms it).}
+\begin{solution}
+\emph{Equation of state.} Put $U=\tfrac32PV$ into $U_V=TP_T-P$:
+$\tfrac32(P+VP_V)=TP_T-P$, i.e.
+\[
+  3VP_V-2TP_T+5P=0 .
+\]
+Write $P=YT/V$, $Y=PV/T$. Then $P_V=T Y_V/V-YT/V^2$, $P_T=Y/V+TY_T/V$, and the
+equation becomes $(T/V)\,[3VY_V-2TY_T]=0$:
+\[
+  3V\,Y_V=2T\,Y_T .
+\]
+Its general solution is an arbitrary function of the combination $z$ that
+satisfies $3Vz_V=2Tz_T$; $z=TV^{2/3}$ does ($3V\cdot\tfrac23TV^{-1/3}=
+2T\cdot V^{2/3}$). Hence $PV=T\,g(z)$.
+
+\emph{Entropy.} Now $U=\tfrac32Tg$, and $\dd z/z=\dd T/T+\tfrac23\dd V/V$.
+Then
+\begin{align*}
+  T\,\dd S&=\dd U+P\,\dd V=\tfrac32\,(g\,\dd T+Tg'\,\dd z)+\frac{Tg}{V}\,\dd V,\\
+  \dd S&=\tfrac32\,g\Bigl(\frac{\dd T}{T}+\frac{2}{3}\frac{\dd V}{V}\Bigr)
+  +\tfrac32\,g'\,\dd z=\tfrac32\Bigl(g'+\frac{g}{z}\Bigr)\dd z .
+\end{align*}
+So $S$ depends on $z$ alone. The specific heat at constant volume is
+$C=TS_T=T\,S'(z)\,V^{2/3}=z\,S'(z)=\tfrac32(zg'+g)$, also a function of $z$
+alone, and
+\[
+  S=S_1+\int_{z_1}^{z}\frac{C(z')}{z'}\,\dd z' .
+\]
+At fixed $V$, $T\to0$ means $z\to0$. If $C\sim a\,T^{n}$ ($n>0$), then
+$C\sim a'z^{n}$ and $\int_0 z^{n-1}\dd z$ converges: $S$ tends to one and the
+same finite constant for every $V$, so the Third Law holds even for $0<n<1$.
+But if, for example, $C\sim a/|\ln z|$ as $z\to0$, then $C\to0$ while
+$\int_0\dd z/(z|\ln z|)=\bigl[-\ln|\ln z|\bigr]$ diverges: $S\to-\infty$ and
+there is no finite limiting value. The mere vanishing of $C$ is therefore not
+sufficient. (Ideal gas: $g=R$ gives $C=\tfrac32R$, $S=\tfrac32R\ln z+$const
+$=\tfrac32R\ln T+R\ln V+$const, which violates the Third Law, cf.\
+Problem~9.1.)
+\end{solution}

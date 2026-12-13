@@ -1,0 +1,428 @@
+% =====================================================================
+\chapter{States and Transitions. Adiabatic Isolation. Irreversibility}\label{lec:3}
+% =====================================================================
+
+\section{States}\label{sec:3-states}
+A thermodynamic system $K$ has two kinds of coordinates, d- and
+h-coordinates (\Lec{2}). From now on a particular set of their values gets a
+name.
+
+\begin{bquote}{State}{Lecture 3}
+In future we shall call any particular set of values of these a state $\St$
+of $K$; for which reason the coordinates themselves are often also called
+`variables of state'.
+\end{bquote}
+
+A \term{state} is thus an equilibrium notion. Unless the system is in
+equilibrium the h-coordinates are not defined at all, in the sense that
+experiment yields no unique values for them: there is no single
+well-defined ``pressure'' of a gas in turbulent motion. Hence the phrase
+``non-equilibrium state'' has no meaning in this theory.
+
+\begin{bquote}{No state out of equilibrium}{Lecture 3}
+A system not in equilibrium is simply in no state at all.
+\end{bquote}
+
+\begin{bnote}{3}{``Non-equilibrium states'' elsewhere}
+Other branches of physics speak freely of non-equilibrium states, and this is
+no contradiction. There one works within the definitions of a different theory
+(fluid dynamics, say), in which the word ``state'' means something quite
+different from a set of values of thermodynamic coordinates.
+\end{bnote}
+
+Since every quantitative statement of classical thermodynamics is about
+states, its predictions about experiments that involve non-equilibrium
+processes can be at best qualitative (apart from what it says about the
+initial and final states).
+
+\section{Transitions and their kinds}\label{sec:3-trans}
+
+\begin{bquote}{Transition}{Lecture 3}
+A change of any system $K$ from one state to another will be called a
+transition of $K$.
+\end{bquote}
+
+During a \term{transition} $K$ may or may not be in equilibrium. Buchdahl
+distinguishes three kinds.
+
+\begin{bquote}{Pseudo-static, quasi-static, non-static}{Lecture 3}
+When it is, i.e.\ when $K$ goes through a continuous sequence of states, the
+transition is called pseudo-static [\dots]. If, further, in the course of a
+pseudo-static transition work is done by the forces $P_k$ alone it is called
+quasi-static. [\dots] Finally, a transition such that $K$ is not in
+equilibrium in the course of at least a part of it is called non-static.
+\end{bquote}
+
+\begin{itemize}[leftmargin=1.4em]
+\item A \term{pseudo-static transition} must proceed ``at an infinitesimal
+rate'' (\BNote{4}); otherwise elastic waves, turbulence and the like would
+destroy the equilibrium that is supposed to hold at every stage.
+\item A \term{quasi-static transition} is a pseudo-static one in which the
+only work is that done by the generalised forces $P_k$ of \Lec{2}, i.e.\
+$\delta W=\sum_k P_k\,\delta x_k$ at every step.
+\item A \term{non-static transition} has at least one stretch during which
+$K$ is in no state.
+\end{itemize}
+
+For the sample system: turning the stirrer infinitely slowly is
+pseudo-static but \emph{not} quasi-static (the stirrer does work that is not of
+the form $P\,\delta V$; indeed $V$ does not change); moving the piston
+infinitely slowly, with no stirring, is quasi-static; withdrawing the piston
+suddenly is non-static (\cref{fig:3-paths}).
+
+\begin{bnote}{4}{What ``at an infinitesimal rate'' means}
+Taken literally, the phrase would make every quasi-static transition last an
+infinite time. As with equilibrium itself (\BNote{1}) a sensible
+interpretation is needed: a transition proceeds at an infinitesimal rate if it
+is so slow that the system behaves \emph{as if} in equilibrium, i.e.\ the
+deviations from equilibrium have no observable consequences within
+experimental error.
+\end{bnote}
+
+\paragraph{Further restrictions.}
+Special conditions narrow the class of transitions considered:
+\begin{itemize}[leftmargin=1.4em]
+\item \term{isometric}: all d-coordinates are held fixed throughout;
+\item \term{weakly isometric}: the final values of the d-coordinates merely
+equal their initial values (they may vary in between);
+\item \term{infinitesimal}: the final state, and for a quasi-static transition
+every intermediate state, lies in the neighbourhood of the initial state
+(\BNote{5}).
+\end{itemize}
+
+\begin{bnote}{5}{Neighbourhoods of a state}
+Intuition usually suffices, but ``the neighbourhood'' really means
+``an $\varepsilon$-neighbourhood'' for some preassigned $\varepsilon>0$. Once
+coordinates and units are chosen one may take the
+$\varepsilon$-neighbourhood of $\St[x_1,\dots,x_n]$ to be the set of states
+$\St'[x_1',\dots,x_n']$ with
+\begin{equation}\label{eq:3-nbhd}
+|x_1'-x_1|+|x_2'-x_2|+\dots+|x_n'-x_n|<\varepsilon .
+\end{equation}
+For infinitesimal transitions $\varepsilon$ is to be taken small enough. A
+statement true ``in every neighbourhood of $\St$'' holds however $\varepsilon$
+is chosen, in particular for arbitrarily small $\varepsilon$. (For $n=2$ the
+set \eqref{eq:3-nbhd} is a small square standing on a corner, centred on
+$\St$; see \cref{fig:3-paths}.)
+\end{bnote}
+\recon{Eq.~\eqref{eq:3-nbhd}: the absolute-value bars and primes were
+scrambled in the scan; restored as the sum of the absolute coordinate
+differences, as the wording requires.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10cm,height=7cm,xmin=0,xmax=5.2,ymin=0,ymax=4.6,
+  xlabel={$V$},ylabel={$P$},xtick=\empty,ytick=\empty,clip=false]
+  % quasi-static (adiabatic expansion, a piece of P V^1.4 = const)
+  \addplot[thick,softblue,domain=1.0:3.0] {3.6*(1.0/x)^1.4};
+  \draw[softblue,thick,->] (axis cs:1.8,{3.6*(1/1.8)^1.4}) -- (axis cs:1.86,{3.6*(1/1.86)^1.4});
+  \node[lbl,softblue,anchor=north east,align=right] at (axis cs:1.2,1.35) {quasi-static\\(piston moved slowly)};
+  % isometric pseudo-static (stirring at fixed V)
+  \draw[thick,softred,->] (axis cs:3.0,{3.6*(1/3)^1.4}) -- (axis cs:3.0,2.05);
+  \pgfplotsinvokeforeach{1.0,1.25,1.5,1.75}{\fill[softred] (axis cs:3.0,#1) circle (1pt);}
+  \node[state] at (axis cs:3.0,{3.6*(1/3)^1.4}) {};
+  \node[state,label={[lbl]above:$\St_2$}] at (axis cs:3.0,2.05) {};
+  \node[lbl,softred,anchor=west,align=left] at (axis cs:3.12,1.3) {isometric, pseudo-static,\\not quasi-static\\(slow stirring)};
+  % epsilon neighbourhood around S1
+  \draw[accent,thick,fill=accent!10] (axis cs:1.0,4.05) -- (axis cs:1.45,3.6) -- (axis cs:1.0,3.15) -- (axis cs:0.55,3.6) -- cycle;
+  \node[state,label={[lbl]left:$\St_1$}] at (axis cs:1.0,3.6) {};
+  \node[lbl,accent,anchor=west] at (axis cs:1.35,4.1) {$\varepsilon$-neighbourhood of $\St_1$};
+  % non-static: only endpoints
+  \node[state,label={[lbl]above:$\St_3$}] at (axis cs:3.5,3.3) {};
+  \node[state,label={[lbl]above:$\St_4$}] at (axis cs:4.8,3.0) {};
+  \draw[->,thick,softorange,decorate,decoration={snake,amplitude=1.2pt,segment length=6pt,post length=2mm}]
+    (axis cs:3.6,3.28) -- (axis cs:4.7,3.02);
+  \node[lbl,softorange,anchor=north,align=center] at (axis cs:4.15,2.95) {non-static\\[-1pt]{\scriptsize(no states in between)}};
+\end{axis}
+\end{tikzpicture}
+\caption{Kinds of transition of the sample system drawn in the $V$--$P$
+plane. A pseudo-static transition is a continuous curve of states: moving the
+piston slowly (blue, quasi-static) or stirring slowly at fixed $V$ (red,
+isometric but not quasi-static; the pressure rises). A non-static transition
+(orange) has only its end states; between them the gas is in no state, so
+there is no curve to draw, only a symbolic arrow. The red diamond is the
+$\varepsilon$-neighbourhood \eqref{eq:3-nbhd} of $\St_1$ for $n=2$.}
+\label{fig:3-paths}
+\end{figure}
+
+\section{Adiabatic isolation}\label{sec:3-adiab}
+Among all special classes of transitions the \emph{adiabatic} ones occupy the
+most prominent place. To define them one first needs adiabatic isolation.
+
+\paragraph{The thermos-flask argument.}
+Put an aluminium can of water and ice cubes in a refrigerator and after a
+while all the water has frozen; hold it over a gas flame and the ice melts
+(and water may evaporate). Replace the can by a good thermos flask and the
+eventual outcome is the same, but on an entirely different time scale: in the
+refrigerator one may wait days for the water to freeze. It is not
+unreasonable to imagine ever better flasks, ending with one in which it is
+for all practical purposes impossible to melt the ice or freeze the water
+merely by putting the flask into suitable surroundings (\BNote{6}). The only
+way left to melt the ice is mechanical, by shaking or stirring
+(\cref{fig:3-enclosures}).
+
+\begin{bnote}{6}{An idealisation, to be used with care}
+The perfect thermos flask is an idealisation; no real one exists, and we
+cannot be sure it is warranted. Since only a question of time scale seems to
+be involved (as several times before), admitting it into the theory looks
+reasonable. But ``reasonable'' is a historical judgment: what seems reasonable
+today may not tomorrow, as the sudden changes of attitude brought by the
+uncertainty principle or special relativity show.
+\end{bnote}
+
+\begin{bquote}{Adiabatic and diathermic enclosures}{Lecture 3}
+An enclosure is called adiabatic if the equilibrium of a system contained
+within it can only be disturbed by mechanical means. An enclosure which is not
+adiabatic is called diathermic.
+\end{bquote}
+
+What counts as ``mechanical means'' is settled by prescription: shaking,
+stirring, moving a piston (more generally any deformation of the system), and
+passing an electric current through the system.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % panel helper: water/ice
+  \newcommand{\icewater}[1]{%
+    \fill[softblue!18] ($(#1)+(0.12,0.12)$) rectangle ($(#1)+(1.88,1.3)$);
+    \foreach \dx/\dy in {0.4/0.9,0.95/1.0,1.45/0.85,0.7/0.5}{
+      \fill[white,draw=softblue!60] ($(#1)+(\dx,\dy)$) rectangle ++(0.25,0.22);}}
+  \newcommand{\flame}[1]{%
+    \fill[softorange!80] ($(#1)+(0.75,-0.25)$) .. controls ($(#1)+(0.85,-0.05)$) and ($(#1)+(0.95,0.05)$) .. ($(#1)+(1.0,0.0)$)
+       .. controls ($(#1)+(1.05,0.05)$) and ($(#1)+(1.15,-0.05)$) .. ($(#1)+(1.25,-0.25)$) -- cycle;
+    \fill[softred!80] ($(#1)+(0.85,-0.25)$) .. controls ($(#1)+(0.95,-0.1)$) .. ($(#1)+(1.0,-0.05)$)
+       .. controls ($(#1)+(1.05,-0.1)$) .. ($(#1)+(1.15,-0.25)$) -- cycle;}
+  % (a) diathermic can on flame
+  \coordinate (a) at (0,0.4);
+  \icewater{a}
+  \draw[diathermic] ($(a)+(0,0)$) rectangle ($(a)+(2,1.6)$);
+  \coordinate (af) at ($(a)+(0,-0.15)$); \flame{af}
+  \node[lbl,align=center] at (1,-0.55) {(a) diathermic: the\\ flame melts the ice};
+  % (b) adiabatic on flame
+  \coordinate (b) at (3.4,0.4);
+  \icewater{b}
+  \draw[adiabatic] ($(b)+(0,0)$) rectangle ($(b)+(2,1.6)$);
+  \coordinate (bf) at ($(b)+(0,-0.15)$); \flame{bf}
+  \node[lbl,align=center] at (4.4,-0.55) {(b) adiabatic: no\\ change at all};
+  % (c) adiabatic with stirrer
+  \coordinate (c) at (6.8,0.4);
+  \icewater{c}
+  \draw[adiabatic] ($(c)+(0,0)$) rectangle ($(c)+(2,1.6)$);
+  \draw[line width=1.1pt] ($(c)+(1,2.3)$) -- ($(c)+(1,0.35)$);
+  \draw[line width=1.1pt] ($(c)+(0.6,0.35)$) -- ($(c)+(1.4,0.35)$);
+  \draw[->,thick,accent] ($(c)+(0.7,2.1)$) arc[start angle=200,end angle=520,x radius=0.3,y radius=0.1];
+  \node[lbl,align=center] at (7.8,-0.55) {(c) adiabatic, stirred:\\ the ice melts};
+  % legend
+  \draw[adiabatic] (10.0,1.6) -- (10.6,1.6); \node[lbl,anchor=west] at (10.7,1.6) {adiabatic wall};
+  \draw[diathermic] (10.0,1.0) -- (10.6,1.0); \node[lbl,anchor=west] at (10.7,1.0) {diathermic wall};
+\end{tikzpicture}
+\caption{Adiabatic versus diathermic enclosures, after Buchdahl's ice-water
+example. Inside an (idealised) adiabatic enclosure the equilibrium can be
+disturbed only by mechanical means such as stirring (c), never merely by the
+surroundings (b).}
+\label{fig:3-enclosures}
+\end{figure}
+
+\begin{bquote}{Adiabatic transitions}{Lecture 3}
+A system which is contained within an adiabatic enclosure is adiabatically
+isolated, and we represent it by the symbol $K_0$. The transitions of $K_0$
+are adiabatic transitions, whether quasi-static or not.
+\end{bquote}
+
+Two points deserve emphasis.
+\begin{itemize}[leftmargin=1.4em]
+\item \term{Adiabatic isolation} is \emph{weaker} than \term{isolation}: it
+does not forbid arbitrary mechanical interaction with the surroundings. The
+system can do work on its surroundings during an \term{adiabatic transition},
+and the d-coordinates of $\Kad$ can still be varied at will.
+\item An adiabatic transition need not be quasi-static, or even
+pseudo-static: a sudden withdrawal of the piston of an adiabatically enclosed
+gas is an adiabatic (non-static) transition.
+\end{itemize}
+
+\section{Mechanical and thermal interaction}\label{sec:3-interact}
+There are therefore two kinds of interaction between a system and its
+surroundings $\Ksur$.
+\begin{itemize}[leftmargin=1.4em]
+\item \term{Mechanical interaction}, the only kind possible for $\Kad$. It
+necessarily involves large-scale observable motions in the surroundings:
+displacement of levers, pistons and the like (\BNote{7}).
+\item Without adiabatic isolation the interaction may be partly or wholly
+non-mechanical, synonymously \term{diathermic} or \term{thermal}, and then no
+such large-scale motions need occur in $\Ksur$.
+\end{itemize}
+
+\begin{bnote}{7}{Electric currents and batteries}
+Because an electric current through $K$ was counted as a mechanical means,
+the claim that mechanical interaction always involves large-scale motions in
+the surroundings looks right when the current comes from a generator (it is
+turned) but wrong when it comes from a battery. To be safe, ``large-scale
+motions'' should be read as ``large-scale motions \emph{or chemical
+reactions}'' in the surroundings.
+\end{bnote}
+
+\section{Reversible and irreversible transitions}\label{sec:3-rev}
+The last division of transitions is the one at the root of thermodynamics. To
+make it one must say what the ``reversal'' of a transition is. First consider
+only adiabatic transitions.
+
+\begin{bquote}{Reversible and irreversible (adiabatic case)}{Lecture 3}
+The reversal of a transition of $K_0$ from a state $\St$ to a state $\St'$
+simply means a subsequent transition which restores the system
+(adiabatically) to its initial state $\St$. This may turn out to be in fact
+impossible; in that case the original transition is called irreversible,
+otherwise it is reversible.
+\end{bquote}
+
+Without adiabatic isolation, restoring $K$ to $\St$ is always possible by a
+suitable interaction with the surroundings, so a further condition is needed:
+
+\begin{bquote}{Reversal (general case)}{Lecture 3}
+[\dots] that after the restoration of $K$ to its initial state no overall
+changes in the surroundings remain as the result of the process as a whole.
+\end{bquote}
+
+A transition is thus \term{reversible} if such a reversal exists and
+\term{irreversible} if it does not. It is not obvious a priori that any
+system has irreversible transitions at all. That every thermodynamic system
+does is one of the central laws of nature and is the subject of \Lec{4}.
+
+\paragraph{Quasi-static versus reversible.}
+Quasi-static transitions of a standard system are reversible: the forces
+$P_k$ depend on the coordinates only, so on running the coordinates back along
+the same curve the system does exactly the opposite work at every step and
+retraces the same states. The converse, that every reversible transition is
+quasi-static, is not logically obvious. It is an \emph{experimental} result
+that it holds in the overwhelming majority of cases; the exceptions,
+``abnormal systems'', are taken up at the end of the course.
+\Cref{fig:3-tree} summarises the classification.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  cls/.style={draw,thick,rounded corners=3pt,align=center,font=\small,inner sep=4pt,fill=white},
+  ex/.style={font=\scriptsize,align=center,text=black!70}]
+  \node[cls,fill=softgray!15] (T) at (0,0) {transition of $K$: $\St\to\St'$};
+  \node[cls,fill=softblue!10] (PS) at (-3.2,-1.5) {pseudo-static\\ \scriptsize continuous sequence of states};
+  \node[cls,fill=softorange!15] (NS) at (3.6,-1.5) {non-static\\ \scriptsize no state during some stretch};
+  \node[cls,fill=softblue!22] (QS) at (-5.0,-3.1) {quasi-static\\ \scriptsize work by the $P_k$ alone};
+  \node[cls,fill=softred!10] (PN) at (-1.4,-3.1) {not quasi-static\\ \scriptsize other work too};
+  \draw[->,thick] (T) -- (PS); \draw[->,thick] (T) -- (NS);
+  \draw[->,thick] (PS) -- (QS); \draw[->,thick] (PS) -- (PN);
+  \node[ex] (eQS) at (-5.0,-3.95) {e.g.\ slow piston motion};
+  \node[ex] (ePN) at (-1.4,-3.95) {e.g.\ slow stirring};
+  \node[ex] (eNS) at (3.6,-2.35) {e.g.\ sudden withdrawal of piston};
+  \node[cls,draw=softgreen,fill=softgreen!12] (R) at (-5.0,-5.4) {reversible};
+  \node[cls,draw=accent,fill=accent!8] (I) at (1.6,-5.4) {irreversible};
+  \draw[->,thick,softgreen!70!black] (eQS) -- node[right,ex]{always (standard $K$)} (R);
+  \draw[->,thick,softgreen!70!black,dashed] (R.west) to[out=150,in=210] (QS.west);
+  \node[ex,anchor=east] at (-6.85,-4.3) {converse:\\ experiment,\\ ``normal''\\ systems};
+  \draw[->,thick,accent] (ePN.south) -- (I);
+  \draw[->,thick,accent] (eNS.south) -- (I);
+\end{tikzpicture}
+\caption{Classification of transitions in \Lec{3}. Every quasi-static
+transition of a standard system is reversible; for ``normal'' systems
+experiment shows that, conversely, every reversible transition is
+quasi-static, so the pseudo-static but not quasi-static and the non-static
+transitions are the irreversible ones (as \Lec{4} shows explicitly for
+stirring). The adiabatic transitions, those of $\Kad$, cut across all
+branches.}
+\label{fig:3-tree}
+\end{figure}
+
+\begin{result}[Summary of Lecture 3]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item A \emph{state} is a set of values of the coordinates; it exists only in
+equilibrium. Out of equilibrium a system is in no state.
+\item Transitions are pseudo-static (continuous sequence of states, at an
+infinitesimal rate), quasi-static (pseudo-static with work done only by the
+$P_k$), or non-static. Further labels: isometric, weakly isometric,
+infinitesimal.
+\item An \emph{adiabatic} enclosure lets the equilibrium inside be disturbed
+only by mechanical means; $K_0$ denotes adiabatic isolation, which still
+allows work and deformation. Interaction is mechanical (large-scale motions
+in $\Ksur$) or thermal.
+\item A transition of $K_0$ is reversible if an adiabatic transition back to
+the initial state exists; in general, reversal must also leave no net change
+in the surroundings. Quasi-static $\Rightarrow$ reversible; the converse is
+experimental (``normal'' systems).
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+The sample system is in an adiabatic cylinder whose piston is worked by some
+external mechanical device. Compare the outcomes of two alternatives: (i) the
+piston is moved out and back very slowly at constant speed, so that the volume
+is doubled and then brought back; (ii) the volume is first doubled by
+withdrawing the piston suddenly and then restored.
+\end{problem}
+\begin{solution}
+(i) The transition is quasi-static. At every stage the gas exerts a
+well-defined force on the piston, which depends on the volume alone along the
+way out and is the same function of $V$ on the way back. The work
+$\int P\,\dd V$ done by the gas on the device during the expansion is
+therefore returned exactly during the compression. Gas and device both end
+as they began.
+
+(ii) During the sudden withdrawal the gas, because of its inertia, cannot
+follow the piston and exerts (practically) no force on it, so it does no work
+at all in the first stage. In the second stage the device must do work on the
+gas, as in (i). Overall the device has done a net positive amount of work on
+the gas, and its final condition differs from its initial one. The gas ends at
+its original volume but at a \emph{higher} pressure than at the start. (In the
+language of \Lec{4}, (i) is reversible and (ii) irreversible; in that of
+\Lec{5} the energy of the gas has increased by the net work done on it.)
+\end{solution}
+
+\begin{problem}
+For the iron block of Problem~2.2 (hysteresis aside), is the interaction
+through the magnetic field mechanical or thermal?
+\end{problem}
+\begin{solution}
+Mechanical. Take the field to be produced by permanent magnets: to change it
+the magnets must be moved, a large-scale observable motion in the
+surroundings, and work is done in the process. (Were the field produced by a
+current, this is again a mechanical means by the prescription of the
+lecture, with \BNote{7} in mind.)
+\end{solution}
+
+\begin{problem}
+A gas in an enclosure is stirred by a clockwork mechanism driven by a spring.
+How many coordinates make up its state at a given time?
+\end{problem}
+\begin{solution}
+Unless the stirrer turns at an infinitesimal rate the question has no
+meaning: the stirred gas is not in equilibrium and so is in no state at all.
+If the stirring is pseudo-static, the gas (the clockwork being external) is
+just the sample system and $n=2$, e.g.\ $V$ and $P$.
+\end{solution}
+
+\begin{problem}
+Can a purely mechanical system undergo irreversible changes?
+\end{problem}
+\begin{solution}
+Only in a very artificial sense. A device with a ratchet, for example, can be
+turned one way but not back, so a change of configuration cannot be undone.
+Such trivial mechanical sources of irreversibility are disregarded
+throughout; the irreversibility of interest is that of thermodynamic systems,
+discussed in \Lec{4}.
+\end{solution}
+
+\begin{problem}
+A system $K$ consists of two gases, each in its own adiabatic enclosure, the
+two enclosures touching each other. Why is $K$ not a standard system?
+\end{problem}
+\begin{solution}
+Because it has two h-coordinates. The adiabatic walls prevent any thermal
+interaction between the gases, so with both volumes fixed each gas can still
+be put (by stirring it alone) into any of a one-parameter family of
+equilibria, independently of the other: the pressures $P_1$ and $P_2$ are both
+needed. A standard system must have exactly one h-coordinate. (Compare the
+model of \cref{fig:2-multi}, where the metallic walls make one h-coordinate
+enough.)
+\end{solution}

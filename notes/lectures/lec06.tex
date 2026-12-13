@@ -1,0 +1,344 @@
+% =====================================================================
+\chapter{The Zeroth Law}\label{lec:6}
+% =====================================================================
+
+\section{Two systems in contact}\label{sec:6-contact}
+At the end of \Lec{5} two standard systems $\K_A$, $\K_B$ were regarded
+jointly as a \term{compound system} $\K_{AB}$. Now suppose, in addition, that
+$\K_A$ and $\K_B$ \emph{touch}. Whether $\K_{AB}$ is then itself a standard
+system depends on the nature of the wall between them.
+\begin{itemize}[leftmargin=1.2em]
+\item \emph{Adiabatic wall.} Nothing prevents $\K_B$ from being in any state
+$\St_B$ whatever the state $\St_A$ of $\K_A$. Each part keeps its own
+independent h-coordinate, so $\K_{AB}$ has \emph{two} h-coordinates and is not
+a standard system (compare Problem~3.5).
+\item \emph{Diathermic wall.} Arbitrarily chosen states $\St_A$, $\St_B$ can
+no longer coexist: after contact is made the two systems in general change
+until some joint condition is met.
+\end{itemize}
+The question the lecture answers is: \emph{what condition must the states
+$\St_A$, $\St_B$ jointly satisfy when the wall is diathermic?}
+
+\section{Mutual equilibrium}\label{sec:6-mutual}
+First a precise meaning is given to a phrase. For two standard systems,
+``$\K_A$ is \term{in equilibrium with} $\K_B$'' shall mean: if $\K_A$ and
+$\K_B$, in states $\St_A$ and $\St_B$, are brought into diathermic contact
+while their d-coordinates are held fixed, then they \emph{stay} in the states
+$\St_A$, $\St_B$. In other words $\K_{AB}$ is at once in a state, with no change
+in the states of the parts. How contact is made (which surfaces touch) is
+irrelevant.
+
+Note what this does \emph{not} settle. If $\K_A$ is in equilibrium with a
+third system $\K_C$ (in a state $\St_C$), and $\K_B$ is also in equilibrium
+with $\K_C$, logic alone says nothing about whether $\K_A$ is in equilibrium
+with $\K_B$. That is a question for experiment, and experiment answers yes:
+
+\begin{blaw}{The Zeroth Law of Thermodynamics}{Lecture 6}
+If each of two standard systems is in equilibrium with a third standard
+system then they are in equilibrium with one another.
+\end{blaw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \newcommand{\pair}[6]{% x y leftname leftcolor rightname rightcolor
+    \draw[fill=#4!10,draw=none] (#1,#2) rectangle ++(1.8,1.2);
+    \draw[fill=#6!10,draw=none] (#1+1.8,#2) rectangle ++(1.8,1.2);
+    \draw[adiabatic] (#1,#2) rectangle ++(3.6,1.2);
+    \draw[white,line width=2.6pt] (#1+1.8,#2+0.05) -- ++(0,1.1);
+    \draw[diathermic,line width=1.2pt] (#1+1.8,#2) -- ++(0,1.2);
+    \node at (#1+0.9,#2+0.6) {#3}; \node at (#1+2.7,#2+0.6) {#5};}
+  \pair{0}{1.6}{$\K_A$}{softblue}{$\K_C$}{softgreen}
+  \pair{0}{0}{$\K_B$}{softred}{$\K_C$}{softgreen}
+  \node[lbl,right] at (3.7,2.2) {no change};
+  \node[lbl,right] at (3.7,0.6) {no change};
+  \node[lbl] at (2.7,3.1) {$\St_C$ the same in both};
+  \draw[->,very thick,accent] (5.4,1.4) -- node[above,lbl]{Zeroth Law} (7.2,1.4);
+  \pair{7.6}{0.8}{$\K_A$}{softblue}{$\K_B$}{softred}
+  \node[lbl,align=center] at (9.4,0.25) {no change: $\tau_A(x)=\tau_B(y)$};
+\end{tikzpicture}
+\caption{The Zeroth Law. Thick lines: adiabatic walls; dashed lines:
+diathermic walls. If $\K_A$ and $\K_B$ are each found to be in equilibrium
+with $\K_C$ in one and the same state $\St_C$, then, brought into diathermic
+contact with one another, they remain in their states $\St_A$, $\St_B$. The
+reference system $\K_C$ plays the r\^ole of a thermometer.}
+\label{fig:6-zeroth}
+\end{figure}
+
+\section{A convenient reference system}\label{sec:6-reference}
+Since $\K_C$ may be chosen freely, choose it as simple as possible: any
+standard system with a \emph{single} coordinate $z$ (of whatever kind),
+subject only to the requirement that in every adiabatic transition the final
+value of $z$ is always greater than the initial value, or else always
+smaller. (Having no d-coordinate, such a system can be changed adiabatically
+only by stirring and similar means, which raise its energy; $z$ must respond
+monotonically.)
+
+A fairly realistic example is a quantity of helium gas in a vessel of fixed
+volume. With $z=P$ (the pressure) adiabatic transitions can never decrease
+$z$; with $z=1/P$ they can never increase it.
+
+\section{Empirical temperature}\label{sec:6-empirical}
+Fix $\K_C$ in some arbitrary state $\St_C$, i.e.\ fix $z=z'$, and find by
+experiment all states of $\K_A$ (coordinates $x_1,\dots,x_n$) that are in
+equilibrium with it. It turns out that these states satisfy exactly
+\emph{one} condition, of the form
+\begin{equation}\label{eq:6-tauA}
+  \tau_A(x_1,\dots,x_n)=z',
+\end{equation}
+where $\tau_A$ is a good function (\BNote{16}). In the same way the states of a
+further system $\K_B$ (coordinates $y_1,\dots,y_m$) in equilibrium with
+$\K_C$ in the state $z'$ satisfy $\tau_B(y_1,\dots,y_m)=z'$. Now invoke the
+Zeroth Law: if both conditions hold, $\K_A$ and $\K_B$ are in equilibrium with
+each other. Conversely, if $\K_A$ and $\K_B$ are in equilibrium and $\K_A$ is
+in equilibrium with $\K_C$ at $z'$, then so is $\K_B$ (apply the law with
+$\K_A$ as the ``third'' system). Hence
+\begin{equation}\label{eq:6-equil}
+  \K_A \text{ and } \K_B \text{ are in equilibrium}
+  \iff
+  \tau_A(x_1,\dots,x_n)=\tau_B(y_1,\dots,y_m).
+\end{equation}
+
+\begin{bnote}{16}{Determining $\tau_A$ always involves a gap}
+Experiment can only supply a finite set of states that are in equilibrium
+with $\K_C$ at $z'$. The function $\tau_A$ is then obtained by constructing a
+function that fits them all. This is really interpolation, consistent with
+(but not a proof of) the assumption that $\tau_A$ is good. One is seeking a
+function ``known'' to exist, yet one can never be certain that the function
+arrived at is the right one, however strongly simplicity guides the choice.
+The same caveat attaches to many functions in physical theory.
+\end{bnote}
+
+The functions $\tau_A,\tau_B,\dots$ are \emph{particular}
+\term{empirical temperature functions} of $\K_A,\K_B,\dots$; the value
+$t=\tau(\St)$ of the function $\tau$ of $\K$ in the state $\St$ is the
+\term{empirical temperature} of $\K$ (or of $\St$) (\BNote{17}).
+
+\begin{result}[Answer to the opening question]
+With every standard system $\K$ one can associate a good empirical temperature
+function $\tau$ such that two systems are in mutual equilibrium if and only if
+the values of these functions are equal, i.e.\ the two systems have the same
+temperature.
+\end{result}
+
+\begin{bnote}{17}{Temperature exists only in equilibrium}
+Temperature is defined only when equilibrium obtains. Phrases like
+``irreversible isothermal transition'' therefore make no sense, unless
+``isothermal'' is read in the weak sense that the initial and final
+temperatures agree. Taken strictly, the definitions even force one to reject
+Fourier's equation for the temperature distribution in a body: ``different
+temperatures at different points'' contradicts the equilibrium that is needed
+for the temperature to be defined at all. (But see Problem~6.4.)
+\end{bnote}
+
+\section{Temperature scales}\label{sec:6-scales}
+The functions $\tau_A,\tau_B,\dots$ are not unique, which is why they were
+called ``particular'' empirical temperature functions. If $\theta$ is any good
+monotonic function, the equilibrium condition~\eqref{eq:6-equil} can equally be
+written $\theta(\tau_A)=\theta(\tau_B)$, and
+\begin{equation}\label{eq:6-regrade}
+  \tilde\tau_A=\theta(\tau_A),\qquad \tilde\tau_B=\theta(\tau_B),\ \dots
+\end{equation}
+serve just as well as empirical temperature functions. This corresponds to
+replacing the coordinate $z$ of $\K_C$ by $\tilde z=\theta(z)$, so that the
+equilibrium condition with $\K_C$ reads $\tilde\tau_A(x)=\tilde z'$.
+Equivalently, $\tilde z$ may be regarded as the single coordinate of a
+different reference system $\tilde\K_C$ altogether; $\tilde z=\theta(z)$ is
+then the condition of equilibrium between $\K_C$ and $\tilde\K_C$.
+\recon{Eq.~\eqref{eq:6-regrade} and the relation $\tilde z=\theta(z)$: the
+tildes and the symbol $\theta$ were lost in the scan (printed as
+``$d(t_A)=0(t_B)$'', ``$z=6(z)$''); restored from the argument.}
+
+This freedom is what lies behind the variety of practical
+\term{temperature scales} (Celsius, Fahrenheit, \dots). Later, going beyond
+the Zeroth Law, one particular temperature function will turn out to be
+preferred (\Lec{7}), just as a preferred entropy function will. For now the
+choice is only narrowed by a convention.
+
+\section{The sign convention: hotter means higher \texorpdfstring{$t$}{t}}\label{sec:6-convention}
+Start from a state of an adiabatically isolated system and perform a sequence
+of isometric transitions (e.g.\ by stirring). The energy $U$ grows along the
+sequence (\Lec{5}); at the same time the empirical temperatures form either an
+increasing or a decreasing sequence. We are therefore free to choose $\tau$ so
+that $t$ always increases with $U$. The empirical entropy $s$ also increases
+along the same sequence (its transitions are adiabatic and irreversible). So,
+with all d-coordinates held fixed,
+\begin{equation}\label{eq:6-convention}
+  \pd{U}{t}>0,\qquad \pd{s}{t}>0 .
+\end{equation}
+\recon{Eq.~\eqref{eq:6-convention}: printed as ``$dU/dt>0$'' (and later
+``$dU/\delta t>0$''); the derivatives are taken at fixed d-coordinates, as the
+argument via isometric transitions requires.}
+
+With this convention, of two systems the one with the higher temperature is
+also the ``hotter'': if they are brought into diathermic contact but are
+otherwise adiabatically isolated, heat passes, on the way to equilibrium,
+from the initially hotter to the initially colder one. Largely for this reason
+one wants to know temperatures in daily life, and one measures them with a
+\term{thermometer}. A thermometer is precisely a system of the kind $\K_C$,
+with one coordinate $z$; the helium vessel above is the familiar
+\term{constant-volume gas thermometer}. Condition~\eqref{eq:6-convention} is
+met if $z$ is taken to be an increasing function of $P$ (\BNote{18}).
+
+\begin{bnote}{18}{Monotonic behaviour is an experimental fact}
+That the helium pressure rises with $U$ is something found by experiment, not
+something that holds whatever the working substance. Start, for instance, with
+ice and water at atmospheric pressure in the cylinder: raising $U$ (and the
+temperature) by stirring at first \emph{lowers} the pressure, and only with
+continued stirring does it rise again. The pressure is then not a single-valued
+function of the temperature, and such a device does not furnish a good
+temperature function. (Compare Problem~6.3 and \cref{fig:6-water}.)
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=8.5cm,height=5.6cm,xmin=0,xmax=10.8,ymin=0,ymax=330,
+  xlabel={$t$\,($^{\circ}$C)},ylabel={$10^{6}\,(V-V_{\min})/V_{\min}$},
+  xtick={0,2,4,6,8,10},ytick={0,100,200,300},domain=0:10.3]
+  \addplot[softblue,very thick] {8*(x-4)^2};
+  \addplot[softred,dashed,domain=0:10.3] {72};
+  \addplot[only marks,mark=*,mark size=1.6pt,softred] coordinates {(1,72) (7,72)};
+  \draw[softred,densely dotted] (axis cs:1,0) -- (axis cs:1,72);
+  \draw[softred,densely dotted] (axis cs:7,0) -- (axis cs:7,72);
+  \node[lbl,softred,anchor=north east] at (axis cs:10.6,68) {same reading};
+  \draw[<-,softgray] (axis cs:4,4) -- (axis cs:4,150) node[above,lbl,black]{density maximum};
+\end{axis}
+\end{tikzpicture}
+\caption{Fractional excess volume of water near its density maximum,
+$\approx 8\times10^{-6}(t-4)^2$ (a fair fit to tabulated data between $0$ and
+$10\,^{\circ}$C). A water-in-glass thermometer showing the dashed level could
+be at $1\,^{\circ}$C or at $7\,^{\circ}$C: the coordinate does not determine
+the temperature uniquely.}
+\label{fig:6-water}
+\end{figure}
+
+\section{Isothermals and the equation of state}\label{sec:6-isothermals}
+
+\begin{bquote}{Isothermal}{Lecture 6}
+The set of all states of a given system $\K$ which have a common temperature
+$t$ is an isothermal of $\K$.
+\end{bquote}
+
+The states of an \term{isothermal} satisfy $\tau(x_1,\dots,x_n)=t$. This
+equation, or any equivalent $\varphi(x_1,\dots,x_n,t)=0$, is called the
+(thermal) \term{equation of state} of $\K$. It is often convenient to use $t$
+itself as the h-coordinate of a standard system: one solves $\tau=t$ for the
+original h-coordinate and eliminates it. Because $\tau$ is good, this is
+always possible.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=8.2cm,height=6.2cm,xmin=0,xmax=5.6,ymin=0,ymax=5.4,
+  xlabel={$V$},ylabel={$P$},xtick=\empty,ytick=\empty]
+  \addplot[softblue,thick,domain=0.19:5.2] {1/x};
+  \addplot[softgreen!70!black,thick,domain=0.38:5.2] {2/x};
+  \addplot[softred,thick,domain=0.75:5.2] {4/x};
+  \node[lbl,anchor=west] at (axis cs:0.42,2.5) {$t_1$};
+  \node[lbl,anchor=west] at (axis cs:0.82,2.5) {$t_2$};
+  \node[lbl,anchor=west] at (axis cs:1.62,2.5) {$t_3$};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1.6,1.25) (2.5,0.4) (4,0.5)};
+  \node[lbl,anchor=south west] at (axis cs:1.6,1.25) {$\St'$};
+  \node[lbl,anchor=south west] at (axis cs:4,0.5) {$\St''$};
+  \node[lbl,anchor=north east] at (axis cs:2.5,0.4) {$\St'''$};
+  \draw[->,softgray,thick] (axis cs:3.0,1.7) -- (axis cs:4.3,3.0)
+     node[above,lbl,black]{increasing $t$};
+\end{axis}
+\end{tikzpicture}
+\caption{Isothermals of a gas in the $V$--$P$ plane, drawn for the simple case
+$\tau=PV$ (a good approximation for an ordinary gas, used again in
+\Lec{9}). The states $\St'$ and $\St''$ lie on the same isothermal $t_2$: a
+thermometer in equilibrium with the gas in $\St'$ is also in equilibrium with
+it in $\St''$, and two samples of the gas, one in each state, are in mutual
+equilibrium. $\St'''$ lies on the colder isothermal $t_1$.}
+\label{fig:6-isotherms}
+\end{figure}
+
+\begin{result}[Summary of Lecture 6]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Two standard systems are \emph{in equilibrium} with each other if
+diathermic contact (d-coordinates fixed) changes neither state.
+\item Zeroth Law: equilibrium with a common third system implies mutual
+equilibrium.
+\item Using a one-coordinate reference system (a thermometer) one obtains for
+every system a good empirical temperature function $\tau$ such that mutual
+equilibrium $\iff$ equal temperatures, $\tau_A(x)=\tau_B(y)$.
+\item $\tau$ is fixed only up to a good monotonic regraduation $\theta(\tau)$
+(choice of scale). Convention: $t$ increases with $U$ in isometric
+transitions; then $U_t>0$, $s_t>0$, and ``higher temperature'' means
+``hotter''.
+\item Isothermal: states with common $t$; $\tau(x)=t$ is the equation of state;
+$t$ may replace the h-coordinate.
+\item Temperature is defined only in equilibrium.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:6-1}
+Name a simple non-standard system for which the Zeroth Law is evidently
+beside the point.
+\end{problem}
+\begin{solution}
+Take a system that would be standard but for an internal adiabatic partition
+dividing it into two parts (e.g.\ the two gases in touching adiabatic
+enclosures of Problem~3.5). It has two independent h-coordinates and no single
+temperature: a thermometer in diathermic contact with one part may be in
+equilibrium with it and yet fail to be in equilibrium with the other part.
+``Is the thermometer in equilibrium with the system?'' then has no definite
+answer, and the Zeroth Law, a statement about standard systems, says nothing.
+\end{solution}
+
+\begin{problem}\label{prob:6-2}
+Why is it nonsense to say ``the temperature in the sun was so many
+degrees''?
+\end{problem}
+\begin{solution}
+A thermometer exposed to sunlight is not in equilibrium with anything, not
+even approximately: it absorbs radiation from a source at an enormously higher
+temperature while losing heat to the air and ground, and settles at best into
+a steady non-equilibrium condition. Its reading depends on the thermometer
+itself. Two otherwise identical thermometers, one with a blackened and one
+with a white bulb, read quite differently side by side in the sun, and more so
+if light is focused on one of them with a lens. Since temperature is defined
+only in equilibrium (\BNote{17}), the phrase has no meaning.
+\end{solution}
+
+\begin{problem}\label{prob:6-3}
+Mercury-in-glass thermometers are familiar. Why would a water-in-glass
+thermometer be useless between $0\,^{\circ}\mathrm{C}$ and about
+$10\,^{\circ}\mathrm{C}$?
+\end{problem}
+\begin{solution}
+The water in the bulb is (nearly) at atmospheric pressure throughout, so its
+one coordinate is effectively its volume $V$. But water has its greatest
+density near $4\,^{\circ}\mathrm{C}$: roughly
+$V\approx V_{\min}[1+8\times10^{-6}(t-4)^2]$ with $t$ in $^{\circ}\mathrm{C}$
+(\cref{fig:6-water}). A given volume (column height) thus corresponds to two
+temperatures placed symmetrically about $4\,^{\circ}\mathrm{C}$, so $t$ is not
+a single-valued function of the coordinate $V$ in a neighbourhood of
+$4\,^{\circ}\mathrm{C}$: it is not a good function there. Equivalently, $V$
+does not change monotonically with $U$ in that range, so the
+convention~\eqref{eq:6-convention} cannot be met with $z=V$ (compare
+\BNote{18}).
+\end{solution}
+
+
+\begin{problem}\label{prob:6-4}
+Fourier's heat equation governs the temperature distribution in a body under
+given boundary conditions. Why, on a strict reading of the standpoint of these
+lectures, would this equation have to be called meaningless?
+\end{problem}
+\begin{solution}
+In equilibrium a body has one and the same temperature throughout (any two
+parts are in mutual equilibrium, so by~\eqref{eq:6-equil} their temperatures
+agree). Out of equilibrium the temperature is not defined at all. An equation
+for a non-uniform, time-dependent ``temperature field'' therefore describes
+nothing the definitions admit. Pragmatically one rescues it with the idea of
+\emph{local equilibrium}: small parts of the body are treated as nearly in
+equilibrium, with a local temperature defined operationally by small
+thermometers. This makes sense provided thermometers of different kinds agree
+to within experimental error.
+\end{solution}

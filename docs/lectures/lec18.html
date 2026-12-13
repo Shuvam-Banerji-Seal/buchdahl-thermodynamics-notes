@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 18 · Semi-Classical Gaseous Systems · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="18">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 18</div>
+  <h1>Semi-Classical Gaseous Systems</h1>
+  <p class="lede">Proper applications of the statistical theory: a dilute gas whose
+  centre-of-mass motion and intermolecular forces are treated classically, while rotation,
+  vibration and electronic excitation are quantised. Out come the second virial coefficient and
+  the specific heats of diatomic gases, including the strange case of hydrogen.</p>
+</header>
+
+<h2>Formal and proper, again</h2>
+<p>The distinction of Lecture 11 reappears. A result like
+$\delta N = kT(\partial^2\ln\mathcal Z/\partial\mu^2)^{1/2}$ is formal; proper applications need
+specific Hamiltonians. Even simple realistic systems make the partition function very hard
+(a theory of real gases ought to contain liquefaction), so Buchdahl picks a few tractable
+cases.</p>
+<p>Take $N$ like molecules in a box of volume $V$, with a pair potential $u(r_{ij})$ depending
+only on separation. Then $H = H_p + H_q + H_i$ (centre-of-mass motion, intermolecular forces,
+internal motions) and $Z = Z_pZ_qZ_i$. For a gas dilute enough and not too cold, $Z_p$ and $Z_q$
+can be treated classically:</p>
+$$Z_p = \frac{l^{-3N}}{N!},\qquad l = \left(\frac{h^2}{2\pi mkT}\right)^{1/2}\ \text{(thermal wavelength)} .$$
+
+<h2>The second virial coefficient</h2>
+<p>Only $Z_q = \int e^{-\beta\sum u_{ij}}d\mathbf q$ contains $V$. Writing $f_{ij} = e^{-\beta u_{ij}} - 1$,
+which is small except near $r_{ij} = 0$, and keeping only terms linear in the $f_{ij}$ (at most
+one close neighbour at a time: the dilute limit),</p>
+$$Z_q = V^N\left(1 - \frac{2\pi N^2 w}{V}\right),\qquad w = \int_0^\infty\big(1 - e^{-\beta u(r)}\big)r^2\,dr,$$
+$$\frac{PV}{NkT} = 1 + \frac{2\pi N w}{V},\qquad B_2(T) = 2\pi L w .$$
+<p>As a schematic model take hard spheres of radius $r_0$ (closest approach $2r_0$) with a weak
+attraction $u = -\epsilon(2r_0/r)^6$ outside. Approximating $1 - e^{-x}\approx x$ in the
+attractive region gives</p>
+$$B_2(T) = 4V_0\left(1 - \frac{\epsilon}{kT}\right),\qquad V_0 = \tfrac43\pi r_0^3L,$$
+<p>exactly the form of a van der Waals gas with $a = 4LV_0\epsilon$, $b = 4V_0$. Buchdahl warns
+that the model is too crude for a real experimental test.</p>
+
+<figure class="interactive" id="fig-b2">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Second virial coefficient against temperature"></svg>
+  <div class="controls">
+    <label>$kT/\epsilon$
+      <input type="range" id="b2-t" min="0.3" max="6" step="0.02" value="1.5"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="b2-read"></div>
+  <figcaption>$B_2/4V_0$ for the hard-sphere-plus-$r^{-6}$ model. Orange dashed: Buchdahl's
+  approximation $1 - \epsilon/kT$. Blue: the same integral $w$ evaluated exactly (numerically),
+  without linearising the exponential. At high temperature they agree and $B_2\to 4V_0$ (pure
+  excluded volume); at low temperature attraction wins and $B_2$ turns negative. The
+  temperature where $B_2 = 0$ (Boyle temperature) is $\epsilon/k$ in the approximation and
+  somewhat higher exactly, because the linearisation underestimates the attraction once
+  $\epsilon/kT$ is not small.</figcaption>
+</figure>
+
+<h2>Internal degrees of freedom and specific heats</h2>
+<p>With independent molecules $Z_i = z^N$, $z = \sum e^{-\beta\varepsilon_j}$ over internal
+states, and approximately $z = z_rz_vz_e$, each factor adding its own share
+$C_x = Nk\,\partial(T^2\partial\ln z_x/\partial T)/\partial T$. For diatomic molecules:</p>
+<ul>
+  <li><strong>Rotation.</strong> Levels $E_j = j(j+1)kT_r$, weight $2j+1$, with
+    $T_r = h^2/8\pi^2Ik$. For heteronuclear molecules $z_r = \omega\zeta$,
+    $\zeta = \sum_j(2j+1)e^{-j(j+1)\tau}$, $\tau = T_r/T$, and $C_r = \tau^2\,d^2\ln\zeta/d\tau^2$
+    (units $Nk$).</li>
+  <li><strong>Vibration.</strong> Levels $(i+\tfrac12)h\nu$; with Buchdahl's
+    $T_v = h\nu/2k$ and $\tau = T_v/T$, $z_v = 1/(2\sinh\tau)$ and $C_v = (\tau/\sinh\tau)^2$.</li>
+  <li><strong>Electronic.</strong> A first excited level at $kT_e$ above the ground level, weights
+    $\omega_1$ and $\omega_0$: with $p = \omega_0/\omega_1$ and $\tau = T_e/T$,
+    $C_e = p\tau^2e^\tau/(1+pe^\tau)^2$.</li>
+</ul>
+<div class="box quote"><div class="box-title">Limits of the rotational specific heat</div>
+Evidently $C_r\to1$ as $T\to\infty$ in agreement with the classical Theorem of Equipartition,
+whilst $C_r\to0$ as $T\to0$ in harmony with the Third Law.
+<span class="cite">Buchdahl, Lecture 18</span></div>
+
+<figure class="interactive" id="fig-cdi">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Heat capacity of a diatomic gas against temperature on a log scale"></svg>
+  <div class="controls">
+    <button data-preset="N2">N₂</button><button data-preset="O2">O₂</button>
+    <button data-preset="HCl">HCl</button><button data-preset="NO">NO</button>
+    <label>$T_r$ (K)
+      <input type="range" id="cd-tr" min="0" max="2.3" step="0.01" value="0.46"><span class="val"></span></label>
+    <label>$T_v = h\nu/2k$ (K)
+      <input type="range" id="cd-tv" min="2" max="4" step="0.01" value="3.23"><span class="val"></span></label>
+    <label><input type="checkbox" id="cd-el"> electronic level at $T_e$ (K)</label>
+    <label><input type="range" id="cd-te" min="1" max="3.5" step="0.01" value="2.25"><span class="val"></span></label>
+    <label>Read at $T$ (K)
+      <input type="range" id="cd-t" min="0" max="4" step="0.01" value="2.48"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="cd-read"></div>
+  <figcaption>$C/Nk$ of an ideal diatomic gas (heteronuclear rotational sum) against
+  temperature on a logarithmic axis: translation $\tfrac32$ (always), plus rotation, vibration
+  and optionally one excited electronic level ($p = 1$). The presets use rough literature values.
+  The plateaus at $\tfrac32$, $\tfrac52$ and $\tfrac72$ are the classical equipartition values,
+  reached only when $T$ is well above each characteristic temperature; note the small rotational
+  overshoot above 1 near $T\approx0.8\,T_r$. With the NO preset at $T = 178$ K the readout
+  reproduces Buchdahl's Problem 18.3: about 2.70 against a measured 2.68. (At very low $T$ a real
+  gas would have condensed long before.)</figcaption>
+</figure>
+
+<h3>Hydrogen: nuclear spin and very slow equilibrium</h3>
+<p>For homonuclear molecules the total wave function must be antisymmetric (fermion nuclei)
+or symmetric (boson nuclei). Of the $(2s+1)^2$ nuclear spin states, $(s+1)(2s+1)$ are
+symmetric and $s(2s+1)$ antisymmetric. With $\zeta_+$, $\zeta_-$ the even-$j$ and odd-$j$
+parts of $\zeta$:</p>
+$$z_r(\mathrm H_2) = \zeta_+ + 3\zeta_-,\qquad z_r(\mathrm D_2) = 6\zeta_+ + 3\zeta_- .$$
+<p>Only hydrogen and its isotopes are realistic here: for other gases $T_r$ is so low
+($\approx 2$ K for O₂ against $\approx 85$ K for H₂) that they condense first. And there is a
+twist: transitions between nuclear spin states take months without a catalyst. A sample cooled
+from room temperature keeps its room-temperature ortho:para ratio 3:1 and behaves as a
+<em>mixture</em> of two gases, $C_r = \tau^2\,d^2[\tfrac34\ln\zeta_- + \tfrac14\ln\zeta_+]/d\tau^2$,
+which agrees excellently with experiment.</p>
+
+<figure class="interactive" id="fig-h2">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Rotational heat capacity of hydrogen variants"></svg>
+  <div class="controls">
+    <label><input type="checkbox" id="h2-het" checked> heteronuclear (HD-type)</label>
+    <label><input type="checkbox" id="h2-eq" checked> H₂ in equilibrium</label>
+    <label><input type="checkbox" id="h2-fr" checked> H₂ frozen 3:1</label>
+    <label><input type="checkbox" id="h2-d2"> D₂ in equilibrium</label>
+    <label>Read at $T/T_r$
+      <input type="range" id="h2-t" min="0.1" max="3" step="0.01" value="0.6"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="h2-read"></div>
+  <figcaption>Rotational heat capacity per molecule against $T/T_r$, computed from the level
+  sums. The equilibrium H₂ curve has a large hump, because heating converts para into ortho
+  molecules and that absorbs energy; the frozen 3:1 mixture, which is what one actually measures,
+  has none. The readout also gives the equilibrium ortho:para ratio $3\zeta_-/\zeta_+$, which
+  passes through 1 near $0.91\,T_r$.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>At room temperature $\gamma = C^*/C$ is about $5/3$ for argon, $7/5$ for oxygen and $5/4$
+for ethylene. Explain.</p>
+<details><summary>Answer</summary>Classically $C = \tfrac32$, $\tfrac52$, $3$ (units $Nk$) for
+point, linear and non-linear rigid molecules, and $C^* = C + 1$. That fits argon and oxygen
+(vibration frozen). Ethylene's $\tfrac54$ means $C = 4$: some internal vibrations already
+contribute.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+A dilute gas splits as $Z = Z_pZ_qZ_i$. The intermolecular part gives
+$B_2 = 2\pi L\int(1-e^{-\beta u})r^2dr$, of van der Waals form $4V_0(1-\epsilon/kT)$ for the
+simple model. Quantised internal motions give $C_r$, $C_v = (\tau/\sinh\tau)^2$ and $C_e$, which
+freeze out at low $T$ as the Third Law requires. Nuclear spin statistics and slow
+ortho–para conversion explain hydrogen's rotational specific heat.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const SC = {
+  /* rotational level sums: weights for even and odd j; returns tau^2 * variance of j(j+1) */
+  Crot(tau, we, wo) {
+    let Z = 0, E = 0, E2 = 0;
+    const jm = Math.ceil(Math.sqrt(60 / tau)) + 6;
+    for (let j = 0; j <= jm; j++) {
+      const wt = j % 2 ? wo : we; if (!wt) continue;
+      const e = j * (j + 1), w = wt * (2 * j + 1) * Math.exp(-e * tau);
+      Z += w; E += w * e; E2 += w * e * e;
+    }
+    return tau * tau * (E2 / Z - (E / Z) * (E / Z));
+  },
+  zeta(tau, parity) { let Z = 0; const jm = Math.ceil(Math.sqrt(60 / tau)) + 6; for (let j = parity; j <= jm; j += 2) Z += (2 * j + 1) * Math.exp(-j * (j + 1) * tau); return Z; },
+  Chet(tau) { return SC.Crot(tau, 1, 1); },
+  CH2eq(tau) { return SC.Crot(tau, 1, 3); },
+  CH2fr(tau) { return 0.75 * SC.Crot(tau, 0, 1) + 0.25 * SC.Crot(tau, 1, 0); },
+  CD2eq(tau) { return SC.Crot(tau, 6, 3); },
+  Cvib(tau) { return tau < 1e-6 ? 1 : (tau / Math.sinh(tau)) ** 2; },
+  Cel(tau, p) { if (tau > 700) return 0; const e = Math.exp(tau); return p * tau * tau * e / ((1 + p * e) ** 2); },
+  /* B2/(4 V0) for hard spheres + -eps (2r0/r)^6, a = eps/kT; exact integral with y = 1/s */
+  B2exact(a) {
+    const n = 400, h = 1 / n; let s = 0;
+    const f = (x) => x === 0 ? 0 : -Math.expm1(a * Math.pow(x, 6)) * Math.pow(x, -4);
+    s = f(0) + f(1); for (let i = 1; i < n; i++) s += f(i * h) * (i % 2 ? 4 : 2);
+    return 1 + 3 * s * h / 3;
+  },
+  B2approx(a) { return 1 - a; },
+};
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- B2 ---------- */
+  const svg1 = document.querySelector("#fig-b2 svg"), read1 = document.getElementById("b2-read");
+  const boyle = BK.num.root((t) => SC.B2exact(1 / t), 0.5, 5);
+  function draw1(t) {
+    BK.clear(svg1);
+    const F = BK.frame(svg1, { x: [0.3, 6], y: [-3, 1.2], xlabel: "kT/ε", ylabel: "B₂ / 4V₀", axisAtZero: true, xticks: [1, 2, 3, 4, 5, 6], yticks: [-3, -2, -1, 0, 1] });
+    F.path([[0.3, 1], [6, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    F.plot((x) => SC.B2approx(1 / x), "c-orange dashed", [0.3, 6]);
+    F.plot((x) => SC.B2exact(1 / x), "c-blue", [0.3, 6], 300);
+    const e = SC.B2exact(1 / t), a = SC.B2approx(1 / t);
+    BK.el("circle", { cx: F.sx(t), cy: F.sy(e), r: 5, class: "f-blue" }, F.layer);
+    BK.el("circle", { cx: F.sx(t), cy: F.sy(a), r: 4, class: "f-orange" }, F.layer);
+    read1.innerHTML = `kT = ${t.toFixed(2)}ε: B₂/4V₀ = ${a.toFixed(3)} (linearised) and ${e.toFixed(3)} (exact integral).
+      ${e > 0 ? "Repulsion dominates: PV > NkT." : "Attraction dominates: PV < NkT."}
+      Boyle temperature: kT = ε (linearised), ${boyle.toFixed(3)}ε (exact).`;
+  }
+  BK.slider("b2-t", draw1, (v) => v.toFixed(2));
+
+  /* ---------- diatomic C ---------- */
+  const svg2 = document.querySelector("#fig-cdi svg"), read2 = document.getElementById("cd-read");
+  const elBox = document.getElementById("cd-el");
+  const st = { tr: 0.46, tv: 3.23, te: 2.25, t: 2.48 };
+  const P = { N2: [2.88, 1690, null], O2: [2.08, 1130, null], HCl: [15.2, 2150, null], NO: [2.45, 1370, 178] };
+  const Ctot = (T) => {
+    const Tr = 10 ** st.tr, Tv = 10 ** st.tv, Te = 10 ** st.te;
+    const r = SC.Chet(Tr / T), v = SC.Cvib(Tv / T), e = elBox.checked ? SC.Cel(Te / T, 1) : 0;
+    return { tot: 1.5 + r + v + e, r, v, e };
+  };
+  function draw2() {
+    BK.clear(svg2);
+    const F = BK.frame(svg2, { x: [0, 4], y: [0, 4.2], xlabel: "T (K), log scale", ylabel: "C/Nk", xticks: [0, 1, 2, 3, 4], yticks: [0, 1.5, 2.5, 3.5], xticklabels: false });
+    [0, 1, 2, 3, 4].forEach((u) => BK.el("text", { x: F.sx(u), y: F.sy(0) + 17, "text-anchor": "middle", class: "muted", "font-size": 11, text: String(10 ** u) }, F.g));
+    [1.5, 2.5, 3.5].forEach((c) => F.path([[0, c], [4, c]], "curve c-muted dashed").setAttribute("stroke-width", 0.8));
+    F.plot((u) => Ctot(10 ** u).tot, "c-blue", [0, 4], 500);
+    const T = 10 ** st.t, c = Ctot(T);
+    F.path([[st.t, 0], [st.t, 4.2]], "curve c-muted").setAttribute("stroke-width", 1);
+    BK.el("circle", { cx: F.sx(st.t), cy: F.sy(c.tot), r: 5, class: "f-orange" }, F.layer);
+    read2.innerHTML = `T = ${T < 10 ? T.toFixed(2) : T.toFixed(0)} K: C/Nk = <b>${c.tot.toFixed(3)}</b> = 1.5 (translation) + ${c.r.toFixed(3)} (rotation) + ${c.v.toFixed(3)} (vibration)${elBox.checked ? ` + ${c.e.toFixed(3)} (electronic)` : ""}.`;
+  }
+  const sTr = BK.slider("cd-tr", (v) => { st.tr = v; draw2(); }, (v) => (10 ** v).toPrecision(3));
+  const sTv = BK.slider("cd-tv", (v) => { st.tv = v; draw2(); }, (v) => (10 ** v).toFixed(0));
+  const sTe = BK.slider("cd-te", (v) => { st.te = v; draw2(); }, (v) => (10 ** v).toFixed(0));
+  const sT = BK.slider("cd-t", (v) => { st.t = v; draw2(); }, (v) => { const T = 10 ** v; return T < 10 ? T.toFixed(2) : T.toFixed(0); });
+  elBox.addEventListener("change", draw2);
+  const setSlider = (inp, v) => { inp.value = v; inp.dispatchEvent(new Event("input")); };
+  document.querySelectorAll("#fig-cdi [data-preset]").forEach((b) => b.addEventListener("click", () => {
+    const [tr, tv, te] = P[b.dataset.preset];
+    elBox.checked = te !== null;
+    setSlider(sTr, Math.log10(tr)); setSlider(sTv, Math.log10(tv));
+    if (te !== null) { setSlider(sTe, Math.log10(te)); setSlider(sT, Math.log10(178)); }
+  }));
+
+  /* ---------- hydrogen ---------- */
+  const svg3 = document.querySelector("#fig-h2 svg"), read3 = document.getElementById("h2-read");
+  const boxes = { het: document.getElementById("h2-het"), eq: document.getElementById("h2-eq"), fr: document.getElementById("h2-fr"), d2: document.getElementById("h2-d2") };
+  const curves = { het: [SC.Chet, "c-muted", "hetero"], eq: [SC.CH2eq, "c-red", "H₂ eq."], fr: [SC.CH2fr, "c-blue", "H₂ 3:1"], d2: [SC.CD2eq, "c-green", "D₂ eq."] };
+  let t3 = 0.6;
+  function draw3() {
+    BK.clear(svg3);
+    const F = BK.frame(svg3, { x: [0, 3], y: [0, 2.2], xlabel: "T / Tr", ylabel: "Cr / Nk", xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yticks: [0, 0.5, 1, 1.5, 2] });
+    F.path([[0, 1], [3, 1]], "curve c-muted dashed").setAttribute("stroke-width", 0.8);
+    const parts = [];
+    Object.keys(curves).forEach((k) => {
+      if (!boxes[k].checked) return;
+      const [fn, cls, lab] = curves[k];
+      F.plot((x) => fn(1 / x), cls, [0.05, 3], 400);
+      parts.push(`${lab}: ${fn(1 / t3).toFixed(3)}`);
+    });
+    F.path([[t3, 0], [t3, 2.2]], "curve c-muted").setAttribute("stroke-width", 1);
+    const ratio = 3 * SC.zeta(1 / t3, 1) / SC.zeta(1 / t3, 0);
+    read3.innerHTML = `T = ${t3.toFixed(2)} T<sub>r</sub>. C<sub>r</sub>/Nk: ${parts.join("; ") || "(no curve selected)"}.
+      Equilibrium ortho:para ratio in H₂ = ${ratio.toFixed(3)} (3 at high T, 0 at T = 0); a frozen sample keeps 3.`;
+  }
+  BK.slider("h2-t", (v) => { t3 = v; draw3(); }, (v) => v.toFixed(2));
+  Object.values(boxes).forEach((b) => b.addEventListener("change", draw3));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+% =====================================================================
+\chapter{Microscopic Structure and Statistical Thermodynamics}\label{lec:13}
+% =====================================================================
+
+\section{From fluctuations to the atomic view}\label{sec:13-atomic}
+The theory of fluctuations of \Lec{12} was devised to describe quantitatively
+the restlessness of thermodynamic systems that are nominally in equilibrium.
+The natural next question is whether this restlessness, seen already on the
+phenomenological scale, betrays the motion of microscopic parts of the system.
+Buchdahl now drops the earlier agnosticism about whether matter is continuous
+or discrete and commits himself to the \term{atomic view}: matter consists of
+individual particles (atoms, molecules, \dots), and an everyday piece of
+matter contains an enormous number of them.
+
+Consequently a system $K$ which is \emph{macroscopically} a thermodynamic
+system is \emph{microscopically} a mechanical system with an enormous number
+of degrees of freedom, whose detailed history is governed by equations of
+motion (Newtonian or relativistic, classical or quantal). Solving these
+equations is out of the question, both in practice and in principle: a
+solution would require initial conditions that are never known in sufficient
+detail. One must be content with computing certain \emph{averages}, which turn
+out to be the counterparts of the quantities appearing in the phenomenological
+description of $K$.
+
+On this view thermodynamic behaviour is the outcome of the dynamics of the
+microscopic parts. A successful theory of this kind gives far more than an
+interpretation: to write down the microscopic equations of motion one must
+know all the forces acting inside the system, and this extra input yields
+correspondingly detailed output. Quantities that in the phenomenological
+theory occur only formally and must each be measured separately (the bulk
+parameters $\alpha$ and $\kappa$, specific heats, virial coefficients, \dots)
+become calculable. The theory is called \term{statistical thermodynamics}
+because it works with averages over all detailed dynamical histories that are
+consistent with the available macroscopic information.
+
+\section{The guiding principle}\label{sec:13-principle}
+Buchdahl fixes the logical status of the new theory at the outset.
+
+\begin{bquote}{The cornerstone of the statistical theory}{Lecture 13}
+The phenomenological laws are to be regarded as primary laws whose validity
+remains unquestioned, the statistical theory then being the simplest
+mechanical model which will be consistent with them and, in a sense, account
+for them.
+\end{bquote}
+
+This deliberately gives up any claim to an \emph{a priori} derivation of
+thermodynamics from mechanics, in the sense that the equations of motion
+would force a definite macroscopic behaviour. The final test is experiment:
+calculated specific heats, compressibilities and so on must agree with
+measured values. Buchdahl remarks that ultimately the situation is much the
+same however one sets about building the theory (\BNote{46}). A practical
+consequence is important for everything that follows: we are free to impose
+conditions that are merely \emph{sufficient} rather than necessary, as long as
+they are consistent with the overriding requirement that the generic content
+of the phenomenological theory stays embedded in the formalism.
+
+\begin{bnote}{46}{Why experiment has the last word in any approach}
+The point is not just the truism that every theory must be checked against
+experiment. Even a treatment that starts from the microscopic equations of
+motion, taken as valid, cannot avoid two deep difficulties: whether time
+averages and ensemble averages are equivalent, and how macroscopic
+irreversibility is to be reconciled with the reversibility of the microscopic
+laws. So a more ``fundamental'' route does not escape the need for additional
+assumptions whose justification is finally empirical.
+\end{bnote}
+
+\section{Ensembles and the information that defines them}\label{sec:13-ensembles}
+In keeping with this policy, it is \emph{laid down} that thermodynamic
+quantities correspond to \term{ensemble averages}, not to time averages (which
+cannot be computed anyway). This sidesteps the intractable \term{ergodic
+problem} of proving the two equal. The \term{representative ensemble} $\Ens$
+of $K$ has the meaning given in \Lec{12}: a very large number $\nu$ of copies of
+$K$, all of the same generic structure and all prepared consistently with
+whatever is known about $K$. That information now consists of
+\begin{enumerate}[label=(\roman*),nosep]
+\item the phenomenological state $\St$ of $K$;
+\item whether $K$ is open or closed;
+\item whether $K$ is in diathermic equilibrium with its surroundings or is
+adiabatically isolated;
+\item the microscopic structure of $K$, including all forces acting within it.
+\end{enumerate}
+Only item (iv) is new.
+
+\section{\texorpdfstring{$K$}{K} as a dynamical system}\label{sec:13-mechanics}
+As a mechanical system $K$ has a very large number $r$ of degrees of freedom.
+If $K$ consists of $N$ like particles each with $f$ internal degrees of freedom,
+\begin{equation}\label{eq:13-r}
+r=(f+3)N .
+\end{equation}
+To each degree of freedom belongs a (generalised) coordinate $q_k$, giving
+$q_1,\dots,q_r$ ($q$ for short), and the corresponding ``velocities''
+$\dot q_1,\dots,\dot q_r$ (the dot is a time derivative; for the time being the
+description is classical, not quantal). The $2r$ quantities $q,\dot q$ can be
+specified freely at any instant; the ``accelerations'' $\ddot q$ then follow
+from the equations of motion. With a Lagrangian $L(q,\dot q)$, which can be
+written down once the structure of $K$ is specified (\BNote{47}), these read
+\begin{equation}\label{eq:13-lagrange}
+\dot p_k=\pd{L}{q_k},\qquad p_k\equiv\pd{L}{\dot q_k}\qquad(k=1,\dots,r).
+\end{equation}
+\recon{Eq.~\eqref{eq:13-lagrange}: the dots over $p_k$ and $q_k$ were lost in
+the scan (it reads $p_k=\partial L/\partial q_k$, $p_k=\partial L/\partial
+q_k$); restored as the Euler--Lagrange equations with the canonical momenta.}
+
+For formal reasons (not compulsory, cf.\ Problem~13.6) it is preferable to use
+the $2r$ variables $p,q$ instead of $\dot q,q$. In place of $L$ one then has
+the \term{Hamiltonian} $H(p,q)$ of $K$, and the equations of motion take the
+symmetric form
+\begin{equation}\label{eq:13-hamilton}
+\dot q_k=\pd{H}{p_k},\qquad \dot p_k=-\pd{H}{q_k}
+\end{equation}
+(\BNote{48}). Since no force, internal or external, depends explicitly on the
+time, neither does $H$; it is therefore the constant total energy of $K$
+expressed in terms of the conjugate variables. \emph{The energy function $H$
+contains all the available information about the microstructure of $K$.}
+
+\begin{bnote}{47}{Generalised coordinates and the Lagrangian}
+This is standard analytical mechanics. The $q_k$ are generalised coordinates
+of unspecified dimensions, hence the quotation marks around ``velocities'' and
+``accelerations''. The product $p_kq_k$ always has the dimensions of action,
+$ml^2t^{-1}$, whatever the dimensions of $q_k$. When all forces derive from a
+potential, $L$ is the kinetic minus the potential energy of $K$; magnetic
+forces add a term bilinear in the velocities and the components of the vector
+potential. (Buchdahl refers the reader to Goldstein's \emph{Classical
+Mechanics}.)
+\end{bnote}
+
+\begin{bnote}{48}{Canonical variables behave like Cartesian coordinates}
+Suppose one passes to new variables $p^*,q^*$ in which the equations of motion
+are again Hamiltonian, with some $H^*$ (for instance by choosing other
+coordinates and building $p^*$ and $H^*$ from the new Lagrangian, or by a more
+general transformation of this kind). The Jacobian of every such
+transformation equals one. Hence an integral $\int f\,\dd p_1\dd q_1\cdots\dd
+p_r\dd q_r$ becomes $\int f\,\dd p^*_1\dd q^*_1\cdots\dd p^*_r\dd q^*_r$ with no
+extra factor: for integration purposes any set of canonical variables may be
+handled as if it were a set of Cartesian coordinates.
+\end{bnote}
+
+\section{Phase, phase space and the probability in phase}\label{sec:13-phase}
+\begin{bquote}{Phase (microstate)}{Lecture 13}
+At any given time $t$ the coordinates $q$ and the momenta $p$ have certain
+values, and this set of $2r$ values is called the phase (or microstate) of $K$
+at time $t$.
+\end{bquote}
+(This ``phase'' has nothing to do with the phases of \Lec{10}.) It is pictured
+as a point in the $2r$-dimensional \term{phase space} $\Gamma$ of $K$. Every
+member of $\Ens$ is in its own phase, so the ensemble is a cloud of $\nu$
+representative points. In close analogy with the fluctuation theory we ask:
+what is the probability that the phase of a randomly selected member of
+$\Ens$ lies between $(p,q)$ and $(p+\dd p,q+\dd q)$? It is proportional to the
+product of the differentials, and we write it
+\begin{equation}\label{eq:13-dGamma}
+h^{-r}\varphi\,\dd p_1\dd q_1\dd p_2\cdots\dd q_r\equiv\varphi\,\dd\Gamma ,
+\end{equation}
+where $\dd\Gamma$ is the \term{element of extension in phase}. The factor
+$h^{-r}$, with $h$ a constant (as yet unspecified) of the dimensions of action,
+$ml^2t^{-1}$, makes $\varphi$ and $\dd\Gamma$ dimensionless. The function
+$\varphi$ is the \term{probability in phase}. It depends on the dynamical
+variables $p,q$ and, since it must reflect the state $\St$ of $K$, also on the
+thermodynamic coordinates $x_1,\dots,x_{n-1},T$.
+
+Whatever its form, every member of $\Ens$ is in \emph{some} phase, so
+\begin{equation}\label{eq:13-norm}
+\int\varphi\,\dd\Gamma=1 .
+\end{equation}
+A \term{phase function} is any function $D$ of $p,q$ (possibly depending on
+other variables too). Its \term{ensemble mean} is
+\begin{equation}\label{eq:13-mean}
+\avg{D}=\int D\,\varphi\,\dd\Gamma ,
+\end{equation}
+and every appropriate thermodynamic function is an ensemble mean of this
+kind. Which phase function corresponds to which thermodynamic quantity, and
+what $\varphi$ is, will be settled in \Lec{14}.
+
+\section{Stationarity and Liouville's theorem}\label{sec:13-liouville}
+Because $K$ is in equilibrium, $\varphi$ cannot depend explicitly on the time:
+$\partial\varphi/\partial t=0$. Buchdahl illuminates this through the
+\emph{preparation} of $\Ens$. Let $K$ be $N$ like particles in an isolated
+enclosure of fixed volume $V$, with energy not exceeding $E$. With only this
+information, the honest way to prepare $\Ens$ is to put $N$ particles into each
+of $\nu$ enclosures of volume $V$, representing all values of $p,q$ with $H\le
+E$ equally:
+\begin{equation}\label{eq:13-quasiuniform}
+\varphi=\begin{cases}\varphi_0\ (=\text{const}) & \text{if } H(p,q)\le E,\\
+0 & \text{otherwise.}\end{cases}
+\end{equation}
+Positions outside the enclosure are automatically excluded, because there
+$H=\infty$ (the walls act as an infinite potential; Problem~14.1). This is the
+\term{quasi-uniform ensemble} (\cref{fig:13-quasi}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+  \fill[pattern=north east lines,pattern color=softgray] (-1.2,-1.9) rectangle (0,1.9);
+  \fill[pattern=north east lines,pattern color=softgray] (3,-1.9) rectangle (4.2,1.9);
+  \fill[softblue!25] (0,-1.3) rectangle (3,1.3);
+  \draw[thick,softblue] (0,-1.3) rectangle (3,1.3);
+  \draw[axis line] (-1.3,0) -- (4.5,0) node[below] {$q$};
+  \draw[axis line] (0,-2.0) -- (0,2.1) node[left] {$p$};
+  \draw (3,0.08) -- (3,-0.08) node[below right,lbl] {$L$};
+  \node[lbl,left] at (0,1.3) {$\sqrt{2mE}$};
+  \node[lbl,left] at (0,-1.3) {$-\sqrt{2mE}$};
+  \node[lbl] at (1.5,0.55) {$\varphi=\varphi_0$};
+  \node[lbl,align=center,fill=white,inner sep=1pt] at (3.6,1.55) {$H=\infty$};
+  \node[lbl,align=center] at (1.5,1.7) {$\varphi=0$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+  \draw[axis line] (0,0) -- (4.2,0) node[below] {$H$};
+  \draw[axis line] (0,0) -- (0,2.1) node[left] {$\varphi$};
+  \draw[very thick,softblue] (0,1.3) -- (2.6,1.3);
+  \draw[very thick,softblue] (2.6,0) -- (4.0,0);
+  \draw[dashed,softgray] (2.6,0) -- (2.6,1.3);
+  \fill[softblue] (2.6,1.3) circle (1.5pt);
+  \draw[softblue,fill=white] (2.6,0) circle (1.5pt);
+  \node[lbl,below] at (2.6,0) {$E$};
+  \node[lbl,left] at (0,1.3) {$\varphi_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The quasi-uniform ensemble for the simplest case: one particle
+moving on a line segment $0\le q\le L$ ($r=1$). Left: the region of phase
+space occupied by the ensemble, $|p|\le\sqrt{2mE}$, uniformly filled; outside
+the segment $H=\infty$ (hatched), so no member can be there. Right:
+$\varphi$ as a function of $H$ alone, a step down to zero at $H=E$. Since
+$\varphi$ depends on $p,q$ only through $H$, it is stationary by Liouville's
+theorem \eqref{eq:13-liouville}.}
+\label{fig:13-quasi}
+\end{figure}
+
+The question is whether a $\varphi$ that is constant over this region at
+$t=0$ stays so, i.e.\ whether it is compatible with $\partial\varphi/\partial
+t=0$. As a consequence of the equations of motion alone one has always
+(\BNote{49})
+\begin{equation}\label{eq:13-liouville}
+\pd{\varphi}{t}+\sum_{k=1}^{r}\Bigl(\pd{\varphi}{q_k}\pd{H}{p_k}
+-\pd{\varphi}{p_k}\pd{H}{q_k}\Bigr)=0 ,
+\end{equation}
+which is \term{Liouville's theorem}.
+\recon{Eq.~\eqref{eq:13-liouville}: the scan writes $\dd\varphi/\dd t$ for the
+first term and the signs and pairings of the derivatives are partly garbled;
+restored as the partial time derivative at a fixed point of $\Gamma$, which is
+what the continuity argument of \BNote{49} gives.}
+Using \eqref{eq:13-hamilton}, the sum is $\sum_k(\dot q_k\,\partial\varphi/
+\partial q_k+\dot p_k\,\partial\varphi/\partial p_k)$, so \eqref{eq:13-liouville}
+says that $\dd\varphi/\dd t=0$ \emph{along the motion}: the density of
+representative points is carried unchanged by each point, and therefore a
+moving region of phase space keeps its extension (\cref{fig:13-liouville}).
+If $\varphi$ is constant on the region $H\le E$ (and zero elsewhere) at $t=0$,
+the sum in \eqref{eq:13-liouville} vanishes (it is the Poisson bracket of a
+function of $H$ with $H$), so $\partial\varphi/\partial t=0$ at $t=0$ and hence
+at all later times. \emph{The equations of motion by themselves contain no
+tendency for representative points to favour one part of the region over
+another} (\BNote{50}).
+
+\begin{figure}[ht]
+\centering
+\def\orbits{%
+  \addplot[softgray,thin,domain=-3.1416:3.1416,samples=150] {2*cos(deg(x/2))};
+  \addplot[softgray,thin,domain=-3.1416:3.1416,samples=150] {-2*cos(deg(x/2))};
+  \addplot[softgray!70,thin] coordinates {(-0.927,0.000) (-0.927,0.023) (-0.926,0.045) (-0.924,0.068) (-0.922,0.090) (-0.919,0.112) (-0.916,0.135) (-0.912,0.157) (-0.907,0.179) (-0.902,0.201) (-0.896,0.223) (-0.889,0.245) (-0.882,0.267) (-0.874,0.289) (-0.866,0.310) (-0.857,0.331) (-0.847,0.353) (-0.837,0.373) (-0.826,0.394) (-0.815,0.415) (-0.803,0.435) (-0.791,0.455) (-0.778,0.474) (-0.764,0.494) (-0.750,0.513) (-0.736,0.532) (-0.721,0.550) (-0.705,0.568) (-0.689,0.586) (-0.673,0.604) (-0.656,0.621) (-0.638,0.637) (-0.620,0.654) (-0.602,0.669) (-0.584,0.685) (-0.565,0.700) (-0.545,0.714) (-0.525,0.728) (-0.505,0.742) (-0.485,0.755) (-0.464,0.767) (-0.442,0.779) (-0.421,0.791) (-0.399,0.802) (-0.377,0.812) (-0.355,0.822) (-0.332,0.831) (-0.310,0.840) (-0.287,0.848) (-0.263,0.855) (-0.240,0.862) (-0.216,0.868) (-0.193,0.873) (-0.169,0.878) (-0.145,0.883) (-0.121,0.886) (-0.097,0.889) (-0.073,0.891) (-0.049,0.893) (-0.024,0.894) (-0.000,0.894) (0.024,0.894) (0.049,0.893) (0.073,0.891) (0.097,0.889) (0.121,0.886) (0.145,0.883) (0.169,0.878) (0.193,0.873) (0.216,0.868) (0.240,0.862) (0.263,0.855) (0.287,0.848) (0.310,0.840) (0.332,0.831) (0.355,0.822) (0.377,0.812) (0.399,0.802) (0.421,0.791) (0.442,0.779) (0.464,0.767) (0.485,0.755) (0.505,0.742) (0.525,0.728) (0.545,0.714) (0.565,0.700) (0.584,0.685) (0.602,0.669) (0.620,0.654) (0.638,0.637) (0.656,0.621) (0.673,0.604) (0.689,0.586) (0.705,0.568) (0.721,0.550) (0.736,0.532) (0.750,0.513) (0.764,0.494) (0.778,0.474) (0.791,0.455) (0.803,0.435) (0.815,0.415) (0.826,0.394) (0.837,0.373) (0.847,0.353) (0.857,0.331) (0.866,0.310) (0.874,0.289) (0.882,0.267) (0.889,0.245) (0.896,0.223) (0.902,0.201) (0.907,0.179) (0.912,0.157) (0.916,0.135) (0.919,0.112) (0.922,0.090) (0.924,0.068) (0.926,0.045) (0.927,0.023) (0.927,0.000) (0.927,-0.023) (0.926,-0.045) (0.924,-0.068) (0.922,-0.090) (0.919,-0.112) (0.916,-0.135) (0.912,-0.157) (0.907,-0.179) (0.902,-0.201) (0.896,-0.223) (0.889,-0.245) (0.882,-0.267) (0.874,-0.289) (0.866,-0.310) (0.857,-0.331) (0.847,-0.353) (0.837,-0.373) (0.826,-0.394) (0.815,-0.415) (0.803,-0.435) (0.791,-0.455) (0.778,-0.474) (0.764,-0.494) (0.750,-0.513) (0.736,-0.532) (0.721,-0.550) (0.705,-0.568) (0.689,-0.586) (0.673,-0.604) (0.656,-0.621) (0.638,-0.637) (0.620,-0.654) (0.602,-0.669) (0.584,-0.685) (0.565,-0.700) (0.545,-0.714) (0.525,-0.728) (0.505,-0.742) (0.485,-0.755) (0.464,-0.767) (0.442,-0.779) (0.421,-0.791) (0.399,-0.802) (0.377,-0.812) (0.355,-0.822) (0.332,-0.831) (0.310,-0.840) (0.287,-0.848) (0.263,-0.855) (0.240,-0.862) (0.216,-0.868) (0.193,-0.873) (0.169,-0.878) (0.145,-0.883) (0.121,-0.886) (0.097,-0.889) (0.073,-0.891) (0.049,-0.893) (0.024,-0.894) (-0.000,-0.894) (-0.024,-0.894) (-0.049,-0.893) (-0.073,-0.891) (-0.097,-0.889) (-0.121,-0.886) (-0.145,-0.883) (-0.169,-0.878) (-0.193,-0.873) (-0.216,-0.868) (-0.240,-0.862) (-0.263,-0.855) (-0.287,-0.848) (-0.310,-0.840) (-0.332,-0.831) (-0.355,-0.822) (-0.377,-0.812) (-0.399,-0.802) (-0.421,-0.791) (-0.442,-0.779) (-0.464,-0.767) (-0.485,-0.755) (-0.505,-0.742) (-0.525,-0.728) (-0.545,-0.714) (-0.565,-0.700) (-0.584,-0.685) (-0.602,-0.669) (-0.620,-0.654) (-0.638,-0.637) (-0.656,-0.621) (-0.673,-0.604) (-0.689,-0.586) (-0.705,-0.568) (-0.721,-0.550) (-0.736,-0.532) (-0.750,-0.513) (-0.764,-0.494) (-0.778,-0.474) (-0.791,-0.455) (-0.803,-0.435) (-0.815,-0.415) (-0.826,-0.394) (-0.837,-0.373) (-0.847,-0.353) (-0.857,-0.331) (-0.866,-0.310) (-0.874,-0.289) (-0.882,-0.267) (-0.889,-0.245) (-0.896,-0.223) (-0.902,-0.201) (-0.907,-0.179) (-0.912,-0.157) (-0.916,-0.135) (-0.919,-0.112) (-0.922,-0.090) (-0.924,-0.068) (-0.926,-0.045) (-0.927,-0.023) (-0.927,-0.000)};
+  \addplot[softgray!70,thin] coordinates {(-1.571,0.000) (-1.570,0.033) (-1.569,0.066) (-1.566,0.098) (-1.562,0.131) (-1.557,0.164) (-1.551,0.197) (-1.544,0.229) (-1.536,0.262) (-1.527,0.295) (-1.517,0.327) (-1.506,0.360) (-1.494,0.392) (-1.481,0.424) (-1.466,0.456) (-1.451,0.488) (-1.435,0.520) (-1.418,0.552) (-1.400,0.584) (-1.380,0.615) (-1.360,0.646) (-1.339,0.677) (-1.317,0.708) (-1.295,0.739) (-1.271,0.769) (-1.246,0.799) (-1.221,0.828) (-1.194,0.857) (-1.167,0.886) (-1.139,0.914) (-1.111,0.942) (-1.081,0.970) (-1.051,0.997) (-1.020,1.023) (-0.989,1.049) (-0.956,1.074) (-0.923,1.098) (-0.890,1.122) (-0.856,1.145) (-0.821,1.168) (-0.785,1.189) (-0.750,1.210) (-0.713,1.230) (-0.676,1.249) (-0.639,1.267) (-0.601,1.284) (-0.563,1.301) (-0.524,1.316) (-0.485,1.330) (-0.446,1.343) (-0.407,1.355) (-0.367,1.366) (-0.327,1.376) (-0.286,1.385) (-0.246,1.393) (-0.205,1.399) (-0.164,1.405) (-0.123,1.409) (-0.082,1.412) (-0.041,1.414) (-0.000,1.414) (0.041,1.414) (0.082,1.412) (0.123,1.409) (0.164,1.405) (0.205,1.399) (0.246,1.393) (0.286,1.385) (0.327,1.376) (0.367,1.366) (0.407,1.355) (0.446,1.343) (0.485,1.330) (0.524,1.316) (0.563,1.301) (0.601,1.284) (0.639,1.267) (0.676,1.249) (0.713,1.230) (0.750,1.210) (0.785,1.189) (0.821,1.168) (0.856,1.145) (0.890,1.122) (0.923,1.098) (0.956,1.074) (0.989,1.049) (1.020,1.023) (1.051,0.997) (1.081,0.970) (1.111,0.942) (1.139,0.914) (1.167,0.886) (1.194,0.857) (1.221,0.828) (1.246,0.799) (1.271,0.769) (1.295,0.739) (1.317,0.708) (1.339,0.677) (1.360,0.646) (1.380,0.615) (1.400,0.584) (1.418,0.552) (1.435,0.520) (1.451,0.488) (1.466,0.456) (1.481,0.424) (1.494,0.392) (1.506,0.360) (1.517,0.327) (1.527,0.295) (1.536,0.262) (1.544,0.229) (1.551,0.197) (1.557,0.164) (1.562,0.131) (1.566,0.098) (1.569,0.066) (1.570,0.033) (1.571,0.000) (1.570,-0.033) (1.569,-0.066) (1.566,-0.098) (1.562,-0.131) (1.557,-0.164) (1.551,-0.197) (1.544,-0.229) (1.536,-0.262) (1.527,-0.295) (1.517,-0.327) (1.506,-0.360) (1.494,-0.392) (1.481,-0.424) (1.466,-0.456) (1.451,-0.488) (1.435,-0.520) (1.418,-0.552) (1.400,-0.584) (1.380,-0.615) (1.360,-0.646) (1.339,-0.677) (1.317,-0.708) (1.295,-0.739) (1.271,-0.769) (1.246,-0.799) (1.221,-0.828) (1.194,-0.857) (1.167,-0.886) (1.139,-0.914) (1.111,-0.942) (1.081,-0.970) (1.051,-0.997) (1.020,-1.023) (0.989,-1.049) (0.956,-1.074) (0.923,-1.098) (0.890,-1.122) (0.856,-1.145) (0.821,-1.168) (0.785,-1.189) (0.750,-1.210) (0.713,-1.230) (0.676,-1.249) (0.639,-1.267) (0.601,-1.284) (0.563,-1.301) (0.524,-1.316) (0.485,-1.330) (0.446,-1.343) (0.407,-1.355) (0.367,-1.366) (0.327,-1.376) (0.286,-1.385) (0.246,-1.393) (0.205,-1.399) (0.164,-1.405) (0.123,-1.409) (0.082,-1.412) (0.041,-1.414) (-0.000,-1.414) (-0.041,-1.414) (-0.082,-1.412) (-0.123,-1.409) (-0.164,-1.405) (-0.205,-1.399) (-0.246,-1.393) (-0.286,-1.385) (-0.327,-1.376) (-0.367,-1.366) (-0.407,-1.355) (-0.446,-1.343) (-0.485,-1.330) (-0.524,-1.316) (-0.563,-1.301) (-0.601,-1.284) (-0.639,-1.267) (-0.676,-1.249) (-0.713,-1.230) (-0.750,-1.210) (-0.785,-1.189) (-0.821,-1.168) (-0.856,-1.145) (-0.890,-1.122) (-0.923,-1.098) (-0.956,-1.074) (-0.989,-1.049) (-1.020,-1.023) (-1.051,-0.997) (-1.081,-0.970) (-1.111,-0.942) (-1.139,-0.914) (-1.167,-0.886) (-1.194,-0.857) (-1.221,-0.828) (-1.246,-0.799) (-1.271,-0.769) (-1.295,-0.739) (-1.317,-0.708) (-1.339,-0.677) (-1.360,-0.646) (-1.380,-0.615) (-1.400,-0.584) (-1.418,-0.552) (-1.435,-0.520) (-1.451,-0.488) (-1.466,-0.456) (-1.481,-0.424) (-1.494,-0.392) (-1.506,-0.360) (-1.517,-0.327) (-1.527,-0.295) (-1.536,-0.262) (-1.544,-0.229) (-1.551,-0.197) (-1.557,-0.164) (-1.562,-0.131) (-1.566,-0.098) (-1.569,-0.066) (-1.570,-0.033) (-1.571,-0.000)};
+  \addplot[softgray!70,thin] coordinates {(-2.094,0.000) (-2.094,0.035) (-2.092,0.071) (-2.088,0.106) (-2.083,0.141) (-2.076,0.177) (-2.069,0.212) (-2.059,0.248) (-2.049,0.283) (-2.037,0.319) (-2.023,0.355) (-2.008,0.391) (-1.992,0.427) (-1.974,0.463) (-1.955,0.500) (-1.935,0.536) (-1.913,0.573) (-1.890,0.610) (-1.866,0.646) (-1.841,0.683) (-1.814,0.720) (-1.786,0.757) (-1.757,0.794) (-1.726,0.831) (-1.694,0.868) (-1.662,0.905) (-1.628,0.941) (-1.593,0.978) (-1.556,1.014) (-1.519,1.050) (-1.481,1.086) (-1.442,1.121) (-1.401,1.156) (-1.360,1.191) (-1.318,1.225) (-1.275,1.258) (-1.231,1.291) (-1.186,1.323) (-1.141,1.354) (-1.094,1.385) (-1.047,1.414) (-0.999,1.443) (-0.951,1.470) (-0.902,1.497) (-0.852,1.522) (-0.801,1.546) (-0.751,1.569) (-0.699,1.591) (-0.647,1.611) (-0.595,1.630) (-0.542,1.647) (-0.489,1.663) (-0.435,1.677) (-0.382,1.690) (-0.328,1.701) (-0.273,1.710) (-0.219,1.718) (-0.164,1.724) (-0.110,1.729) (-0.055,1.731) (-0.000,1.732) (0.055,1.731) (0.110,1.729) (0.164,1.724) (0.219,1.718) (0.273,1.710) (0.328,1.701) (0.382,1.690) (0.435,1.677) (0.489,1.663) (0.542,1.647) (0.595,1.630) (0.647,1.611) (0.699,1.591) (0.751,1.569) (0.801,1.546) (0.852,1.522) (0.902,1.497) (0.951,1.470) (0.999,1.443) (1.047,1.414) (1.094,1.385) (1.141,1.354) (1.186,1.323) (1.231,1.291) (1.275,1.258) (1.318,1.225) (1.360,1.191) (1.401,1.156) (1.442,1.121) (1.481,1.086) (1.519,1.050) (1.556,1.014) (1.593,0.978) (1.628,0.941) (1.662,0.905) (1.694,0.868) (1.726,0.831) (1.757,0.794) (1.786,0.757) (1.814,0.720) (1.841,0.683) (1.866,0.646) (1.890,0.610) (1.913,0.573) (1.935,0.536) (1.955,0.500) (1.974,0.463) (1.992,0.427) (2.008,0.391) (2.023,0.355) (2.037,0.319) (2.049,0.283) (2.059,0.248) (2.069,0.212) (2.076,0.177) (2.083,0.141) (2.088,0.106) (2.092,0.071) (2.094,0.035) (2.094,0.000) (2.094,-0.035) (2.092,-0.071) (2.088,-0.106) (2.083,-0.141) (2.076,-0.177) (2.069,-0.212) (2.059,-0.248) (2.049,-0.283) (2.037,-0.319) (2.023,-0.355) (2.008,-0.391) (1.992,-0.427) (1.974,-0.463) (1.955,-0.500) (1.935,-0.536) (1.913,-0.573) (1.890,-0.610) (1.866,-0.646) (1.841,-0.683) (1.814,-0.720) (1.786,-0.757) (1.757,-0.794) (1.726,-0.831) (1.694,-0.868) (1.662,-0.905) (1.628,-0.941) (1.593,-0.978) (1.556,-1.014) (1.519,-1.050) (1.481,-1.086) (1.442,-1.121) (1.401,-1.156) (1.360,-1.191) (1.318,-1.225) (1.275,-1.258) (1.231,-1.291) (1.186,-1.323) (1.141,-1.354) (1.094,-1.385) (1.047,-1.414) (0.999,-1.443) (0.951,-1.470) (0.902,-1.497) (0.852,-1.522) (0.801,-1.546) (0.751,-1.569) (0.699,-1.591) (0.647,-1.611) (0.595,-1.630) (0.542,-1.647) (0.489,-1.663) (0.435,-1.677) (0.382,-1.690) (0.328,-1.701) (0.273,-1.710) (0.219,-1.718) (0.164,-1.724) (0.110,-1.729) (0.055,-1.731) (-0.000,-1.732) (-0.055,-1.731) (-0.110,-1.729) (-0.164,-1.724) (-0.219,-1.718) (-0.273,-1.710) (-0.328,-1.701) (-0.382,-1.690) (-0.435,-1.677) (-0.489,-1.663) (-0.542,-1.647) (-0.595,-1.630) (-0.647,-1.611) (-0.699,-1.591) (-0.751,-1.569) (-0.801,-1.546) (-0.852,-1.522) (-0.902,-1.497) (-0.951,-1.470) (-0.999,-1.443) (-1.047,-1.414) (-1.094,-1.385) (-1.141,-1.354) (-1.186,-1.323) (-1.231,-1.291) (-1.275,-1.258) (-1.318,-1.225) (-1.360,-1.191) (-1.401,-1.156) (-1.442,-1.121) (-1.481,-1.086) (-1.519,-1.050) (-1.556,-1.014) (-1.593,-0.978) (-1.628,-0.941) (-1.662,-0.905) (-1.694,-0.868) (-1.726,-0.831) (-1.757,-0.794) (-1.786,-0.757) (-1.814,-0.720) (-1.841,-0.683) (-1.866,-0.646) (-1.890,-0.610) (-1.913,-0.573) (-1.935,-0.536) (-1.955,-0.500) (-1.974,-0.463) (-1.992,-0.427) (-2.008,-0.391) (-2.023,-0.355) (-2.037,-0.319) (-2.049,-0.283) (-2.059,-0.248) (-2.069,-0.212) (-2.076,-0.177) (-2.083,-0.141) (-2.088,-0.106) (-2.092,-0.071) (-2.094,-0.035) (-2.094,-0.000)};}
+\pgfplotsset{lvpanel/.style={width=7cm,height=4.7cm,xmin=-3.3,xmax=3.3,ymin=-2.3,ymax=2.3,
+  axis lines=middle,xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},ytick={-2,2},
+  tick label style={font=\scriptsize},xlabel={$q$},ylabel={$p$},
+  xlabel style={anchor=west},ylabel style={anchor=south}}}
+\begin{tikzpicture}
+\begin{axis}[lvpanel,name=a1]
+  \orbits
+  \addplot[fill=softblue,fill opacity=0.6,draw=softblue!70!black] coordinates {(0.400,1.250) (0.399,1.280) (0.395,1.310) (0.390,1.339) (0.382,1.368) (0.372,1.397) (0.360,1.424) (0.346,1.451) (0.330,1.476) (0.312,1.500) (0.292,1.523) (0.271,1.544) (0.248,1.564) (0.224,1.581) (0.199,1.597) (0.172,1.611) (0.144,1.623) (0.116,1.633) (0.087,1.640) (0.057,1.646) (0.028,1.649) (-0.002,1.650) (-0.032,1.649) (-0.062,1.645) (-0.092,1.639) (-0.121,1.631) (-0.149,1.621) (-0.176,1.609) (-0.203,1.595) (-0.228,1.579) (-0.252,1.561) (-0.275,1.541) (-0.296,1.519) (-0.315,1.496) (-0.333,1.472) (-0.348,1.447) (-0.362,1.420) (-0.374,1.392) (-0.383,1.364) (-0.391,1.335) (-0.396,1.305) (-0.399,1.275) (-0.400,1.245) (-0.398,1.215) (-0.395,1.185) (-0.389,1.156) (-0.381,1.127) (-0.370,1.099) (-0.358,1.072) (-0.344,1.045) (-0.327,1.020) (-0.309,0.996) (-0.289,0.974) (-0.268,0.953) (-0.245,0.933) (-0.220,0.916) (-0.194,0.900) (-0.168,0.887) (-0.140,0.875) (-0.111,0.866) (-0.082,0.859) (-0.053,0.853) (-0.023,0.851) (0.007,0.850) (0.037,0.852) (0.067,0.856) (0.096,0.862) (0.125,0.870) (0.153,0.881) (0.181,0.893) (0.207,0.908) (0.232,0.924) (0.256,0.942) (0.278,0.962) (0.299,0.984) (0.318,1.007) (0.335,1.032) (0.351,1.058) (0.364,1.084) (0.376,1.112) (0.385,1.141) (0.392,1.170) (0.397,1.200) (0.399,1.230) (0.400,1.250)};
+  \node[lbl,anchor=north east,fill=white,inner sep=1pt] at (rel axis cs:1,1) {$t=0$};
+\end{axis}
+\begin{axis}[lvpanel,name=a2,at={(a1.east)},anchor=west,xshift=6mm]
+  \orbits
+  \addplot[draw=softblue!60,dashed,thin] coordinates {(0.400,1.250) (0.399,1.280) (0.395,1.310) (0.390,1.339) (0.382,1.368) (0.372,1.397) (0.360,1.424) (0.346,1.451) (0.330,1.476) (0.312,1.500) (0.292,1.523) (0.271,1.544) (0.248,1.564) (0.224,1.581) (0.199,1.597) (0.172,1.611) (0.144,1.623) (0.116,1.633) (0.087,1.640) (0.057,1.646) (0.028,1.649) (-0.002,1.650) (-0.032,1.649) (-0.062,1.645) (-0.092,1.639) (-0.121,1.631) (-0.149,1.621) (-0.176,1.609) (-0.203,1.595) (-0.228,1.579) (-0.252,1.561) (-0.275,1.541) (-0.296,1.519) (-0.315,1.496) (-0.333,1.472) (-0.348,1.447) (-0.362,1.420) (-0.374,1.392) (-0.383,1.364) (-0.391,1.335) (-0.396,1.305) (-0.399,1.275) (-0.400,1.245) (-0.398,1.215) (-0.395,1.185) (-0.389,1.156) (-0.381,1.127) (-0.370,1.099) (-0.358,1.072) (-0.344,1.045) (-0.327,1.020) (-0.309,0.996) (-0.289,0.974) (-0.268,0.953) (-0.245,0.933) (-0.220,0.916) (-0.194,0.900) (-0.168,0.887) (-0.140,0.875) (-0.111,0.866) (-0.082,0.859) (-0.053,0.853) (-0.023,0.851) (0.007,0.850) (0.037,0.852) (0.067,0.856) (0.096,0.862) (0.125,0.870) (0.153,0.881) (0.181,0.893) (0.207,0.908) (0.232,0.924) (0.256,0.942) (0.278,0.962) (0.299,0.984) (0.318,1.007) (0.335,1.032) (0.351,1.058) (0.364,1.084) (0.376,1.112) (0.385,1.141) (0.392,1.170) (0.397,1.200) (0.399,1.230) (0.400,1.250)};
+  \addplot[fill=softgreen,fill opacity=0.6,draw=softgreen!70!black] coordinates {(-0.860,-1.013) (-0.850,-1.041) (-0.838,-1.069) (-0.826,-1.096) (-0.812,-1.123) (-0.797,-1.149) (-0.781,-1.174) (-0.764,-1.199) (-0.746,-1.223) (-0.727,-1.247) (-0.708,-1.270) (-0.688,-1.292) (-0.667,-1.314) (-0.646,-1.335) (-0.623,-1.355) (-0.601,-1.375) (-0.578,-1.394) (-0.554,-1.413) (-0.530,-1.430) (-0.505,-1.447) (-0.480,-1.464) (-0.454,-1.480) (-0.428,-1.495) (-0.402,-1.509) (-0.375,-1.523) (-0.348,-1.536) (-0.321,-1.549) (-0.293,-1.560) (-0.265,-1.571) (-0.237,-1.582) (-0.208,-1.591) (-0.180,-1.600) (-0.151,-1.608) (-0.122,-1.616) (-0.092,-1.622) (-0.063,-1.628) (-0.033,-1.633) (-0.003,-1.637) (0.027,-1.641) (0.056,-1.643) (0.087,-1.644) (0.117,-1.645) (0.147,-1.643) (0.176,-1.640) (0.206,-1.633) (0.225,-1.610) (0.205,-1.588) (0.181,-1.570) (0.156,-1.554) (0.131,-1.537) (0.106,-1.520) (0.081,-1.503) (0.057,-1.484) (0.034,-1.466) (0.011,-1.446) (-0.011,-1.426) (-0.033,-1.405) (-0.054,-1.384) (-0.074,-1.362) (-0.094,-1.339) (-0.113,-1.316) (-0.131,-1.292) (-0.149,-1.268) (-0.167,-1.243) (-0.183,-1.218) (-0.200,-1.193) (-0.215,-1.168) (-0.231,-1.142) (-0.246,-1.116) (-0.260,-1.090) (-0.275,-1.063) (-0.289,-1.037) (-0.304,-1.011) (-0.318,-0.984) (-0.332,-0.958) (-0.346,-0.931) (-0.361,-0.905) (-0.376,-0.879) (-0.391,-0.853) (-0.406,-0.827) (-0.422,-0.802) (-0.439,-0.777) (-0.457,-0.753) (-0.475,-0.729) (-0.495,-0.706) (-0.516,-0.684) (-0.538,-0.664) (-0.561,-0.645) (-0.586,-0.629) (-0.613,-0.615) (-0.642,-0.606) (-0.671,-0.600) (-0.701,-0.599) (-0.731,-0.604) (-0.759,-0.614) (-0.785,-0.629) (-0.808,-0.649) (-0.828,-0.671) (-0.845,-0.696) (-0.859,-0.723) (-0.869,-0.751) (-0.877,-0.780) (-0.882,-0.809) (-0.885,-0.839) (-0.886,-0.869) (-0.884,-0.899) (-0.880,-0.929) (-0.875,-0.959) (-0.867,-0.988) (-0.860,-1.013)};
+  \node[lbl,anchor=north east,fill=white,inner sep=1pt] at (rel axis cs:1,1) {$t=4$};
+\end{axis}
+\begin{axis}[lvpanel,name=a3,at={(a1.south)},anchor=north,yshift=-9mm]
+  \orbits
+  \addplot[draw=softblue!60,dashed,thin] coordinates {(0.400,1.250) (0.399,1.280) (0.395,1.310) (0.390,1.339) (0.382,1.368) (0.372,1.397) (0.360,1.424) (0.346,1.451) (0.330,1.476) (0.312,1.500) (0.292,1.523) (0.271,1.544) (0.248,1.564) (0.224,1.581) (0.199,1.597) (0.172,1.611) (0.144,1.623) (0.116,1.633) (0.087,1.640) (0.057,1.646) (0.028,1.649) (-0.002,1.650) (-0.032,1.649) (-0.062,1.645) (-0.092,1.639) (-0.121,1.631) (-0.149,1.621) (-0.176,1.609) (-0.203,1.595) (-0.228,1.579) (-0.252,1.561) (-0.275,1.541) (-0.296,1.519) (-0.315,1.496) (-0.333,1.472) (-0.348,1.447) (-0.362,1.420) (-0.374,1.392) (-0.383,1.364) (-0.391,1.335) (-0.396,1.305) (-0.399,1.275) (-0.400,1.245) (-0.398,1.215) (-0.395,1.185) (-0.389,1.156) (-0.381,1.127) (-0.370,1.099) (-0.358,1.072) (-0.344,1.045) (-0.327,1.020) (-0.309,0.996) (-0.289,0.974) (-0.268,0.953) (-0.245,0.933) (-0.220,0.916) (-0.194,0.900) (-0.168,0.887) (-0.140,0.875) (-0.111,0.866) (-0.082,0.859) (-0.053,0.853) (-0.023,0.851) (0.007,0.850) (0.037,0.852) (0.067,0.856) (0.096,0.862) (0.125,0.870) (0.153,0.881) (0.181,0.893) (0.207,0.908) (0.232,0.924) (0.256,0.942) (0.278,0.962) (0.299,0.984) (0.318,1.007) (0.335,1.032) (0.351,1.058) (0.364,1.084) (0.376,1.112) (0.385,1.141) (0.392,1.170) (0.397,1.200) (0.399,1.230) (0.400,1.250)};
+  \addplot[fill=softorange,fill opacity=0.6,draw=softorange!70!black] coordinates {(-1.391,-0.280) (-1.393,-0.310) (-1.394,-0.340) (-1.394,-0.370) (-1.393,-0.400) (-1.390,-0.430) (-1.387,-0.460) (-1.383,-0.490) (-1.377,-0.519) (-1.371,-0.549) (-1.364,-0.578) (-1.356,-0.607) (-1.347,-0.636) (-1.337,-0.664) (-1.326,-0.693) (-1.315,-0.720) (-1.303,-0.748) (-1.290,-0.775) (-1.276,-0.802) (-1.262,-0.829) (-1.247,-0.855) (-1.231,-0.881) (-1.215,-0.906) (-1.198,-0.931) (-1.181,-0.956) (-1.163,-0.980) (-1.145,-1.004) (-1.126,-1.027) (-1.107,-1.051) (-1.087,-1.073) (-1.067,-1.096) (-1.046,-1.118) (-1.025,-1.139) (-1.004,-1.160) (-0.982,-1.181) (-0.960,-1.202) (-0.937,-1.222) (-0.914,-1.241) (-0.891,-1.261) (-0.867,-1.279) (-0.843,-1.298) (-0.819,-1.316) (-0.794,-1.333) (-0.769,-1.350) (-0.744,-1.367) (-0.718,-1.383) (-0.693,-1.398) (-0.667,-1.414) (-0.640,-1.429) (-0.614,-1.443) (-0.587,-1.457) (-0.560,-1.470) (-0.532,-1.483) (-0.505,-1.495) (-0.477,-1.507) (-0.449,-1.518) (-0.421,-1.529) (-0.393,-1.539) (-0.364,-1.549) (-0.335,-1.558) (-0.306,-1.567) (-0.277,-1.575) (-0.248,-1.582) (-0.219,-1.589) (-0.189,-1.595) (-0.160,-1.601) (-0.130,-1.606) (-0.101,-1.611) (-0.071,-1.615) (-0.041,-1.618) (-0.011,-1.621) (0.019,-1.623) (0.049,-1.625) (0.079,-1.626) (0.109,-1.626) (0.140,-1.626) (0.170,-1.625) (0.200,-1.624) (0.230,-1.622) (0.260,-1.620) (0.290,-1.616) (0.319,-1.613) (0.349,-1.608) (0.379,-1.603) (0.408,-1.598) (0.438,-1.591) (0.467,-1.584) (0.437,-1.578) (0.407,-1.581) (0.378,-1.584) (0.348,-1.587) (0.317,-1.589) (0.287,-1.590) (0.257,-1.591) (0.227,-1.591) (0.197,-1.591) (0.167,-1.590) (0.137,-1.589) (0.107,-1.587) (0.077,-1.585) (0.047,-1.582) (0.017,-1.578) (-0.013,-1.574) (-0.042,-1.569) (-0.072,-1.563) (-0.102,-1.557) (-0.131,-1.550) (-0.160,-1.543) (-0.189,-1.535) (-0.218,-1.526) (-0.247,-1.517) (-0.275,-1.508) (-0.304,-1.497) (-0.332,-1.486) (-0.360,-1.475) (-0.387,-1.463) (-0.414,-1.450) (-0.442,-1.437) (-0.468,-1.423) (-0.495,-1.409) (-0.521,-1.394) (-0.547,-1.378) (-0.572,-1.362) (-0.598,-1.346) (-0.622,-1.329) (-0.647,-1.311) (-0.671,-1.293) (-0.695,-1.275) (-0.718,-1.255) (-0.741,-1.236) (-0.763,-1.216) (-0.785,-1.195) (-0.807,-1.174) (-0.828,-1.152) (-0.848,-1.130) (-0.868,-1.108) (-0.888,-1.085) (-0.907,-1.062) (-0.925,-1.038) (-0.943,-1.013) (-0.960,-0.989) (-0.976,-0.963) (-0.992,-0.938) (-1.007,-0.912) (-1.022,-0.885) (-1.035,-0.858) (-1.048,-0.831) (-1.060,-0.804) (-1.071,-0.776) (-1.082,-0.747) (-1.091,-0.719) (-1.099,-0.690) (-1.107,-0.661) (-1.113,-0.631) (-1.119,-0.602) (-1.124,-0.572) (-1.127,-0.542) (-1.129,-0.512) (-1.131,-0.482) (-1.131,-0.452) (-1.130,-0.422) (-1.129,-0.392) (-1.126,-0.362) (-1.122,-0.332) (-1.117,-0.302) (-1.112,-0.273) (-1.105,-0.243) (-1.097,-0.214) (-1.088,-0.186) (-1.079,-0.157) (-1.069,-0.129) (-1.058,-0.101) (-1.046,-0.073) (-1.033,-0.046) (-1.020,-0.019) (-1.006,0.008) (-0.992,0.034) (-0.977,0.060) (-0.961,0.086) (-0.945,0.112) (-0.929,0.137) (-0.913,0.162) (-0.896,0.187) (-0.879,0.212) (-0.862,0.237) (-0.846,0.262) (-0.830,0.287) (-0.814,0.313) (-0.800,0.340) (-0.789,0.368) (-0.785,0.397) (-0.797,0.425) (-0.825,0.437) (-0.855,0.437) (-0.884,0.432) (-0.913,0.423) (-0.941,0.411) (-0.968,0.398) (-0.994,0.383) (-1.019,0.366) (-1.044,0.349) (-1.067,0.330) (-1.090,0.311) (-1.113,0.291) (-1.134,0.270) (-1.155,0.248) (-1.175,0.226) (-1.194,0.203) (-1.213,0.179) (-1.230,0.155) (-1.247,0.130) (-1.263,0.104) (-1.279,0.078) (-1.293,0.052) (-1.307,0.025) (-1.319,-0.002) (-1.331,-0.030) (-1.342,-0.058) (-1.352,-0.087) (-1.360,-0.115) (-1.368,-0.145) (-1.375,-0.174) (-1.381,-0.203) (-1.386,-0.233) (-1.389,-0.263) (-1.391,-0.280)};
+  \node[lbl,anchor=north east,fill=white,inner sep=1pt] at (rel axis cs:1,1) {$t=12$};
+\end{axis}
+\begin{axis}[lvpanel,name=a4,at={(a2.south)},anchor=north,yshift=-9mm]
+  \orbits
+  \addplot[draw=softblue!60,dashed,thin] coordinates {(0.400,1.250) (0.399,1.280) (0.395,1.310) (0.390,1.339) (0.382,1.368) (0.372,1.397) (0.360,1.424) (0.346,1.451) (0.330,1.476) (0.312,1.500) (0.292,1.523) (0.271,1.544) (0.248,1.564) (0.224,1.581) (0.199,1.597) (0.172,1.611) (0.144,1.623) (0.116,1.633) (0.087,1.640) (0.057,1.646) (0.028,1.649) (-0.002,1.650) (-0.032,1.649) (-0.062,1.645) (-0.092,1.639) (-0.121,1.631) (-0.149,1.621) (-0.176,1.609) (-0.203,1.595) (-0.228,1.579) (-0.252,1.561) (-0.275,1.541) (-0.296,1.519) (-0.315,1.496) (-0.333,1.472) (-0.348,1.447) (-0.362,1.420) (-0.374,1.392) (-0.383,1.364) (-0.391,1.335) (-0.396,1.305) (-0.399,1.275) (-0.400,1.245) (-0.398,1.215) (-0.395,1.185) (-0.389,1.156) (-0.381,1.127) (-0.370,1.099) (-0.358,1.072) (-0.344,1.045) (-0.327,1.020) (-0.309,0.996) (-0.289,0.974) (-0.268,0.953) (-0.245,0.933) (-0.220,0.916) (-0.194,0.900) (-0.168,0.887) (-0.140,0.875) (-0.111,0.866) (-0.082,0.859) (-0.053,0.853) (-0.023,0.851) (0.007,0.850) (0.037,0.852) (0.067,0.856) (0.096,0.862) (0.125,0.870) (0.153,0.881) (0.181,0.893) (0.207,0.908) (0.232,0.924) (0.256,0.942) (0.278,0.962) (0.299,0.984) (0.318,1.007) (0.335,1.032) (0.351,1.058) (0.364,1.084) (0.376,1.112) (0.385,1.141) (0.392,1.170) (0.397,1.200) (0.399,1.230) (0.400,1.250)};
+  \addplot[fill=softred,fill opacity=0.6,draw=softred!70!black] coordinates {(1.394,0.270) (1.390,0.300) (1.385,0.330) (1.379,0.359) (1.373,0.389) (1.365,0.418) (1.357,0.447) (1.348,0.476) (1.338,0.505) (1.327,0.533) (1.316,0.561) (1.303,0.589) (1.290,0.616) (1.277,0.643) (1.263,0.670) (1.248,0.697) (1.233,0.723) (1.216,0.749) (1.200,0.774) (1.183,0.799) (1.165,0.824) (1.147,0.848) (1.128,0.872) (1.109,0.895) (1.090,0.919) (1.070,0.941) (1.049,0.964) (1.028,0.986) (1.007,1.007) (0.985,1.029) (0.963,1.049) (0.940,1.070) (0.917,1.090) (0.894,1.109) (0.871,1.128) (0.847,1.147) (0.822,1.165) (0.798,1.183) (0.773,1.201) (0.747,1.218) (0.722,1.234) (0.696,1.250) (0.670,1.265) (0.644,1.280) (0.617,1.295) (0.590,1.309) (0.563,1.322) (0.535,1.335) (0.508,1.348) (0.479,1.360) (0.451,1.371) (0.422,1.382) (0.394,1.392) (0.365,1.402) (0.337,1.411) (0.307,1.419) (0.278,1.427) (0.248,1.435) (0.219,1.441) (0.189,1.447) (0.159,1.453) (0.128,1.458) (0.098,1.462) (0.068,1.465) (0.038,1.468) (0.008,1.470) (-0.022,1.472) (-0.052,1.473) (-0.083,1.473) (-0.113,1.473) (-0.143,1.472) (-0.174,1.471) (-0.204,1.469) (-0.234,1.466) (-0.265,1.463) (-0.295,1.459) (-0.325,1.454) (-0.355,1.449) (-0.386,1.443) (-0.416,1.437) (-0.445,1.430) (-0.475,1.422) (-0.505,1.414) (-0.534,1.405) (-0.564,1.396) (-0.593,1.387) (-0.622,1.376) (-0.650,1.366) (-0.679,1.355) (-0.707,1.343) (-0.735,1.331) (-0.763,1.318) (-0.791,1.305) (-0.818,1.292) (-0.845,1.278) (-0.872,1.264) (-0.898,1.250) (-0.924,1.235) (-0.951,1.220) (-0.977,1.204) (-1.003,1.188) (-1.029,1.171) (-1.054,1.155) (-1.079,1.138) (-1.104,1.120) (-1.128,1.103) (-1.153,1.084) (-1.176,1.066) (-1.200,1.047) (-1.224,1.028) (-1.247,1.009) (-1.271,0.989) (-1.293,0.970) (-1.316,0.950) (-1.338,0.929) (-1.360,0.908) (-1.382,0.887) (-1.403,0.866) (-1.425,0.844) (-1.446,0.822) (-1.466,0.800) (-1.487,0.778) (-1.507,0.755) (-1.526,0.732) (-1.546,0.709) (-1.565,0.685) (-1.583,0.661) (-1.602,0.637) (-1.620,0.613) (-1.637,0.588) (-1.654,0.563) (-1.671,0.538) (-1.687,0.513) (-1.703,0.487) (-1.718,0.461) (-1.732,0.435) (-1.747,0.408) (-1.761,0.381) (-1.774,0.353) (-1.786,0.326) (-1.798,0.298) (-1.809,0.270) (-1.820,0.242) (-1.830,0.213) (-1.839,0.184) (-1.847,0.155) (-1.854,0.126) (-1.861,0.096) (-1.867,0.067) (-1.871,0.037) (-1.875,0.007) (-1.878,-0.023) (-1.880,-0.053) (-1.881,-0.083) (-1.881,-0.113) (-1.880,-0.144) (-1.878,-0.174) (-1.876,-0.204) (-1.872,-0.234) (-1.867,-0.263) (-1.861,-0.293) (-1.855,-0.322) (-1.847,-0.352) (-1.839,-0.380) (-1.830,-0.409) (-1.820,-0.438) (-1.810,-0.466) (-1.798,-0.494) (-1.786,-0.521) (-1.774,-0.549) (-1.760,-0.576) (-1.747,-0.602) (-1.732,-0.629) (-1.717,-0.655) (-1.701,-0.680) (-1.712,-0.652) (-1.726,-0.626) (-1.739,-0.599) (-1.752,-0.571) (-1.764,-0.544) (-1.775,-0.516) (-1.786,-0.488) (-1.796,-0.460) (-1.806,-0.431) (-1.815,-0.402) (-1.823,-0.373) (-1.830,-0.344) (-1.836,-0.314) (-1.841,-0.284) (-1.846,-0.255) (-1.849,-0.224) (-1.852,-0.195) (-1.854,-0.164) (-1.854,-0.134) (-1.854,-0.104) (-1.853,-0.074) (-1.851,-0.044) (-1.848,-0.014) (-1.844,0.016) (-1.839,0.046) (-1.833,0.075) (-1.827,0.105) (-1.819,0.134) (-1.811,0.163) (-1.802,0.192) (-1.792,0.221) (-1.782,0.249) (-1.770,0.277) (-1.758,0.305) (-1.746,0.332) (-1.733,0.360) (-1.719,0.386) (-1.705,0.413) (-1.690,0.440) (-1.675,0.466) (-1.659,0.492) (-1.642,0.517) (-1.626,0.543) (-1.608,0.568) (-1.591,0.593) (-1.573,0.617) (-1.554,0.641) (-1.536,0.665) (-1.517,0.688) (-1.497,0.712) (-1.477,0.735) (-1.457,0.757) (-1.437,0.780) (-1.416,0.802) (-1.395,0.824) (-1.374,0.845) (-1.352,0.867) (-1.330,0.888) (-1.307,0.908) (-1.285,0.929) (-1.262,0.949) (-1.239,0.968) (-1.216,0.988) (-1.192,1.007) (-1.169,1.026) (-1.145,1.044) (-1.121,1.062) (-1.096,1.080) (-1.071,1.097) (-1.046,1.114) (-1.021,1.131) (-0.995,1.148) (-0.969,1.164) (-0.943,1.180) (-0.917,1.195) (-0.891,1.210) (-0.864,1.224) (-0.837,1.238) (-0.810,1.252) (-0.783,1.265) (-0.755,1.278) (-0.727,1.290) (-0.699,1.302) (-0.671,1.313) (-0.642,1.324) (-0.614,1.335) (-0.585,1.345) (-0.556,1.354) (-0.527,1.363) (-0.498,1.371) (-0.468,1.379) (-0.439,1.386) (-0.409,1.393) (-0.379,1.398) (-0.350,1.404) (-0.320,1.409) (-0.290,1.413) (-0.260,1.416) (-0.230,1.419) (-0.199,1.422) (-0.169,1.423) (-0.138,1.424) (-0.108,1.425) (-0.078,1.424) (-0.047,1.423) (-0.017,1.422) (0.013,1.420) (0.043,1.417) (0.074,1.413) (0.104,1.409) (0.134,1.404) (0.164,1.398) (0.193,1.392) (0.222,1.386) (0.252,1.378) (0.281,1.370) (0.310,1.361) (0.339,1.352) (0.368,1.342) (0.396,1.332) (0.424,1.320) (0.453,1.309) (0.480,1.296) (0.508,1.283) (0.535,1.270) (0.562,1.256) (0.588,1.241) (0.615,1.226) (0.640,1.211) (0.666,1.195) (0.692,1.178) (0.717,1.161) (0.741,1.144) (0.766,1.126) (0.789,1.107) (0.813,1.088) (0.836,1.069) (0.859,1.049) (0.882,1.029) (0.904,1.008) (0.925,0.986) (0.947,0.964) (0.967,0.942) (0.988,0.920) (1.007,0.897) (1.026,0.874) (1.045,0.850) (1.063,0.826) (1.081,0.801) (1.098,0.776) (1.115,0.751) (1.131,0.725) (1.146,0.699) (1.161,0.672) (1.175,0.645) (1.188,0.618) (1.200,0.591) (1.212,0.563) (1.223,0.535) (1.234,0.506) (1.243,0.478) (1.252,0.449) (1.260,0.420) (1.267,0.390) (1.273,0.360) (1.278,0.331) (1.282,0.301) (1.285,0.271) (1.287,0.240) (1.289,0.210) (1.289,0.180) (1.288,0.150) (1.286,0.120) (1.284,0.090) (1.280,0.060) (1.276,0.030) (1.270,0.000) (1.264,-0.029) (1.256,-0.058) (1.248,-0.087) (1.239,-0.116) (1.229,-0.144) (1.218,-0.173) (1.206,-0.201) (1.194,-0.228) (1.181,-0.255) (1.167,-0.282) (1.152,-0.309) (1.137,-0.335) (1.121,-0.360) (1.104,-0.385) (1.087,-0.410) (1.069,-0.434) (1.050,-0.458) (1.031,-0.481) (1.012,-0.504) (0.991,-0.527) (0.970,-0.549) (0.949,-0.570) (0.927,-0.591) (0.905,-0.611) (0.882,-0.631) (0.859,-0.650) (0.835,-0.669) (0.811,-0.687) (0.787,-0.705) (0.762,-0.721) (0.736,-0.738) (0.711,-0.753) (0.684,-0.768) (0.658,-0.782) (0.631,-0.796) (0.603,-0.809) (0.576,-0.821) (0.548,-0.832) (0.519,-0.843) (0.491,-0.853) (0.462,-0.862) (0.433,-0.870) (0.404,-0.877) (0.374,-0.884) (0.345,-0.889) (0.315,-0.894) (0.285,-0.898) (0.255,-0.900) (0.225,-0.902) (0.195,-0.903) (0.165,-0.903) (0.135,-0.902) (0.105,-0.900) (0.075,-0.898) (0.045,-0.894) (0.015,-0.889) (-0.014,-0.884) (-0.044,-0.877) (-0.073,-0.870) (-0.102,-0.862) (-0.130,-0.853) (-0.159,-0.844) (-0.187,-0.834) (-0.216,-0.824) (-0.244,-0.814) (-0.273,-0.807) (-0.283,-0.835) (-0.263,-0.856) (-0.240,-0.876) (-0.215,-0.893) (-0.190,-0.909) (-0.163,-0.924) (-0.136,-0.937) (-0.109,-0.949) (-0.081,-0.960) (-0.053,-0.970) (-0.024,-0.979) (0.005,-0.986) (0.035,-0.993) (0.064,-0.998) (0.094,-1.003) (0.124,-1.006) (0.154,-1.008) (0.184,-1.010) (0.214,-1.010) (0.244,-1.009) (0.275,-1.008) (0.305,-1.005) (0.335,-1.002) (0.365,-0.997) (0.394,-0.992) (0.424,-0.986) (0.453,-0.979) (0.482,-0.971) (0.511,-0.963) (0.540,-0.954) (0.568,-0.943) (0.596,-0.933) (0.624,-0.921) (0.652,-0.909) (0.679,-0.896) (0.706,-0.882) (0.733,-0.868) (0.759,-0.853) (0.785,-0.838) (0.810,-0.822) (0.836,-0.805) (0.861,-0.788) (0.885,-0.770) (0.909,-0.752) (0.933,-0.733) (0.957,-0.714) (0.979,-0.694) (1.002,-0.674) (1.024,-0.653) (1.045,-0.632) (1.067,-0.610) (1.087,-0.588) (1.107,-0.566) (1.127,-0.543) (1.146,-0.519) (1.165,-0.495) (1.183,-0.471) (1.200,-0.446) (1.217,-0.421) (1.233,-0.396) (1.249,-0.370) (1.264,-0.344) (1.278,-0.317) (1.292,-0.290) (1.305,-0.263) (1.317,-0.235) (1.328,-0.207) (1.339,-0.179) (1.349,-0.150) (1.358,-0.121) (1.366,-0.092) (1.374,-0.063) (1.380,-0.033) (1.386,-0.003) (1.391,0.026) (1.394,0.056) (1.397,0.087) (1.399,0.117) (1.400,0.147) (1.400,0.177) (1.399,0.207) (1.397,0.237) (1.394,0.267) (1.394,0.270)};
+  \node[lbl,anchor=north east,fill=white,inner sep=1pt] at (rel axis cs:1,1) {$t=30$};
+\end{axis}
+\end{tikzpicture}
+\caption{Liouville's theorem at work. The representative points of an
+ensemble of pendulums ($H=\tfrac12p^2-\cos q$, units with $m=l=g=1$) start
+in a disc (blue; dashed in the later panels) and move along the grey orbits
+$H=\text{const}$; the outer grey curve is the separatrix $H=1$. Orbits of
+larger amplitude have longer periods, so the cloud is sheared into an ever
+longer, thinner filament. Its \emph{area} is conserved exactly: computed
+numerically, it stays equal to that of the initial disc to better than one
+part in $10^{6}$. All curves were obtained by integrating Hamilton's
+equations.}
+\label{fig:13-liouville}
+\end{figure}
+
+\begin{bnote}{49}{Proof of Liouville's theorem}
+Picture the phase of each ensemble member as a point in the $2r$-dimensional
+phase space $\Gamma$; the ensemble is a moving cloud of $\nu$ points, which for
+$\nu\to\infty$ may be treated as a continuous fluid of density
+$\rho=\nu\varphi$. Points are neither created nor destroyed and move
+continuously, so the usual continuity equation holds: $-\partial\rho/\partial
+t$ equals the divergence of the current $(\rho\dot p_1,\rho\dot
+q_1,\dots,\rho\dot q_r)$, the coordinates of $\Gamma$ being treatable as
+Cartesian (\BNote{48}). Thus
+$-\partial\rho/\partial t=\sum_k[\partial(\rho\dot p_k)/\partial p_k
++\partial(\rho\dot q_k)/\partial q_k]$. By Hamilton's equations
+$\partial\dot q_k/\partial q_k+\partial\dot p_k/\partial p_k
+=\partial^2H/\partial q_k\partial p_k-\partial^2H/\partial p_k\partial q_k=0$,
+so the phase flow is divergence-free, and what remains is
+\eqref{eq:13-liouville} for $\rho$, hence for $\varphi$.
+\end{bnote}
+
+\begin{bnote}{50}{Equal a priori probabilities}
+Liouville's theorem is crucial for the so-called postulate of equal \emph{a
+priori} probabilities, which axiomatic treatments place among the
+foundations: regions of phase space of equal extension are assigned equal
+\emph{a priori} probabilities. The quasi-uniform ensemble
+\eqref{eq:13-quasiuniform} in effect uses this postulate; Liouville's theorem
+shows it is at least consistent with the dynamics.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=9cm,height=5.4cm,xmin=0,xmax=1.08,ymin=0,ymax=1.12,
+  xlabel={$\rho/R$},ylabel={$(\rho/R)^{n-1}$},xtick={0,0.5,1},ytick={0,1},
+  legend style={draw=none,fill=none,at={(0.03,0.97)},anchor=north west,font=\small}]
+  \addplot[softblue,thick,domain=0:1,samples=100] {x^2};
+  \addplot[softgreen,thick,domain=0:1,samples=200] {x^29};
+  \addplot[softred,thick,domain=0.8:1,samples=300] {x^299};
+  \legend{$n=3$,$n=30$,$n=300$}
+  \draw[dashed,softgray] (axis cs:1,0) -- (axis cs:1,1);
+\end{axis}
+\end{tikzpicture}
+\caption{Why the quasi-uniform ensemble is effectively an ensemble of fixed
+energy. For $N$ free particles the momenta fill an $n$-dimensional ball
+($n=3N$) of radius $R=\sqrt{2mE}$; the amount of it lying at radius $\rho$ is
+proportional to $\rho^{\,n-1}$. For large $n$ practically all of the ball lies in
+a thin shell next to its surface, so almost every member has energy very
+close to $E$ (Problem~13.4: $U=E/(1+2/3N)$).}
+\label{fig:13-shell}
+\end{figure}
+
+\begin{result}[Summary of Lecture 13]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Matter is taken to be atomic: macroscopically $K$ is thermodynamic,
+microscopically a mechanical system with an enormous number $r$ of degrees of
+freedom. Thermodynamic quantities are identified with suitable averages.
+\item The phenomenological laws are primary; the statistical theory is the
+simplest mechanical model consistent with them. Sufficient (not necessary)
+assumptions are allowed; experiment decides.
+\item Thermodynamic quantities are \emph{ensemble} means (no ergodic problem).
+The ensemble is fixed by: the state $\St$, open/closed, diathermic/isolated,
+and the microstructure, which is all contained in the Hamiltonian $H(p,q)$.
+\item Phase $=$ set of $2r$ values $(p,q)$; probability in phase $\varphi$
+with $\int\varphi\,\dd\Gamma=1$, $\dd\Gamma=h^{-r}\dd p_1\cdots\dd q_r$;
+$\avg D=\int D\varphi\,\dd\Gamma$.
+\item Liouville's theorem: $\varphi$ is constant along the phase flow. Any
+$\varphi$ depending on $p,q$ only through $H$ (e.g.\ the quasi-uniform
+ensemble) is stationary.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+A polyatomic gas consists of $N$ non-interacting molecules, each made of $s$
+structureless atoms. Find $r$ (i) if the molecules are rigid, (ii) if the atoms
+in each molecule are elastically bound.
+\end{problem}
+\begin{solution}
+``Structureless'' means each atom is inertially a mass point with no internal
+motions. (i) A rigid molecule has 3 translational degrees of freedom plus its
+rotational ones: 2 if $s=2$ (rotation about the axis through two point masses
+is not a degree of freedom), 3 if $s\ge3$ (atoms not all on one line, which is
+what is intended). Hence $r=5N$ for $s=2$ and $r=6N$ for $s\ge3$ (for a
+collinear polyatomic molecule it would again be $5N$). (ii) With elastic
+binding there are no geometric constraints at all: $sN$ mass points, so
+$r=3sN$.
+\end{solution}
+
+\begin{problem}
+$N$ like atoms of mass $m$ and charge $e$ are in an enclosure of volume $V$
+placed in an external electric field. Ignoring their mutual repulsion, write
+down the Hamiltonian.
+\end{problem}
+\begin{solution}
+Let $\Phi(x,y,z)$ be the electrostatic potential and label the Cartesian
+coordinates of atom $j$ as $q_{3j-2},q_{3j-1},q_{3j}$. The kinetic energy is
+$\sum_{k=1}^{3N}\tfrac12m\dot q_k^2$, so $p_k=m\dot q_k$, and the potential
+energy of atom $j$ is $e\Phi$ at its position. For configurations inside the
+enclosure
+\[
+H=\frac1{2m}\sum_{k=1}^{3N}p_k^2+e\sum_{j=1}^{N}\Phi(q_{3j-2},q_{3j-1},q_{3j}),
+\]
+and $H=\infty$ if any atom is outside (the confining walls).
+\end{solution}
+
+\begin{problem}\label{prob:13-3}
+An isolated system has energy not greater than $E$, volume $V$, and consists of
+$N$ non-interacting structureless particles of mass $m$; it is represented by
+the quasi-uniform ensemble. Find $\varphi_0$. (Hint: for an integrand depending
+only on $\rho=(\sum_{i=1}^n p_i^2)^{1/2}$, use $n$-dimensional polar
+coordinates and integrate over the angles:
+$\int f(\rho)\,\dd p_1\cdots\dd p_n=[n\pi^{n/2}/(\tfrac12n)!]\int_0^\infty
+f(\rho)\rho^{n-1}\dd\rho$.)
+\end{problem}
+\recon{The hint's formula is badly garbled in the scan; restored using the area of the unit sphere in $n$ dimensions,
+$2\pi^{n/2}/\Gamma(n/2)$, which equals $n\pi^{n/2}/(n/2)!$.}
+\begin{solution}
+Here $H=\sum_{k=1}^{3N}p_k^2/2m$ inside the box. Normalisation
+\eqref{eq:13-norm} gives $\varphi_0\int_{H\le E}\dd\Gamma=1$. The position
+integrals contribute $V^N$. The momentum integral is the volume of the
+$n$-ball $\sum p_k^2\le2mE=R^2$, $n=3N$; by the hint with $f=1$ it equals
+$[n\pi^{n/2}/(n/2)!]R^n/n=\pi^{n/2}R^n/(n/2)!$. Hence, with the factor
+$h^{-3N}$ of $\dd\Gamma$,
+\[
+\varphi_0=\frac{h^{3N}(\tfrac32N)!}{V^N\pi^{3N/2}(2mE)^{3N/2}}
+=(\tfrac32N)!\,\bigl[(2\pi mh^{-2}E)^{3/2}V\bigr]^{-N}.
+\]
+\end{solution}
+
+\begin{problem}
+Find the energy $U$ of the preceding system, given that $U=\avg H$.
+\end{problem}
+\begin{solution}
+With $n=3N$ and the hint,
+\[
+U=\frac{\varphi_0V^N}{h^{n}}\,\frac{n\pi^{n/2}}{(n/2)!}\int_0^R\frac{\rho^2}{2m}\,\rho^{n-1}\dd\rho
+=\frac{\varphi_0V^N}{h^{n}}\,\frac{n\pi^{n/2}}{(n/2)!}\,\frac{R^{n+2}}{2m(n+2)} .
+\]
+Dividing by the normalisation condition $1=\varphi_0h^{-n}V^N\pi^{n/2}R^n/(n/2)!$
+gives
+\[
+U=\frac{n}{n+2}\,\frac{R^2}{2m}=\frac{E}{1+2/3N}.
+\]
+Since $2/3N$ is utterly negligible, $U=E$ (cf.\ \cref{fig:13-shell}).
+\end{solution}
+
+\begin{problem}
+Continuing, find the entropy $S$, given $S=-k\,\avg{\ln\varphi}$ with $k$ a
+constant. Defining $T$ by the phenomenological relation $T^{-1}=\partial
+S(U,V)/\partial U$, show that $U=\tfrac32NkT$.
+\end{problem}
+\recon{The scan prints ``$U=NkT$''; the factor $\tfrac32$ is evidently lost (it
+is what the calculation gives, and agrees with Problem~14.2).}
+\begin{solution}
+Since $\varphi=\varphi_0$ wherever $\varphi\ne0$, $\avg{\ln\varphi}=\ln\varphi_0$
+and $S=-k\ln\varphi_0$. From Problem~13.3,
+$S=Nk(\tfrac32\ln E+\ln V)+\text{const}$, the constant depending on $N$, $m$,
+$h$ only. With $U=E$, $T^{-1}=\partial S/\partial U=\tfrac32Nk/U$, i.e.\
+$U=\tfrac32NkT$. (Also $P/T=\partial S/\partial V=Nk/V$, the ideal gas law.)
+\end{solution}
+
+\begin{problem}
+Canonical variables are not compulsory. If $q,\dot q$ are used instead,
+$\dd\Gamma$ cannot simply be taken as a constant times $\dd q_1\dd\dot q_1\cdots$,
+since that form is not preserved under arbitrary point transformations
+$q_k=f_k(q^*)$. What form should $\dd\Gamma$ take?
+\end{problem}
+\begin{solution}
+Start from canonical variables, for which $\dd\Gamma=h^{-r}\dd p_1\dd
+q_1\cdots\dd p_r\dd q_r$ is correct whatever the choice of the $q_k$
+(\BNote{48}). Change variables $(q,p)\to(q,\dot q)$ with $p_k=\partial
+L(q,\dot q)/\partial\dot q_k$. The Jacobian matrix has the block form
+$\begin{psmallmatrix}\mathbf1&0\\ \partial p/\partial q&\partial p/\partial\dot
+q\end{psmallmatrix}$, so its determinant is
+$D=\det(\partial^2L/\partial\dot q_k\partial\dot q_l)$. Hence
+\[
+\dd\Gamma=h^{-r}D\,\dd q_1\dd\dot q_1\cdots\dd q_r\dd\dot q_r .
+\]
+For a free particle in Cartesian coordinates $D=m^3$, a constant; in general
+(e.g.\ polar coordinates) $D$ depends on the $q$.
+\end{solution}

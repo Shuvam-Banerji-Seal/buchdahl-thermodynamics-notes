@@ -1,0 +1,543 @@
+% =====================================================================
+\chapter{Semi-Classical Gaseous Systems}\label{lec:18}
+% =====================================================================
+
+\section{Formal and proper applications}\label{sec:18-formal}
+The distinction drawn in the phenomenological theory between formal and
+proper applications (\Lec{11}) has a precise counterpart in statistical
+thermodynamics. A \emph{formal} application uses only the generic structure
+of the ensembles. An example is the number fluctuation of an open
+one-constituent system: from $N=kT\,\partial\ln\Zg/\partial\mu$ and
+$(\delta N)^2=kT\,\partial N/\partial\mu$ (\Lec{15}),
+\begin{equation}\label{eq:18-dN}
+\delta N=kT\Bigl(\pdd{\ln\Zg}{\mu}\Bigr)^{1/2}.
+\end{equation}
+A \emph{proper} application, by contrast, rests on explicit knowledge of a
+particular Hamiltonian. Here the difficulties are formidable: even the
+``simplest'' realistic system has a Hamiltonian for which an exact
+evaluation of the partition function is practically out of reach. A theory
+of real gases should moreover account for phase transitions (liquefaction,
+solidification), and it is far from obvious even qualitatively how a
+partition function can acquire the necessary singular behaviour; this
+requires a delicate study of the analytic properties of $\Zg$ in the
+complex $\lambda$-plane, well beyond this course. Buchdahl therefore treats
+only a few elementary situations that can be handled in some approximation.
+
+\section{A gas of interacting molecules}\label{sec:18-gas}
+Take $N$ like molecules in a rigid box of volume $V$. Their mutual forces
+really depend on their internal states in a complicated way. As a crude
+simplification suppose that the force exerted by molecule $i$ on molecule $j$
+depends only on their distance $r_{ij}$ and derives from a potential
+$u_{ij}=u(r_{ij})$; the intermolecular interaction is thus described in
+non-quantal language. With no external field the Hamiltonian splits as
+\begin{equation}\label{eq:18-H}
+H=H_p+H_q+H_i ,
+\end{equation}
+$H_p$ describing the motion of the centres of mass, $H_q$ the
+intermolecular forces and $H_i$ the internal motions and interactions.
+Correspondingly $Z=Z_pZ_qZ_i$ and
+$F=-kT(\ln Z_p+\ln Z_q+\ln Z_i)$.
+
+For consistency, $Z_p$ and $Z_q$ must be computable classically: the gas
+must be dilute enough and not too cold (``semi-classical'' conditions). Then
+\begin{equation}\label{eq:18-Zp}
+Z_p=\frac1{N!}\Bigl[h^{-1}\!\int_{-\infty}^{\infty}\e^{-p^2/2mkT}\dd p\Bigr]^{3N}
+=\frac{l^{-3N}}{N!},\qquad l=(2\pi mh^{-2}kT)^{-1/2},
+\end{equation}
+where $l$ is the \term{thermal wavelength} at temperature $T$.
+\recon{Eq.~\eqref{eq:18-Zp}: the exponent of $(2\pi mh^{-2}kT)$ in the
+definition of $l$ is illegible in the scan; restored as $-\frac12$ from
+$h^{-1}\int\e^{-p^2/2mkT}\dd p=(2\pi mkT)^{1/2}/h=l^{-1}$ and the symbol
+list.}
+
+\section{The configurational integral and the second virial coefficient}\label{sec:18-virial}
+Only $Z_q$ contains $V$, so $Z_p$ and $Z_i$ may be ignored as far as the
+equation of state is concerned. With $\dd q=\dd\tau_1\cdots\dd\tau_N$,
+$\dd\tau_j=\dd x_j\dd y_j\dd z_j$, and the \term{Mayer function}
+$f_{ij}=\e^{-\beta u_{ij}}-1$,
+\begin{equation}\label{eq:18-Zq}
+Z_q=\int\exp\Bigl(-\beta\sum_{i<j}u_{ij}\Bigr)\dd q
+=\int\prod_{i<j}\e^{-\beta u_{ij}}\dd q=\int\prod_{i<j}(1+f_{ij})\dd q .
+\end{equation}
+For an ideal gas every $f_{ij}$ vanishes and $Z_q=V^N$. In general
+$|f_{ij}|\ll1$ except, possibly, in a small region around $r_{ij}=0$
+(\cref{fig:18-potential}), so it is natural to expand:
+\begin{equation}\label{eq:18-Zqexp}
+Z_q=\int\Bigl(1+\sum f_{ij}+\sum f_{ij}f_{kl}+\dots\Bigr)\dd q .
+\end{equation}
+As a first approximation keep only the terms linear in the $f_{ij}$,
+$Z_q\simeq V^N+\int\sum f_{ij}\dd q$. Physically: in a sufficiently dilute
+gas the probability of finding more than one molecule close to any given
+molecule is negligible.
+
+\paragraph{The pair integral.} Each pair gives the same contribution
+\[
+J=\int f_{ij}\dd q=V^{N-2}\int\!\!\int f_{ij}\,\dd\tau_i\,\dd\tau_j .
+\]
+For the integration over $\tau_j$ put the origin at molecule $i$ and use
+polar coordinates with $r=r_{ij}$:
+$\int f_{ij}\dd\tau_j=4\pi\int_0^\infty(\e^{-\beta u(r)}-1)r^2\dd r$. That
+the integration should strictly be confined to the box is ignored: only small
+$r$ ($r\ll V^{1/3}$) contribute appreciably, and for large $V$ the fraction
+of molecules near the walls is negligible. The integration over $\tau_i$
+then gives a further factor $V$. With $\tfrac12N(N-1)\simeq\tfrac12N^2$
+pairs,
+\begin{equation}\label{eq:18-Zqw}
+Z_q=V^N\Bigl(1-\frac{2\pi N^2w}{V}\Bigr),\qquad
+w=\int_0^\infty\bigl(1-\e^{-\beta u(r)}\bigr)r^2\dd r .
+\end{equation}
+The equation of state follows from $P=kT\,\partial\ln Z_q/\partial V$:
+\begin{equation}\label{eq:18-eos}
+\frac{PV}{NkT}=1+\frac{2\pi Nw}{V}.
+\end{equation}
+The right-hand side is the beginning of the virial series (\Lec{11});
+including the terms $\sum f_{ij}f_{kl}$ would add a term in $V^{-2}$, and so
+on. Since in the virial expansion $V$ denoted the molar volume, one mole
+containing $L$ molecules, the \term{second virial coefficient} is
+\begin{equation}\label{eq:18-B2}
+B_2(T)=2\pi Lw .
+\end{equation}
+
+\begin{remark}
+Strictly, $2\pi N^2w/V$ is not small (it is of order $N$ times the small
+quantity $Nw/V$), so the truncation in \eqref{eq:18-Zqw} looks doubtful.
+The result \eqref{eq:18-eos} is nevertheless right to first order in the
+density: a more careful counting shows that the pair terms exponentiate,
+$Z_q\simeq V^N\exp(-2\pi N^2w/V)=V^N(1-2\pi Nw/V)^N$ to this order, and both
+forms give the same $\partial\ln Z_q/\partial V$ to first order in $N/V$.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.8cm,
+  xlabel={$r/2r_0$},xmin=0,xmax=2.6,ymin=-1.3,ymax=2.2,
+  ytick={-1,0,1,2},xtick={0,1,2},samples=150,
+  legend style={draw=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+  % hard core
+  \fill[pattern=north east lines,pattern color=softgray] (axis cs:0,-1.3) rectangle (axis cs:1,2.2);
+  \addplot[softred,thick,domain=1:2.6] {-1/x^6};
+  \addlegendentry{$u/\varepsilon$ (outside the core)}
+  \addplot[softblue,thick,domain=1:2.6] {exp(1/x^6)-1};
+  \addlegendentry{$f=\e^{-\beta u}-1$, \ $kT=\varepsilon$}
+  \addplot[softblue,thick,dashed,domain=1:2.6] {exp(0.5/x^6)-1};
+  \addlegendentry{$f$, \ $kT=2\varepsilon$}
+  \addplot[softblue,thick] coordinates {(0,-1) (1,-1)};
+  \addplot[softblue,thick,densely dotted] coordinates {(1,-1) (1,1.718)};
+  \draw[softgray] (axis cs:0,0) -- (axis cs:2.6,0);
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:0.5,0.6) {hard core};
+  \node[font=\scriptsize,softblue,fill=white,inner sep=1pt] at (axis cs:0.5,-0.75) {$f=-1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Buchdahl's schematic molecular model: rigid spheres of radius $r_0$
+(distance of closest approach $2r_0$) with a weak attraction
+$u=-\varepsilon(2r_0/r)^6$ outside. The Mayer function $f$ equals $-1$ inside
+the core and is small and positive outside, decaying like $r^{-6}$; only
+small $r$ contributes to $w$.}
+\label{fig:18-potential}
+\end{figure}
+
+\section{Rigid spheres with a weak attraction}\label{sec:18-spheres}
+As a schematic example let the molecules be rigid spheres of radius $r_0$,
+with an attraction so weak that $-\beta u\ll1$ for $r>2r_0$; specifically
+$u=-\varepsilon(2r_0/r)^6$ for $r>2r_0$ (the distance of closest approach is
+$2r_0$, not $r_0$), $u=\infty$ for $r<2r_0$. Then $1-\e^{-\beta u}=1$ inside
+the core, and outside, approximating $1-\e^{-x}$ by $x$,
+$1-\e^{-\beta u}\simeq\beta u=-\beta\varepsilon(2r_0/r)^6$. Hence
+\begin{equation}\label{eq:18-wspheres}
+w=\int_0^{2r_0}r^2\dd r-\frac{\varepsilon}{kT}(2r_0)^6\int_{2r_0}^\infty r^{-4}\dd r
+=\frac{(2r_0)^3}{3}-\frac{\varepsilon}{kT}\frac{(2r_0)^3}{3}
+=\frac{8r_0^3}{3}\Bigl(1-\frac{\varepsilon}{kT}\Bigr),
+\end{equation}
+and with \eqref{eq:18-B2}
+\begin{equation}\label{eq:18-B2spheres}
+B_2(T)=4V_0\Bigl(1-\frac{\varepsilon}{kT}\Bigr),\qquad V_0=\tfrac43\pi r_0^3L ,
+\end{equation}
+$V_0$ being the actual volume of the molecules in one mole. Remarkably, this
+is exactly the second virial coefficient of a van der Waals gas,
+$B_2=b-a/RT$, with
+\begin{equation}\label{eq:18-vdw}
+b=4V_0,\qquad a=4LV_0\,\varepsilon\qquad(R=Lk).
+\end{equation}
+Still, the model is far too crude for a reliable experimental test, and
+anything better would take us into too much detail. \Cref{fig:18-B2}
+compares \eqref{eq:18-B2spheres} with the value of $w$ computed without
+linearising the exponential.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.8cm,
+  xlabel={$kT/\varepsilon$},ylabel={$B_2/4V_0$},xmin=0,xmax=6,ymin=-3,ymax=1.5,
+  ytick={-3,-2,-1,0,1},domain=0.3:6,samples=120,
+  legend style={draw=none,font=\scriptsize,at={(0.97,0.05)},anchor=south east},legend cell align=left]
+  \addplot[softblue,thick] {1-1/x};
+  \addlegendentry{$1-\varepsilon/kT$ (linearised, van der Waals form)}
+  \addplot[softred,thick,dashed,smooth] coordinates {(0.35,-4.671) (0.4,-3.429) (0.45,-2.627) (0.5,-2.069) (0.55,-1.659) (0.6,-1.345) (0.65,-1.098) (0.7,-0.8975) (0.75,-0.7322) (0.8,-0.5934) (0.85,-0.4753) (0.9,-0.3735) (0.95,-0.2849) (1,-0.207) (1.1,-0.0766) (1.269,0.08953) (1.438,0.2112) (1.607,0.3041) (1.776,0.3774) (1.945,0.4368) (2.114,0.4858) (2.283,0.5269) (2.452,0.562) (2.621,0.5922) (2.79,0.6185) (2.959,0.6416) (3.128,0.6621) (3.297,0.6803) (3.466,0.6967) (3.634,0.7115) (3.803,0.7249) (3.972,0.7371) (4.141,0.7483) (4.31,0.7586) (4.479,0.7681) (4.648,0.7768) (4.817,0.7849) (4.986,0.7925) (5.155,0.7995) (5.324,0.8061) (5.493,0.8122) (5.662,0.818) (5.831,0.8234) (6,0.8285)};
+  \addlegendentry{exact $w$ for the same potential}
+  \addplot[softgray,thin,domain=0:6] {1};
+  \draw[softgray,thin] (axis cs:0,0) -- (axis cs:6,0);
+  \node[state,label={[font=\scriptsize]below right:{Boyle point}}] at (axis cs:1,0) {};
+  \node[font=\scriptsize,softgray!70!black,anchor=south] at (axis cs:4.8,1) {hard-sphere limit $b=4V_0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Second virial coefficient of the rigid-sphere model with weak
+$r^{-6}$ attraction. It is negative at low temperature (attraction wins),
+vanishes at the Boyle temperature ($kT=\varepsilon$ in the linearised form)
+and tends to the excluded volume $b=4V_0$ as $T\to\infty$. Linearising
+$1-\e^{-\beta u}$ is accurate only for $kT\gtrsim2\varepsilon$; the exact
+integral (computed numerically) falls faster at low $T$.}
+\label{fig:18-B2}
+\end{figure}
+
+\section{Internal degrees of freedom}\label{sec:18-internal}
+Internal degrees of freedom show up most directly in the specific heat.
+Under the present conditions the internal states of different molecules are
+independent, so
+\begin{equation}\label{eq:18-Zi}
+Z_i=z^N,\qquad z=\sum_j\e^{-\beta\varepsilon_j},
+\end{equation}
+the sum going over all internal states of one molecule: rotational,
+vibrational, electronic and nuclear. Assume $H_i=H_r+H_v+H_e$ (not always
+adequate, e.g.\ when rotation and vibration are both highly excited). Then
+$z=z_rz_vz_e$, each factor contributing separately to $C$; for instance the
+rotational specific heat is
+\begin{equation}\label{eq:18-Cr}
+C_r=Nk\,\frac{\dd}{\dd T}\Bigl(T^2\frac{\dd\ln z_r}{\dd T}\Bigr),
+\end{equation}
+which follows from $U=kT^2\,\partial\ln Z/\partial T$. Nuclear states enter
+only through weight factors in $z_r$. Buchdahl restricts himself to diatomic
+molecules.
+
+\section{Rotation: heteronuclear molecules}\label{sec:18-rot}
+A rotational state is labelled by integers $j=0,1,2,\dots$ and
+$m=-j,\dots,j$, so the level $j$ has weight $2j+1$ and energy
+\begin{equation}\label{eq:18-Ej}
+E_j=\frac{j(j+1)h^2}{8\pi^2I}=j(j+1)kT_r ,
+\end{equation}
+which defines the \term{characteristic rotational temperature} $T_r$; $I$ is
+the moment of inertia of the molecule (\BNote{65}).
+
+\begin{bnote}{65}{The moment of inertia of a diatomic molecule}
+$I$ is taken about an axis through the centre of mass perpendicular to the
+line joining the two atoms. For atomic masses $m,m'$ at the equilibrium
+separation $r_0$, $I=mm'r_0^2/(m+m')$, i.e.\ the reduced mass times $r_0^2$.
+\end{bnote}
+
+For a \emph{heteronuclear} molecule the nuclear states merely contribute the
+weight $\omega=(2s_a+1)(2s_b+1)$, $s_a,s_b$ being the nuclear spins. Thus
+$z_r=\omega\zeta$ with
+\begin{equation}\label{eq:18-zeta}
+\zeta=\sum_{j=0}^\infty(2j+1)\,\e^{-j(j+1)\tau},\qquad \tau=T_r/T,
+\end{equation}
+and, in units of $Nk$, \eqref{eq:18-Cr} becomes $C_r=\tau^2\,\dd^2\ln\zeta/\dd\tau^2$.
+Explicitly,
+\begin{equation}\label{eq:18-Crlim}
+C_r=\begin{cases}
+1+\dfrac{\tau^2}{45}+\dfrac{16\tau^3}{945}+\dots & (\tau\to0,\ \text{high }T),\\[2ex]
+12\tau^2\e^{-2\tau}\bigl(1-6\e^{-2\tau}+42\e^{-4\tau}+\dots\bigr) & (\tau\to\infty,\ \text{low }T).
+\end{cases}
+\end{equation}
+\recon{Eq.~\eqref{eq:18-Crlim}: both expansions are badly garbled in the scan
+(the leading factor $12\tau^2$ and several exponents were lost). Re-derived:
+the low-$T$ series from $\zeta=1+3\e^{-2\tau}+5\e^{-6\tau}+\dots$, the
+high-$T$ series from the Euler--Maclaurin result
+$\zeta=\tau^{-1}+\frac13+\frac{\tau}{15}+\frac{4\tau^2}{315}+\dots$; both checked
+numerically against the full sum.}
+
+So $C_r\to1$ as $T\to\infty$, as the classical equipartition theorem demands
+(two rotational degrees of freedom), and $C_r\to0$ as $T\to0$, in harmony
+with the Third Law. Curiously, $C_r$ \emph{exceeds} its classical value at
+intermediate temperatures: by the full sum, $C_r>1$ for $T\gtrsim0.61\,T_r$,
+with a maximum of about $1.10$ near $T\simeq0.81\,T_r$, after which it
+decreases towards $1$ from above (Buchdahl says ``for $T$ greater than about
+$T_r$''); see the heteronuclear curve in \cref{fig:18-H2}.
+
+\section{Rotation: homonuclear molecules. Ortho- and para-hydrogen}\label{sec:18-homo}
+For identical nuclei the total wave function of the molecule must be
+antisymmetric under their exchange for fermion nuclei and symmetric for
+boson nuclei. A rotational wave function with even $j$ is symmetric under
+the exchange, one with odd $j$ antisymmetric. If the nuclear spin is $s$,
+there are $(2s+1)^2$ nuclear spin functions, of which $(s+1)(2s+1)$ are
+symmetric and $s(2s+1)$ antisymmetric (\BNote{66}).
+
+\begin{bnote}{66}{Counting symmetric and antisymmetric spin states}
+Let $\psi_\sigma(1)$ and $\psi_\tau(2)$, $\sigma,\tau=1,\dots,p$ with
+$p=2s+1$, be the spin functions of the two nuclei. Symmetric products are
+$\psi_\sigma(1)\psi_\tau(2)+\psi_\sigma(2)\psi_\tau(1)$ with $\sigma<\tau$,
+$\frac12p(p-1)$ of them, together with the $p$ products
+$\psi_\sigma(1)\psi_\sigma(2)$: in all $\frac12p(p+1)=(s+1)(2s+1)$.
+Antisymmetric are $\psi_\sigma(1)\psi_\tau(2)-\psi_\sigma(2)\psi_\tau(1)$,
+$\sigma<\tau$: $\frac12p(p-1)=s(2s+1)$ of them.
+\end{bnote}
+
+For fermion nuclei, symmetric nuclear functions must go with antisymmetric
+(odd-$j$) rotational functions and vice versa; for boson nuclei the pairing
+is reversed. Let $\zeta_+$ and $\zeta_-$ be the parts of $\zeta$ with even
+and odd $j$, and let $z_{r+}$, $z_{r-}$ refer to bosons and fermions. Then
+\begin{equation}\label{eq:18-zrpm}
+z_{r\pm}=(s+1)(2s+1)\,\zeta_\pm+s(2s+1)\,\zeta_\mp .
+\end{equation}
+\recon{Eq.~\eqref{eq:18-zrpm}: the scan reads $(s+1)(2j+1)$ in the first
+coefficient; corrected to $(s+1)(2s+1)$, the number of symmetric spin
+functions (\BNote{66}), which also reproduces the quoted special cases for
+H$_2$ and D$_2$.}
+For hydrogen H$_2$ (protons, $s=\frac12$, fermions) and deuterium D$_2$
+(deuterons, $s=1$, bosons):
+\begin{equation}\label{eq:18-H2D2}
+z_r(\mathrm{H_2})=3\zeta_-+\zeta_+,\qquad z_r(\mathrm{D_2})=6\zeta_++3\zeta_- .
+\end{equation}
+The theory is realistic only for molecules built from hydrogen isotopes: in
+all other cases $T_r$ is so small that the gas condenses long before the
+rotational specific heat departs from its classical value (e.g.\
+$T_r\simeq2.0\,$K for O$_2$, but $T_r\simeq85.4\,$K for H$_2$).
+
+Even for hydrogen there is a complication. Transitions between nuclear spin
+states are extremely rare, so specific-heat measurements are normally made
+under \emph{non-equilibrium} conditions (\BNote{67}). Instead of the
+equilibrium result
+\begin{equation}\label{eq:18-Creq}
+C_{r\pm}=\tau^2\frac{\dd^2}{\dd\tau^2}\ln\frac{(s+1)\zeta_\pm+s\zeta_\mp}{2s+1}
+\end{equation}
+one must use
+\begin{equation}\label{eq:18-Crfrozen}
+C_{r\pm}=\tau^2\frac{\dd^2}{\dd\tau^2}\,\frac{(s+1)\ln\zeta_\pm+s\ln\zeta_\mp}{2s+1},
+\end{equation}
+and the agreement of this with experiment is excellent (\cref{fig:18-H2}).
+
+\begin{bnote}{67}{Ortho- and para-hydrogen as a frozen mixture}
+For H$_2$, $z_r=\zeta_++3\zeta_-$, so in equilibrium the ratio of the number
+of molecules with odd $j$ to that with even $j$ is $\rho_0=3\zeta_-/\zeta_+$:
+$\rho_0\to3$ for $T\gg T_r$ and $\rho_0\to0$ as $T\to0$. A measurement
+usually starts with gas at room temperature, which is then cooled to $T_r$ and
+below. Reaching equilibrium would require $\rho_0$ to adjust, i.e.\
+transitions between nuclear spin states, which (without a catalyst) take
+months rather than minutes. During the experiment $\rho_0$ therefore keeps its
+room-temperature value $3$. The gas behaves as a mixture of two distinct
+constituents: \term{para-hydrogen} (even $j$) and, three times as abundant,
+\term{ortho-hydrogen} (odd $j$). Eq.~\eqref{eq:18-Crfrozen} with $s=\frac12$,
+$C_r=\frac14C_{\rm para}+\frac34C_{\rm ortho}$, describes exactly this.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,name=crot,width=0.62\textwidth,height=6.2cm,
+  xlabel={$T/T_r$},ylabel={$C_r/Nk$},xmin=0,xmax=4,ymin=0,ymax=2.7,
+  legend style={draw=none,font=\scriptsize,at={(0.98,0.98)},anchor=north east},legend cell align=left]
+  \addplot[black,thick] coordinates {(0.04,1.447e-18) (0.06,1.113e-11) (0.08,2.604e-08) (0.1,2.473e-06) (0.12,4.815e-05) (0.14,0.0003826) (0.16,0.001747) (0.18,0.005535) (0.2,0.01362) (0.22,0.02792) (0.24,0.05) (0.26,0.08078) (0.28,0.1204) (0.3,0.1684) (0.32,0.2236) (0.3503,0.3177) (0.3805,0.4192) (0.4108,0.5224) (0.441,0.6223) (0.4713,0.715) (0.5015,0.7979) (0.5318,0.8697) (0.5621,0.9298) (0.5923,0.9786) (0.6226,1.017) (0.6528,1.046) (0.6831,1.067) (0.7133,1.082) (0.7436,1.091) (0.7738,1.096) (0.8041,1.098) (0.8344,1.097) (0.8646,1.094) (0.8949,1.09) (0.9251,1.086) (0.9554,1.081) (0.9856,1.075) (1.016,1.07) (1.046,1.065) (1.076,1.06) (1.107,1.056) (1.137,1.051) (1.167,1.047) (1.197,1.044) (1.228,1.04) (1.258,1.037) (1.288,1.034) (1.318,1.032) (1.349,1.03) (1.379,1.028) (1.409,1.026) (1.439,1.024) (1.47,1.022) (1.5,1.021) (1.55,1.019) (1.679,1.015) (1.808,1.012) (1.937,1.01) (2.066,1.008) (2.195,1.007) (2.324,1.006) (2.453,1.005) (2.582,1.005) (2.711,1.004) (2.839,1.004) (2.968,1.003) (3.097,1.003) (3.226,1.003) (3.355,1.003) (3.484,1.002) (3.613,1.002) (3.742,1.002) (3.871,1.002) (4,1.002)};
+  \addlegendentry{heteronuclear}
+  \addplot[softred,thick] coordinates {(0.04,4.34e-18) (0.06,3.338e-11) (0.08,7.812e-08) (0.1,7.42e-06) (0.12,0.0001444) (0.14,0.001148) (0.16,0.00524) (0.18,0.0166) (0.2,0.04083) (0.22,0.08365) (0.24,0.1496) (0.26,0.241) (0.28,0.3579) (0.3,0.4976) (0.32,0.6557) (0.3503,0.9166) (0.3805,1.183) (0.4108,1.434) (0.441,1.652) (0.4713,1.827) (0.5015,1.952) (0.5318,2.031) (0.5621,2.065) (0.5923,2.064) (0.6226,2.033) (0.6528,1.98) (0.6831,1.912) (0.7133,1.833) (0.7436,1.75) (0.7738,1.665) (0.8041,1.58) (0.8344,1.497) (0.8646,1.419) (0.8949,1.344) (0.9251,1.275) (0.9554,1.21) (0.9856,1.151) (1.016,1.096) (1.046,1.046) (1.076,1.001) (1.107,0.9601) (1.137,0.9229) (1.167,0.8895) (1.197,0.8595) (1.228,0.8328) (1.258,0.8089) (1.288,0.7878) (1.318,0.7692) (1.349,0.7529) (1.379,0.7388) (1.409,0.7266) (1.439,0.7163) (1.47,0.7076) (1.5,0.7005) (1.55,0.6918) (1.679,0.6838) (1.808,0.6912) (1.937,0.7088) (2.066,0.7324) (2.195,0.7593) (2.324,0.7871) (2.453,0.8145) (2.582,0.8403) (2.711,0.8641) (2.839,0.8855) (2.968,0.9044) (3.097,0.9208) (3.226,0.9349) (3.355,0.9468) (3.484,0.9569) (3.613,0.9653) (3.742,0.9722) (3.871,0.9779) (4,0.9825)};
+  \addlegendentry{H$_2$, equilibrium \eqref{eq:18-Creq}}
+  \addplot[softblue,thick] coordinates {(0.04,2.018e-61) (0.06,4.65e-40) (0.08,1.883e-29) (0.1,3.94e-23) (0.12,6.027e-19) (0.14,5.602e-16) (0.16,9.098e-14) (0.18,4.636e-12) (0.2,1.053e-10) (0.22,1.33e-09) (0.24,1.085e-08) (0.26,6.325e-08) (0.28,2.835e-07) (0.3,1.031e-06) (0.32,3.162e-06) (0.3503,1.333e-05) (0.3805,4.41e-05) (0.4108,0.0001209) (0.441,0.0002858) (0.4713,0.0005996) (0.5015,0.001142) (0.5318,0.002007) (0.5621,0.003302) (0.5923,0.005135) (0.6226,0.007616) (0.6528,0.01085) (0.6831,0.01492) (0.7133,0.0199) (0.7436,0.02586) (0.7738,0.03283) (0.8041,0.04084) (0.8344,0.04989) (0.8646,0.05997) (0.8949,0.07106) (0.9251,0.08312) (0.9554,0.09609) (0.9856,0.1099) (1.016,0.1246) (1.046,0.1399) (1.076,0.1559) (1.107,0.1725) (1.137,0.1895) (1.167,0.207) (1.197,0.2248) (1.228,0.2428) (1.258,0.261) (1.288,0.2794) (1.318,0.2978) (1.349,0.3162) (1.379,0.3345) (1.409,0.3527) (1.439,0.3708) (1.47,0.3887) (1.5,0.4064) (1.55,0.435) (1.679,0.5051) (1.808,0.5689) (1.937,0.6264) (2.066,0.6778) (2.195,0.7236) (2.324,0.7641) (2.453,0.7998) (2.582,0.831) (2.711,0.8583) (2.839,0.8819) (2.968,0.9022) (3.097,0.9194) (3.226,0.9341) (3.355,0.9463) (3.484,0.9566) (3.613,0.9651) (3.742,0.9721) (3.871,0.9778) (4,0.9825)};
+  \addlegendentry{H$_2$, frozen 1:3 \eqref{eq:18-Crfrozen}}
+  \addplot[softgreen,dashed] coordinates {(0.04,8.072e-61) (0.06,1.86e-39) (0.08,7.534e-29) (0.1,1.576e-22) (0.12,2.411e-18) (0.14,2.241e-15) (0.16,3.639e-13) (0.18,1.855e-11) (0.2,4.211e-10) (0.22,5.321e-09) (0.24,4.34e-08) (0.26,2.53e-07) (0.28,1.134e-06) (0.3,4.122e-06) (0.32,1.265e-05) (0.3503,5.332e-05) (0.3805,0.0001764) (0.4108,0.0004836) (0.441,0.001143) (0.4713,0.002397) (0.5015,0.004561) (0.5318,0.008013) (0.5621,0.01317) (0.5923,0.02045) (0.6226,0.03027) (0.6528,0.04302) (0.6831,0.05901) (0.7133,0.07848) (0.7436,0.1016) (0.7738,0.1285) (0.8041,0.1591) (0.8344,0.1933) (0.8646,0.231) (0.8949,0.272) (0.9251,0.3159) (0.9554,0.3626) (0.9856,0.4114) (1.016,0.4622) (1.046,0.5145) (1.076,0.5678) (1.107,0.6218) (1.137,0.6761) (1.167,0.7302) (1.197,0.7839) (1.228,0.8367) (1.258,0.8883) (1.288,0.9385) (1.318,0.987) (1.349,1.034) (1.379,1.078) (1.409,1.12) (1.439,1.16) (1.47,1.197) (1.5,1.232) (1.55,1.284) (1.679,1.385) (1.808,1.442) (1.937,1.464) (2.066,1.459) (2.195,1.436) (2.324,1.4) (2.453,1.359) (2.582,1.315) (2.711,1.273) (2.839,1.233) (2.968,1.197) (3.097,1.165) (3.226,1.137) (3.355,1.113) (3.484,1.093) (3.613,1.076) (3.742,1.061) (3.871,1.05) (4,1.04)};
+  \addlegendentry{pure para (even $j$)}
+  \addplot[softorange,dashed] coordinates {(0.04,0) (0.06,0) (0.08,0) (0.1,0) (0.12,0) (0.14,0) (0.16,0) (0.18,0) (0.2,0) (0.22,0) (0.24,0) (0.26,6.569e-14) (0.28,9.29e-13) (0.3,8.665e-12) (0.32,6.11e-11) (0.3503,7.584e-10) (0.3805,6.221e-09) (0.4108,3.699e-08) (0.441,1.705e-07) (0.4713,6.401e-07) (0.5015,2.033e-06) (0.5318,5.622e-06) (0.5621,1.385e-05) (0.5923,3.095e-05) (0.6226,6.364e-05) (0.6528,0.0001218) (0.6831,0.0002193) (0.7133,0.0003742) (0.7436,0.0006092) (0.7738,0.0009517) (0.8041,0.001433) (0.8344,0.00209) (0.8646,0.00296) (0.8949,0.004086) (0.9251,0.005509) (0.9554,0.007275) (0.9856,0.009424) (1.016,0.012) (1.046,0.01504) (1.076,0.01859) (1.107,0.02266) (1.137,0.02731) (1.167,0.03254) (1.197,0.03838) (1.228,0.04485) (1.258,0.05194) (1.288,0.05968) (1.318,0.06806) (1.349,0.07707) (1.379,0.0867) (1.409,0.09695) (1.439,0.1078) (1.47,0.1192) (1.5,0.1312) (1.55,0.1521) (1.679,0.2119) (1.808,0.2778) (1.937,0.3471) (2.066,0.4174) (2.195,0.4862) (2.324,0.552) (2.453,0.6134) (2.582,0.6696) (2.711,0.7201) (2.839,0.7648) (2.968,0.8039) (3.097,0.8376) (3.226,0.8664) (3.355,0.8908) (3.484,0.9112) (3.613,0.9283) (3.742,0.9423) (3.871,0.9538) (4,0.9633)};
+  \addlegendentry{pure ortho (odd $j$)}
+  \draw[softgray,thin] (axis cs:0,1) -- (axis cs:4,1);
+\end{axis}
+\begin{axis}[buch,at={(crot.east)},anchor=west,xshift=1.1cm,width=0.38\textwidth,height=4.6cm,
+  xlabel={$T/T_r$},ylabel={ortho fraction},xmin=0,xmax=5,ymin=0,ymax=0.8,ytick={0,0.25,0.5,0.75}]
+  \addplot[softred,thick] coordinates {(0.1,1.855e-08) (0.1359,3.654e-06) (0.1718,7.911e-05) (0.2077,0.0005914) (0.2436,0.00244) (0.2795,0.006973) (0.3154,0.01561) (0.3513,0.02942) (0.3872,0.04888) (0.4231,0.07378) (0.459,0.1034) (0.4949,0.1365) (0.5308,0.1721) (0.5667,0.2088) (0.6026,0.2456) (0.6385,0.2818) (0.6744,0.3166) (0.7103,0.3498) (0.7462,0.3811) (0.7821,0.4104) (0.8179,0.4375) (0.8538,0.4627) (0.8897,0.4859) (0.9256,0.5072) (0.9615,0.5269) (0.9974,0.5449) (1.033,0.5614) (1.069,0.5766) (1.105,0.5905) (1.141,0.6033) (1.177,0.615) (1.213,0.6257) (1.249,0.6356) (1.285,0.6446) (1.321,0.653) (1.356,0.6606) (1.392,0.6676) (1.428,0.6741) (1.464,0.68) (1.5,0.6855) (1.6,0.6986) (1.779,0.7157) (1.958,0.7271) (2.137,0.7347) (2.316,0.7398) (2.495,0.7432) (2.674,0.7455) (2.853,0.747) (3.032,0.748) (3.211,0.7487) (3.389,0.7491) (3.568,0.7494) (3.747,0.7496) (3.926,0.7497) (4.105,0.7498) (4.284,0.7499) (4.463,0.7499) (4.642,0.75) (4.821,0.75) (5,0.75)};
+  \draw[softgray,thin,dashed] (axis cs:0,0.75) -- (axis cs:5,0.75);
+  \draw[softgray,thin,dashed] (axis cs:0,0.5) -- (axis cs:0.913,0.5) -- (axis cs:0.913,0);
+\end{axis}
+\end{tikzpicture}
+\caption{Left: rotational specific heat of diatomic molecules, computed from
+the sums \eqref{eq:18-zeta}. The heteronuclear curve overshoots the classical
+value $1$ before settling down. For H$_2$ the equilibrium curve has a large
+peak that is \emph{not} observed; the measured curve is the frozen 1:3
+para/ortho mixture. Right: the equilibrium ortho fraction
+$3\zeta_-/(\zeta_++3\zeta_-)$; it is $\frac34$ at high $T$ and $\frac12$ at
+$T\simeq0.913\,T_r$ (Problem~18.4).}
+\label{fig:18-H2}
+\end{figure}
+
+\section{Vibration}\label{sec:18-vib}
+As a first approximation the relative motion of the nuclei is simple
+harmonic with frequency $\nu$. Define the \term{characteristic vibrational
+temperature} $T_v=h\nu/2k$ (note the factor $\frac12$ in Buchdahl's
+definition). The levels are $\varepsilon_i=(i+\frac12)h\nu$, so with
+$\tau=T_v/T$
+\begin{equation}\label{eq:18-zv}
+z_v=\sum_{i=0}^\infty\e^{-(2i+1)\tau}=\frac{\e^{-\tau}}{1-\e^{-2\tau}}=\frac1{2\sinh\tau},
+\end{equation}
+summing the series as it stands although very high $i$ are physically
+unrealistic: unless $T\gg T_v$ these terms are utterly negligible. Then
+$\dd\ln z_v/\dd\tau=-\coth\tau$, $\dd^2\ln z_v/\dd\tau^2=\sinh^{-2}\tau$, and
+\begin{equation}\label{eq:18-Cv}
+C_v=\Bigl(\frac{\tau}{\sinh\tau}\Bigr)^2 ,
+\end{equation}
+rising from $0$ at $T=0$ to $1$ for $T\gg T_v$, as it must. For the common
+gases $T_v$ (as defined here) is of the order of one or two thousand
+kelvin. For $T\gg T_v$ refinements are not simple: the vibration becomes
+anharmonic and can no longer be separated from the rotation.
+
+\section{Electronic excitation}\label{sec:18-elec}
+The electronic specific heat comes into play when $kT$ is comparable with the
+excess $\varepsilon$ of the energy of the first excited electronic state
+(weight $\omega_1$) over that of the ground state (weight $\omega_0$). With
+$T_e=\varepsilon/k$, $\tau=T_e/T$ and $p=\omega_0/\omega_1$,
+\begin{equation}\label{eq:18-Ce}
+z_e=\omega_0+\omega_1\e^{-\tau},\qquad
+C_e=\frac{p\,\tau^2\e^\tau}{(1+p\,\e^\tau)^2}.
+\end{equation}
+(Write $\ln z_e=\ln\omega_0+\ln(1+q)$ with $q=\e^{-\tau}/p$; then
+$\dd^2\ln z_e/\dd\tau^2=q/(1+q)^2$.) $C_e$ vanishes for both small and large
+$T$; for $p=1$ its maximum is about $0.44$ (Buchdahl: ``about $0.45$''),
+reached at $\tau\simeq2.4$. This is a \term{Schottky anomaly}.
+\Cref{fig:18-vibel} shows $C_v$ and $C_e$, and \cref{fig:18-total} assembles
+the contributions for a typical diatomic gas.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.6cm,
+  xlabel={$T/T_{\rm char}$},ylabel={$C/Nk$},xmin=0,xmax=3,ymin=0,ymax=1.1,
+  domain=0.03:3,samples=150,
+  legend style={draw=none,font=\scriptsize,at={(0.98,0.6)},anchor=east},legend cell align=left]
+  \addplot[softblue,thick] {(2/x)^2*exp(-2/x)/(1-exp(-2/x))^2};
+  \addlegendentry{$C_v=(\tau/\sinh\tau)^2$, \ $T_{\rm char}=T_v$}
+  \addplot[softred,thick] {(1/x)^2*exp(1/x)/(1+exp(1/x))^2};
+  \addlegendentry{$C_e$, \ $p=1$, \ $T_{\rm char}=T_e$}
+  \addplot[softred,thick,dashed] {3*(1/x)^2*exp(1/x)/(1+3*exp(1/x))^2};
+  \addlegendentry{$C_e$, \ $p=3$}
+  \draw[softgray,thin] (axis cs:0,1) -- (axis cs:3,1);
+\end{axis}
+\end{tikzpicture}
+\caption{Vibrational and electronic contributions to the specific heat
+(per molecule, in units of $k$). The harmonic vibration tends to the
+equipartition value $1$; a two-level electronic system gives a bump that
+vanishes at both ends (maximum $0.44$ for $p=1$).}
+\label{fig:18-vibel}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,xmode=log,width=0.8\textwidth,height=5.8cm,
+  xlabel={$T/T_r$},ylabel={$C/Nk$},xmin=0.08,xmax=3000,ymin=1,ymax=4,
+  ytick={1.5,2.5,3.5},yticklabels={$\frac32$,$\frac52$,$\frac72$},
+  ymajorgrids,grid style={softgray!40}]
+  \addplot[black,thick] coordinates {(0.08,1.5) (0.0874,1.5) (0.09549,1.5) (0.1043,1.5) (0.114,1.5) (0.1245,1.5) (0.1361,1.5) (0.1486,1.501) (0.1624,1.502) (0.1774,1.505) (0.1938,1.511) (0.2118,1.521) (0.2314,1.539) (0.2528,1.569) (0.2762,1.612) (0.3018,1.673) (0.3297,1.753) (0.3602,1.85) (0.3935,1.964) (0.4299,2.086) (0.4697,2.21) (0.5132,2.327) (0.5607,2.427) (0.6126,2.505) (0.6692,2.559) (0.7312,2.588) (0.7988,2.598) (0.8728,2.593) (0.9535,2.581) (1.042,2.566) (1.138,2.551) (1.243,2.539) (1.359,2.529) (1.484,2.522) (1.622,2.516) (1.772,2.513) (1.936,2.51) (2.115,2.508) (2.31,2.506) (2.524,2.505) (2.758,2.504) (3.013,2.503) (3.292,2.503) (3.597,2.502) (3.929,2.502) (4.293,2.501) (4.69,2.501) (5.124,2.501) (5.599,2.501) (6.117,2.501) (6.683,2.501) (7.301,2.5) (7.977,2.5) (8.715,2.5) (9.521,2.5) (10.4,2.5) (11.37,2.5) (12.42,2.5) (13.57,2.5) (14.82,2.5) (16.19,2.5) (17.69,2.5) (19.33,2.5) (21.12,2.5) (23.07,2.5) (25.21,2.501) (27.54,2.502) (30.09,2.505) (32.87,2.509) (35.91,2.516) (39.24,2.528) (42.87,2.545) (46.84,2.568) (51.17,2.598) (55.9,2.636) (61.08,2.68) (66.73,2.731) (72.9,2.786) (79.65,2.844) (87.02,2.904) (95.08,2.963) (103.9,3.021) (113.5,3.076) (124,3.127) (135.5,3.175) (148,3.218) (161.7,3.256) (176.7,3.291) (193,3.321) (210.9,3.347) (230.4,3.37) (251.7,3.39) (275,3.406) (300.4,3.421) (328.2,3.433) (358.6,3.444) (391.8,3.453) (428.1,3.46) (467.7,3.466) (510.9,3.472) (558.2,3.476) (609.9,3.48) (666.3,3.483) (728,3.486) (795.4,3.488) (869,3.49) (949.4,3.492) (1037,3.493) (1133,3.494) (1238,3.495) (1353,3.496) (1478,3.497) (1615,3.497) (1764,3.498) (1927,3.498) (2106,3.498) (2300,3.499) (2513,3.499) (2746,3.499) (3000,3.499)};
+  \draw[dashed,softgray] (axis cs:1,1) -- (axis cs:1,4);
+  \draw[dashed,softgray] (axis cs:150,1) -- (axis cs:150,4);
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1,1.05) {$T_r$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:150,1.05) {$T_v$};
+  \node[font=\scriptsize] at (axis cs:0.2,1.3) {translation};
+  \node[font=\scriptsize] at (axis cs:12,2.75) {+ rotation};
+  \node[font=\scriptsize] at (axis cs:1300,3.25) {+ vibration};
+\end{axis}
+\end{tikzpicture}
+\caption{Specific heat of a diatomic (heteronuclear) gas, $C=\frac32+C_r+C_v$
+in units of $Nk$, computed from the partition functions with $T_v=150\,T_r$
+(logarithmic temperature axis). Successive degrees of freedom ``thaw'' as
+$T$ passes $T_r$ and $T_v$; this is the resolution of the puzzle of
+\Lec{16}. (For real gases other than hydrogen the low-temperature part is
+pre-empted by condensation.)}
+\label{fig:18-total}
+\end{figure}
+
+Buchdahl stops here: refinements, especially for polyatomic molecules, would
+add little to the basic understanding.
+
+\begin{result}[Summary of Lecture 18]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item For a dilute gas $Z=Z_pZ_qZ_i$; the centre-of-mass factor is
+$Z_p=l^{-3N}/N!$ with the thermal wavelength $l=(2\pi mh^{-2}kT)^{-1/2}$.
+\item The configurational integral with Mayer functions
+$f_{ij}=\e^{-\beta u_{ij}}-1$ gives, to first order,
+$PV/NkT=1+2\pi Nw/V$, so $B_2=2\pi Lw$, $w=\int_0^\infty(1-\e^{-\beta u})r^2\dd r$.
+For hard spheres with weak $r^{-6}$ attraction $B_2=4V_0(1-\varepsilon/kT)$,
+the van der Waals form.
+\item Internal motions: $z=z_rz_vz_e$, each giving its own contribution to
+$C$. $C_r\to1$ at high $T$, $\to0$ at low $T$; $C_v=(\tau/\sinh\tau)^2$;
+$C_e$ is a Schottky bump.
+\item Homonuclear molecules: nuclear spin statistics couples to even/odd $j$;
+because ortho--para conversion is very slow, hydrogen behaves as a frozen
+1:3 mixture of para- and ortho-hydrogen.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+At ordinary pressure and temperature the ratio $\gamma=C^*/C$ of the specific
+heats at constant pressure and constant volume is very nearly $\frac53$ for
+argon, $\frac75$ for oxygen and $\frac54$ for ethylene. Account for these
+values.
+\end{problem}
+\begin{solution}
+Conditions are classical. A molecule treated as a rigid body has $0$, $2$ or
+$3$ rotational degrees of freedom according as it is effectively a point,
+linear or extended in three dimensions, contributing $0$, $1$ or $\frac32$
+(units of $Nk$) to $C$. With the translational $\frac32$: $C=\frac32$
+(argon), $\frac52$ (oxygen), $3$ (rigid non-linear). The gases are nearly
+ideal, so $C^*-C=1$ and $\gamma=1+1/C$, giving $\frac53$, $\frac75$ and
+$\frac43$. Argon and oxygen are explained. For ethylene $\gamma=\frac54$
+means $C=4$: the excess of $1$ over the rigid value comes from partly excited
+internal vibrations.
+\end{solution}
+
+\begin{problem}
+A molecule consists of $s$ atoms. Find $\gamma$ classically.
+\end{problem}
+\begin{solution}
+Strictly the question is ill-posed, since nothing is said about the
+interatomic forces. Assume structureless atoms and harmonic vibrations,
+fully excited (classical equipartition, each vibrational mode contributing
+$1$). A linear molecule has $3$ translational, $2$ rotational and $3s-5$
+vibrational degrees of freedom: $C=\frac32+1+(3s-5)=3s-\frac52$, so
+$\gamma=1+1/C=(6s-3)/(6s-5)$. A non-linear molecule has $3$ rotational and
+$3s-6$ vibrational ones: $C=3s-3$, $\gamma=(3s-2)/(3s-3)$. (For $s=2$:
+$\gamma=\frac97$.)
+\end{solution}
+
+\begin{problem}
+Near $180\,$K the NO molecule is effectively rigid, and at $178\,$K the
+measured $C$ is about $2.68$ (units of $Nk$). NO has an excited electronic
+level $178k$ above the ground level, both of weight $2$. Compute $C$ at
+$178\,$K and compare.
+\end{problem}
+\begin{solution}
+Rigid linear molecule: translation and rotation give $\frac52$; vibration
+nothing. For the electronic part $p=\omega_0/\omega_1=1$ and
+$\tau=T_e/T=178/178=1$, so by \eqref{eq:18-Ce}
+$C_e=\e/(1+\e)^2\simeq0.197$. Hence $C\simeq2.697$, in good agreement with
+the measured $2.68$.
+\end{solution}
+
+\begin{problem}
+At what temperature are the equilibrium abundances of ortho- and
+para-hydrogen equal?
+\end{problem}
+\begin{solution}
+We need $\rho_0=3\zeta_-/\zeta_+=1$. With $\xi=\e^{-2\tau}$,
+$\zeta_+=1+5\xi^3+9\xi^{10}+\dots$ and $\zeta_-=3\xi+7\xi^6+\dots$, so the
+condition is $9\xi(1+\tfrac73\xi^5+\dots)=1+5\xi^3+\dots$. A first
+approximation is $\xi=\frac19$; one correction step, $\xi=(1+5\xi^3)/9$ with
+$\xi=\frac19$, gives $\xi\simeq0.1119$ (the $\xi^6$ term is negligible). Then
+$\tau=\frac12\ln(1/\xi)\simeq1.095$ and
+\[
+T\simeq0.913\,T_r\approx78\ \mathrm{K}\quad\text{for }T_r=85.4\ \mathrm{K}.
+\]
+(The printed solution quotes $\xi\simeq0.110$, $T\simeq0.907\,T_r$; direct
+numerical solution of $3\zeta_-=\zeta_+$ with the full sums confirms
+$0.913\,T_r$.)
+\end{solution}
+
+\begin{problem}
+Nuclei too have excited states, yet no corresponding factor was included in
+the internal partition function. Why not?
+\end{problem}
+\begin{solution}
+Nuclear excitation energies are of the order of MeV, i.e.\ about
+$1.6\times10^{-6}\,$erg, corresponding to characteristic temperatures of order
+$10^{10}\,$K. At temperatures where these states could be populated, matter
+is completely ionised, relativistic effects (including electron--positron
+pair creation) matter, and the whole model of a molecular gas has long since
+ceased to apply. At all relevant temperatures the factor is simply the
+constant ground-state weight.
+\end{solution}

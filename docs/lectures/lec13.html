@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 13 · Microscopic Structure and Statistical Thermodynamics · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="13">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 13</div>
+  <h1>Microscopic Structure and Statistical Thermodynamics</h1>
+  <p class="lede">Fluctuations hint at hidden motions. Committing to the atomic view makes every
+  thermodynamic system a mechanical system with an enormous number of degrees of freedom, to be
+  described by averages over a representative ensemble in phase space.</p>
+</header>
+
+<h2>From fluctuations to atoms</h2>
+<p>The lack of quiescence seen on the phenomenological scale is naturally read as evidence of
+the motion of microscopic parts. We now stop pretending not to know whether matter is
+continuous: it consists of a very large number of particles. A thermodynamic system $K$ is
+then a mechanical system whose detailed history obeys the equations of motion. Solving them is
+out of the question, in practice and in principle (the initial conditions are unknown), so
+we compute <em>averages</em> that correspond to the quantities of the phenomenological
+description.</p>
+<p>The payoff is large. To write down equations of motion we must specify all forces, and this
+extra information lets the theory <em>calculate</em> specific heats, compressibilities and
+virial coefficients, which the phenomenological theory could only relate to each other.</p>
+
+<h2>The guiding policy</h2>
+<p>Buchdahl takes the phenomenological laws as primary and unquestioned. Statistical
+thermodynamics is to be the simplest mechanical <em>model</em> consistent with them; it does
+not claim to derive them a priori, and its correctness is finally a matter for experiment.
+Hence we may impose merely <em>sufficient</em> conditions, so long as the generic content of the
+phenomenological theory stays embedded in the formalism.</p>
+<p>In the same spirit, thermodynamic quantities are identified with <strong>ensemble
+averages</strong>, not time averages (which cannot be computed). This sidesteps the ergodic
+problem. The ensemble is fixed by: (i) the thermodynamic state of $K$; (ii) whether $K$ is open
+or closed; (iii) whether it is in diathermic contact or isolated; (iv) its microscopic
+structure, including all forces.</p>
+
+<h2>Phase space</h2>
+<p>$K$ has $r$ degrees of freedom; for $N$ like particles each with $i$ internal degrees of
+freedom, $r = (i+3)N$. With coordinates $q_k$ and momenta $p_k = \partial L/\partial\dot q_k$
+the motion is governed by the Hamiltonian $H(p,q)$, the total energy:</p>
+$$\dot q_k = \frac{\partial H}{\partial p_k},\qquad \dot p_k = -\frac{\partial H}{\partial q_k}.$$
+<div class="box quote"><div class="box-title">Definition</div>
+… this set of $2r$ values is called the phase (or microstate) of $K$ at time $t$.
+<span class="cite">Buchdahl, Lecture 13</span></div>
+<p>The probability that a randomly chosen member is in the range $(p,q)$ to $(p+dp, q+dq)$ is
+written $\varphi\,d\Gamma$ with $d\Gamma = h^{-r}dp_1dq_1\cdots dp_rdq_r$; the constant $h$ (an
+action, as yet unspecified) makes the <strong>probability in phase</strong> $\varphi$
+dimensionless. Then</p>
+$$\int\varphi\,d\Gamma = 1,\qquad \bar D = \int D\,\varphi\,d\Gamma$$
+<p>for any phase function $D$; every thermodynamic quantity is such a mean.</p>
+
+<h2>Equilibrium and Liouville's theorem</h2>
+<p>In equilibrium $\varphi$ cannot depend explicitly on time. Consider $N$ particles in an
+isolated box of volume $V$ with energy at most $E$. The only honest preparation is to represent
+all phases with $H \le E$ equally: $\varphi = \varphi_0$ there and $0$ elsewhere (the
+<strong>quasi-uniform ensemble</strong>). Is that consistent with the motion? The equations of
+motion imply</p>
+<div class="box law"><div class="box-title">Liouville's theorem</div>
+$$\frac{\partial\varphi}{\partial t} + \sum_k\left(\frac{\partial\varphi}{\partial q_k}\frac{\partial H}{\partial p_k} - \frac{\partial\varphi}{\partial p_k}\frac{\partial H}{\partial q_k}\right) = 0 .$$</div>
+<p>The cloud of phase points flows like an incompressible fluid. So a uniform $\varphi$ stays
+uniform: mechanics alone gives the phase points no preference for one part of the region over
+another.</p>
+
+<figure class="interactive" id="fig-liouville">
+  <svg viewBox="0 0 640 400" role="img" aria-label="A patch of ensemble members flowing in the phase plane"></svg>
+  <div class="controls">
+    <label>System
+      <select id="lv-sys">
+        <option value="ho">harmonic oscillator</option>
+        <option value="pend" selected>pendulum</option>
+        <option value="damp">pendulum with friction (not Hamiltonian)</option>
+      </select></label>
+    <button id="lv-play" class="primary">Play</button>
+    <button id="lv-reset">Reset</button>
+  </div>
+  <div class="readout" id="lv-read"></div>
+  <figcaption>Each dot is one member of an ensemble of identical one-degree-of-freedom systems;
+  the shaded region is the patch they occupy in the $(q,p)$ plane, with energy contours in grey.
+  Press Play. For the oscillator the patch just rotates. For the pendulum it shears and winds
+  into a long filament, yet its area (computed from the boundary) stays fixed: that is
+  Liouville's theorem. Drag the patch close to the separatrix (the contour through $q=\pm\pi$)
+  to see strong stretching. Friction is not Hamiltonian, and there the area shrinks like
+  $e^{-\gamma t}$. Units with $m = 1$, $\omega = 1$; the time step is symplectic, so the area is
+  conserved by the numerics too.</figcaption>
+</figure>
+
+<h2>The quasi-uniform ensemble in many dimensions</h2>
+<p>For $N$ free structureless particles the region $H \le E$ is a box of volume $V^N$ in
+position times a $3N$-dimensional ball of radius $(2mE)^{1/2}$ in momentum. The phase volume
+below energy $H$ grows like $H^{3N/2}$, so the fraction of members with energy above $H$ is
+$1-(H/E)^{3N/2}$. For large $N$ almost the whole ensemble has energy extremely close to $E$,
+and the mean energy is $U = E/(1+2/3N) \approx E$.</p>
+
+<figure class="interactive" id="fig-shell">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Distribution of energy among members of the quasi-uniform ensemble"></svg>
+  <div class="controls">
+    <label>Particles $N = 10^{x}$
+      <input type="range" id="sh-n" min="0" max="5" step="0.05" value="0"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="sh-read"></div>
+  <figcaption>The distribution of $H/E$ over the members of the quasi-uniform ensemble (density
+  proportional to $H^{3N/2-1}$, scaled to unit peak). The shaded strip is the top 1% of the
+  energy range. With one particle the energies are spread out; already for a few hundred
+  particles practically every member lies in the thin shell just below $E$.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>For the quasi-uniform ensemble of $N$ free particles, take $S = -k\ln\varphi_0$ and define
+$T$ by $1/T = \partial S/\partial U$. What is $U(T)$?</p>
+<details><summary>Answer</summary>The phase volume is proportional to $V^N E^{3N/2}$, so
+$S = Nk(\tfrac32\ln U + \ln V) + \text{const}$ and $U = \tfrac32 NkT$: the ideal-gas energy
+emerges from pure counting.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+A thermodynamic system is a mechanical system with $r \sim 10^{23}$ degrees of freedom.
+Thermodynamic quantities are ensemble means $\int D\varphi\,d\Gamma$ in phase space, the
+statistical theory being the simplest model consistent with the phenomenological laws.
+Liouville's theorem makes the phase cloud incompressible, so a uniform $\varphi$ on an energy
+region is stationary.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const PS = {
+  dV: { ho: (q) => q, pend: (q) => Math.sin(q), damp: (q) => Math.sin(q) },
+  gamma: 0.15,
+  /* one symplectic leapfrog step (kick-drift-kick); friction applied as exact contraction */
+  step(pts, sys, dt) {
+    const f = PS.dV[sys] || PS.dV.pend, damp = sys === "damp" ? Math.exp(-PS.gamma * dt) : 1;
+    for (const P of pts) {
+      P[1] -= 0.5 * dt * f(P[0]);
+      P[0] += dt * P[1];
+      P[1] -= 0.5 * dt * f(P[0]);
+      P[1] *= damp;
+    }
+  },
+  area(pts) { let a = 0; for (let i = 0, n = pts.length; i < n; i++) { const A = pts[i], B = pts[(i + 1) % n]; a += A[0] * B[1] - B[0] * A[1]; } return Math.abs(a) / 2; },
+  refine(pts, maxGap, cap) {
+    if (pts.length >= cap) return pts;
+    const out = [];
+    for (let i = 0, n = pts.length; i < n; i++) {
+      const A = pts[i], B = pts[(i + 1) % n]; out.push(A);
+      if (Math.hypot(A[0] - B[0], A[1] - B[1]) > maxGap) out.push([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]);
+    }
+    return out;
+  },
+  /* quasi-uniform ensemble: density of h=H/E is (n/2) h^(n/2-1), n = 3N */
+  meanH(N) { const n = 3 * N; return n / (n + 2); },
+  topFrac(N, eps) { return 1 - Math.pow(1 - eps, 1.5 * N); },
+};
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- figure 1: Liouville ---------- */
+  const svg = document.querySelector("#fig-liouville svg");
+  const read = document.getElementById("lv-read");
+  const sel = document.getElementById("lv-sys"), playBtn = document.getElementById("lv-play");
+  const F = BK.frame(svg, { x: [-3.6, 3.6], y: [-2.6, 2.6], xlabel: "q", ylabel: "p", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-2, -1, 0, 1, 2] });
+  const bg = BK.el("g", {}, F.layer), dyn = BK.el("g", {}, F.layer);
+  let sys = sel.value, center = [1.0, 0.6], R = 0.35, bnd, dots, A0, t = 0;
+  function contours() {
+    BK.clear(bg);
+    const add = (fn, a, b) => { const c = F.plot(fn, "c-muted", [a, b], 400); c.setAttribute("stroke-width", 0.8); c.setAttribute("opacity", 0.55); bg.appendChild(c); };
+    if (sys === "ho") {
+      [0.5, 1, 1.5, 2, 2.5].forEach((rr) => { add((q) => Math.sqrt(rr * rr - q * q), -rr, rr); add((q) => -Math.sqrt(rr * rr - q * q), -rr, rr); });
+    } else {
+      [-0.9, -0.6, -0.2, 0.3, 0.7, 1, 1.5, 2.2].forEach((E) => {
+        const g = (s) => (q) => { const v = 2 * (E + Math.cos(q)); return v >= 0 ? s * Math.sqrt(v) : NaN; };
+        add(g(1), -3.6, 3.6); add(g(-1), -3.6, 3.6);
+      });
+      const sp = F.plot((q) => 2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sp.setAttribute("stroke-width", 1.4); bg.appendChild(sp);
+      const sm = F.plot((q) => -2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sm.setAttribute("stroke-width", 1.4); bg.appendChild(sm);
+    }
+  }
+  function reset() {
+    t = 0; bnd = []; dots = [];
+    for (let i = 0; i < 240; i++) { const a = 2 * Math.PI * i / 240; bnd.push([center[0] + R * Math.cos(a), center[1] + R * Math.sin(a)]); }
+    for (let i = 0; i < 350; i++) { const rr = R * Math.sqrt(Math.random()) * 0.97, a = 2 * Math.PI * Math.random(); dots.push([center[0] + rr * Math.cos(a), center[1] + rr * Math.sin(a)]); }
+    A0 = PS.area(bnd);
+    render();
+  }
+  function render() {
+    BK.clear(dyn);
+    const poly = F.path(bnd, "f-blue", true); poly.setAttribute("fill-opacity", 0.22); dyn.appendChild(poly);
+    const edge = F.path(bnd, "curve c-blue", true); edge.setAttribute("stroke-width", 1.2); dyn.appendChild(edge);
+    let d = "";
+    dots.forEach((P) => { const x = F.sx(P[0]), y = F.sy(P[1]); d += `M${x.toFixed(1)},${y.toFixed(1)}h0.01`; });
+    BK.el("path", { d, class: "c-red", "stroke-width": 3, "stroke-linecap": "round", fill: "none" }, dyn);
+    const A = PS.area(bnd), exp = sys === "damp" ? Math.exp(-PS.gamma * t) : 1;
+    read.innerHTML = `t = ${t.toFixed(1)}. Area of the patch / initial area = <span class="${Math.abs(A / A0 - exp) < 0.02 ? "ok" : "bad"}">${(A / A0).toFixed(4)}</span>
+      (expected ${sys === "damp" ? "e<sup>−γt</sup> = " + exp.toFixed(4) : "1, by Liouville"}). Boundary tracked with ${bnd.length} points.`;
+  }
+  const anim = BK.animator((dt) => {
+    const steps = 4, h = Math.min(dt, 0.05) * 3 / steps;
+    for (let s = 0; s < steps; s++) { PS.step(bnd, sys, h); PS.step(dots, sys, h); t += h; bnd = PS.refine(bnd, 0.04, 8000); }
+    render();
+  });
+  playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+  document.getElementById("lv-reset").addEventListener("click", reset);
+  sel.addEventListener("change", () => { sys = sel.value; contours(); reset(); });
+  // draggable patch centre
+  const grab = BK.el("circle", { r: 12, class: "f-orange", "fill-opacity": 0.35, style: "stroke:var(--orange);stroke-width:1.5" }, F.g);
+  const placeGrab = () => { grab.setAttribute("cx", F.sx(center[0])); grab.setAttribute("cy", F.sy(center[1])); };
+  BK.draggable(grab, svg, F, (x, y) => {
+    center = [BK.num.clamp(x, -3.0, 3.0), BK.num.clamp(y, -2.2, 2.2)];
+    if (anim.running) { anim.stop(); playBtn.textContent = "Play"; }
+    placeGrab(); reset();
+  });
+  contours(); reset(); placeGrab();
+
+  /* ---------- figure 2: energy shell ---------- */
+  const svg2 = document.querySelector("#fig-shell svg");
+  const read2 = document.getElementById("sh-read");
+  function draw2(lg) {
+    const N = Math.round(Math.pow(10, lg)), n = 3 * N, a = n / 2 - 1;
+    BK.clear(svg2);
+    const F2 = BK.frame(svg2, { x: [0, 1.02], y: [0, 1.1], xlabel: "H / E", ylabel: "density (peak = 1)", xticks: [0, 0.2, 0.4, 0.6, 0.8, 1], yticks: [0, 0.5, 1] });
+    BK.el("rect", { x: F2.sx(0.99), y: F2.sy(1.1), width: F2.sx(1) - F2.sx(0.99), height: F2.sy(0) - F2.sy(1.1), class: "region-ok" }, F2.layer);
+    const pts = [];
+    for (let i = 0; i <= 1500; i++) { const h = Math.pow(i / 1500, 0.35); pts.push([h, a === 0 ? 1 : Math.exp(a * Math.log(Math.max(h, 1e-300)))]); }
+    pts.unshift([0, 0]); pts.push([1, 0]);
+    const ar = F2.path(pts, "f-blue", true); ar.setAttribute("fill-opacity", 0.25);
+    F2.path(pts.slice(1, -1), "curve c-blue");
+    const top = PS.topFrac(N, 0.01);
+    read2.innerHTML = `N = ${N} (${n} momentum components). Mean energy U = E/(1 + 2/3N) = ${PS.meanH(N).toFixed(5)} E.
+      Fraction of members within 1% of E: <span class="${top > 0.99 ? "ok" : ""}">${top > 0.999999 ? "1 − 10<sup>" + (1.5 * N * Math.log10(0.99)).toFixed(0) + "</sup>" : top.toFixed(4)}</span>.`;
+  }
+  BK.slider("sh-n", draw2, (v) => String(Math.round(Math.pow(10, v))));
+});
+</script>
+</body>
+</html>

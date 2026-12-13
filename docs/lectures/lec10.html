@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 10 · Pseudo-States. Equilibrium Conditions. The Phase Rule · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .hit { fill: transparent; }
+  svg .f-muted { fill: var(--muted); }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .wall { fill: none; stroke: var(--text); stroke-width: 1.5; }
+  svg .part { stroke: var(--text); stroke-width: 4; }
+  svg .hot { fill: var(--red-soft); }
+  svg .cell { stroke: var(--surface); stroke-width: 1.5; }
+  .controls input[type=range].int { width: 110px; }
+</style>
+</head>
+<body data-lecture="10">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 10</div>
+  <h1>Pseudo-States. Equilibrium Conditions. The Phase Rule</h1>
+  <p class="lede">Equilibrium is characterised by comparing a state with nearby "pseudo-states"
+  of a slightly modified system. The resulting conditions fix the internal state and count the
+  degrees of freedom: Gibbs's phase rule.</p>
+</header>
+
+<h2>Pseudo-states</h2>
+<p>Two questions are still open: given the external state of a closed system, what is its internal
+state; and how many degrees of freedom does an open system have? Buchdahl's tool is the
+<strong>pseudo-state</strong>. Take an isolated standard system $K$ and a modified copy $K^*$ that
+differs only by extra internal partitions, or by "anti-catalysts" that block reactions otherwise
+possible. If $K^*$ is in a state $\mathfrak S^*$, and removing the partitions and anti-catalysts leaves
+$K$ in the state $\mathfrak S$, then $\mathfrak S^*$ is a pseudo-state of $K$ corresponding to
+$\mathfrak S$.</p>
+<p>Example: the sample system with a fixed adiabatic partition. With the compartment volumes fixed,
+the pseudo-state is given by the two temperatures $T_A$, $T_B$, and it corresponds to the state of
+temperature $T$ reached after the partition is removed provided
+$U_A(V_A,T_A)+U_B(V_B,T_B)=U(V,T)$.</p>
+
+<h2>Equilibrium conditions</h2>
+<p>Removing partitions is an adiabatic transition of the isolated system, so by the entropy principle
+$S^*\le S$. This suggests the general principle:</p>
+<div class="box quote"><div class="box-title">Equilibrium principle</div>
+the entropy of any state of an isolated system is not less than the entropy of any corresponding
+neighbouring pseudo-state.
+<span class="cite">Buchdahl, Lecture 10</span></div>
+<p>Isolation keeps $U^*=U$, so with $U^*$ and the d-coordinates fixed, and all constraints (closedness,
+reactions) respected,</p>
+$$\delta S^*=0,\qquad \delta^2S^*&lt;0 .$$
+<p>The second condition, ensuring a maximum, is often called the <strong>stability condition</strong>.
+Only <em>neighbouring</em> pseudo-states are compared, like a ball resting in a valley that could still
+end up in a deeper valley nearby after a large push (Note 33).</p>
+
+<figure class="interactive" id="fig-pseudo">
+  <svg id="svg-pseudo" viewBox="0 0 640 320" role="img" aria-label="Two compartments sharing a fixed energy and the total entropy against the energy of one of them"></svg>
+  <div class="controls">
+    <label>Pseudo-state: $U_A$ <input type="range" id="ps-ua" min="0.3" max="9.7" step="0.01" value="7.5"><span class="val"></span></label>
+    <button id="ps-remove" class="primary">Make the partition diathermic</button>
+  </div>
+  <div class="controls">
+    <label>$C_A$ <input type="range" id="ps-ca" min="0.5" max="4" step="0.05" value="1.5"><span class="val"></span></label>
+    <label>$C_B$ <input type="range" id="ps-cb" min="0.5" max="4" step="0.05" value="2.5"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="ps-readout"></div>
+  <figcaption>Problem 10.2. Two ideal-gas compartments with heat capacities $C_A$, $C_B$ (so $U=CT$),
+  fixed volumes and fixed total energy $U_A+U_B=10$, kept apart by an adiabatic partition. Each value of
+  $U_A$ is a pseudo-state; $S^*=C_A\ln T_A+C_B\ln T_B$ (+ const) is plotted on the right, measured
+  from the entropy $S$ of the equilibrium state. Its maximum,
+  the actual equilibrium state, is where $T_A=T_B$, and there $\delta^2S^*&lt;0$ because the heat
+  capacities are positive. Make the partition diathermic and watch heat flow from hot to cold while $S^*$
+  climbs to the top.</figcaption>
+</figure>
+
+<p>If instead $K$ is held at fixed temperature by diathermic contact with surroundings at $T$, and the
+d-coordinates are fixed so that no work is done, Lecture 8 shows that $F^*$ can only decrease: the
+conditions become $\delta F^*=0$, $\delta^2F^*&gt;0$. For small variations these are equivalent to the
+entropy conditions. Likewise, at fixed $T$ and fixed forces,</p>
+$$\delta G^*=0,\qquad \delta^2G^*&gt;0 .$$
+
+<h2>Counting degrees of freedom</h2>
+<p>Let the pseudo-states differ from $\mathfrak S$ only in the mole numbers $n_{\alpha j}$ (inert
+system). Then $\delta G^*=0$ requires $\sum_\alpha\sum_j\mu_{\alpha j}\,\delta n_{\alpha j}=0$, subject to
+fixed totals $\sum_\alpha\delta n_{\alpha j}=0$ for each constituent. With Lagrange multipliers
+$\lambda_j$,</p>
+$$\mu_{\alpha j}=\lambda_j:\qquad\text{each constituent has the same chemical potential in every phase.}$$
+<p>These are $z(\varphi-1)$ equations among the $n+z\varphi$ variables $x_k$, $n_{\alpha j}$, leaving $n+z$
+free. The total masses of the $\varphi$ phases are usually of no interest (the $\mu$'s depend only on
+concentrations, Note 34), so they are not counted. That gives the <strong>phase rule</strong></p>
+$$f=z-\varphi+n ,$$
+<p>in words: only $z-\varphi+n$ of the $n+(z-1)\varphi$ intensive variables (forces $P_k$, $T$,
+concentrations) can be chosen freely. Each of $R$ independent chemical reactions adds an equation
+$\sum_j\mu_{\alpha j}\nu^{(r)}_{\alpha j}=0$, so</p>
+$$f=z-\varphi+n-R .$$
+<p>Further conditions on concentrations ($R'$ of them, e.g. electrolytic dissociation) can be absorbed by
+counting only $\bar z=z-R-R'$ independent constituents, $f=\bar z-\varphi+n$.</p>
+
+<figure class="interactive" id="fig-rule">
+  <svg id="svg-rule" viewBox="0 0 640 120" role="img" aria-label="Intensive variables, constraints and free variables as rows of cells"></svg>
+  <div class="controls">
+    <label>$z$ constituents <input class="int" type="range" id="pr-z" min="1" max="4" step="1" value="1"><span class="val"></span></label>
+    <label>$\varphi$ phases <input class="int" type="range" id="pr-p" min="1" max="6" step="1" value="3"><span class="val"></span></label>
+  </div>
+  <div class="controls">
+    <label>$n$ external coordinates <input class="int" type="range" id="pr-n" min="1" max="4" step="1" value="2"><span class="val"></span></label>
+    <label>$R$ reactions <input class="int" type="range" id="pr-r" min="0" max="3" step="1" value="0"><span class="val"></span></label>
+  </div>
+  <div class="controls" id="pr-presets">
+    <span>Examples:</span>
+    <button data-v="1,3,2,0">triple point</button>
+    <button data-v="1,2,2,0">boiling water</button>
+    <button data-v="2,3,1,0">brine boiling at fixed P</button>
+    <button data-v="1,4,3,0">magnetic substance</button>
+    <button data-v="3,1,2,1">H₂, O₂, H₂O gas</button>
+  </div>
+  <div class="readout" id="pr-readout"></div>
+  <figcaption>Blue cells: the intensive variables $n+(z-1)\varphi$. Red: the equilibrium equations,
+  $z(\varphi-1)$ equalities of chemical potentials plus $R$ reaction conditions. Green: what is left, $f$.
+  Here $n$ counts the external coordinates in Buchdahl's sense: $n=2$ for a fluid ($V$ and $T$, or $P$
+  and $T$), $n=1$ when the pressure is held fixed (Problem 10.5), $n=3$ for a magnetic substance (Problem
+  10.1, which allows four coexisting phases).</figcaption>
+</figure>
+
+<h2>One constituent: the triple point</h2>
+<p>For a single inert constituent with external coordinates $P$, $T$: $z=1$, $n=2$, so $f=3-\varphi$. At
+most three phases can coexist, and three only at one state, the <strong>triple point</strong>, the pair
+$(P,T)$ solving $\mu_{11}=\mu_{21}=\mu_{31}$. (For water it is the fixed point 273.16 K of the Kelvin
+scale, Note 29.) Real equilibria must also pass the stability test $\delta^2G^*&gt;0$, including against
+the appearance of phases absent from the candidate state.</p>
+
+<figure class="interactive" id="fig-pt">
+  <svg id="svg-pt" viewBox="0 0 640 360" role="img" aria-label="Pressure-temperature phase diagram of a single substance"></svg>
+  <div class="controls">
+    <button id="pt-slope">Water-like melting line</button>
+  </div>
+  <div class="readout" id="pt-readout"></div>
+  <figcaption>A schematic one-component substance (reduced units, triple point at $T=1$, $P=1$; pressure
+  on a log scale). The coexistence curves are computed from simple model chemical potentials: ideal gas
+  for the vapour, incompressible solid and liquid. Drag the point: inside a region one phase is stable
+  ($f=2$), on a curve two coexist ($f=1$: fixing $T$ fixes $P$), at the triple point three ($f=0$). The point
+  snaps onto curves and the triple point when close. The liquid-vapour curve ends at a critical point C,
+  beyond which there is a single fluid. The toggle gives the melting line a negative slope, as for water.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>Brine is boiled at constant pressure while salt crystallises out. Why do the temperature and the
+concentration stay constant?</p>
+<details><summary>Answer</summary>$P$ fixed leaves $n=1$ ($T$ only); $z=2$ (water, salt); $\varphi=3$ (solution,
+vapour, solid salt); no reaction. So $f=2-3+1=0$: $T$ and $c$ cannot change.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+A pseudo-state is a state of the system made more constrained by extra partitions or anti-catalysts. In
+equilibrium the entropy of an isolated system is a maximum against neighbouring pseudo-states
+($\delta S^*=0$, $\delta^2S^*&lt;0$); equivalently $F^*$ or $G^*$ is a minimum at fixed $T$ (and forces). Equal
+chemical potentials across phases follow, and with them the phase rule $f=z-\varphi+n-R$; for one
+substance $f=3-\varphi$.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- Figure 1: entropy of pseudo-states ---------- */
+  (function () {
+    const svg = document.getElementById("svg-pseudo");
+    const read = document.getElementById("ps-readout");
+    const U = 10;
+    let CA = 1.5, CB = 2.5, UA = 7.5;
+    const Sstar = (ua) => CA * Math.log(ua / CA) + CB * Math.log((U - ua) / CB);
+    const inp = document.getElementById("ps-ua");
+    function draw() {
+      BK.clear(svg);
+      const TA = UA / CA, TB = (U - UA) / CB;
+      // compartments
+      const x0 = 20, y0 = 70, w = 220, h = 150, xa = x0 + w * 0.45;
+      const shade = (T) => BK.num.clamp(0.08 + 0.09 * T, 0.08, 0.9).toFixed(2);
+      BK.el("rect", { x: x0, y: y0, width: xa - x0, height: h, class: "hot", opacity: shade(TA) }, svg);
+      BK.el("rect", { x: xa, y: y0, width: x0 + w - xa, height: h, class: "hot", opacity: shade(TB) }, svg);
+      BK.el("rect", { x: x0, y: y0, width: w, height: h, class: "wall" }, svg);
+      BK.el("line", { x1: xa, x2: xa, y1: y0, y2: y0 + h, class: "part", "stroke-dasharray": anim.running ? "4 4" : "none" }, svg);
+      BK.el("text", { x: (x0 + xa) / 2, y: y0 + h / 2, "text-anchor": "middle", "font-weight": 600, text: "A" }, svg);
+      BK.el("text", { x: (xa + x0 + w) / 2, y: y0 + h / 2, "text-anchor": "middle", "font-weight": 600, text: "B" }, svg);
+      BK.el("text", { x: (x0 + xa) / 2, y: y0 + h + 22, "text-anchor": "middle", text: `T = ${TA.toFixed(2)}` }, svg);
+      BK.el("text", { x: (xa + x0 + w) / 2, y: y0 + h + 22, "text-anchor": "middle", text: `T = ${TB.toFixed(2)}` }, svg);
+      BK.el("text", { x: x0, y: y0 - 16, class: "muted", text: anim.running ? "partition diathermic: heat flows" : "partition adiabatic" }, svg);
+      // S* curve
+      const ueq = U * CA / (CA + CB), smax = Sstar(ueq);
+      const F = BK.frame(svg, { x: [0, U], y: [-6, 0.6], xlabel: "Uₐ (energy of A)", ylabel: "S* − S", margin: { l: 310, r: 16, t: 16, b: 38 }, yticks: [-6, -4, -2, 0] });
+      F.plot((u) => Sstar(u) - smax, "c-blue", [0.05, U - 0.05], 400);
+      BK.el("line", { x1: F.sx(ueq), x2: F.sx(ueq), y1: F.sy(-6), y2: F.sy(0), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
+      BK.el("circle", { cx: F.sx(UA), cy: F.sy(Sstar(UA) - smax), r: 7, class: "f-orange dot" }, F.layer);
+      const d1 = 1 / TA - 1 / TB, d2 = -1 / (CA * TA * TA) - 1 / (CB * TB * TB);
+      read.innerHTML = `$S^*-S=${(Sstar(UA) - smax).toFixed(4)}$ (never positive). ` +
+        `$\\partial S^*/\\partial U_A = 1/T_A-1/T_B = ${d1.toFixed(4)}$, $\\partial^2S^*/\\partial U_A^2=${d2.toFixed(4)}&lt;0$. ` +
+        (Math.abs(TA - TB) < 0.01 ? `<span class="ok">Equilibrium:</span> $T_A=T_B$, entropy maximal.` : `Not the equilibrium state: ${TA > TB ? "A" : "B"} is hotter.`);
+      BK.renderMath(read);
+    }
+    const anim = BK.animator((dt) => {
+      const TA = UA / CA, TB = (U - UA) / CB;
+      UA += 1.5 * (TB - TA) * Math.min(dt, 0.05);
+      inp.value = UA.toFixed(2);
+      const out = inp.parentElement.querySelector(".val"); if (out) out.textContent = UA.toFixed(2);
+      if (Math.abs(TA - TB) < 0.002) anim.stop();
+      draw();
+    });
+    BK.slider("ps-ua", (v) => { anim.stop(); UA = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("ps-ca", (v) => { CA = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("ps-cb", (v) => { CB = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("ps-remove").addEventListener("click", () => { anim.start(); });
+    draw();
+  })();
+
+  /* ---------- Figure 2: phase rule counter ---------- */
+  (function () {
+    const svg = document.getElementById("svg-rule");
+    const read = document.getElementById("pr-readout");
+    const v = { z: 1, p: 3, n: 2, r: 0 };
+    const ids = { z: "pr-z", p: "pr-p", n: "pr-n", r: "pr-r" };
+    function draw() {
+      BK.clear(svg);
+      const vars = v.n + (v.z - 1) * v.p, cons = v.z * (v.p - 1) + v.r, f = vars - cons;
+      const cw = Math.min(26, 580 / Math.max(vars, cons, 1));
+      const row = (y, k, cls, lab, x0) => {
+        BK.el("text", { x: 10, y: y + cw * 0.7, text: lab, "font-size": 12 }, svg);
+        for (let i = 0; i < k; i++) BK.el("rect", { x: 150 + (x0 || 0) + i * cw, y, width: cw - 2, height: cw - 2, rx: 3, class: cls + " cell" }, svg);
+      };
+      row(10, vars, "f-blue", `variables: ${vars}`);
+      row(10 + cw + 8, Math.min(cons, 40), "f-red", `equations: ${cons}`);
+      if (f >= 0) row(10 + 2 * (cw + 8), f, "f-green", `free: f = ${f}`, cons * cw);
+      else BK.el("text", { x: 10, y: 10 + 2 * (cw + 8) + cw * 0.7, text: `f = ${f} < 0: no such equilibrium`, "font-size": 12, class: "muted" }, svg);
+      read.innerHTML = `$f=z-\\varphi+n-R=${v.z}-${v.p}+${v.n}-${v.r}=${f}$. ` +
+        (f < 0 ? `<span class="bad">Impossible:</span> that many phases cannot coexist here.`
+          : f === 0 ? `<span class="ok">Invariant:</span> the coexistence fixes every intensive variable (e.g. a triple point).`
+            : `${f} intensive variable${f > 1 ? "s" : ""} can be chosen freely (out of $n+(z-1)\\varphi=${vars}$).`);
+      BK.renderMath(read);
+    }
+    Object.entries(ids).forEach(([k, id]) => BK.slider(id, (x) => { v[k] = Math.round(x); draw(); }, (x) => String(Math.round(x))));
+    document.querySelectorAll("#pr-presets button").forEach((b) => b.addEventListener("click", () => {
+      const [z, p, n, r] = b.dataset.v.split(",").map(Number);
+      Object.entries({ z, p, n, r }).forEach(([k, x]) => { const inp = document.getElementById(ids[k]); inp.value = x; inp.dispatchEvent(new Event("input")); });
+    }));
+    draw();
+  })();
+
+  /* ---------- Figure 3: P-T phase diagram ---------- */
+  (function () {
+    const svg = document.getElementById("svg-pt");
+    const read = document.getElementById("pt-readout");
+    const TC = 1.6;
+    let vs = 0.010, vl = 0.012;                                  // molar volumes (normal: liquid less dense)
+    // model chemical potentials (units R = 1); all equal at the triple point T = P = 1
+    const mu = {
+      solid: (T, P) => vs * (P - 1),
+      liquid: (T, P) => 4 - 4 * T + vl * (P - 1),
+      vapour: (T, P) => 12 - 12 * T + T * Math.log(P),
+    };
+    const coex = (a, b, T) => {                                // ln P on the a-b coexistence curve at T
+      const g = (lp) => mu[a](T, Math.exp(lp)) - mu[b](T, Math.exp(lp));
+      // first sign change scanning upward in ln P (the physical, low-pressure root), then bisect
+      for (let lp = -14; lp < 8; lp += 0.25) if ((g(lp) > 0) !== (g(lp + 0.25) > 0)) return BK.num.root(g, lp, lp + 0.25, 1e-10);
+      return NaN;
+    };
+    let pt = [0.85, Math.log10(3)], curves = {};
+    const F = BK.frame(svg, { x: [0.6, 1.8], y: [-3, 2], xlabel: "T", ylabel: "P (log scale)", margin: { l: 52, r: 16, t: 16, b: 38 }, yticks: [-3, -2, -1, 0, 1, 2], yticklabels: false, xticks: [0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8] });
+    const sup = { "-": "⁻", "1": "¹", "2": "²", "3": "³" };
+    [-3, -2, -1, 0, 1, 2].forEach((v) => BK.el("text", { x: F.sx(0.6) - 7, y: F.sy(v) + 4, "text-anchor": "end", class: "muted", "font-size": 11, text: v === 0 ? "1" : "10" + String(v).split("").map((c) => sup[c]).join("") }, F.g));
+    const dyn = BK.el("g", {}, F.layer);
+    const hdl = BK.el("g", {}, F.g);
+    BK.el("circle", { r: 18, class: "hit" }, hdl);
+    BK.el("circle", { r: 8, class: "f-orange dot" }, hdl);
+    function build() {
+      curves.sub = BK.num.linspace(0.6, 1, 120).map((T) => [T, coex("solid", "vapour", T) / Math.LN10]);
+      curves.vap = BK.num.linspace(1, TC, 120).map((T) => [T, coex("liquid", "vapour", T) / Math.LN10]);
+      // melting: T_m(P) from mu_s = mu_l
+      curves.melt = BK.num.linspace(0, 2, 120).map((lp) => { const P = Math.pow(10, lp); return [1 + (vl - vs) * (P - 1) / 4, lp]; });
+    }
+    function phaseAt(T, lp) {
+      const P = Math.pow(10, lp);
+      const m = Object.entries(mu).map(([k, f]) => [f(T, P), k]).sort((a, b) => a[0] - b[0]);
+      let k = m[0][1];
+      if (T > TC && k !== "solid") k = "fluid";
+      return k;
+    }
+    function snap(T, lp) {
+      const X = F.sx(T), Y = F.sy(lp);
+      if (Math.hypot(X - F.sx(1), Y - F.sy(0)) < 14) return { T: 1, lp: 0, on: "triple" };
+      let best = null;
+      Object.entries(curves).forEach(([name, pts]) => {
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const ax = F.sx(pts[i][0]), ay = F.sy(pts[i][1]), bx = F.sx(pts[i + 1][0]), by = F.sy(pts[i + 1][1]);
+          const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
+          const u = BK.num.clamp(((X - ax) * dx + (Y - ay) * dy) / L2, 0, 1);
+          const qx = ax + u * dx, qy = ay + u * dy, d = Math.hypot(X - qx, Y - qy);
+          if (d < 10 && (!best || d < best.d)) best = { d, T: F.sx.invert(qx), lp: F.sy.invert(qy), on: name };
+        }
+      });
+      return best || { T, lp, on: null };
+    }
+    function draw() {
+      BK.clear(dyn);
+      dyn.appendChild(F.path(curves.sub, "curve c-blue"));
+      dyn.appendChild(F.path(curves.vap, "curve c-red"));
+      dyn.appendChild(F.path(curves.melt, "curve c-green"));
+      const cp = curves.vap[curves.vap.length - 1];
+      BK.el("circle", { cx: F.sx(cp[0]), cy: F.sy(cp[1]), r: 5, class: "f-red" }, dyn);
+      BK.el("text", { x: F.sx(cp[0]) + 7, y: F.sy(cp[1]) + 4, text: "C" }, dyn);
+      BK.el("circle", { cx: F.sx(1), cy: F.sy(0), r: 5, class: "f-muted" }, dyn);
+      BK.el("text", { x: F.sx(1) + 8, y: F.sy(0) + 16, class: "muted", "font-size": 12, text: "triple point" }, dyn);
+      const lab = [[0.75, 1.2, "solid"], [1.3, 1.5, "liquid"], [1.3, -2.2, "vapour"], [1.72, 1.85, "fluid"]];
+      lab.forEach(([T, lp, t]) => BK.el("text", { x: F.sx(T), y: F.sy(lp), "text-anchor": "middle", class: "muted", "font-style": "italic", text: t }, dyn));
+      const s = snap(pt[0], pt[1]);
+      hdl.setAttribute("transform", `translate(${F.sx(s.T)},${F.sy(s.lp)})`);
+      const names = { sub: "solid + vapour", vap: "liquid + vapour", melt: "solid + liquid" };
+      const phi = s.on === "triple" ? 3 : s.on ? 2 : 1;
+      const what = s.on === "triple" ? "solid + liquid + vapour" : s.on ? names[s.on] : phaseAt(s.T, s.lp);
+      const f = 3 - phi;
+      read.innerHTML = `$T=${s.T.toFixed(3)}$, $P=${Math.pow(10, s.lp).toPrecision(3)}$: <b>${what}</b>, $\\varphi=${phi}$, so $f=3-\\varphi=${f}$. ` +
+        (f === 2 ? `Both $T$ and $P$ can be varied independently.` : f === 1 ? `Only one can be chosen: along the curve $P$ is a function of $T$.` : `Nothing can be varied: the triple point is a single state.`);
+      BK.renderMath(read);
+    }
+    BK.draggable(hdl, svg, F, (x, y) => { pt = [BK.num.clamp(x, 0.62, 1.78), BK.num.clamp(y, -2.95, 1.95)]; draw(); });
+    document.getElementById("pt-slope").addEventListener("click", (e) => {
+      [vs, vl] = [vl, vs];
+      e.currentTarget.textContent = vl > vs ? "Water-like melting line" : "Normal melting line";
+      build(); draw();
+    });
+    build(); draw();
+  })();
+});
+</script>
+</body>
+</html>

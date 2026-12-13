@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 16 · The Entropy Principle. Implications of the Third Law · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="16">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 16</div>
+  <h1>The Entropy Principle. Implications of the Third Law</h1>
+  <p class="lede">The classical formalism passes one test with flying colours: every
+  non-canonical ensemble has a larger Helmholtz function, as the Entropy Principle demands. It
+  fails another: specific heats and the Third Law. The cure is to replace phases by quantum
+  states.</p>
+</header>
+
+<h2>The Entropy Principle in statistical form</h2>
+<p>So far only $T\,\delta S = \delta U + \delta W$ has guided the construction. The Entropy
+Principle has not been used. Phenomenologically, a system at fixed volume in diathermic
+contact has, in every pseudo-state corresponding to a state, a Helmholtz function larger than
+in the state itself. Statistically a pseudo-state is represented by an ensemble that is
+<em>not</em> canonically distributed, and $F^*$ is the mean of $H - Tw$ over it. Is $F^*$
+always larger than $F$?</p>
+<p>Write the non-canonical density as $\varphi^* = \varphi\,e^{\eta}$, with $\eta(p,q)$
+arbitrary apart from normalisation. Using $\ln(\varphi/a) = (F-H)/kT$ and
+$\int(e^\eta - 1)\varphi\,d\Gamma = 0$,</p>
+<div class="box law"><div class="box-title">Statistical extremal property</div>
+$$\Delta F = F^* - F = kT\int\big[(\eta - 1)e^{\eta} + 1\big]\varphi\,d\Gamma \;\ge 0 .$$</div>
+<p>The integrand is never negative: it falls from 1 to 0 as $\eta$ runs from $-\infty$ to $0$
+and then rises without bound. So $\Delta F > 0$ unless $\eta \equiv 0$, i.e. unless the
+ensemble is canonical. The phenomenological principle has an exact statistical counterpart.</p>
+
+<figure class="interactive" id="fig-feta">
+  <svg viewBox="0 0 640 280" role="img" aria-label="The function (eta minus 1) e to the eta plus 1"></svg>
+  <div class="readout" id="fe-read"></div>
+  <figcaption>The integrand $f(\eta) = (\eta-1)e^\eta + 1$. Drag the dot. Its slope is
+  $f'(\eta) = \eta e^\eta$, negative for $\eta &lt; 0$ and positive for $\eta > 0$, so the only
+  zero is at $\eta = 0$. Wherever a pseudo-state's ensemble differs from the canonical one, it
+  adds a positive amount to $\Delta F$.</figcaption>
+</figure>
+
+<p>To see this as a competition, take a single oscillator, $H = \tfrac12(p^2+q^2)$, and a
+non-canonical ensemble in which $q$ and $p$ are spread as if at temperatures $T_q$ and $T_p$.
+Writing $x = T_q/T$, $y = T_p/T$, the mean energy changes by $\tfrac12kT(x+y-2)$ and the entropy
+by $\tfrac12k\ln xy$, so</p>
+$$\frac{\Delta F}{kT} = \tfrac12\big[(x - 1 - \ln x) + (y - 1 - \ln y)\big] \ge 0 .$$
+
+<figure class="interactive" id="fig-osc">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Canonical and non-canonical ensembles of an oscillator in the phase plane"></svg>
+  <div class="controls">
+    <label>$T_q/T$
+      <input type="range" id="os-x" min="-2" max="2" step="0.05" value="0.6"><span class="val"></span></label>
+    <label>$T_p/T$
+      <input type="range" id="os-y" min="-2" max="2" step="0.05" value="-0.4"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="os-read"></div>
+  <figcaption>Dots: members of a non-canonical ensemble of oscillators (units $m = \omega = kT = 1$);
+  the orange ellipse is its one-standard-deviation contour, the dashed circle that of the
+  canonical ensemble. Squeeze or stretch it (sliders on a log scale). The energy term and the
+  entropy term can each have either sign, but their sum $\Delta F$ is positive except when the
+  ellipse is the circle. The readout also evaluates the integral above numerically on a grid.</figcaption>
+</figure>
+
+<h2>The trouble with specific heats</h2>
+<p>A diatomic gas such as nitrogen is nearly ideal. A rigid molecule has five quadratic terms
+in $H$, so equipartition gives $C = \tfrac52Nk$, as observed. But atoms should vibrate:
+two more quadratic terms would give $\tfrac72Nk$, which is reached only at high temperatures.
+And the atoms' own internal motions never show up at all. Apparently degrees of freedom
+<em>freeze out</em> at low temperature. The Third Law demands exactly this: $C\to0$ as
+$T\to0$. Worse, the classical ideal gas has $S$ depending on $V$ through $Nk\ln V$ for all $T$,
+contradicting the Third Law outright. The theory needs a fundamental change.</p>
+<p>It breaks down precisely when the mean energies become small, which is where classical
+dynamics fails. And the very notion of a phase (exact values of $q$ and $p$) conflicts with the
+uncertainty principle. So the microstate becomes a quantum state, phase space is abandoned, and
+the representative ensemble survives.</p>
+
+<h2>Quantum states and their weights</h2>
+<p>To avoid the statistical operator Buchdahl restricts attention to observables that have a
+definite value in each stationary state. Then $\varphi_j$, the probability that a member is in
+its $j$th stationary state (energy $E_j$), replaces $\varphi$, and
+$\bar A = \sum_j A_j\varphi_j$.</p>
+<div class="box quote"><div class="box-title">Definition</div>
+One says that $g_j$ is the multiplicity or weight of the energy level $E_j$.
+<span class="cite">Buchdahl, Lecture 16</span></div>
+<p>For a particle in a cubical box of volume $V$, the energies are
+$\varepsilon = (h^2/8m)V^{-2/3}(a^2+b^2+c^2)$ with positive integers $a,b,c$. The number of
+states below $\varepsilon$ is the number of lattice points in an octant of a sphere of radius
+$R = (8m\varepsilon/h^2)^{1/2}V^{1/3}$, approximately $\tfrac16\pi R^3$. Differentiating gives the
+density of states</p>
+$$g(\varepsilon) = 4\pi m h^{-3}V(2m\varepsilon)^{1/2},$$
+<p>multiplied by $\omega = 2s+1$ for a particle of spin $s$.</p>
+
+<figure class="interactive" id="fig-lattice">
+  <svg viewBox="0 0 640 380" role="img" aria-label="Lattice points inside a quarter circle"></svg>
+  <div class="controls">
+    <label>Radius $R$ (energy $\propto R^2$)
+      <input type="range" id="lt-r" min="2" max="40" step="0.5" value="8"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="lt-read"></div>
+  <figcaption>A two-dimensional slice of the counting problem: states with positive integer
+  quantum numbers $(a,b)$ inside radius $R$ (filled dots) against the area $\pi R^2/4$. The
+  readout does the real three-dimensional count against the octant volume $\pi R^3/6$. For small
+  $R$ (low energy) the smooth formula is poor, mainly because the points on the coordinate planes
+  are excluded; as $R$ grows the ratio tends to 1, which is the sense of “granted that
+  $\varepsilon$ is not too small”.</figcaption>
+</figure>
+
+<p>For many non-interacting identical particles only the single-particle density of states is
+needed, but the wave function must be symmetric (bosons, integral spin) or antisymmetric
+(fermions, half-odd spin) under exchange: a single-fermion state can be occupied at most once,
+a boson state any number of times.</p>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>A two-dimensional isotropic oscillator has levels $h\nu(n_1+n_2+1)$. What is the weight of
+the level with $n_1+n_2 = n$?</p>
+<details><summary>Answer</summary>$n+1$: the pairs $(0,n),(1,n-1),\dots,(n,0)$. (If the two
+frequencies are incommensurable every weight is 1.)</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+For any non-canonical ensemble, $\Delta F = kT\int[(\eta-1)e^\eta+1]\varphi\,d\Gamma > 0$: the
+Entropy Principle holds in the classical statistical theory. But equipartition contradicts
+observed specific heats and the Third Law, so microstates must be quantum states with energies
+$E_j$ and weights $g_j$; for a particle in a box $g(\varepsilon)\propto V\varepsilon^{1/2}$.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const EP = {
+  f(e) { return (e - 1) * Math.exp(e) + 1; },
+  dF(x, y) { return 0.5 * ((x - 1 - Math.log(x)) + (y - 1 - Math.log(y))); },
+  /* numerical check: integrate f(eta) * phi over the (q,p) plane, kT = 1 */
+  dFnum(x, y) {
+    const L = 7 * Math.sqrt(Math.max(1, x, y)), n = 240, h = 2 * L / n;
+    let s = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const q = -L + (i + 0.5) * h, p = -L + (j + 0.5) * h;
+      const phi = Math.exp(-(p * p + q * q) / 2) / (2 * Math.PI);
+      const eta = -0.5 * Math.log(x * y) - q * q / 2 * (1 / x - 1) - p * p / 2 * (1 / y - 1);
+      s += EP.f(eta) * phi * h * h;
+    }
+    return s;
+  },
+  count3(R) { let n = 0; const R2 = R * R; for (let a = 1; a <= R; a++) for (let b = 1; b <= R; b++) { const r = R2 - a * a - b * b; if (r >= 1) n += Math.floor(Math.sqrt(r) + 1e-9); } return n; },
+};
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- f(eta) ---------- */
+  const svg1 = document.querySelector("#fig-feta svg"), read1 = document.getElementById("fe-read");
+  const F1 = BK.frame(svg1, { x: [-4, 2.5], y: [0, 6], xlabel: "η", ylabel: "f(η)", axisAtZero: true, xticks: [-4, -3, -2, -1, 0, 1, 2], yticks: [0, 1, 2, 3, 4, 5, 6] });
+  F1.plot(EP.f, "c-blue");
+  F1.path([[-4, 1], [2.5, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+  const tan = BK.el("g", {}, F1.layer);
+  const h1 = BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F1.g);
+  let eta = -1.5;
+  function up1() {
+    const y = EP.f(eta), k = eta * Math.exp(eta);
+    BK.clear(tan);
+    const t = F1.path([[eta - 0.8, y - 0.8 * k], [eta + 0.8, y + 0.8 * k]], "curve c-orange"); t.setAttribute("stroke-width", 1.5); tan.appendChild(t);
+    h1.setAttribute("cx", F1.sx(eta)); h1.setAttribute("cy", F1.sy(Math.min(y, 6)));
+    read1.innerHTML = `η = ${eta.toFixed(2)} (φ*/φ = e<sup>η</sup> = ${Math.exp(eta).toFixed(3)}): f(η) = <b>${y.toFixed(4)}</b> ≥ 0, slope ηe<sup>η</sup> = ${k.toFixed(3)}.
+      ${Math.abs(eta) < 0.03 ? "<span class='ok'>Only here, where φ* = φ, does f vanish.</span>" : eta < 0 ? "Fewer members than canonical here: still a positive contribution." : "More members than canonical here: a positive contribution."}`;
+  }
+  BK.draggable(h1, svg1, F1, (x) => { eta = BK.num.clamp(x, -4, 1.9); up1(); });
+  up1();
+
+  /* ---------- oscillator ---------- */
+  const svg2 = document.querySelector("#fig-osc svg"), read2 = document.getElementById("os-read");
+  const seeds = []; for (let i = 0; i < 400; i++) { const u = Math.random() || 1e-9, v = Math.random(); const r = Math.sqrt(-2 * Math.log(u)); seeds.push([r * Math.cos(2 * Math.PI * v), r * Math.sin(2 * Math.PI * v)]); }
+  let lx = 0.6, ly = -0.4;
+  function draw2() {
+    const x = Math.pow(2, lx), y = Math.pow(2, ly);
+    BK.clear(svg2);
+    const F = BK.frame(svg2, { x: [-5.2, 5.2], y: [-3.6, 3.6], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-3, -2, -1, 0, 1, 2, 3] });
+    let d = ""; seeds.forEach(([a, b]) => { d += `M${F.sx(a * Math.sqrt(x)).toFixed(1)},${F.sy(b * Math.sqrt(y)).toFixed(1)}h0.01`; });
+    BK.el("path", { d, class: "c-blue", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.7 }, F.layer);
+    const circ = [], ell = [];
+    for (let i = 0; i <= 120; i++) { const a = 2 * Math.PI * i / 120; circ.push([Math.cos(a), Math.sin(a)]); ell.push([Math.sqrt(x) * Math.cos(a), Math.sqrt(y) * Math.sin(a)]); }
+    F.path(circ, "curve c-muted dashed", true);
+    F.path(ell, "curve c-orange", true);
+    const dF = EP.dF(x, y), num = EP.dFnum(x, y), eTerm = 0.5 * (x + y - 2), sTerm = -0.5 * Math.log(x * y);
+    read2.innerHTML = `T<sub>q</sub>/T = ${x.toFixed(2)}, T<sub>p</sub>/T = ${y.toFixed(2)}. Energy term ΔU/kT = ${eTerm >= 0 ? "+" : ""}${eTerm.toFixed(3)};
+      entropy term −TΔS/kT = ${sTerm >= 0 ? "+" : ""}${sTerm.toFixed(3)}; sum ΔF/kT = <span class="${dF < 1e-4 ? "ok" : "bad"}">${dF.toFixed(4)}</span>
+      (numerical integral of f(η)φ: ${num.toFixed(4)}).`;
+  }
+  BK.slider("os-x", (v) => { lx = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
+  BK.slider("os-y", (v) => { ly = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
+
+  /* ---------- lattice ---------- */
+  const svg3 = document.querySelector("#fig-lattice svg"), read3 = document.getElementById("lt-read");
+  function draw3(R) {
+    BK.clear(svg3);
+    const L = Math.ceil(R) + 1;
+    const F = BK.frame(svg3, { x: [0, L], y: [0, L], xlabel: "a", ylabel: "b", margin: { l: 52, r: 278, t: 16, b: 40 }, grid: false });
+    const q = []; for (let i = 0; i <= 90; i++) { const t = Math.PI / 2 * i / 90; q.push([R * Math.cos(t), R * Math.sin(t)]); }
+    const area = F.path([[0, 0]].concat(q), "f-blue", true); area.setAttribute("fill-opacity", 0.15);
+    F.path(q, "curve c-blue");
+    let n2 = 0; const rad = Math.max(1.2, Math.min(4, 120 / L));
+    for (let a = 1; a <= L; a++) for (let b = 1; b <= L; b++) {
+      const inside = a * a + b * b <= R * R; if (inside) n2++;
+      BK.el("circle", { cx: F.sx(a), cy: F.sy(b), r: rad, class: inside ? "f-red" : "muted", opacity: inside ? 1 : 0.35 }, F.layer);
+    }
+    const n3 = EP.count3(R), v3 = Math.PI / 6 * R ** 3, a2 = Math.PI / 4 * R * R;
+    const X = 390;
+    [["2-D slice", ""], [`points inside: ${n2}`, ""], [`πR²/4 = ${a2.toFixed(1)}`, ""], [`ratio ${(n2 / a2).toFixed(3)}`, ""], ["", ""],
+     ["3-D (the real case)", ""], [`states: ${n3}`, ""], [`πR³/6 = ${v3.toFixed(0)}`, ""], [`ratio ${(n3 / v3).toFixed(4)}`, ""]].forEach(([s], i) => {
+      BK.el("text", { x: X, y: 40 + 22 * i, "font-size": 14, "font-weight": i === 0 || i === 5 ? 600 : 400, text: s }, svg3);
+    });
+    read3.innerHTML = `R = ${R.toFixed(1)}. Exact number of states in 3-D: ${n3}; smooth estimate πR³/6 = ${v3.toFixed(0)} (ratio ${(n3 / v3).toFixed(4)});
+      ${R >= 5 ? `With the surface correction πR³/6 − 3πR²/8 (the excluded coordinate planes) the ratio is ${(n3 / (v3 - 3 * Math.PI / 8 * R * R)).toFixed(4)}.` : "At such low energies counting cannot be replaced by a volume."}`;
+  }
+  BK.slider("lt-r", draw3, (v) => v.toFixed(1));
+});
+</script>
+</body>
+</html>

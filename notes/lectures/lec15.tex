@@ -1,0 +1,545 @@
+% =====================================================================
+\chapter{The Grand Canonical Ensemble. The Constant \texorpdfstring{$a$}{a}. The Constant-Pressure Ensemble}\label{lec:15}
+% =====================================================================
+
+\section{Open systems}\label{sec:15-open}
+The phenomenological theory was first developed for closed systems and then
+extended to systems that exchange matter with their surroundings. The
+statistical theory must be enlarged in the same way: we need an ensemble
+representing a system $K$ that can exchange particles as well as energy with
+its surroundings, the \term{grand canonical ensemble}. A randomly chosen member
+now has a certain phase \emph{and} contains certain numbers $N_1,N_2,\dots$ of
+particles of the constituents $C_1,C_2,\dots$ ($K$ homogeneous). The mole
+number $n_j$ of $C_j$ is identified with the ensemble mean $\avg{N_j}/L$, where
+$L$ is Avogadro's number. From now on $\mu_j$ denotes the chemical potential
+\emph{per particle}, i.e.\ $1/L$ times the quantity so called before.
+
+For the time being $K$ consists of a single constituent. Let
+$\varphi_N(p,q\,|\,x)\,\dd\Gamma_N$ denote the probability that a randomly
+selected member of $\Ens$ contains $N$ particles and has its phase point in the
+element $\dd\Gamma_N$ of the corresponding $2r$-dimensional phase space ($r$ now
+depends on $N$). As in \Lec{14}, whenever necessary we make the simplest
+\emph{sufficient} assumption leading to a $\varphi_N$ in which the central
+relation
+\begin{equation}\label{eq:15-central}
+T\dd S=\dd U+\sum_kP_k\dd x_k-\mu\,\dd\avg N
+\end{equation}
+is necessarily embedded; experiment must then judge the outcome.
+
+\section{The grand canonical distribution}\label{sec:15-phi}
+The phenomenological counterpart of a phase function $D$ (which may depend on
+$N$) is now
+\begin{equation}\label{eq:15-mean}
+\avg D=\sum_{N}\int D\,\varphi_N\,\dd\Gamma_N ;
+\end{equation}
+for example $\avg N=\sum_NN\int\varphi_N\,\dd\Gamma_N$, and normalisation reads
+$\sum_N\int\varphi_N\,\dd\Gamma_N=1$. If $H_N$ is the Hamiltonian of a member
+$K_N$ containing exactly $N$ particles, then, effectively as before,
+$U=\avg{H_N}$ and $\sum_kP_k\dd x_k=-\avg{\dd H_N}$, and $S$ is again the mean
+of a universal function $w$ of $\varphi_N$ alone. Substituting into
+\eqref{eq:15-central}, the terms in $\dd H_N$ cancel as in \Lec{14}, and the
+term $\mu\dd\avg N=\mu\sum_N\int N\dd\varphi_N\dd\Gamma_N$ joins $H_N$:
+\begin{equation}\label{eq:15-var}
+\sum_N\int\Bigl[(\varphi_Nw)'-\frac{H_N-\mu N}{T}\Bigr]\dd\varphi_N\,\dd\Gamma_N=0 .
+\end{equation}
+
+The argument for the canonical ensemble now goes through almost word for
+word. Because $\sum_N\int\dd\varphi_N\dd\Gamma_N=0$, \eqref{eq:15-var} holds if
+the square bracket is a quantity $-A$ independent of the dynamical variables
+(and of $N$). So $\varphi_N$ is a function of $(H_N-\mu N)/T-A$ alone; again
+one is virtually forced to take $\varphi_N'/\varphi_N$ constant, which leaves
+$\avg{\dd[(H_N-\mu N)/T-A]}=0$. Writing this out, with $\avg{\dd H_N}=-\sum
+P_k\dd x_k$,
+\begin{equation}\label{eq:15-dX}
+\frac1T\sum_kP_k\dd x_k+\frac{U}{T^2}\dd T+\avg N\,\dd\Bigl(\frac\mu T\Bigr)+\dd A
+=\dd\Bigl(\frac XT+A\Bigr)=0 .
+\end{equation}
+Here $X$ is the \term{grand potential}, $X=TS-U+\mu\avg N$ (which equals $PV$
+when $V$ is the only deformation coordinate), with
+$\dd X=S\dd T+\sum P_k\dd x_k+\avg N\dd\mu$. Indeed
+$\dd(X/T)=\dd X/T-X\dd T/T^2$ reproduces the left side of \eqref{eq:15-dX}
+term by term.
+\recon{Eq.~\eqref{eq:15-dX}: the scan has the terms in the right order but
+with damaged symbols; checked by computing $\dd(X/T)$ from
+$\dd X=S\dd T+\sum P_k\dd x_k+\avg N\dd\mu$ and $X=TS-U+\mu\avg N$.}
+Hence $-TA$ is to be identified with $X$ (an additive constant again being
+irrelevant), and
+\begin{equation}\label{eq:15-phiN}
+\varphi_N=a^*_N\exp\Bigl[\frac{-X+\mu N-H_N}{kT}\Bigr],\qquad
+w=-k\ln(\varphi_N/a^*_N),
+\end{equation}
+where the $a^*_N$ are constants. Normalisation gives
+\begin{equation}\label{eq:15-Zg}
+\e^{X/kT}=\sum_Na^*_N\int\e^{(\mu N-H_N)/kT}\dd\Gamma_N\equiv\Zg ,
+\end{equation}
+the \term{grand canonical partition function}, so that
+\begin{equation}\label{eq:15-X}
+X=kT\ln\Zg .
+\end{equation}
+Given only the $H_N$ we can compute $\Zg$, and from it (derivatives at constant
+values of the other variables among $x_k,T,\mu$)
+\begin{gather}
+S=k\pd{(T\ln\Zg)}{T},\qquad P_k=kT\pd{\ln\Zg}{x_k},\qquad
+\avg N=kT\pd{\ln\Zg}{\mu},\label{eq:15-SPN}\\
+U=kT\Bigl(\mu\pd{\ln\Zg}{\mu}+T\pd{\ln\Zg}{T}\Bigr).\label{eq:15-U}
+\end{gather}
+(The last follows from $U=TS-X+\mu\avg N$.)
+
+\paragraph{A weighted collection of canonical ensembles.}
+Formally $H_N$ defines the canonical partition function $Z_N=a_N\int
+\e^{-H_N/kT}\dd\Gamma_N$ of a system of exactly $N$ particles, $a_N$ being the
+constant $a$ of \Lec{14} for that value of $N$. With the \term{absolute
+activity} $\lambda=\e^{\mu/kT}$ we can write elegantly
+\begin{equation}\label{eq:15-sum}
+\Zg=\sum_N\alpha_NZ_N\lambda^N,\qquad \alpha_N=a^*_N/a_N .
+\end{equation}
+\recon{Eq.~\eqref{eq:15-sum}: the scan prints ``$\Zg=\sum a_NZ_N\lambda^N$, with
+$a_N=a^*_N/a_N$'', using the same symbol on both sides; the ratio is written
+$\alpha_N$ here, and $a_N$ is kept for the canonical constant of $Z_N$, as
+the later argument requires.}
+This displays the grand canonical ensemble as a weighted collection of
+canonical ensembles: the probability that a randomly selected member belongs
+to the canonical sub-ensemble whose members contain exactly $N$ particles is
+\begin{equation}\label{eq:15-PN}
+\int\varphi_N\,\dd\Gamma_N=\frac{\alpha_NZ_N\lambda^N}{\Zg}
+=\e^{-X/kT}\alpha_NZ_N\lambda^N .
+\end{equation}
+\recon{Eq.~\eqref{eq:15-PN}: the scan omits the normalising factor
+$\Zg^{-1}=\e^{-X/kT}$, which follows directly from \eqref{eq:15-phiN}.}
+
+\section{Equivalence with the canonical ensemble}\label{sec:15-equiv}
+For an ideal gas the relative fluctuation of the particle number is exactly
+$\delta N/\avg N={\avg N}^{-1/2}$ (\BNote{55}), and in order of magnitude the
+same holds for non-ideal systems as long as they do not behave
+pathologically (\BNote{56}). Hence for large $\avg N$ (the
+\term{thermodynamic limit}) the grand canonical ensemble represents, to all
+intents and purposes, a system containing just $\avg N$ particles, and its
+Helmholtz function $F=\mu\avg N-X$ may be computed equally well from
+$Z_{\avg N}$ or from $\Zg$. Asymptotically, then,
+\begin{equation}\label{eq:15-asym}
+-kT\ln Z_{\avg N}\sim\avg N\mu-X=\avg N\mu-kT\ln\Zg .
+\end{equation}
+In view of \eqref{eq:15-sum} this is possible only if $\alpha_NZ_N\lambda^N$,
+as a function of $N$, has a steep maximum at $N=\avg N$
+(\cref{fig:15-poisson}). Then $\dd(\alpha_NZ_N\lambda^N)/\dd N=0$ there:
+\[
+\frac{\dd\ln\alpha_N}{\dd N}+\frac{\dd\ln Z_N}{\dd N}+\ln\lambda=0 .
+\]
+But if $F$ is calculated from $Z_N$, $\mu=\partial F/\partial
+N=-kT\,\partial\ln Z_N/\partial N$, i.e.\ $\dd\ln Z_N/\dd N+\ln\lambda\sim0$,
+and so
+\begin{equation}\label{eq:15-dalpha}
+\frac{\dd\ln\alpha_N}{\dd N}\sim0 .
+\end{equation}
+On the other hand, the number $\omega_N$ of terms of \eqref{eq:15-sum}
+comparable in size with the largest is of the order of the width $\delta N$ of
+the peak, $\omega_N\sim{\avg N}^{1/2}$, and all others may be neglected as
+$N\to\infty$. Therefore $\ln\Zg\sim\ln(\omega_N\alpha_N)+\ln Z_N+N\ln\lambda$
+(with $N=\avg N$), and comparison with \eqref{eq:15-asym} gives
+\begin{equation}\label{eq:15-lnalpha}
+\ln\alpha_N\sim-\ln\omega_N\sim-\tfrac12\ln N ,
+\end{equation}
+which is consistent with \eqref{eq:15-dalpha}, since $\dd(\tfrac12\ln N)/\dd
+N\to0$.
+\recon{Eq.~\eqref{eq:15-lnalpha}: the scan's ``$\ln a_N\sim-\ln\omega_N\sim
+i\ln N$'' has lost the sign and the fraction; $-\tfrac12\ln N$ follows from
+$\omega_N\sim N^{1/2}$ (cf.\ Problem~15.5).}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10.5cm,height=5.8cm,xmin=0,xmax=2.2,ymin=0,ymax=13.5,
+  xlabel={$N/\avg N$},ylabel={$\avg N\,P_N$},xtick={0,0.5,1,1.5,2},smooth=false,
+  legend style={draw=none,fill=none,at={(0.98,0.97)},anchor=north east,font=\small}]
+  \addplot[softblue,thick] coordinates {(0,0.000454) (0.1,0.00454) (0.2,0.0227) (0.3,0.07567) (0.4,0.1892) (0.5,0.3783) (0.6,0.6306) (0.7,0.9008) (0.8,1.126) (0.9,1.251) (1,1.251) (1.1,1.137) (1.2,0.9478) (1.3,0.7291) (1.4,0.5208) (1.5,0.3472) (1.6,0.217) (1.7,0.1276) (1.8,0.07091) (1.9,0.03732) (2,0.01866) (2.1,0.008886) (2.2,0.004039)};
+  \addplot[softgreen,thick] coordinates {(0,3.72e-42) (0.01,3.72e-40) (0.02,1.86e-38) (0.03,6.2e-37) (0.04,1.55e-35) (0.05,3.1e-34) (0.06,5.167e-33) (0.07,7.381e-32) (0.08,9.226e-31) (0.09,1.025e-29) (0.1,1.025e-28) (0.11,9.32e-28) (0.12,7.766e-27) (0.13,5.974e-26) (0.14,4.267e-25) (0.15,2.845e-24) (0.16,1.778e-23) (0.17,1.046e-22) (0.18,5.81e-22) (0.19,3.058e-21) (0.2,1.529e-20) (0.21,7.281e-20) (0.22,3.31e-19) (0.23,1.439e-18) (0.24,5.996e-18) (0.25,2.398e-17) (0.26,9.224e-17) (0.27,3.416e-16) (0.28,1.22e-15) (0.29,4.207e-15) (0.3,1.402e-14) (0.31,4.524e-14) (0.32,1.414e-13) (0.33,4.284e-13) (0.34,1.26e-12) (0.35,3.6e-12) (0.36,1e-11) (0.37,2.703e-11) (0.38,7.113e-11) (0.39,1.824e-10) (0.4,4.559e-10) (0.41,1.112e-09) (0.42,2.648e-09) (0.43,6.158e-09) (0.44,1.399e-08) (0.45,3.11e-08) (0.46,6.761e-08) (0.47,1.438e-07) (0.48,2.997e-07) (0.49,6.116e-07) (0.5,1.223e-06) (0.51,2.398e-06) (0.52,4.612e-06) (0.53,8.702e-06) (0.54,1.612e-05) (0.55,2.93e-05) (0.56,5.232e-05) (0.57,9.179e-05) (0.58,0.0001583) (0.59,0.0002682) (0.6,0.0004471) (0.61,0.0007329) (0.62,0.001182) (0.63,0.001876) (0.64,0.002932) (0.65,0.00451) (0.66,0.006834) (0.67,0.0102) (0.68,0.015) (0.69,0.02174) (0.7,0.03106) (0.71,0.04374) (0.72,0.06075) (0.73,0.08322) (0.74,0.1125) (0.75,0.1499) (0.76,0.1973) (0.77,0.2562) (0.78,0.3285) (0.79,0.4158) (0.8,0.5198) (0.81,0.6417) (0.82,0.7826) (0.83,0.9429) (0.84,1.122) (0.85,1.321) (0.86,1.536) (0.87,1.765) (0.88,2.006) (0.89,2.254) (0.9,2.504) (0.91,2.752) (0.92,2.991) (0.93,3.216) (0.94,3.421) (0.95,3.601) (0.96,3.751) (0.97,3.867) (0.98,3.946) (0.99,3.986) (1,3.986) (1.01,3.947) (1.02,3.869) (1.03,3.757) (1.04,3.612) (1.05,3.44) (1.06,3.245) (1.07,3.033) (1.08,2.808) (1.09,2.576) (1.1,2.342) (1.11,2.11) (1.12,1.884) (1.13,1.667) (1.14,1.463) (1.15,1.272) (1.16,1.096) (1.17,0.9371) (1.18,0.7941) (1.19,0.6673) (1.2,0.5561) (1.21,0.4596) (1.22,0.3767) (1.23,0.3063) (1.24,0.247) (1.25,0.1976) (1.26,0.1568) (1.27,0.1235) (1.28,0.09647) (1.29,0.07478) (1.3,0.05753) (1.31,0.04391) (1.32,0.03327) (1.33,0.02501) (1.34,0.01867) (1.35,0.01383) (1.36,0.01017) (1.37,0.007421) (1.38,0.005378) (1.39,0.003869) (1.4,0.002763) (1.41,0.00196) (1.42,0.00138) (1.43,0.0009652) (1.44,0.0006702) (1.45,0.0004622) (1.46,0.0003166) (1.47,0.0002154) (1.48,0.0001455) (1.49,9.767e-05) (1.5,6.511e-05) (1.51,4.312e-05) (1.52,2.837e-05) (1.53,1.854e-05) (1.54,1.204e-05) (1.55,7.768e-06) (1.56,4.979e-06) (1.57,3.172e-06) (1.58,2.007e-06) (1.59,1.262e-06) (1.6,7.89e-07) (1.61,4.901e-07) (1.62,3.025e-07) (1.63,1.856e-07) (1.64,1.132e-07) (1.65,6.859e-08) (1.66,4.132e-08) (1.67,2.474e-08) (1.68,1.473e-08) (1.69,8.714e-09) (1.7,5.126e-09) (1.71,2.998e-09) (1.72,1.743e-09) (1.73,1.007e-09) (1.74,5.79e-10) (1.75,3.308e-10) (1.76,1.88e-10) (1.77,1.062e-10) (1.78,5.966e-11) (1.79,3.333e-11) (1.8,1.852e-11) (1.81,1.023e-11) (1.82,5.621e-12) (1.83,3.072e-12) (1.84,1.669e-12) (1.85,9.024e-13) (1.86,4.852e-13) (1.87,2.594e-13) (1.88,1.38e-13) (1.89,7.302e-14) (1.9,3.843e-14) (1.91,2.012e-14) (1.92,1.048e-14) (1.93,5.43e-15) (1.94,2.799e-15) (1.95,1.435e-15) (1.96,7.323e-16) (1.97,3.717e-16) (1.98,1.877e-16) (1.99,9.434e-17) (2,4.717e-17) (2.01,2.347e-17) (2.02,1.162e-17) (2.03,5.723e-18) (2.04,2.805e-18) (2.05,1.368e-18) (2.06,6.643e-19) (2.07,3.209e-19) (2.08,1.543e-19) (2.09,7.382e-20) (2.1,3.515e-20) (2.11,1.666e-20) (2.12,7.859e-21) (2.13,3.69e-21) (2.14,1.724e-21) (2.15,8.019e-22) (2.16,3.712e-22) (2.17,1.711e-22) (2.18,7.848e-23) (2.19,3.583e-23) (2.2,1.629e-23)};
+  \addplot[softred,thick] coordinates {(0,0) (0.005,0) (0.01,0) (0.015,0) (0.02,0) (0.025,0) (0.03,0) (0.035,0) (0.04,0) (0.045,0) (0.05,0) (0.055,0) (0.06,0) (0.065,0) (0.07,0) (0.075,2.046e-316) (0.08,7.092e-311) (0.085,1.802e-305) (0.09,3.417e-300) (0.095,4.914e-295) (0.1,5.439e-290) (0.105,4.694e-285) (0.11,3.196e-280) (0.115,1.735e-275) (0.12,7.588e-271) (0.125,2.696e-266) (0.13,7.849e-262) (0.135,1.887e-257) (0.14,3.771e-253) (0.145,6.307e-249) (0.15,8.884e-245) (0.155,1.06e-240) (0.16,1.077e-236) (0.165,9.358e-233) (0.17,6.994e-229) (0.175,4.514e-225) (0.18,2.527e-221) (0.185,1.231e-217) (0.19,5.244e-214) (0.195,1.958e-210) (0.2,6.436e-207) (0.205,1.867e-203) (0.21,4.797e-200) (0.215,1.094e-196) (0.22,2.223e-193) (0.225,4.031e-190) (0.23,6.542e-187) (0.235,9.528e-184) (0.24,1.248e-180) (0.245,1.473e-177) (0.25,1.57e-174) (0.255,1.515e-171) (0.26,1.325e-168) (0.265,1.053e-165) (0.27,7.619e-163) (0.275,5.025e-160) (0.28,3.026e-157) (0.285,1.667e-154) (0.29,8.416e-152) (0.295,3.897e-149) (0.3,1.658e-146) (0.305,6.494e-144) (0.31,2.343e-141) (0.315,7.8e-139) (0.32,2.399e-136) (0.325,6.823e-134) (0.33,1.797e-131) (0.335,4.39e-129) (0.34,9.951e-127) (0.345,2.096e-124) (0.35,4.107e-122) (0.355,7.494e-120) (0.36,1.274e-117) (0.365,2.022e-115) (0.37,2.996e-113) (0.375,4.15e-111) (0.38,5.377e-109) (0.385,6.525e-107) (0.39,7.421e-105) (0.395,7.916e-103) (0.4,7.927e-101) (0.405,7.457e-99) (0.41,6.596e-97) (0.415,5.49e-95) (0.42,4.302e-93) (0.425,3.177e-91) (0.43,2.212e-89) (0.435,1.453e-87) (0.44,9.016e-86) (0.445,5.285e-84) (0.45,2.928e-82) (0.455,1.535e-80) (0.46,7.618e-79) (0.465,3.58e-77) (0.47,1.595e-75) (0.475,6.736e-74) (0.48,2.7e-72) (0.485,1.027e-70) (0.49,3.711e-69) (0.495,1.274e-67) (0.5,4.16e-66) (0.505,1.292e-64) (0.51,3.819e-63) (0.515,1.075e-61) (0.52,2.882e-60) (0.525,7.366e-59) (0.53,1.795e-57) (0.535,4.173e-56) (0.54,9.259e-55) (0.545,1.961e-53) (0.55,3.969e-52) (0.555,7.674e-51) (0.56,1.419e-49) (0.565,2.508e-48) (0.57,4.242e-47) (0.575,6.868e-46) (0.58,1.065e-44) (0.585,1.581e-43) (0.59,2.249e-42) (0.595,3.067e-41) (0.6,4.011e-40) (0.605,5.031e-39) (0.61,6.055e-38) (0.615,6.996e-37) (0.62,7.761e-36) (0.625,8.269e-35) (0.63,8.466e-34) (0.635,8.33e-33) (0.64,7.881e-32) (0.645,7.17e-31) (0.65,6.275e-30) (0.655,5.286e-29) (0.66,4.285e-28) (0.665,3.345e-27) (0.67,2.515e-26) (0.675,1.822e-25) (0.68,1.271e-24) (0.685,8.555e-24) (0.69,5.55e-23) (0.695,3.472e-22) (0.7,2.096e-21) (0.705,1.221e-20) (0.71,6.861e-20) (0.715,3.724e-19) (0.72,1.951e-18) (0.725,9.878e-18) (0.73,4.831e-17) (0.735,2.283e-16) (0.74,1.043e-15) (0.745,4.605e-15) (0.75,1.967e-14) (0.755,8.124e-14) (0.76,3.247e-13) (0.765,1.256e-12) (0.77,4.699e-12) (0.775,1.703e-11) (0.78,5.974e-11) (0.785,2.03e-10) (0.79,6.68e-10) (0.795,2.13e-09) (0.8,6.583e-09) (0.805,1.972e-08) (0.81,5.725e-08) (0.815,1.612e-07) (0.82,4.401e-07) (0.825,1.166e-06) (0.83,2.995e-06) (0.835,7.468e-06) (0.84,1.807e-05) (0.845,4.245e-05) (0.85,9.681e-05) (0.855,0.0002144) (0.86,0.000461) (0.865,0.0009631) (0.87,0.001955) (0.875,0.003855) (0.88,0.007388) (0.885,0.01376) (0.89,0.02493) (0.895,0.0439) (0.9,0.07517) (0.905,0.1252) (0.91,0.2029) (0.915,0.3198) (0.92,0.4905) (0.925,0.7322) (0.93,1.064) (0.935,1.505) (0.94,2.072) (0.945,2.779) (0.95,3.63) (0.955,4.617) (0.96,5.722) (0.965,6.909) (0.97,8.13) (0.975,9.322) (0.98,10.42) (0.985,11.35) (0.99,12.06) (0.995,12.49) (1,12.61) (1.005,12.43) (1.01,11.94) (1.015,11.2) (1.02,10.24) (1.025,9.139) (1.03,7.961) (1.035,6.768) (1.04,5.616) (1.045,4.55) (1.05,3.599) (1.055,2.78) (1.06,2.097) (1.065,1.545) (1.07,1.112) (1.075,0.7819) (1.08,0.5371) (1.085,0.3605) (1.09,0.2365) (1.095,0.1516) (1.1,0.09499) (1.105,0.05818) (1.11,0.03484) (1.115,0.0204) (1.12,0.01168) (1.125,0.006539) (1.13,0.003581) (1.135,0.001918) (1.14,0.001005) (1.145,0.0005151) (1.15,0.0002583) (1.155,0.0001268) (1.16,6.088e-05) (1.165,2.862e-05) (1.17,1.316e-05) (1.175,5.928e-06) (1.18,2.613e-06) (1.185,1.128e-06) (1.19,4.766e-07) (1.195,1.972e-07) (1.2,7.993e-08) (1.205,3.172e-08) (1.21,1.233e-08) (1.215,4.696e-09) (1.22,1.752e-09) (1.225,6.403e-10) (1.23,2.293e-10) (1.235,8.046e-11) (1.24,2.767e-11) (1.245,9.324e-12) (1.25,3.08e-12) (1.255,9.972e-13) (1.26,3.165e-13) (1.265,9.848e-14) (1.27,3.004e-14) (1.275,8.987e-15) (1.28,2.636e-15) (1.285,7.583e-16) (1.29,2.139e-16) (1.295,5.919e-17) (1.3,1.607e-17) (1.305,4.277e-18) (1.31,1.117e-18) (1.315,2.863e-19) (1.32,7.198e-20) (1.325,1.776e-20) (1.33,4.3e-21) (1.335,1.022e-21) (1.34,2.382e-22) (1.345,5.453e-23) (1.35,1.225e-23) (1.355,2.702e-24) (1.36,5.851e-25) (1.365,1.244e-25) (1.37,2.596e-26) (1.375,5.321e-27) (1.38,1.071e-27) (1.385,2.116e-28) (1.39,4.108e-29) (1.395,7.832e-30) (1.4,1.467e-30) (1.405,2.698e-31) (1.41,4.876e-32) (1.415,8.657e-33) (1.42,1.51e-33) (1.425,2.588e-34) (1.43,4.358e-35) (1.435,7.212e-36) (1.44,1.173e-36) (1.445,1.875e-37) (1.45,2.945e-38) (1.455,4.548e-39) (1.46,6.902e-40) (1.465,1.03e-40) (1.47,1.511e-41) (1.475,2.178e-42) (1.48,3.089e-43) (1.485,4.306e-44) (1.49,5.903e-45) (1.495,7.957e-46) (1.5,1.055e-46) (1.505,1.375e-47) (1.51,1.764e-48) (1.515,2.224e-49) (1.52,2.76e-50) (1.525,3.368e-51) (1.53,4.043e-52) (1.535,4.775e-53) (1.54,5.549e-54) (1.545,6.345e-55) (1.55,7.138e-56) (1.555,7.901e-57) (1.56,8.607e-58) (1.565,9.227e-59) (1.57,9.735e-60) (1.575,1.011e-60) (1.58,1.033e-61) (1.585,1.039e-62) (1.59,1.029e-63) (1.595,1.003e-64) (1.6,9.628e-66) (1.605,9.097e-67) (1.61,8.462e-68) (1.615,7.75e-69) (1.62,6.989e-70) (1.625,6.206e-71) (1.63,5.427e-72) (1.635,4.673e-73) (1.64,3.963e-74) (1.645,3.31e-75) (1.65,2.723e-76) (1.655,2.206e-77) (1.66,1.761e-78) (1.665,1.385e-79) (1.67,1.072e-80) (1.675,8.182e-82) (1.68,6.15e-83) (1.685,4.555e-84) (1.69,3.324e-85) (1.695,2.39e-86) (1.7,1.693e-87) (1.705,1.182e-88) (1.71,8.131e-90) (1.715,5.512e-91) (1.72,3.683e-92) (1.725,2.425e-93) (1.73,1.574e-94) (1.735,1.007e-95) (1.74,6.351e-97) (1.745,3.948e-98) (1.75,2.419e-99) (1.755,1.461e-100) (1.76,8.703e-102) (1.765,5.11e-103) (1.77,2.958e-104) (1.775,1.688e-105) (1.78,9.501e-107) (1.785,5.272e-108) (1.79,2.885e-109) (1.795,1.557e-110) (1.8,8.286e-112) (1.805,4.349e-113) (1.81,2.251e-114) (1.815,1.149e-115) (1.82,5.786e-117) (1.825,2.874e-118) (1.83,1.408e-119) (1.835,6.804e-121) (1.84,3.244e-122) (1.845,1.526e-123) (1.85,7.078e-125) (1.855,3.24e-126) (1.86,1.463e-127) (1.865,6.52e-129) (1.87,2.867e-130) (1.875,1.244e-131) (1.88,5.324e-133) (1.885,2.249e-134) (1.89,9.374e-136) (1.895,3.856e-137) (1.9,1.566e-138) (1.905,6.274e-140) (1.91,2.481e-141) (1.915,9.684e-143) (1.92,3.731e-144) (1.925,1.419e-145) (1.93,5.326e-147) (1.935,1.973e-148) (1.94,7.219e-150) (1.945,2.607e-151) (1.95,9.293e-153) (1.955,3.271e-154) (1.96,1.136e-155) (1.965,3.899e-157) (1.97,1.321e-158) (1.975,4.418e-160) (1.98,1.459e-161) (1.985,4.758e-163) (1.99,1.532e-164) (1.995,4.874e-166) (2,1.531e-167) (2.005,4.747e-169) (2.01,1.454e-170) (2.015,4.4e-172) (2.02,1.315e-173) (2.025,3.88e-175) (2.03,1.131e-176) (2.035,3.257e-178) (2.04,9.264e-180) (2.045,2.603e-181) (2.05,7.224e-183) (2.055,1.981e-184) (2.06,5.366e-186) (2.065,1.436e-187) (2.07,3.797e-189) (2.075,9.917e-191) (2.08,2.56e-192) (2.085,6.527e-194) (2.09,1.645e-195) (2.095,4.095e-197) (2.1,1.007e-198) (2.105,2.449e-200) (2.11,5.884e-202) (2.115,1.397e-203) (2.12,3.277e-205) (2.125,7.599e-207) (2.13,1.741e-208) (2.135,3.944e-210) (2.14,8.829e-212) (2.145,1.953e-213) (2.15,4.272e-215) (2.155,9.235e-217) (2.16,1.973e-218) (2.165,4.168e-220) (2.17,8.701e-222) (2.175,1.796e-223) (2.18,3.664e-225) (2.185,7.391e-227) (2.19,1.474e-228) (2.195,2.906e-230) (2.2,5.665e-232)};
+  \legend{$\avg N=10$,$\avg N=100$,$\avg N=1000$}
+  \draw[<->,softred] (axis cs:0.9684,6.2) -- (axis cs:1.0316,6.2);
+  \node[softred,font=\scriptsize,anchor=west] at (axis cs:1.04,6.2) {width $\approx2{\avg N}^{-1/2}$ (for $\avg N=1000$)};
+\end{axis}
+\end{tikzpicture}
+\caption{The distribution \eqref{eq:15-PN} of the particle number over a
+grand canonical ensemble, for an ideal gas. With $\alpha_N=1$ and
+$Z_N=(\tau V)^N/N!$ it is exactly the Poisson distribution
+$P_N=\e^{-\avg N}{\avg N}^N/N!$ with $\avg N=\lambda\tau V$, plotted here as
+$\avg N P_N$ against $N/\avg N$ (for $\avg N=10$ the discrete values are joined by straight lines). The relative width is ${\avg N}^{-1/2}$
+(\BNote{55}); for macroscopic $\avg N$ only the terms with $N$ very close to
+$\avg N$ matter, which is why grand canonical and canonical descriptions
+agree.}
+\label{fig:15-poisson}
+\end{figure}
+
+\begin{bnote}{55}{Particle-number fluctuations}
+From $\Zg=\sum_N\alpha_NZ_N\lambda^N$, by inspection
+$\avg N=kT\,\Zg^{-1}\partial\Zg/\partial\mu$ and
+$\avg{N^2}=(kT)^2\Zg^{-1}\partial^2\Zg/\partial\mu^2$, so
+$(\delta N)^2=(kT)^2\,\partial^2\ln\Zg/\partial\mu^2=kT\,\partial\avg N/\partial\mu$.
+The Gibbs--Duhem identity in terms of particle numbers,
+$\avg N\dd\mu=-S\dd T+V\dd P$, together with the fact that $P$ and $\mu$
+depend only on $V/\avg N$ and $T$, gives at fixed $T$:
+$V\,\partial P/\partial V=\avg N\,\partial\mu/\partial V=-{\avg N}^2V^{-1}\partial\mu/\partial\avg N$.
+It follows that
+\[
+\Bigl(\frac{\delta N}{\avg N}\Bigr)^2=-\frac{kT}{V^2}\pd VP=\frac{kT\kappa}{V},
+\]
+$\kappa$ being the isothermal compressibility. For an ideal gas $\kappa=1/P$,
+so $\delta N/\avg N={\avg N}^{-1/2}$ exactly.
+\end{bnote}
+
+\begin{bnote}{56}{Pathological situations}
+Pathological behaviour goes with (is ``caused by'') discontinuities of the
+thermodynamic potentials. For instance $\delta N\to\infty$ formally when
+$\kappa\to\infty$, i.e.\ when $\partial^2G/\partial P^2\to\infty$, as happens
+as one approaches the critical point of a van der Waals gas (the scanned text
+reads ``triple point'' here; it is at the critical point that $\kappa$
+diverges, so that is presumably what is meant). Arguments about the
+equivalence of generically different ensembles do not apply in such
+situations.
+\end{bnote}
+
+
+\section{The constants \texorpdfstring{$a^*_N$}{a*N}: the factor
+\texorpdfstring{$1/N!$}{1/N!}}\label{sec:15-aN}
+To fix the $a^*_N$, take $V$ as the only deformation coordinate. Since $P$ is
+intensive, $P(V,T,\mu)$ cannot depend on $V$: $\partial P/\partial V=0$. With
+$P=kT\,\partial\ln\Zg/\partial V$ this means that $\ln\Zg$ depends linearly on
+$V$. It is enough to look at an ideal gas (\BNote{57}). By Problem~14.2,
+$Z_N=a_N(\tau V)^N$ with $\tau=(2\pi mh^{-2}kT)^{3/2}$ a function of $T$ alone,
+so
+\begin{equation}\label{eq:15-idealZg}
+\Zg=\sum_Na^*_N(\lambda\tau V)^N ,
+\end{equation}
+and this power series in $V$ must be an exponential function of $V$. That
+requires $a^*_N=a^*b^N/N!$, giving $\Zg=a^*\exp(b\lambda\tau V)$. The value of
+$a^*$ is immaterial (it adds the constant $kT\ln a^*$ to $X$) and we take
+$a^*=1$; $b$ can be absorbed into the so far unspecified constant $h$ in
+$\dd\Gamma_N$ (since $b^Nh^{-3N}=(hb^{-1/3})^{-3N}$). We are left with the
+\emph{exact} result
+\begin{equation}\label{eq:15-astar}
+a^*_N=\frac1{N!} .
+\end{equation}
+Then by \eqref{eq:15-lnalpha}, $\ln a_N=\ln a^*_N-\ln\alpha_N\sim-\ln(N!)+\tfrac12\ln
+N\sim-\ln(N!)$, because $\ln(N!)\sim N\ln N$ dwarfs $\tfrac12\ln N$. The
+thermodynamic equivalence of the canonical and grand canonical ensembles is
+therefore safeguarded by taking
+\begin{equation}\label{eq:15-aNfinal}
+a_N=\frac1{N!},\qquad Z_N=\frac1{N!}\int\e^{-H_N/kT}\dd\Gamma_N ,
+\end{equation}
+and then $\alpha_N=1$, $\Zg=\sum_NZ_N\lambda^N$. Moreover $\ln a_N\sim-N\ln N+N$,
+in harmony with the extensivity result $\ln a=-N\ln N+N\ln\gamma$ of \BNote{53}
+(with $\gamma=\e$). The factor $1/N!$ has thus been obtained without any appeal
+to the indistinguishability of particles. (For an ideal gas \eqref{eq:15-PN}
+becomes the Poisson distribution of \cref{fig:15-poisson}, whose relative
+width is exactly ${\avg N}^{-1/2}$.)
+\recon{In this section the scan's ``$\ln a_N\sim-\ln(AM)+\}\ln N$'' is read as
+$\ln a_N\sim-\ln(N!)+\tfrac12\ln N$, which is what \eqref{eq:15-astar} and
+\eqref{eq:15-lnalpha} give.}
+
+\begin{bnote}{57}{Why the ideal gas suffices}
+For a substance that is not ideal, consider it first under conditions in
+which it behaves as an ideal gas ($V$ and $T$ large enough). The constants
+$a^*_N$ do not depend on $V$ or $T$, so the value just found must hold
+whatever the state of the substance.
+\end{bnote}
+
+\paragraph{Several constituents.}
+The generalisation to constituents $C_1,\dots,C_z$ is straightforward. If
+$H_{N_1\dots N_z}$ is the Hamiltonian of a system containing exactly $N_1$
+particles of $C_1$, $N_2$ of $C_2$, and so on, define
+\begin{equation}\label{eq:15-Zmulti}
+Z_{N_1\dots N_z}=(N_1!N_2!\cdots N_z!)^{-1}\!\int
+\exp(-H_{N_1\dots N_z}/kT)\,\dd\Gamma_{N_1\dots N_z} .
+\end{equation}
+Then
+\begin{equation}\label{eq:15-Zgmulti}
+\Zg=\sum_{N_1}\cdots\sum_{N_z}\lambda_1^{N_1}\lambda_2^{N_2}\cdots\lambda_z^{N_z}
+Z_{N_1\dots N_z},\qquad X=kT\ln\Zg ,
+\end{equation}
+with $\lambda_j=\e^{\mu_j/kT}$, and all thermodynamic functions follow by
+differentiation in the standard way.
+
+\section{The constant-pressure ensemble}\label{sec:15-pressure}
+Why did we have to pass from the canonical to the grand canonical ensemble?
+Because the canonical ensemble ceases to be appropriate as soon as the generic
+physical conditions under which it was defined change, i.e.\ as soon as we ask
+about fluctuations of $N$ in a system that is no longer closed. Exactly the
+same happens if we ask about the \emph{volume} fluctuations of a system for
+which $P$, $T$ and $N$ are given (\cref{fig:15-ensembles}). We must construct
+the appropriate ensemble, the \term{constant-pressure ensemble}. Its
+probability in phase $\varphi(p,q,V;P,T)$ is defined so that
+$V_0^{-1}\varphi\,\dd\Gamma\,\dd V$ is the probability that a randomly selected
+member has its volume in $(V,V+\dd V)$ and its phase in $\dd\Gamma$; $V_0$ is
+an unspecified fixed volume making $\varphi$ dimensionless.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % canonical
+  \begin{scope}
+    \fill[softorange!12] (-0.4,-0.4) rectangle (3.0,2.5);
+    \fill[softblue!10] (0,0) rectangle (2.6,2.1);
+    \draw[diathermic] (0,0) rectangle (2.6,2.1);
+    \foreach \p in {(0.5,0.4),(1.3,1.5),(2.0,0.7),(0.8,1.2),(1.9,1.7),(1.4,0.5)} \fill[softblue!80!black] \p circle (1.6pt);
+    \node[lbl,align=center] at (1.3,-0.85) {canonical\\ $V,T,N$ given};
+    \node[font=\scriptsize,softorange!80!black] at (1.3,2.3) {heat bath $T$};
+    \node[font=\scriptsize] at (1.3,1.05) {$K$};
+  \end{scope}
+  % grand canonical
+  \begin{scope}[xshift=4.1cm]
+    \fill[softorange!12] (-0.4,-0.4) rectangle (3.0,2.5);
+    \fill[softblue!10] (0,0) rectangle (2.6,2.1);
+    \draw[thick,dotted] (0,0) rectangle (2.6,2.1);
+    \foreach \p in {(0.5,0.4),(1.3,1.5),(2.0,0.7),(0.8,1.2),(1.9,1.7)} \fill[softblue!80!black] \p circle (1.6pt);
+    \foreach \p in {(-0.2,0.9),(2.8,1.4),(1.0,2.35)} \fill[softorange!80!black] \p circle (1.6pt);
+    \draw[->,thin] (-0.2,0.9) -- (0.25,0.9);
+    \draw[->,thin] (2.45,1.15) -- (2.85,1.15);
+    \node[lbl,align=center] at (1.3,-0.85) {grand canonical\\ $V,T,\mu$ given};
+    \node[font=\scriptsize] at (1.3,1.05) {$K$};
+  \end{scope}
+  % constant pressure
+  \begin{scope}[xshift=8.2cm]
+    \fill[softorange!12] (-0.4,-0.4) rectangle (3.0,2.9);
+    \fill[softblue!10] (0,0) rectangle (2.6,1.6);
+    \draw[diathermic] (0,0) -- (0,2.4); \draw[diathermic] (2.6,0) -- (2.6,2.4); \draw[diathermic] (0,0) -- (2.6,0);
+    \fill[softgray!60] (0.03,1.6) rectangle (2.57,1.85);
+    \draw[thick] (0.03,1.6) rectangle (2.57,1.85);
+    \draw[->,thick,accent] (1.3,2.6) -- (1.3,1.9) node[pos=0,above,font=\scriptsize] {$P$};
+    \draw[<->,thin] (2.8,1.45) -- (2.8,1.95) node[right,font=\scriptsize,midway] {$V$ varies};
+    \foreach \p in {(0.5,0.4),(1.3,1.1),(2.0,0.7),(0.8,1.2),(1.9,1.3),(1.4,0.4)} \fill[softblue!80!black] \p circle (1.6pt);
+    \node[lbl,align=center] at (1.3,-0.85) {constant pressure\\ $P,T,N$ given};
+  \end{scope}
+\end{tikzpicture}
+\caption{The physical situations represented by the three ensembles. Dashed
+walls are diathermic, the dotted wall is also permeable to particles, the
+piston transmits a given pressure. In each case the quantity that is not
+fixed ($U$; $U$ and $N$; $U$ and $V$) fluctuates, and the ensemble is chosen
+so that these fluctuations are represented: $F$, $X$ and $G$ respectively
+appear as the thermodynamic potential, $F(V,T)$, $X(V,T,\mu)$, $G(P,T)$.}
+\label{fig:15-ensembles}
+\end{figure}
+
+Going through the usual argument once more (now $V$ is an integration
+variable, and the given quantities are $P,T$), one finds
+\begin{equation}\label{eq:15-phiP}
+\varphi=\frac1{N!}\exp\Bigl[\frac{G-PV-H}{kT}\Bigr],
+\end{equation}
+and therefore
+\begin{equation}\label{eq:15-ZP}
+G=-kT\ln\tilde Z,\qquad
+\tilde Z=\frac1{N!}\,V_0^{-1}\!\int\exp\Bigl[-\frac{PV+H}{kT}\Bigr]\dd\Gamma\,\dd V .
+\end{equation}
+The key step, filled in here: with $\varphi$ a function of $(H+PV)/T-A$, the
+condition that the ensemble mean of $\dd[(H+PV)/T-A]$ vanish reads
+\[
+\frac{\avg V}{T}\dd P-\frac{U+P\avg V}{T^2}\dd T-\dd A=0 ,
+\]
+and the left side is $\dd(G/T)-\dd A$, because $\dd G=-S\dd T+\avg V\dd P$ and
+$G=U-TS+P\avg V$. So $A=G/T$. Buchdahl writes $Z$ for the
+partition function in \eqref{eq:15-ZP}; it is written $\tilde Z$ here to keep it
+apart from the canonical $Z$. Not surprisingly $G(P,T)$ now appears in place
+of $F(V,T)$. Apart from $V$ being a continuous variable, these equations
+closely resemble those of the grand canonical ensemble.
+
+\paragraph{Return to the phenomenological fluctuation theory.}
+The constant-pressure ensemble shows neatly how the present formalism
+reproduces the phenomenological theory of fluctuations of \Lec{12}. The
+probability $\psi(V)\dd V$ that the volume lies in $(V,V+\dd V)$ is, by
+integrating \eqref{eq:15-phiP} over the phase,
+\[
+\psi(V)\dd V=V_0^{-1}\dd V\int\varphi\,\dd\Gamma
+=V_0^{-1}\dd V\,Z(V,T)\,\e^{(G-PV)/kT},
+\]
+where $Z(V,T)=(1/N!)\int\e^{-H/kT}\dd\Gamma$ is formally the canonical partition
+function. Writing $Z=\exp[-F(V,T)/kT]$,
+\begin{equation}\label{eq:15-psiV}
+\psi(V)=V_0^{-1}\exp\Bigl\{\frac{G(P,T)-\mathcal G(V,T)}{kT}\Bigr\},\qquad
+\mathcal G(V,T)\equiv F(V,T)+PV ,
+\end{equation}
+where $\mathcal G$ is the Gibbs potential formally regarded as a function of
+$V$ and $T$ (with $P$ the given external pressure). Since $\mathcal G(V,T)\ge
+G(P,T)$, with equality at the equilibrium volume, this is in complete harmony
+with the earlier result $\psi=\kappa\,\e^{-\sigma/k}$, $\sigma=\Delta G/T$, of
+\Lec{12}, granted that the $k$ there is indeed Boltzmann's constant.
+\recon{Eq.~\eqref{eq:15-psiV} and the comparison after it: the scan writes
+the earlier result as ``$\psi(V)=k\,e^{\sigma/k}$'', the minus sign and the
+constant $\kappa$ being damaged; restored as in Lecture 12, where
+$\psi=\kappa\e^{-\sigma/k}$ and $\sigma=\Delta G/T\ge0$.}
+
+\begin{result}[Summary of Lecture 15]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Grand canonical ensemble (open $K$, given $V$, $T$, $\mu$):
+$\varphi_N=a^*_N\e^{(-X+\mu N-H_N)/kT}$, $X=kT\ln\Zg$,
+$\Zg=\sum_N\alpha_NZ_N\lambda^N$, $\lambda=\e^{\mu/kT}$; $S$, $P_k$, $\avg N$,
+$U$ by differentiation.
+\item It is a weighted collection of canonical ensembles; the weight of $N$ is
+sharply peaked at $\avg N$ (relative width ${\avg N}^{-1/2}$ for an ideal gas,
+$(kT\kappa/V)^{1/2}$ in general), so the two ensembles are thermodynamically
+equivalent except in pathological situations.
+\item Linearity of $\ln\Zg$ in $V$ forces $a^*_N=1/N!$; equivalence with the
+canonical ensemble then requires $a_N=1/N!$:
+$Z_N=(1/N!)\int\e^{-H_N/kT}\dd\Gamma_N$. Several constituents: a factor
+$1/N_j!$ for each.
+\item Constant-pressure ensemble (given $P$, $T$, $N$; $V$ fluctuates):
+$\varphi=(1/N!)\e^{(G-PV-H)/kT}$, $G=-kT\ln\tilde Z$; its volume distribution
+reproduces the phenomenological fluctuation formula of \Lec{12}.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+A gas consists of $N_1$ particles of one kind and $N_2$ of another, contained at
+temperature $T$ in a box of volume $V$, with no interactions. Find the grand
+canonical partition function and hence the entropy as a function of
+$V,T,N_1,N_2$.
+\end{problem}
+\begin{solution}
+$H_{N_1N_2}=\sum_{j=1}^{3N_1}p_j^2/2m_1+\sum_{j=1}^{3N_2}p_j'^2/2m_2$ (inside the
+box). The integral in \eqref{eq:15-Zmulti} factorises as in Problem~14.2:
+\[
+Z_{N_1N_2}=\frac{(\tau_1V)^{N_1}(\tau_2V)^{N_2}}{N_1!\,N_2!},\qquad
+\tau_i=(2\pi m_ih^{-2}kT)^{3/2}\equiv K_iT^{3/2}.
+\]
+Summing \eqref{eq:15-Zgmulti},
+\[
+\Zg=\exp[(\lambda_1\tau_1+\lambda_2\tau_2)V],\qquad
+X=kT(\lambda_1\tau_1+\lambda_2\tau_2)V,\qquad
+\avg N_i=kT\pd{\ln\Zg}{\mu_i}=\lambda_i\tau_iV .
+\] For the entropy, at fixed $\mu_i$,
+$\partial(T\lambda_i\tau_i)/\partial T=\lambda_i\tau_i(\tfrac52-\mu_i/kT)$
+(because $T\lambda_i\tau_i\propto T^{5/2}\e^{\mu_i/kT}$), so
+\[
+S=k\pd{(T\ln\Zg)}{T}=\sum_i k\lambda_i\tau_iV\Bigl(\tfrac52-\ln\lambda_i\Bigr)
+=S_1+S_2,\qquad
+S_i=N_ik\Bigl[\ln(K_iT^{3/2})+\ln\frac{V}{N_i}+\frac52\Bigr],
+\]
+using $\ln\lambda_i=\ln(N_i/\tau_iV)$ and writing $N_i$ for $\avg N_i$. The
+entropy is the sum of the entropies each gas would have alone in the box.
+\end{solution}
+
+\begin{problem}
+The two gases of the preceding problem are at the same pressure $P$ and
+temperature $T$, in separate boxes in diathermic contact. (i) Find the entropy.
+(ii) Show that removing the partition, so that the gases diffuse into each
+other, increases the entropy by
+$\Delta S=k[N_1\ln(1+N_2/N_1)+N_2\ln(1+N_1/N_2)]>0$. (iii) This holds whatever
+the gases are, e.g.\ hydrogen and deuterium. Yet if both are hydrogen, surely
+$\Delta S=0$. Comment.
+\end{problem}
+\recon{Problem~15.2(ii): the factor $k$ in $\Delta S$ is missing in the scan
+(entropy has the dimensions of $k$); restored.}
+\begin{solution}
+(i) $S=S_1+S_2$ with $S_i$ as in Problem~15.1 but with $V$ replaced by
+$V_i=N_ikT/P$: $S_i=N_ik[\ln(K_iT^{3/2})+\ln(kT/P)+\tfrac52]$.
+(ii) After diffusion both gases fill $V=V_1+V_2=(N_1+N_2)kT/P$, so in $S_i$ the
+term $\ln(V_i/N_i)=\ln(kT/P)$ becomes $\ln(V/N_i)=\ln[(N_1+N_2)kT/N_iP]$. The
+difference is
+\[
+\Delta S=k\Bigl[N_1\ln\frac{N_1+N_2}{N_1}+N_2\ln\frac{N_1+N_2}{N_2}\Bigr]>0 ,
+\]
+which is the stated result (\cref{fig:15-mixing}).
+(iii) This is \term{Gibbs' paradox}, and there is no paradox. If the two gases
+are identical, the calculation of Problem~15.1 is meaningless: $N_1$ and $N_2$
+have no separate existence, and the correct partition function contains only
+the single factor $1/(N_1+N_2)!$. Then before and after, $S=Nk[\ln(KT^{3/2})+
+\ln(kT/P)+\tfrac52]$ with $N=N_1+N_2$, so $\Delta S=0$. Particles either are
+different or they are not: there is no continuous parameter measuring a
+``degree of difference'', so the jump from $\Delta S>0$ to $\Delta S=0$ is not
+paradoxical.
+\end{solution}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=8.5cm,height=5cm,xmin=0,xmax=1.08,ymin=0,ymax=0.85,
+  xlabel={$x=N_1/N$},ylabel={$\Delta S/Nk$},xtick={0,0.5,1},ytick={0,0.3466,0.6931},
+  yticklabels={$0$,$\tfrac12\ln2$,$\ln2$}]
+  \addplot[softblue,thick,domain=0.0005:0.9995,samples=200] {-x*ln(x)-(1-x)*ln(1-x)};
+  \addplot[softred,ultra thick,domain=0:1] {0};
+  \node[lbl,softblue,anchor=south] at (axis cs:0.5,0.70) {different gases};
+  \node[lbl,softred,anchor=south] at (axis cs:0.5,0.05) {identical gases: $\Delta S=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Entropy of mixing at given $P$ and $T$ (Problem~15.2), with
+$N=N_1+N_2$: $\Delta S/Nk=-x\ln x-(1-x)\ln(1-x)$, maximal ($\ln2$) for equal
+amounts. It does not depend on how ``different'' the gases are; for identical
+gases the formula does not apply and $\Delta S=0$.}
+\label{fig:15-mixing}
+\end{figure}
+
+\begin{problem}\label{prob:15-3}
+A recurring mathematical task: evaluate $J=\int_0^\infty\e^{-f(x)}\dd x$, where
+$f$ has a single steep minimum at $x=x_0$ between $0$ and $\infty$. (i)
+Approximate $J$ by expanding $f$ about $x_0$. (ii) Apply the result to
+$N!=\int_0^\infty x^N\e^{-x}\dd x$ for large $N$.
+\end{problem}
+\begin{solution}
+(i) With $\xi=x-x_0$, $f=f_0+f_0'\xi+\tfrac12f_0''\xi^2+\dots$, and $f_0'=0$
+because $f$ is stationary at $x_0$. So $J=\e^{-f_0}\int\exp(-\tfrac12
+f_0''\xi^2-\dots)\dd\xi$. By hypothesis practically the whole integral comes
+from the immediate neighbourhood of $x_0$, so the higher terms may be dropped
+and the range extended to $\pm\infty$:
+\[
+J\approx\Bigl(\frac{2\pi}{f_0''}\Bigr)^{1/2}\e^{-f_0}.
+\]
+(ii) Here $f(x)=x-N\ln x$, $f'=1-N/x$, $f''=N/x^2$; so $x_0=N$, $f_0=N-N\ln N$,
+$f_0''=1/N$, and
+\[
+N!\approx(2\pi N)^{1/2}N^N\e^{-N}\qquad\text{(Stirling's formula).}
+\]
+The minimum is steep in the relevant sense: its width $N^{1/2}$ is small
+compared with its position $N$.
+\end{solution}
+
+\begin{problem}
+Use the constant-pressure ensemble to show that the root mean square volume
+fluctuation is $\delta V=(-kT\,\partial V/\partial P)^{1/2}$.
+\end{problem}
+\begin{solution}
+From \eqref{eq:15-ZP}, $\partial\tilde Z/\partial P=-\tilde Z\avg V/kT$ and
+$\partial^2\tilde Z/\partial P^2=\tilde Z\avg{V^2}/(kT)^2$. Hence
+\[
+(\delta V)^2=\avg{V^2}-\avg V^2=(kT)^2\pdd{\ln\tilde Z}{P}
+=(kT)^2\pd{}{P}\Bigl(-\frac{\avg V}{kT}\Bigr)=-kT\pd{\avg V}{P},
+\]
+where $\avg V=\partial G/\partial P=-kT\,\partial\ln\tilde Z/\partial P$ was used.
+For an ideal gas $\partial V/\partial P=-NkT/P^2$, so $(\delta V)^2=N(kT/P)^2$
+and $\delta V/V=N^{-1/2}$ exactly.
+\end{solution}
+
+\begin{problem}
+Let $g(N)$ have a steep maximum at $N=N_0\gg1$. In the lecture, $\sum_N g(N)$
+was approximated by $\omega\,g(N_0)$ with $\omega$ of the order $N_0^{1/2}$.
+Examine this for $g(N)=\gamma^N/N!$, $\gamma$ constant.
+\end{problem}
+\begin{solution}
+Replace the sum by the integral $J=\int g(N)\dd N$ and apply
+Problem~15.3 with $f=-\ln g$: $J\approx[2\pi/(-\ln g)''_0]^{1/2}g(N_0)$. By
+Stirling, $\ln g=N\ln\gamma-\ln N!\approx N\ln\gamma-N\ln N+N-\tfrac12\ln(2\pi
+N)$, so $(\ln g)'=\ln(\gamma/N)$ (to leading order) vanishes at $N_0=\gamma$,
+and $(\ln g)''_0\approx-1/N_0$. Therefore
+\[
+\sum_Ng(N)\approx(2\pi N_0)^{1/2}g(N_0),
+\]
+i.e.\ $\omega=(2\pi N_0)^{1/2}$, of order $N_0^{1/2}$ as asserted. Check: the
+sum is exactly $\e^\gamma$, while by Stirling
+\[
+(2\pi\gamma)^{1/2}\frac{\gamma^\gamma}{\gamma!}\approx
+(2\pi\gamma)^{1/2}\frac{\gamma^\gamma}{(2\pi\gamma)^{1/2}\gamma^\gamma\e^{-\gamma}}=\e^\gamma .
+\]
+Note that $\ln\omega\sim\tfrac12\ln N_0$ is negligible compared with $\ln
+g(N_0)\sim N_0$, which is all the lecture's argument needs.
+\end{solution}
+
+\begin{problem}
+Does the constant $V_0$ in the partition function of the constant-pressure
+ensemble have any significant physical consequences?
+\end{problem}
+\begin{solution}
+No. By \eqref{eq:15-ZP} it contributes $+kT\ln V_0$ to $G$, hence only the
+additive constant $-k\ln V_0$ to $S=-\partial G/\partial T$ (and nothing to
+$\avg V=\partial G/\partial P$). Being independent of all thermodynamic
+coordinates, it has no observable consequences.
+\end{solution}

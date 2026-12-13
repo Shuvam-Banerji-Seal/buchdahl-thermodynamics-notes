@@ -1,0 +1,457 @@
+% =====================================================================
+\chapter{Constitutive Coordinates. Characteristic Functions}\label{lec:8}
+% =====================================================================
+
+\section{Phases, constituents and constitutive coordinates}\label{sec:8-phases}
+\Lec{2} already foresaw the need to describe the detailed physico-chemical
+make-up of a system. In general a system $\K$ consists of a number $\varphi$ of
+distinct, physically homogeneous parts, each with a visible, definite
+boundary; each such part is a \term{phase}. At the same time $\K$ is made up of
+a number $z$ of chemically distinct substances, each of which is a
+\term{constituent} $C_j$ of $\K$. To describe the equilibria of $\K$ completely,
+the $n$ familiar \emph{external} coordinates $x_k$ are supplemented by
+$\varphi z$ \term{constitutive coordinates} (or internal coordinates)
+\begin{equation}\label{eq:8-naj}
+  n_{\alpha j}=\text{number of moles of constituent } C_j \text{ in phase } \alpha
+  \qquad(\alpha=1,\dots,\varphi;\ j=1,\dots,z).
+\end{equation}
+A set of values of the $x_k$ is an \term{external state}, a set of values of
+the $n_{\alpha j}$ an \term{internal state}; together they make up a state of
+$\K$.
+
+\section{The open phase and the chemical potential}\label{sec:8-open}
+Begin with a single phase that is chemically inert. If it were closed, i.e.\
+contained in an enclosure impermeable to matter, its mole numbers
+$n_j\ (=n_{1j})$ would simply be fixed. This now artificial restriction is
+lifted by making the phase an \term{open system}: one that can exchange matter
+with its surroundings. To keep the exchange under control, imagine an amount
+$\dd n_j$ of $C_j$ added reversibly through a tube leading into the phase and
+closed by a \term{semi-permeable membrane} that lets $C_j$ alone pass
+(\cref{fig:8-open}). If this is done while all other d-coordinates are held
+fixed, a certain amount of work, proportional to $\dd n_j$, must be done
+\emph{on} $\K$; write it $\mu_j\,\dd n_j$. The coefficient $\mu_j$, a function
+of all the coordinates, is the \term{chemical potential} of $C_j$. In a general
+infinitesimal reversible transition of the open phase the work done
+\emph{by} it is therefore
+\begin{equation}\label{eq:8-dW}
+  \dbar W=\sum_{k=1}^{n-1}P_k\,\dd x_k-\sum_{j=1}^{z}\mu_j\,\dd n_j .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % phase
+  \draw[thick,fill=softblue!8,rounded corners=2pt] (0,0) rectangle (3.4,2.4);
+  \node at (1.5,1.55) {phase $\K$};
+  \node[lbl,align=center] at (1.5,0.75) {$x_1,\dots,x_n$;\\ $n_1,\dots,n_z$};
+  % tube
+  \fill[softgreen!12] (3.4,1.0) rectangle (6.2,1.4);
+  \draw[thick] (3.4,1.0) -- (6.2,1.0); \draw[thick] (3.4,1.4) -- (6.2,1.4);
+  \draw[white,line width=1.6pt] (3.4,1.03) -- (3.4,1.37);
+  % membrane
+  \draw[accent,line width=1.4pt,densely dotted] (4.6,0.9) -- (4.6,1.5);
+  \node[lbl,accent,align=center,anchor=north] at (4.75,0.8) {semi-permeable\\ membrane:\\ $C_j$ only};
+  % reservoir with piston
+  \draw[thick,fill=softgreen!12] (6.2,0.2) rectangle (8.0,2.2);
+  \draw[white,line width=1.6pt] (6.2,1.03) -- (6.2,1.37);
+  \node[lbl] at (7.1,0.6) {pure $C_j$};
+  \fill[softgray!60] (6.25,1.6) rectangle (7.95,1.8);
+  \draw[thick,->] (7.1,2.8) -- (7.1,1.85) node[pos=0,above,lbl]{work $\mu_j\,\dd n_j$ done on $\K$};
+  \draw[->,thick,softblue] (5.6,1.2) -- (3.7,1.2);
+  \node[lbl,above] at (5.2,1.4) {$\dd n_j$};
+\end{tikzpicture}
+\caption{Controlled, reversible addition of constituent $C_j$ to an open phase
+through a membrane permeable to $C_j$ alone, all other d-coordinates being
+fixed. The work that must be done on the phase per mole added is the chemical
+potential $\mu_j$. (Schematic: the piston on the reservoir stands for whatever
+device supplies the work.)}
+\label{fig:8-open}
+\end{figure}
+
+Since the phase is inert, $\dd n_j$ may equally be read as the amount of $C_j$
+that \emph{appears} in it. It is this reading that is kept when chemical
+reactions are present, and \eqref{eq:8-dW} is then simply taken to remain
+valid.
+
+\section{The fundamental relation for open and multiphase systems}\label{sec:8-fundamental}
+The Zeroth, First and Second Laws have the same generic consequences whether
+the system is open or closed: $U$, the metrical entropy $S$ and the absolute
+temperature $T$ exist, though $U$ and $S$ now depend on the internal
+coordinates too. As before $T\,\dd S=\dd U+\dbar W$, i.e.\ for one phase
+\begin{equation}\label{eq:8-TdS1}
+  T\,\dd S=\dd U+\sum_{k=1}^{n-1}P_k\,\dd x_k-\sum_{j=1}^{z}\mu_j\,\dd n_j .
+\end{equation}
+If each phase is a standard system in its own right, a general system is just
+a compound standard system whose parts are the phases, and
+\begin{equation}\label{eq:8-TdS}
+  T\,\dd S=\dd U+\sum_{k=1}^{n-1}P_k\,\dd x_k
+  -\sum_{\alpha=1}^{\varphi}\sum_{j=1}^{z}\mu_{\alpha j}\,\dd n_{\alpha j},
+\end{equation}
+with $S=\sum_\alpha S_\alpha$, $U=\sum_\alpha U_\alpha$ now referring to $\K$
+as a whole.
+\recon{Eqs.~\eqref{eq:8-TdS1}, \eqref{eq:8-TdS}: summation limits and the
+double sum over phases and constituents are garbled in the scan (the last term is
+unreadable); restored from \eqref{eq:8-dW} and
+the additivity of $U$ and $S$ over phases.}
+
+Except when $\K$ is a single inert phase, the internal coordinates are not
+mutually independent in equilibrium: certain relations must hold between them,
+just as the coordinates of two systems in diathermic contact had to satisfy
+$\tau_A=\tau_B$. The number $f$ of (thermodynamic) \term{degrees of freedom}
+of $\K$ is therefore less than $n+\varphi z$; its actual value is found in a
+later lecture (\Lec{10}).
+
+\section{Closed systems; a single reaction}\label{sec:8-closed}
+If $\K$ is closed, $T\,\dd S$ can make no explicit reference to its internal
+constitution: the internal state of a closed system is already determined by
+its external state. Consistency then requires
+\begin{equation}\label{eq:8-closed}
+  \sum_{\alpha}\sum_{j}\mu_{\alpha j}\,\dd n_{\alpha j}=0 ,
+\end{equation}
+and one might hope that this condition fixes the internal state. In a sense it
+does. Take $\K$ to be one phase in which a single chemical reaction can occur.
+Then there are integers $\nu_j$, positive or negative (\BNote{25}), with
+\begin{equation}\label{eq:8-xi}
+  \frac{\dd n_1}{\nu_1}=\frac{\dd n_2}{\nu_2}=\dots=\frac{\dd n_z}{\nu_z}
+  \;(=\dd\xi),
+\end{equation}
+and \eqref{eq:8-closed} becomes $\dd\xi\sum_j\mu_j\nu_j=0$, i.e.
+\begin{equation}\label{eq:8-reaction}
+  \sum_{j=1}^{z}\nu_j\,\mu_j=0 .
+\end{equation}
+If the system was prepared by putting together $n_{10}$ moles of $C_1$,
+$n_{20}$ moles of $C_2$, and so on, then in final equilibrium
+$n_j=n_{j0}+\nu_j\xi$. With the functions $\mu_j(x_1,\dots,x_n,n_1,\dots,n_z)$
+known, \eqref{eq:8-reaction} is an algebraic equation for the
+\term{degree of advancement} $\xi$; so, given the external state, the internal
+state can be calculated. The snag: having found one or several roots $\xi$,
+we do not know which (if any) correspond to physically realisable states. This
+line is therefore not pursued until the problem can be tackled by a different
+method.
+
+\begin{bnote}{25}{Stoichiometric coefficients}
+Chemists denote constituents by formulae: $\mathrm{H_2O}$, $\mathrm{H_2}$,
+$\mathrm{O_2}$, \dots, and write the formation of water as
+$2\mathrm{H_2}+\mathrm{O_2}=2\mathrm{H_2O}$. Calling these $C_1$, $C_2$, $C_3$,
+the same reaction reads $-2C_1-C_2+2C_3=0$. A general reaction is written
+$\sum_j\nu_jC_j=0$, where the \term{stoichiometric coefficients} $\nu_j$ (here
+$-2,-1,+2$) are positive for constituents that appear and negative for those
+that disappear in the reaction.
+\end{bnote}
+
+\section{Characteristic functions}\label{sec:8-characteristic}
+Next come auxiliary functions called \term{characteristic functions} (or
+\term{thermodynamic potentials}).
+
+\begin{bquote}{Characteristic function}{Lecture 8}
+\ldots\ any one of them, taken as a function of variables appropriate to it,
+completely characterizes the behaviour of the system.
+\end{bquote}
+
+To keep the equations uncluttered, suppose there is a single d-coordinate,
+the volume $V$ (\BNote{26}). The prominent examples, all with the dimensions of
+energy, are
+\begin{equation}\label{eq:8-defs}
+  \begin{aligned}
+  F&=U-TS &&\text{(Helmholtz potential)},\\
+  G&=U-TS+PV &&\text{(Gibbs potential)},\\
+  X&=PV &&\text{(grand potential)}.
+  \end{aligned}
+\end{equation}
+
+\begin{bnote}{26}{More than one d-coordinate}
+Restricting to $V$ merely avoids clutter. In general one replaces $PV$ by
+$\sum_kP_kx_k$ in the definitions, and $P\,\dd V$ by $\sum_kP_k\,\dd x_k$ in
+what follows. The one proviso is that the $x_k$ be chosen \emph{extensive} in
+the usual sense (so that, e.g., the homogeneity argument for $G$ below goes
+through).
+\end{bnote}
+
+\section{The Helmholtz potential}\label{sec:8-F}
+For a single phase, \eqref{eq:8-TdS1} reads
+$\dd U=T\,\dd S-P\,\dd V+\sum_j\mu_j\,\dd n_j$. Eliminating $T\,\dd S$ from
+$\dd F=\dd U-T\,\dd S-S\,\dd T$ gives
+\begin{equation}\label{eq:8-dF}
+  \dd F=-S\,\dd T-P\,\dd V+\sum_{j}\mu_j\,\dd n_j .
+\end{equation}
+Hence, provided $F$ is given as a function of $T$, $V$ and the $n_j$
+(\BNote{27}),
+\begin{equation}\label{eq:8-Fderivs}
+  S=-\pd{F}{T},\qquad P=-\pd{F}{V},\qquad \mu_j=\pd{F}{n_j},
+\end{equation}
+and also
+\begin{equation}\label{eq:8-GH}
+  U=F-T\pd{F}{T},
+\end{equation}
+the \term{Gibbs--Helmholtz equation}. So $F(T,V,n_j)$ generates $U$, $S$, $P$
+and the $\mu_j$ by differentiation alone, and between them these contain
+everything thermodynamics can say about $\K$.
+
+\begin{bnote}{27}{The physicist's function notation}
+Physicists write a quantity such as the energy simply as $U$, whatever the
+variables: $U=U(V,T)$, $U=U(P,T)$, and so on. A mathematician would call this
+nonsense and write $U=f(V,T)=g(P,T)$. The physicist's habit carries the seeds
+of ambiguity but avoids an endless proliferation of symbols for one physical
+quantity. The usual price is subscripts on partial derivatives indicating what
+is held constant; Buchdahl avoids these by stating at the outset of each
+argument which independent variables are in use.
+\end{bnote}
+
+\paragraph{Free energy.}
+During an irreversible transition $\K$ has no temperature, so a transition of
+$\K$ is called \term{isothermal} if its \emph{surroundings} are at a fixed
+temperature $T$ (and, as is implicit, $\K$ starts and ends in equilibrium at
+that temperature). The inequality~\eqref{eq:7-Sbar} with $\bar T=T$ constant
+gives
+\begin{equation}\label{eq:8-freeenergy}
+  T\,\Delta S\ \ge\ Q=\Delta U+W
+  \qquad\Longrightarrow\qquad W\ \le\ -\Delta F .
+\end{equation}
+For this reason $F$ is also called the (Helmholtz) \term{free energy}: in an
+isothermal transition the work obtainable is at most the decrease of $F$.
+Note the contrast: in an adiabatic transition $W=-\Delta U$ always, whereas in
+an isothermal one $W=-\Delta F$ holds only if the transition is reversible.
+\recon{Eq.~\eqref{eq:8-freeenergy}: the inequality sign and $\Delta$ were lost
+(``$W\,{-}l\backslash F$''); restored by re-deriving from $\Delta S\ge
+\int\dbar Q/\bar T$.}
+
+\section{The Gibbs potential; Euler and Gibbs--Duhem relations}\label{sec:8-G}
+Since $G=F+PV$,
+\begin{equation}\label{eq:8-dG}
+  \dd G=-S\,\dd T+V\,\dd P+\sum_j\mu_j\,\dd n_j ,
+\end{equation}
+so the variables appropriate to $G$ are $T$, $P$ and the $n_j$, and
+\begin{equation}\label{eq:8-Gderivs}
+  S=-\pd{G}{T},\qquad V=\pd{G}{P},\qquad \mu_j=\pd{G}{n_j}.
+\end{equation}
+
+\paragraph{$G=\sum\mu_jn_j$.}
+A system of volume $V$ and mole numbers $n_j$ can be regarded as compounded of
+two sub-systems $\K_A$, $\K_B$ of volumes $(1-\varepsilon)V$, $\varepsilon V$
+and mole numbers $(1-\varepsilon)n_j$, $\varepsilon n_j$, both at the same $P$
+and $T$. Since $U$, $S$ and $V$ are additive, so is $G$, and therefore
+$G_A=(1-\varepsilon)G$, $G_B=\varepsilon G$. For small $\varepsilon$ the
+difference $G_A-G=-\varepsilon G$ is given by $\dd G$ with $\dd P=\dd T=0$ and
+$\dd n_j=-\varepsilon n_j$, i.e.\ by $-\varepsilon\sum_j\mu_jn_j$. Hence
+\begin{equation}\label{eq:8-euler}
+  G=\sum_{j}\mu_j\,n_j .
+\end{equation}
+Differentiating \eqref{eq:8-euler} and comparing with \eqref{eq:8-dG} gives the
+\term{Gibbs--Duhem identity}
+\begin{equation}\label{eq:8-GD}
+  S\,\dd T-V\,\dd P+\sum_j n_j\,\dd\mu_j=0 .
+\end{equation}
+\recon{Eq.~\eqref{eq:8-euler}: printed ``$G=1,\ M_j\,{}^{\prime\prime}J$'';
+restored from the $\varepsilon$-argument, which gives $G=\sum_j\mu_jn_j$
+unambiguously.}
+
+The argument shows that $G(T,P,n_1,\dots,n_z)$ is homogeneous of degree~1 in the
+$n_j$. Its derivatives $\mu_j$ are then homogeneous of degree~0: at given $T$,
+$P$ they can depend only on the \emph{ratios} of the $n_j$, or equivalently on
+the \term{concentrations}
+\begin{equation}\label{eq:8-conc}
+  c_j=\frac{n_j}{n},\qquad n=\sum_i n_i .
+\end{equation}
+
+\section{The grand potential}\label{sec:8-X}
+By \eqref{eq:8-defs} and \eqref{eq:8-euler}, $X=PV=G-F=\sum_j\mu_jn_j-F$, so
+using \eqref{eq:8-dF},
+\begin{equation}\label{eq:8-dX}
+  \dd X=S\,\dd T+P\,\dd V+\sum_j n_j\,\dd\mu_j ,
+\end{equation}
+(equivalently: $\dd X=P\,\dd V+V\,\dd P$ with $V\dd P$ from \eqref{eq:8-GD}),
+and
+\begin{equation}\label{eq:8-Xderivs}
+  S=\pd{X}{T},\qquad P=\pd{X}{V},\qquad n_j=\pd{X}{\mu_j},
+\end{equation}
+granted that $X$ is given as a function of $T$, $V$, $\mu_1,\dots,\mu_z$. Since
+$X=PV$ by definition, the second relation shows at once that $P$, as a
+function of these variables, does not depend on $V$ (see Problem~8.3).
+
+\section{Other characteristic functions; a map}\label{sec:8-others}
+Many others are in use, e.g.\ the \term{enthalpy} $H(S,P,n_j)=U+PV$, with
+$\dd H=T\,\dd S+V\,\dd P+\sum_j\mu_j\,\dd n_j$, or the function $F/T$, with
+natural variables $T$, $V$, $n_j$ and
+$\dd(F/T)=-(U/T^2)\,\dd T-(P/T)\,\dd V+\sum_j(\mu_j/T)\,\dd n_j$. The list could
+be extended almost without end; the appropriate variables and relations are so
+easily found that memorising them is pointless. Each passage from one function
+to another is a \term{Legendre transformation}: subtracting the product of a
+variable and its conjugate exchanges their r\^oles
+(\cref{fig:8-map,fig:8-legendre}).
+\recon{The symbol Buchdahl gives to $F/T$ is illegible in the scan
+(``$F=F/T$''); the function is therefore written simply as $F/T$ here.}
+
+Finally, given a characteristic function for each phase, that of the whole
+system is the sum of the individual ones, provided each phase can be regarded
+as a standard system.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  pot/.style={draw,thick,rounded corners=3pt,align=center,fill=softblue!7,minimum width=3.3cm,minimum height=1.25cm,font=\small},
+  lt/.style={->,thick,accent},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1.5pt}]
+  \node[pot] (U) at (0,3.2) {$U(S,V,n_j)$\\[1pt] $\dd U=T\dd S-P\dd V+\sum\mu_j\dd n_j$};
+  \node[pot] (H) at (8.6,3.2) {$H(S,P,n_j)$\\[1pt] $\dd H=T\dd S+V\dd P+\sum\mu_j\dd n_j$};
+  \node[pot] (F) at (0,0) {$F(T,V,n_j)$\\[1pt] $\dd F=-S\dd T-P\dd V+\sum\mu_j\dd n_j$};
+  \node[pot] (G) at (8.6,0) {$G(T,P,n_j)$\\[1pt] $\dd G=-S\dd T+V\dd P+\sum\mu_j\dd n_j$};
+  \node[pot,fill=softred!8] (X) at (4.3,-3.0) {$X(T,V,\mu_j)$\\[1pt] $\dd X=S\dd T+P\dd V+\sum n_j\dd\mu_j$};
+  \draw[lt] (U) -- node[above,font=\footnotesize]{$+PV$} (H);
+  \draw[lt] (F) -- node[above,font=\footnotesize]{$+PV$} (G);
+  \draw[lt] (U) -- node[left,font=\footnotesize]{$-TS$} (F);
+  \draw[lt] (H) -- node[right,font=\footnotesize]{$-TS$} (G);
+  \draw[lt] (F) -- node[left=2pt,font=\footnotesize,align=center]{$X=\sum\mu_jn_j-F$} (X);
+  \draw[densely dashed,thick,softgray] (G) -- node[right=2pt,font=\footnotesize,align=center]{$X=G-F=PV$} (X);
+  \node[font=\footnotesize,align=center,softgray!50!black] at (4.3,1.6)
+    {$G=\sum\mu_jn_j$ (Euler)\\ $S\dd T-V\dd P+\sum n_j\dd\mu_j=0$};
+\end{tikzpicture}
+\caption{Map of the characteristic functions with their natural variables. Each
+solid arrow is a Legendre transformation: subtracting $TS$ trades $S$ for $T$;
+adding $PV$ trades $V$ for $P$ (the conjugate of $V$ being $-P$); passing from
+$F$ to $X=\sum\mu_jn_j-F$ trades the $n_j$ for the $\mu_j$ (and reverses the
+overall sign, Buchdahl's $X$ being $+PV$). Each function, given in its own
+variables, yields all the others by differentiation.}
+\label{fig:8-map}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=8.6cm,height=6.4cm,xmin=0,xmax=1.7,ymin=-0.1,ymax=4.6,
+  xlabel={$S$},ylabel={$U$},xtick={0.6},xticklabels={$S_0$},ytick=\empty,
+  domain=0:1.15,axis lines=middle,clip=false,
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)},anchor=south west}]
+  \addplot[softblue,very thick] {exp(1.3*x)} node[pos=1,left,lbl]{$U(S)$ at fixed $V,n_j$};
+  % tangent at S0=0.6: slope T0=1.3*exp(0.78)
+  \addplot[softred,thick,domain=0:1.45] {exp(0.78)*(1+1.3*(x-0.6))};
+  \addplot[only marks,mark=*,mark size=1.7pt] coordinates {(0.6,2.1815) (0,0.4799)};
+  \draw[densely dotted] (axis cs:0.6,0) -- (axis cs:0.6,2.1815);
+  \draw[densely dotted] (axis cs:0,2.1815) -- (axis cs:0.6,2.1815);
+  \node[lbl,anchor=east] at (axis cs:0,2.1815) {$U_0$};
+  \node[lbl,anchor=east,softred] at (axis cs:-0.02,0.48) {$F=U_0-T_0S_0$};
+  \node[lbl,softred,anchor=north west] at (axis cs:1.2,3.0) {slope $T_0=\partial U/\partial S$};
+  \draw[<->,thick,softgreen!60!black] (axis cs:0.63,0.4799) -- (axis cs:0.63,2.1815)
+     node[midway,right,lbl]{$T_0S_0$};
+  \draw[densely dotted,softgreen!60!black] (axis cs:0,0.4799) -- (axis cs:0.63,0.4799);
+\end{axis}
+\end{tikzpicture}
+\caption{Geometric meaning of the Legendre transformation $U\to F$. At fixed
+$V$ and $n_j$, $U$ is an increasing convex function of $S$ (its slope is $T$,
+its curvature $T/C>0$; the curve drawn is $U\propto\e^{1.3S}$ for illustration).
+The tangent at $S_0$ has slope $T_0$ and meets the $U$-axis at $U_0-T_0S_0=F$.
+Knowing $F$ for every slope $T$ (the family of tangents) is as good as knowing
+the curve $U(S)$: no information is lost, which is why $F(T,V,n_j)$ is again a
+characteristic function.}
+\label{fig:8-legendre}
+\end{figure}
+
+\begin{result}[Summary of Lecture 8]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Internal state: mole numbers $n_{\alpha j}$ of constituent $C_j$ in
+phase $\alpha$; chemical potential $\mu_j$ = work done on the system per mole
+of $C_j$ added reversibly.
+\item $T\,\dd S=\dd U+\sum_kP_k\dd x_k-\sum_{\alpha,j}\mu_{\alpha j}\dd
+n_{\alpha j}$. For closed systems $\sum\mu_{\alpha j}\dd n_{\alpha j}=0$; for a
+single reaction $\sum\nu_j\mu_j=0$, an equation for the degree of advancement
+$\xi$.
+\item Characteristic functions: $F(T,V,n_j)$, $G(T,P,n_j)$, $X(T,V,\mu_j)$,
+$U(S,V,n_j)$, $H(S,P,n_j)$, \dots; each generates all thermodynamic
+information by differentiation.
+\item $W\le-\Delta F$ in an isothermal transition (equality iff reversible).
+\item $G=\sum\mu_jn_j$; Gibbs--Duhem $S\dd T-V\dd P+\sum n_j\dd\mu_j=0$;
+$\mu_j$ depend only on $T$, $P$ and concentrations.
+\item $X=PV$; as a function of $T$, $V$, $\mu_j$ it is linear in $V$.
+\item Characteristic functions are additive over phases.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:8-1}
+Can $U$ itself serve as a characteristic function?
+\end{problem}
+\begin{solution}
+Yes. Writing \eqref{eq:8-TdS1} as $\dd U=T\,\dd S-P\,\dd V+\sum_j\mu_j\,\dd
+n_j$ shows that its appropriate variables are $S$, $V$ and the $n_j$: given
+$U(S,V,n_j)$, one gets $T=\partial U/\partial S$, $P=-\partial U/\partial V$,
+$\mu_j=\partial U/\partial n_j$, and hence everything else.
+\end{solution}
+
+\begin{problem}\label{prob:8-2}
+For simplicity let the system be closed, so the internal coordinates can be
+ignored. Is $F$, given as a function of $P$ and $T$, a characteristic
+function?
+\end{problem}
+\begin{solution}
+No. Among the functions to be found is $V(T,P)$. With $T$, $P$ as variables,
+\[
+  \dd F=-S\,\dd T-P\,\dd V
+  =-\Bigl(S+P\pd{V}{T}\Bigr)\dd T-P\pd{V}{P}\,\dd P ,
+\]
+so $F(T,P)$ yields only $\partial V/\partial P=-P^{-1}\,\partial F/\partial P$.
+Integrating at fixed $T$ determines $V$ only up to an arbitrary additive
+function $h(T)$, and then $S=-\partial F/\partial T-P\,\partial V/\partial T$
+contains the unknown $-Ph'(T)$. So $F(T,P)$ does not fix the thermodynamic
+functions uniquely. The moral: whether a function is characteristic depends on
+the variables it is expressed in; with the right variables almost any of $P$,
+$F$, $S$, \dots\ can become one.
+\end{solution}
+
+\begin{problem}\label{prob:8-3}
+In the discussion of the grand potential it emerged that $P$ does not depend on
+$V$. How can that be?
+\end{problem}
+\begin{solution}
+The statement refers to the particular variables $T$, $V$, $\mu_1,\dots,\mu_z$:
+$P(T,V,\mu)$ contains no explicit $V$. It certainly depends on the $\mu_j$,
+and at fixed mole numbers changing $V$ changes the $\mu_j$, hence $P$; no
+contradiction. Example (one constituent): take
+$X=a\,V\,T^{b}\,\e^{\mu/RT}$ with constants $a$, $b$, $R$. Then
+$P=\partial X/\partial V=a\,T^{b}\,\e^{\mu/RT}$ is free of $V$, while
+$n=\partial X/\partial\mu=X/RT$, i.e.\ $PV=X=nRT$: the classical ideal gas.
+At fixed $n$ and $T$, $\e^{\mu/RT}=nRT/(aVT^{b})$ falls as $V$ grows, and so
+does $P=nRT/V$.
+\end{solution}
+
+\begin{problem}\label{prob:8-4}
+Given the Helmholtz potential of a closed system, how do you obtain its
+equation of state?
+\end{problem}
+\begin{solution}
+Nothing needs to be done: with $F=F(T,V)$, the relation
+$P=-\partial F(T,V)/\partial V$ is itself a relation between $P$, $V$ and $T$,
+i.e.\ the equation of state.
+\end{solution}
+
+\begin{problem}\label{prob:8-5}
+Show that the Gibbs potential of $n$ moles of an ideal gas, $PV=nRT$, has the
+form $G=n\,[RT\ln P+\chi(T)]$, and find $\chi(T)$.
+\end{problem}
+\recon{Problem statement: the function of $T$ is printed ``$X(V)$''; from the
+solution it must be a function $\chi(T)$ of the temperature alone.}
+\begin{solution}
+\emph{Form.} By \eqref{eq:8-Gderivs}, $\partial G/\partial P=V=nRT/P$ at fixed
+$T$, $n$; so $G=nRT\ln P+\Phi(T,n)$. $G$ is homogeneous of degree~1 in $n$ at
+fixed $T$, $P$ (\cref{sec:8-G}), so $\Phi=n\chi(T)$.
+
+\emph{$\chi(T)$.} Let $u(T)$ and $c=\dd u/\dd T$ be the energy and the specific
+heat (at constant volume) per mole; by Problem~7.4, per mole,
+$s=\int_{T_1}^{T}(c/T')\,\dd T'+R\ln v+s_1$ with $v=V/n=RT/P$. Then
+$G/n=u-Ts+Pv=u-Ts+RT$, and with $u=u_1+\int_{T_1}^{T}c\,\dd T'$,
+\[
+  \frac{G}{n}=RT\ln P+\underbrace{\int_{T_1}^{T}c\,\dd T'-T\int_{T_1}^{T}\frac{c}{T'}\,\dd T'
+  -RT\ln T+a_1T+a_2}_{\chi(T)},
+\]
+where $a_1=R(1-\ln R)-s_1$ and $a_2=u_1$. In terms of $\bar c=c+R$ (the molar
+specific heat of the ideal gas at constant pressure), since
+$\int_{T_1}^{T}R\,\dd T'-T\int_{T_1}^{T}(R/T')\,\dd T'=R(T-T_1)-RT\ln(T/T_1)$,
+\[
+  \chi(T)=\int_{T_1}^{T}\bar c\,\dd T'-T\int_{T_1}^{T}\frac{\bar c}{T'}\,\dd T'
+  +\beta T+\gamma ,
+\]
+with constants $\beta=a_1-R-R\ln T_1$ and $\gamma=a_2+RT_1$. (Check:
+$\chi'(T)=-\int_{T_1}^{T}(\bar c/T')\dd T'+\beta$, so
+$-\partial G/\partial T=n[-R\ln P-\chi']$ reproduces $ns$ with $v=RT/P$.)
+\end{solution}

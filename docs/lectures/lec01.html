@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 1 · Preliminary Remarks · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-lecture="1">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 1</div>
+  <h1>Preliminary Remarks</h1>
+  <p class="lede">What thermodynamics is about, why entropy comes first, and how the
+  phenomenological and statistical theories are related.</p>
+</header>
+
+<h2>Entropy first</h2>
+<p>The central concept of the whole course is <strong>entropy</strong>, and it exists because
+nature has <em>irreversible processes</em>. Buchdahl introduces it before temperature,
+energy or heat, so that its meaning is not hidden behind heat-engine arguments.</p>
+
+<h2>Equilibrium, in practice</h2>
+<p>Every quantitative statement in thermodynamics is about systems in
+<strong>equilibrium</strong>: systems in which large-scale observation shows no change in
+time. Taken literally nothing qualifies, since everything changes eventually. Buchdahl's
+rule is pragmatic: a system that looks to be in equilibrium is <em>assumed</em> to be, and
+that assumption is one of the first things to question if theory and experiment disagree.</p>
+
+<figure class="interactive" id="fig-equilibrium">
+  <svg viewBox="0 0 640 300" role="img" aria-label="A property relaxing in time, with a fast and a very slow stage"></svg>
+  <div class="controls">
+    <label>Observation window (log<sub>10</sub> of time)
+      <input type="range" id="win" min="-1" max="9" step="0.05" value="2"><span class="val"></span></label>
+    <label>Instrument resolution
+      <input type="range" id="res" min="0.002" max="0.1" step="0.002" value="0.01"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="eq-readout"></div>
+  <figcaption>A made-up property of a glass-like sample. A fast stage settles in seconds; a
+  very slow stage (think spontaneous crystallisation) takes years. Slide the observation
+  window: whether the sample "is in equilibrium" depends on how long and how finely you look.
+  This is the point of Buchdahl's Note 1.</figcaption>
+</figure>
+
+<h2>Two theories</h2>
+<div class="grid-cards" style="grid-template-columns:1fr 1fr">
+  <div class="card"><div class="num">PHENOMENOLOGICAL</div>
+    <div class="d">Uses only bulk, large-scale observation. Little goes in, so little comes out:
+    general relations between parameters such as specific heats and compressibilities, but
+    not their values.</div></div>
+  <div class="card"><div class="num">STATISTICAL</div>
+    <div class="d">Treats the system as a huge number of particles and computes averages.
+    Much more goes in (structure, forces), so it can predict actual values of parameters.</div></div>
+</div>
+<p>The statistical theory is a <em>mechanical model</em> of the phenomenological one, and is
+built so that it must reproduce the phenomenological relations. Agreement with them is
+necessary but not sufficient: only experiment can show the model is right.</p>
+
+<div class="box result"><div class="box-title">In short</div>
+Entropy, rooted in irreversibility, comes first. Quantitative statements refer to
+equilibrium only. The statistical theory must reproduce the phenomenological one.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const svg = document.querySelector("#fig-equilibrium svg");
+  const read = document.getElementById("eq-readout");
+  // property: fast stage tau1 = 3 s, slow stage tau2 = 3e7 s (about a year)
+  const tau1 = 3, tau2 = 3e7;
+  const prop = (t) => 1 - 0.7 * Math.exp(-t / tau1) - 0.3 * Math.exp(-t / tau2) ;
+  let win = 2, res = 0.01;
+  function draw() {
+    BK.clear(svg);
+    const F = BK.frame(svg, { x: [-1, 9.5], y: [0, 1.05], xlabel: "log₁₀ t (seconds)", ylabel: "property", yticks: [0, 0.5, 1] });
+    F.plot((u) => prop(Math.pow(10, u)), "c-blue");
+    // observation window: from now (t0 = 10^win / 10) to 10^win
+    const a = win - 1, b = win;
+    const r = BK.el("rect", { x: F.sx(a), y: F.sy(1.05), width: F.sx(b) - F.sx(a), height: F.sy(0) - F.sy(1.05), class: "region-ok" }, F.layer);
+    const change = Math.abs(prop(Math.pow(10, b)) - prop(Math.pow(10, a)));
+    const looks = change < res;
+    r.setAttribute("class", looks ? "region-ok" : "region-bad");
+    [["1 minute", Math.log10(60)], ["1 day", Math.log10(86400)], ["1 year", Math.log10(3.15e7)]].forEach(([s, u]) => {
+      BK.el("line", { x1: F.sx(u), x2: F.sx(u), y1: F.sy(0), y2: F.sy(1.05), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
+      BK.el("text", { x: F.sx(u) + 4, y: F.sy(0.08), class: "muted", "font-size": 11, text: s }, F.layer);
+    });
+    read.innerHTML = `Change seen over the window: ${change.toExponential(1)}. ` +
+      (looks ? `<span class="ok">Looks like equilibrium</span> at this resolution.`
+             : `<span class="bad">Visibly changing</span>, so not in equilibrium.`);
+  }
+  BK.slider("win", (v) => { win = v; draw(); }, (v) => v.toFixed(1));
+  BK.slider("res", (v) => { res = v; draw(); }, (v) => v.toFixed(3));
+});
+</script>
+</body>
+</html>

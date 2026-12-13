@@ -1,0 +1,650 @@
+% =====================================================================
+\chapter{Ideal Fermion and Boson Gases}\label{lec:19}
+% =====================================================================
+
+\section{The grand partition function of an ideal quantum gas}\label{sec:19-Z}
+In \Lec{18} quantum mechanics removed the discrepancy between predicted and
+observed specific heats, but the translational motion was still treated
+classically, so the conflict between the Third Law and the equation of state
+$PV/T=\text{const}$ of non-interacting particles remained. To see how it is
+resolved, the translational motion must also be quantised. Consider
+therefore non-interacting, non-relativistic particles in a rigid box of
+volume $V$, structureless except for a possible intrinsic spin.
+
+The grand canonical partition function is the easiest route. From \Lec{17},
+$\Zg=\sum_N\lambda^N\sum_j\e^{-\beta E_{Nj}}$ with $E_{Nj}=\sum_in_{ji}
+\varepsilon_i$ and $\sum_in_{ji}=N$. Introduce
+\begin{equation}\label{eq:19-eta}
+\eta_i=\e^{\beta(\mu-\varepsilon_i)}=\lambda\,\e^{-\beta\varepsilon_i},
+\end{equation}
+so that $\lambda^N\e^{-\beta E_{Nj}}=\prod_i\eta_i^{n_{ji}}$ and
+$\Zg=\sum_N\sum_j\prod_i\eta_i^{n_{ji}}$. Summing over $j$ means summing over
+all sets of occupation numbers compatible with $\sum_in_{ji}=N$; since we
+then sum over all $N$ as well, the double sum amounts to summing over each
+occupation number \emph{independently}:
+\begin{equation}\label{eq:19-prod}
+\Zg=\prod_i\sum_{n_i}\eta_i^{n_i}.
+\end{equation}
+There are two possibilities. For \term{fermions} each $n_i=0$ or $1$; for
+\term{bosons} the $n_i$ are unrestricted, and the geometric series converges
+provided $\eta_i<1$. At once
+\begin{equation}\label{eq:19-Zpm}
+\Zg=\prod_i(1\pm\eta_i)^{\pm1},
+\end{equation}
+the upper signs referring to fermions and the lower to bosons throughout
+this lecture (\BNote{68}). The grand potential is therefore
+\begin{equation}\label{eq:19-X}
+X=kT\ln\Zg=\pm kT\sum_i\ln(1\pm\eta_i).
+\end{equation}
+
+\begin{bnote}{68}{Parafermions}
+One may also contemplate ``$\nu$-parafermions'', particles of which any one
+level can hold at most $\nu$ (whether they exist in nature is left open).
+Then each factor of \eqref{eq:19-prod} is a finite geometric series and
+$\Zg=\prod_i(1-\eta_i^{\nu+1})/(1-\eta_i)$, which contains the fermion case
+($\nu=1$) and the boson case ($\nu\to\infty$, with $\eta_i<1$).
+\end{bnote}
+
+\section{The classical limit and degeneracy}\label{sec:19-classical}
+In the classical limit we found $\Zg=\e^{\lambda z}=\prod_i\exp(\eta_i)$
+(\Lec{17}, since $\lambda z=\sum_i\eta_i$). Comparison with
+\eqref{eq:19-Zpm}, whose factors reduce to $\e^{\eta_i}$ when $\eta_i\ll1$,
+shows that the classical limit requires $\eta_i\ll1$ for all $i$, that is,
+$\lambda\ll1$. Equivalently (\BNote{69}), quantum effects can be disregarded
+when
+\begin{equation}\label{eq:19-zeta}
+\zeta=\frac{Nl^3}{\omega V}\ll1 ,
+\end{equation}
+i.e.\ when the mean distance between particles is large compared with the
+thermal wavelength.
+
+\begin{bquote}{Non-degenerate gas}{Lecture 19}
+When this is the case we call the gas non-degenerate.
+\end{bquote}
+
+\begin{bnote}{69}{Why $\lambda=\zeta$ in the classical limit}
+In the classical limit $Z_N=(\omega Vl^{-3})^N/N!$, so
+$\Zg=\sum_N\lambda^NZ_N=\exp(\lambda\omega V/l^3)$ and
+$\ln\Zg=\lambda\omega V/l^3$. But $\ln\Zg=X/kT=PV/kT=N$ for the classical
+ideal gas. Hence $\lambda=Nl^3/\omega V=\zeta$.
+\end{bnote}
+
+\section{Mean occupation numbers and their fluctuations}\label{sec:19-occ}
+From $N=\partial X/\partial\mu$ and $\partial\eta_i/\partial\mu=\beta\eta_i$
+one gets $N=\sum_i\eta_i/(1\pm\eta_i)$. Since $N=\sum_i\avg{n_i}$, this
+suggests that the \term{mean occupation number} of the level of energy
+$\varepsilon_k$ is
+\begin{equation}\label{eq:19-nk}
+\avg{n}_k=\frac{\eta_k}{1\pm\eta_k}=\frac1{\e^{(\varepsilon_k-\mu)/kT}\pm1},
+\end{equation}
+the \term{Fermi--Dirac} and \term{Bose--Einstein distributions}. This, and
+the relative mean square fluctuation
+\begin{equation}\label{eq:19-dnk}
+\Bigl(\frac{\delta n_k}{\avg{n}_k}\Bigr)^2=\frac1{\eta_k}=\frac1{\avg{n}_k}\mp1,
+\end{equation}
+follow directly by differentiating $\Zg$ with respect to $\eta_k$
+(\BNote{70}).
+\recon{Eq.~\eqref{eq:19-dnk}: the right-hand side is illegible in the scan;
+restored by carrying out the differentiation of \BNote{70} with
+$\ln\Zg=\pm\sum\ln(1\pm\eta_i)$, which gives $(\delta n_k)^2=\eta_k/(1\pm\eta_k)^2$.}
+In particular, for a highly occupied boson level ($\avg{n}_k\gg1$) the
+relative fluctuation is of order unity, whereas for fermions it vanishes as
+$\avg{n}_k\to1$.
+
+\begin{bnote}{70}{Occupation numbers by differentiation}
+Regard $\Zg=\sum\prod_i\eta_i^{n_i}$ as a function of the independent
+variables $\eta_k$. Then $\eta_k\,\partial\Zg/\partial\eta_k=\sum n_k\prod_i
+\eta_i^{n_i}=\Zg\,\avg{n}_k$, and a second application of
+$\eta_k\,\partial/\partial\eta_k$ gives $\Zg\,\avg{n_k^2}$. Hence
+$\avg{n}_k=\eta_k\,\partial\ln\Zg/\partial\eta_k$ and
+$(\delta n_k)^2=\avg{n_k^2}-\avg{n}_k^{\,2}=\eta_k\,\partial(\eta_k\,\partial\ln\Zg/
+\partial\eta_k)/\partial\eta_k$. Inserting $\ln\Zg=\pm\sum\ln(1\pm\eta_i)$
+gives \eqref{eq:19-nk} and \eqref{eq:19-dnk} at once.
+\end{bnote}
+
+From here on fermions and bosons must be treated separately, because their
+behaviour when degenerate is entirely different.
+
+\section{Fermions: the nearly classical gas}\label{sec:19-fermi-nd}
+For fermions $X=kT\sum_i\ln(1+\lambda\e^{-\beta\varepsilon_i})$. Since each
+state holds at most one particle and $N$ is large, most particles occupy
+states far above the ground state, so in replacing the sum by an integral
+the fact that the smoothed density of states vanishes at the ground state is
+harmless. With $g(\varepsilon)=2\pi\omega(2mh^{-2})^{3/2}V\varepsilon^{1/2}$
+and $\varepsilon=kTt$,
+\begin{equation}\label{eq:19-Xint}
+X=2\pi\omega(2mh^{-2})^{3/2}(kT)^{5/2}V\int_0^\infty t^{1/2}\ln(1+\lambda\e^{-t})\dd t .
+\end{equation}
+Integrate by parts,
+\[
+\int_0^\infty t^{1/2}\ln(1+\lambda\e^{-t})\dd t=\frac23\int_0^\infty\frac{t^{3/2}\dd t}{\lambda^{-1}\e^t+1},
+\]
+and use $2\pi(2mkT/h^2)^{3/2}=(2/\sqrt\pi)\,l^{-3}$. Then
+\begin{equation}\label{eq:19-xi}
+X=\omega l^{-3}kTV\,\xi(\lambda),\qquad
+\xi(\lambda)=\frac4{3\sqrt\pi}\int_0^\infty\frac{t^{3/2}\,\dd t}{\lambda^{-1}\e^t+1}.
+\end{equation}
+\recon{Eq.~\eqref{eq:19-xi}: the numerical prefactor of the integral is
+garbled in the scan; restored as $4/(3\sqrt\pi)$ by the integration by parts
+and the identity $2\pi(2mkT/h^2)^{3/2}=(2/\sqrt\pi)l^{-3}$ (consistent with
+the symbol list).}
+Nearly classical behaviour corresponds to small $\lambda$. Then
+$(\lambda^{-1}\e^t+1)^{-1}=\lambda\e^{-t}-\lambda^2\e^{-2t}+\dots$, and with
+$\int_0^\infty t^{3/2}\e^{-st}\dd t=\frac34\sqrt\pi\,s^{-5/2}$,
+\begin{equation}\label{eq:19-xiseries}
+\xi(\lambda)=\lambda-2^{-5/2}\lambda^2+3^{-5/2}\lambda^3-\dots
+\end{equation}
+\recon{Eq.~\eqref{eq:19-xiseries}: the exponents $-\frac52$ are lost in the
+scan; restored by the term-by-term integration shown.}
+$X(V,T,\mu)$ is now explicit, and the equation of state follows by
+eliminating $\lambda$ between $N=\partial X/\partial\mu$ and $P=X/V$. Since
+$\partial/\partial\mu=\beta\lambda\,\partial/\partial\lambda$,
+$\zeta=Nl^3/\omega V=\lambda\xi'(\lambda)=\lambda-2^{-3/2}\lambda^2+\dots$, so
+$\lambda=\zeta+2^{-3/2}\zeta^2+\dots$, and
+\begin{equation}\label{eq:19-virialF}
+\frac{PV}{NkT}=\frac{\xi(\lambda)}{\lambda\xi'(\lambda)}=1+\frac{\zeta}{4\sqrt2}+\dots,
+\end{equation}
+a virial expansion in powers of $\zeta$. The positive correction is the
+``statistical repulsion'' of fermions.
+
+\section{The highly degenerate Fermi gas}\label{sec:19-fermi-deg}
+The interesting case is $\lambda\gg1$. As $\lambda\to\infty$ the factor
+$(\lambda^{-1}\e^t+1)^{-1}$ is very nearly a step function, dropping from
+$1$ to $0$ as $t$ passes $\ln\lambda=\mu/kT$ (\cref{fig:19-FD}). In this
+limit $\xi(\lambda)\simeq\frac4{3\sqrt\pi}\int_0^{\ln\lambda}t^{3/2}\dd t=
+\frac8{15\sqrt\pi}(\ln\lambda)^{5/2}$. A better approximation
+(\BNote{71}) is
+\begin{equation}\label{eq:19-xideg}
+\xi(\lambda)\simeq\frac8{15\sqrt\pi}(\ln\lambda)^{5/2}\Bigl[1+\frac{5\pi^2}8(\ln\lambda)^{-2}+\dots\Bigr].
+\end{equation}
+
+\begin{bnote}{71}{The Sommerfeld expansion}
+Let $J=\int_0^\infty\varphi(t)\,\dd t/(\e^{t-\tau}+1)$ with $\tau\gg1$ and
+$\varphi$ slowly varying (e.g.\ a power). Split the range at $t=\tau$ and
+write $1/(\e^{t-\tau}+1)=1-1/(1+\e^{\tau-t})$ below $\tau$:
+\[
+J=\int_0^\tau\varphi\,\dd t-\int_0^\tau\frac{\varphi(t)\,\dd t}{1+\e^{\tau-t}}
++\int_\tau^\infty\frac{\varphi(t)\,\dd t}{1+\e^{t-\tau}} .
+\]
+Put $\tau-t=s$ in the second integral, $t-\tau=s$ in the third, and extend
+the second to $s=\infty$ (error of order $\e^{-\tau}$). The two combine into
+$\int_0^\infty[\varphi(\tau+s)-\varphi(\tau-s)]\,\dd s/(1+\e^s)
+=\int_0^\infty[2\varphi'(\tau)s+\frac13\varphi'''(\tau)s^3+\dots]\,\dd s/(1+\e^s)$.
+Since $\int_0^\infty s\,\dd s/(1+\e^s)=\pi^2/12$,
+\[
+J=\int_0^\tau\varphi(t)\,\dd t+\frac{\pi^2}6\,\varphi'(\tau)+\dots
+\]
+With $\varphi=t^{3/2}$: $\frac25\tau^{5/2}+\frac{\pi^2}4\tau^{1/2}=
+\frac25\tau^{5/2}[1+\frac{5\pi^2}8\tau^{-2}]$, which is \eqref{eq:19-xideg}.
+\end{bnote}
+\recon{\BNote{71}: the last line of the Note (the final form
+$J\simeq\int_0^\tau\varphi\,\dd t+\frac{\pi^2}{6}\varphi'(\tau)$, with
+$2\int_0^\infty s(1+\e^s)^{-1}\dd s=\pi^2/6$) is garbled in the scan;
+restored by evaluating the integral.}
+
+Since $l^{-3}(kT)^{-3/2}=(2\pi m/h^2)^{3/2}$, inserting \eqref{eq:19-xideg}
+into \eqref{eq:19-xi} gives
+\begin{equation}\label{eq:19-Xdeg}
+X=\frac{8\pi\omega}{15}\Bigl(\frac{2m}{h^2}\Bigr)^{3/2}\mu^{5/2}V
+\Bigl[1+\frac{5\pi^2}8\Bigl(\frac{kT}\mu\Bigr)^2+\dots\Bigr].
+\end{equation}
+In the limit $T\to0$, $N=\partial X/\partial\mu$ gives
+\begin{equation}\label{eq:19-eF}
+N=\frac{4\pi\omega V}3\bigl(2mh^{-2}\mu\bigr)^{3/2}.
+\end{equation}
+The value of $\mu$ defined by this equation is the \term{Fermi energy}
+$\varepsilon_F$: the energy of the highest occupied level at $T=0$. In
+momentum space the occupied states fill a sphere of radius
+$p_F=(2m\varepsilon_F)^{1/2}$, the \term{Fermi sphere}
+(\cref{fig:19-sphere}); \eqref{eq:19-eF} says that $N=\omega V\cdot\frac43\pi
+p_F^3/h^3$. Buchdahl defines the \term{Fermi temperature} by
+\begin{equation}\label{eq:19-TF}
+T_F=\frac{2\varepsilon_F}{5k},
+\end{equation}
+chosen so that at $T=0$ simply $PV=X=\frac25N\varepsilon_F=NkT_F$.
+
+\paragraph{Next approximation.} At fixed $N$, differentiating
+\eqref{eq:19-Xdeg} gives $N\propto\mu^{3/2}[1+\frac{\pi^2}8(kT/\mu)^2]$, so
+$\mu=\varepsilon_F[1-\frac{\pi^2}{12}(kT/\varepsilon_F)^2+\dots]$. Inserting
+this in \eqref{eq:19-Xdeg} and using $kT/\varepsilon_F=\frac25T/T_F$:
+\begin{equation}\label{eq:19-PVdeg}
+PV=NkT_F\Bigl[1+\frac{\pi^2}{15}\Bigl(\frac T{T_F}\Bigr)^2+\dots\Bigr].
+\end{equation}
+With $U=\frac32PV$ (true for any non-relativistic ideal gas, since
+$X=\frac23\int\varepsilon g\avg{n}\dd\varepsilon$ after integration by parts),
+\begin{equation}\label{eq:19-Cdeg}
+C=\frac{\pi^2Nk}{5T_F}\,T+\dots,
+\end{equation}
+which vanishes linearly as $T\to0$, and so does the entropy
+($S=\int_0^TC\,\dd T/T=C$ to this order). The demands of the Third Law are
+fully met. (Of course $T_F$ itself depends on $V$, $T_F\propto(N/V)^{2/3}$.)
+At $T=0$ the equation of state of an electron gas ($\omega=2$) is, with
+$v=V/N$,
+\begin{equation}\label{eq:19-eos0}
+Pv^{5/3}=\Bigl(\frac3\pi\Bigr)^{2/3}\frac{h^2}{20m},
+\end{equation}
+from which Boltzmann's constant is characteristically absent (Problem~19.2).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.6cm,
+  xlabel={$\varepsilon/\varepsilon_F$},ylabel={$\avg{n}$},xmin=0,xmax=2,ymin=0,ymax=1.12,
+  ytick={0,0.5,1},samples=200,domain=0:2,
+  legend style={draw=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+  \addplot[black,thick,sharp plot] coordinates {(0,1) (1,1) (1,0) (2,0)};
+  \addlegendentry{$T=0$}
+  \addplot[softblue,thick] {1/(exp((x-0.9979)/0.05)+1)};
+  \addlegendentry{$kT=0.05\,\varepsilon_F$}
+  \addplot[softgreen,thick] {1/(exp((x-0.9807)/0.15)+1)};
+  \addlegendentry{$kT=0.15\,\varepsilon_F$}
+  \addplot[softred,thick] {1/(exp((x-0.8403)/0.4)+1)};
+  \addlegendentry{$kT=0.4\,\varepsilon_F$}
+  \draw[softgray,dashed] (axis cs:0,0.5) -- (axis cs:2,0.5);
+\end{axis}
+\end{tikzpicture}
+\caption{Fermi--Dirac mean occupation number $\avg{n}=1/(\e^{(\varepsilon-\mu)/kT}+1)$
+at fixed particle density, with $\mu(T)$ computed numerically from
+$N=\int g\avg{n}\dd\varepsilon$ ($\mu/\varepsilon_F=0.9979,\ 0.9807,\
+0.8403$). Only particles within a few $kT$ of $\varepsilon_F$ are
+affected by heating, which is why $C\propto T/T_F$ is so small.}
+\label{fig:19-FD}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.5]
+  \fill[softblue!12] (0,0) circle (4.25);
+  \foreach \i in {-6,...,6}{\foreach \j in {-6,...,6}{
+    \pgfmathsetmacro{\rr}{sqrt(\i*\i+\j*\j)*0.7}
+    \ifdim \rr pt < 4.25pt
+      \fill[softblue] (\i*0.7,\j*0.7) circle (2.6pt);
+    \else
+      \draw[softgray] (\i*0.7,\j*0.7) circle (2.6pt);
+    \fi
+  }}
+  \draw[thick,softblue!70!black] (0,0) circle (4.25);
+  \draw[axis line] (-5,0) -- (5.2,0) node[right] {$p_x$};
+  \draw[axis line] (0,-5) -- (0,5.2) node[above] {$p_y$};
+  \draw[->,thick,accent] (0,0) -- (3.0,3.0) node[midway,above left,font=\small] {$p_F$};
+  \draw[<->] (4.2,-5.4) -- node[below,font=\scriptsize]{$h/L$} (4.9,-5.4);
+  \node[font=\small,align=left,anchor=west] at (6.2,2.0) {occupied: $|\bm p|<p_F$\\ (each point holds $\omega$\\ particles at $T=0$)};
+  \node[font=\small,align=left,anchor=west] at (6.2,-1.6) {empty: $|\bm p|>p_F$};
+  \fill[softblue] (6.0,2.0) circle (2.6pt);
+  \draw[softgray] (6.0,-1.6) circle (2.6pt);
+\end{tikzpicture}
+\caption{Cross-section of the Fermi sphere. The one-particle states of a
+cubical box of side $L$ form a lattice in momentum space. It is drawn here with one state per cell of
+volume $h^3/V$ over all of momentum space (spacing $h/L$), which gives the
+same count as the standing-wave states of \Lec{16} (spacing $h/2L$, positive
+octant only). At $T=0$ the $N$ fermions fill every
+state inside the sphere of radius $p_F=(2m\varepsilon_F)^{1/2}$, so that
+$N=\omega V\cdot\frac43\pi p_F^3/h^3$.}
+\label{fig:19-sphere}
+\end{figure}
+
+\paragraph{Metals and stars.} If the conduction electrons of a metal are
+treated, qualitatively, as a free electron gas, $T_F$ turns out to be
+commonly of order $10^5\,$K. The gas is then completely degenerate at
+ordinary temperatures and its contribution to the specific heat of the metal
+is negligible. Indeed at, say, $1000\,$K the specific heats of many metals
+are close to the value $3Nk$ predicted by classical equipartition for the
+lattice. Were the electron gas not degenerate the prediction would be
+$3(1+\frac12\nu)Nk$, $\nu$ being the number of conduction electrons per
+atom. Gas degeneracy also governs the structure of certain stars
+(\Lec{20}).
+
+\section{Bosons at low temperature: Einstein condensation}\label{sec:19-bose}
+One might be tempted to keep $X=\omega l^{-3}kTV\xi(\lambda)$ with
+$\xi(\lambda)=\frac4{3\sqrt\pi}\int_0^\infty t^{3/2}\dd t/(\lambda^{-1}\e^t-1)$.
+But as $T\to0$ all bosons end up in the ground state, so giving it zero
+weight, as the smoothed density of states does, is unacceptable. The first
+term of $-kT\sum_i\ln(1-\eta_i)$ must be kept explicitly, and only the rest
+replaced by an integral:
+\begin{equation}\label{eq:19-Xbose}
+X=-\omega kT\ln(1-\eta_0)+\omega l^{-3}kTV\,\xi(\lambda).
+\end{equation}
+The integral converges only for $\lambda\le1$, i.e.\ $\mu\le0$ (with the
+ground level at zero energy). Then, expanding in powers of $\lambda\e^{-t}$,
+\begin{equation}\label{eq:19-xibose}
+\xi(\lambda)=\frac4{3\sqrt\pi}\int_0^\infty t^{3/2}\bigl(\lambda\e^{-t}+\lambda^2\e^{-2t}+\dots\bigr)\dd t
+=\sum_{s=1}^\infty s^{-5/2}\lambda^s .
+\end{equation}
+Since $\varepsilon_0\to0$ as $V\to\infty$ we set $\varepsilon_0=0$, so
+$\eta_0=\lambda$, and
+\begin{equation}\label{eq:19-Nbose}
+N=\pd X\mu=\frac{\omega\lambda}{1-\lambda}+\omega l^{-3}V\sum_{s=1}^\infty s^{-3/2}\lambda^s .
+\end{equation}
+Write $\phi(\lambda)$ for the ratio of the last sum to its value
+$a=\sum s^{-3/2}=\zeta(\tfrac32)\simeq2.612$ at $\lambda=1$, and define a
+temperature $T_B$ by
+\begin{equation}\label{eq:19-TB}
+N'=(2\pi mh^{-2}kT_B)^{3/2}Va,\qquad N'=N/\omega .
+\end{equation}
+Since $l^{-3}Va=N'(T/T_B)^{3/2}$, \eqref{eq:19-Nbose} takes the simple form
+\begin{equation}\label{eq:19-lameq}
+\frac\lambda{1-\lambda}=N'\bigl[1-\phi(\lambda)(T/T_B)^{3/2}\bigr].
+\end{equation}
+
+\paragraph{Below $T_B$.} Let $\tau=T/T_B<1$ and $N$ be large. Since
+$\phi\le1$, the bracket is positive and the right side huge, so $\lambda$ is
+extremely close to $1$; iterating (put $\phi(1)=1$ on the right),
+\begin{equation}\label{eq:19-lamiter}
+\lambda=1-\frac1{N'(1-\tau^{3/2})}+O(N'^{-2}).
+\end{equation}
+\recon{Eq.~\eqref{eq:19-lamiter}: the correction term is garbled in the scan;
+restored by solving \eqref{eq:19-lameq} with $\phi(\lambda)=1+O(1-\lambda)$.}
+The mean occupation of the ground level (per spin state) is
+$\avg{n}_0=\eta_0/(1-\eta_0)=1/(\lambda^{-1}-1)$, hence
+$\avg{n}_0/N'=1-\tau^{3/2}+O(1/N')$. In the limit $N'\to\infty$:
+\begin{equation}\label{eq:19-cond}
+\lambda=1,\qquad \frac{\avg{n}_0}{N'}=1-\Bigl(\frac T{T_B}\Bigr)^{3/2}\qquad(T<T_B).
+\end{equation}
+
+\paragraph{Above $T_B$.} In the limit $N'\to\infty$ the left side of
+\eqref{eq:19-lameq} stays finite for $\lambda<1$, so the bracket must vanish:
+$\lambda$ is fixed by $\phi(\lambda)=\tau^{-3/2}$, i.e.\
+$\sum s^{-3/2}\lambda^s=a\tau^{-3/2}$. Inverting the series,
+\begin{equation}\label{eq:19-lamabove}
+\lambda=a\tau^{-3/2}-\frac{a^2}{2\sqrt2}\tau^{-3}+\dots\qquad(T>T_B).
+\end{equation}
+\recon{Eq.~\eqref{eq:19-lamabove}: the sign of the second term is unclear in
+the scan; it must be negative, as follows from inverting
+$\lambda+2^{-3/2}\lambda^2+\dots=a\tau^{-3/2}$.}
+The macroscopic population of the ground state below $T_B$ is shown in
+\cref{fig:19-cond}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,name=nz,width=0.47\textwidth,height=5.2cm,
+  xlabel={$T/T_B$},ylabel={$\avg{n}_0/N'$},xmin=0,xmax=2,ymin=0,ymax=1.1,
+  ytick={0,0.5,1},samples=100]
+  \addplot[softblue,thick,domain=0:1] {1-x^1.5};
+  \addplot[softblue,thick,domain=1:2] {0};
+  \node[font=\scriptsize,align=center] at (axis cs:0.45,0.3) {condensate};
+\end{axis}
+\begin{axis}[buch,at={(nz.east)},anchor=west,xshift=1.4cm,width=0.47\textwidth,height=5.2cm,
+  xlabel={$T/T_B$},ylabel={$\lambda$},xmin=0,xmax=4,ymin=0,ymax=1.1,ytick={0,0.5,1},
+  legend style={draw=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+  \addplot[softred,thick,sharp plot] coordinates {(0,1) (1,1)};
+  \addplot[softred,thick,forget plot] coordinates {(1,1) (1.02,0.9995) (1.04,0.9982) (1.06,0.996) (1.08,0.9931) (1.1,0.9895) (1.15,0.9782) (1.248,0.9483) (1.347,0.9124) (1.445,0.8735) (1.543,0.8337) (1.641,0.7944) (1.74,0.7562) (1.838,0.7196) (1.936,0.6849) (2.034,0.6521) (2.133,0.6213) (2.231,0.5923) (2.329,0.5652) (2.428,0.5397) (2.526,0.5159) (2.624,0.4936) (2.722,0.4727) (2.821,0.4531) (2.919,0.4347) (3.017,0.4174) (3.116,0.4011) (3.214,0.3859) (3.312,0.3715) (3.41,0.3579) (3.509,0.3451) (3.607,0.333) (3.705,0.3216) (3.803,0.3108) (3.902,0.3005) (4,0.2908)};
+  \addlegendentry{exact}
+  \addplot[softgray,dashed,domain=1.6:4,samples=60] {2.612/x^1.5-2.612^2/(2*sqrt(2))/x^3};
+  \addlegendentry{series \eqref{eq:19-lamabove}}
+\end{axis}
+\end{tikzpicture}
+\caption{The ideal Bose gas in the thermodynamic limit. Left: fraction of
+particles in the ground level, $1-(T/T_B)^{3/2}$ below $T_B$, zero above.
+Right: the absolute activity $\lambda=\e^{\mu/kT}$ sticks at $1$ ($\mu=0$)
+below $T_B$ and is fixed by $\phi(\lambda)=(T_B/T)^{3/2}$ above it.}
+\label{fig:19-cond}
+\end{figure}
+
+\paragraph{Pressure and specific heat.} The pressure is $X/V$. For $T<T_B$
+the term $-(\omega kT/V)\ln(1-\eta_0)$ is of order $(\ln N)/V$ and vanishes in
+the thermodynamic limit, and $\xi(1)=\zeta(\frac52)$. Using \eqref{eq:19-TB},
+\begin{equation}\label{eq:19-Pbose}
+P=\kappa NkT_B^{-3/2}T^{5/2}V^{-1},\qquad
+\kappa=\frac{\zeta(\frac52)}a=\frac{\zeta(\frac52)}{\zeta(\frac32)}\simeq0.5134 .
+\end{equation}
+Note that $P$ is in fact independent of $V/N$, because $NT_B^{-3/2}/V$ is a
+constant: the condensed particles exert no pressure. Further $U=\frac32PV$,
+so in units of $Nk$
+\begin{equation}\label{eq:19-Cbose}
+C=\frac{15}4\,\kappa\Bigl(\frac T{T_B}\Bigr)^{3/2}\qquad(T<T_B).
+\end{equation}
+\recon{Eq.~\eqref{eq:19-Cbose}: the expression for $C$ is missing from the
+scan; restored by differentiating $U=\frac32\kappa NkT_B^{-3/2}T^{5/2}$, and
+checked against the quoted excess $\frac32(\frac52\kappa-1)\simeq0.425$ at
+$T=T_B$.}
+At $T=T_B$ this exceeds the classical value $\frac32$ by
+$\frac32(\frac52\kappa-1)\simeq0.425$. For $T>T_B$ the differentiation is more
+laborious since $\lambda$ depends on $T$; one finds
+$C=\frac{15}4\,g_{5/2}(\lambda)/g_{3/2}(\lambda)-\frac94\,g_{3/2}(\lambda)/g_{1/2}(\lambda)$,
+with $g_\sigma(\lambda)=\sum s^{-\sigma}\lambda^s$. All quantities are
+continuous at $T_B$, and $C$ decreases monotonically to its classical value
+as $T$ increases beyond $T_B$. But $\dd C/\dd T$ jumps at $T_B$ (from about
+$+2.89$ to $-0.78$ in units of $Nk/T_B$), so the ideal boson gas undergoes a
+\term{third-order transition} there (\cref{fig:19-CB}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.8cm,
+  xlabel={$T/T_B$},ylabel={$C/Nk$},xmin=0,xmax=3,ymin=0,ymax=2.15,
+  ytick={0,0.5,1,1.5,1.926},yticklabels={$0$,$0.5$,$1$,$\frac32$,$1.926$}]
+  \addplot[softblue,thick] coordinates {(0,0) (0.05,0.02153) (0.1,0.0609) (0.15,0.1119) (0.2,0.1722) (0.25,0.2407) (0.3,0.3164) (0.35,0.3987) (0.4,0.4872) (0.45,0.5813) (0.5,0.6808) (0.55,0.7855) (0.6,0.895) (0.65,1.009) (0.7,1.128) (0.75,1.251) (0.8,1.378) (0.85,1.509) (0.9,1.644) (0.95,1.783) (1,1.926) (1.002,1.924) (1.016,1.914) (1.03,1.903) (1.044,1.894) (1.058,1.884) (1.072,1.875) (1.086,1.867) (1.1,1.859) (1.15,1.831) (1.227,1.796) (1.304,1.766) (1.381,1.742) (1.458,1.72) (1.535,1.702) (1.612,1.687) (1.69,1.673) (1.767,1.661) (1.844,1.65) (1.921,1.64) (1.998,1.632) (2.075,1.624) (2.152,1.617) (2.229,1.61) (2.306,1.605) (2.383,1.599) (2.46,1.594) (2.538,1.59) (2.615,1.586) (2.692,1.582) (2.769,1.578) (2.846,1.575) (2.923,1.572) (3,1.569)};
+  \draw[softred,dashed] (axis cs:0,1.5) -- (axis cs:3,1.5);
+  \draw[softgray,dotted] (axis cs:1,0) -- (axis cs:1,1.926);
+  \draw[softgray,dotted] (axis cs:0,1.926) -- (axis cs:1,1.926);
+  \node[font=\scriptsize,softred,anchor=north] at (axis cs:2.4,1.45) {classical value};
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.15,0.7) {$C=\frac{15}{4}\kappa\,(T/T_B)^{3/2}$ for $T<T_B$};
+\end{axis}
+\end{tikzpicture}
+\caption{Specific heat of the ideal Bose gas, computed from the
+polylogarithm expressions. It rises as $T^{3/2}$ to the cusp
+$\frac{15}4\kappa\simeq1.926$ at $T_B$, where $C$ is continuous but its slope
+is not, and then decreases towards $\frac32$.}
+\label{fig:19-CB}
+\end{figure}
+
+Below $T_B$ a large fraction of the particles accumulates in the ground state
+and contributes nothing to the energy, pressure or entropy.
+
+\begin{bquote}{Einstein condensation}{Lecture 19}
+This process of accumulation is known as the Einstein condensation, for below
+$T_B$ one effectively has a mixture of two phases.
+\end{bquote}
+
+Liquid helium of the common isotope $^4$He (a boson) would have
+$T_B\simeq3.1\,$K. Remarkably, it does undergo a transition, at about
+$2.2\,$K, where a superfluid component begins to appear; but this transition
+appears to be of second order. Liquid helium is in any event far from an
+ideal gas, and the true nature of the transition was then still obscure.
+
+\section{Black-body radiation}\label{sec:19-bb}
+\begin{bquote}{Black body radiation}{Lecture 19}
+[Black body radiation] is, by definition, a radiation field in diathermic
+equilibrium with its surroundings.
+\end{bquote}
+Think of it as a \term{photon gas}, a photon being a ``particle'' of zero
+rest mass. The exclusion principle does not operate, so photons are bosons;
+a photon has two independent polarisations, so $\omega=2$. The energy of a
+photon of momentum $\bm p$ is $\varepsilon=c|\bm p|$. The density of states
+therefore follows from the non-relativistic one by the formal substitution
+$\varepsilon=|\bm p|^2/2m\to\varepsilon^2/2mc^2$:
+\begin{equation}\label{eq:19-gbb}
+g(\varepsilon)\dd\varepsilon=8\pi(ch)^{-3}V\varepsilon^2\dd\varepsilon,\qquad
+g(\nu)\dd\nu=8\pi c^{-3}V\nu^2\dd\nu ,
+\end{equation}
+since $\varepsilon=h\nu$. The Gibbs function of black-body radiation
+vanishes identically, so $\mu=0$ (\BNote{72}).
+
+\begin{bnote}{72}{Why black-body radiation has $G=0$}
+For isotropic radiation of any kind $U=3PV$, and thermodynamic arguments
+show that the energy density $u=U/V$ of black-body radiation depends on $T$
+only. Then
+$T\dd S=\dd U+\tfrac13u\,\dd V=V\dd u+\tfrac43u\,\dd V=V^{-1/3}\dd(uV^{4/3})$.
+So $\dd S=\dd w/(TV^{1/3})$ with $w=uV^{4/3}$: $S$ is a function of $w$
+alone, and $TV^{1/3}$ must be a function of $w$ alone. Because $u$ does not
+depend on $V$, at fixed $T$ the left side grows like $V^{1/3}$ while $w$
+grows like $V^{4/3}$; hence $TV^{1/3}\propto w^{1/4}$, i.e.\ $u=\sigma T^4$
+with $\sigma$ a constant. Then $S=\frac43\sigma T^3V$ and
+$G=U+PV-TS=(1+\frac13-\frac43)\sigma T^4V=0$.
+\end{bnote}
+\recon{\BNote{72}: the intermediate statement ``$TV^{1/3}$ is a function of
+$uV^{4/3}$ alone'' and the expression for $S$ are garbled in the scan;
+restored from the identity $V\dd u+\frac43u\,\dd V=V^{-1/3}\dd(uV^{4/3})$.}
+
+With $\lambda=1$, $X=-kT\sum_i\ln(1-\e^{-\beta\varepsilon_i})$. Now nothing
+prevents replacing the sum by an integral: there is no fixed total number of
+photons, and the complication of condensation into the ground state does not
+arise. Thus, integrating by parts,
+\begin{equation}\label{eq:19-Xbb}
+X=-8\pi kTc^{-3}V\int_0^\infty\nu^2\ln\bigl(1-\e^{-\beta h\nu}\bigr)\dd\nu
+=\frac{8\pi hV}{3c^3}\int_0^\infty\frac{\nu^3\dd\nu}{\e^{\beta h\nu}-1}
+=PV=\tfrac13U .
+\end{equation}
+\recon{Eq.~\eqref{eq:19-Xbb}: the scan shows the exponent as $-\beta h\nu$ in
+the final integral and the term $\frac13U$ is lost; restored by the
+integration by parts ($\frac{\dd}{\dd\nu}\ln(1-\e^{-\beta h\nu})=\beta h/(\e^{\beta
+h\nu}-1)$) and $U=\int h\nu\,g(\nu)\avg{n}_\nu\dd\nu$.}
+The mean occupation number satisfies $1+1/\avg{n}_\nu=1/\eta_\nu=\e^{h\nu/kT}$,
+so the energy in $(\nu,\nu+\dd\nu)$ is $h\nu\,g(\nu)\avg{n}_\nu\dd\nu=Vu(\nu)\dd\nu$
+with
+\begin{equation}\label{eq:19-Planck}
+u(\nu)=\frac{8\pi h\nu^3}{c^3}\,\frac1{\e^{h\nu/kT}-1},
+\end{equation}
+which is \term{Planck's radiation law} (\cref{fig:19-planck}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.72\textwidth,height=5.8cm,
+  xlabel={$x=h\nu/kT$},ylabel={$u\,(c^3h^2/8\pi k^3T^3)$},xmin=0,xmax=10,ymin=0,ymax=2.2,
+  domain=0.01:10,samples=200,
+  legend style={draw=none,font=\scriptsize,at={(0.99,0.99)},anchor=north east},legend cell align=left]
+  \addplot[softblue,thick] {x^3/(exp(x)-1)};
+  \addlegendentry{Planck $x^3/(\e^x-1)$}
+  \addplot[softred,dashed,thick,domain=0:1.5] {x^2};
+  \addlegendentry{equipartition (Rayleigh--Jeans) $x^2$}
+  \addplot[softgreen,dashed,thick] {x^3*exp(-x)};
+  \addlegendentry{Wien $x^3\e^{-x}$}
+  \node[state] at (axis cs:2.821,1.421) {};
+  \node[font=\scriptsize,anchor=west] at (axis cs:3.1,1.38) {max at $x\simeq2.82$};
+\end{axis}
+\end{tikzpicture}
+\caption{Planck's law in dimensionless form. At low frequency it reduces to
+the classical result $u=8\pi\nu^2kT/c^3$ (each mode carrying $kT$), whose
+integral over all $\nu$ diverges (\Lec{20}); at high frequency the Bose
+occupation $\avg{n}_\nu\simeq\e^{-h\nu/kT}$ cuts the spectrum off. The area
+under the curve is $\pi^4/15$ (Problem~19.1).}
+\label{fig:19-planck}
+\end{figure}
+
+\begin{result}[Summary of Lecture 19]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item Ideal quantum gas: $\Zg=\prod_i(1\pm\eta_i)^{\pm1}$,
+$\eta_i=\lambda\e^{-\beta\varepsilon_i}$; $\avg{n}_k=1/(\e^{(\varepsilon_k-\mu)/kT}\pm1)$,
+$(\delta n_k/\avg{n}_k)^2=1/\avg{n}_k\mp1$.
+\item Non-degenerate (classical) when $\zeta=Nl^3/\omega V\ll1$; then
+$PV/NkT=1\pm\zeta/4\sqrt2+\dots$ (upper sign fermions; for bosons the sign of
+the first correction is reversed).
+\item Degenerate fermions: $\varepsilon_F$ from
+$N=\frac43\pi\omega V(2m\varepsilon_F)^{3/2}/h^3$; $T_F=2\varepsilon_F/5k$;
+$PV=NkT_F[1+\frac{\pi^2}{15}(T/T_F)^2]$, $C=\pi^2NkT/5T_F$: the Third Law is
+satisfied.
+\item Bosons: below $T_B$ ($N'=Va\,l_B^{-3}$, $a=\zeta(\frac32)$) a fraction
+$1-(T/T_B)^{3/2}$ condenses into the ground state; $P\propto T^{5/2}$
+independent of density; $C\propto T^{3/2}$ with a cusp ($1.926\,Nk$) at
+$T_B$: a third-order transition.
+\item Black-body radiation: photon gas with $\mu=0$, $\omega=2$; Planck's law
+$u(\nu)=8\pi h\nu^3c^{-3}/(\e^{h\nu/kT}-1)$, $u=\sigma T^4$.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+Express the constant $\sigma$ of \BNote{72} ($u=\sigma T^4$) in terms of $c$,
+$h$ and $k$.
+\end{problem}
+\begin{solution}
+Integrate Planck's law with $x=h\nu/kT$:
+\[
+u=\int_0^\infty u(\nu)\dd\nu=\frac{8\pi h}{c^3}\Bigl(\frac{kT}h\Bigr)^4\int_0^\infty\frac{x^3\dd x}{\e^x-1}
+=\frac{8\pi k^4T^4}{c^3h^3}\cdot\frac{\pi^4}{15},
+\]
+using $\int_0^\infty x^3(\e^x-1)^{-1}\dd x=\Gamma(4)\zeta(4)=6\cdot\pi^4/90=\pi^4/15$.
+Hence $\sigma=8\pi^5k^4/15c^3h^3$. (This is the radiation constant of the
+energy density; the Stefan--Boltzmann constant for the emitted flux is
+$c\sigma/4$.)
+\end{solution}
+
+\begin{problem}
+Explain why Boltzmann's constant $k$ should not be expected to appear in the
+equation of state of a fermion gas at $T=0$.
+\end{problem}
+\begin{solution}
+At $T=0$ there are no thermal motions at all: the gas is in its
+(mechanical) ground state and quantities such as $P$ and $U$ are purely
+mechanical, determined by $h$, $m$ and the density. The constant $k$ enters
+statistical thermodynamics only as the conversion factor between energy and
+temperature in $\e^{-E/kT}$; with $T$ absent, $k$ cannot appear in the
+relation between $P$ and $V$.
+\end{solution}
+
+\begin{problem}
+Derive the equation of state of a fermion gas at $T=0$ without statistical
+methods as such.
+\end{problem}
+\begin{solution}
+At $T=0$ the gas is in its ground state: by the exclusion principle the
+lowest levels are each singly occupied up to some energy $\varepsilon_1$,
+all higher ones empty. With $g(\varepsilon)=A\varepsilon^{1/2}$,
+$A=2\pi\omega h^{-3}(2m)^{3/2}V$,
+\[
+N=\int_0^{\varepsilon_1}g\,\dd\varepsilon=\tfrac23A\varepsilon_1^{3/2},\qquad
+U=\int_0^{\varepsilon_1}\varepsilon g\,\dd\varepsilon=\tfrac25A\varepsilon_1^{5/2}=\tfrac35N\varepsilon_1 .
+\]
+Every one-particle level scales as $V^{-2/3}$ (\Lec{16}), so when the volume
+changes with the occupation unchanged, $P=-\dd U/\dd V=\frac23U/V$. Eliminating
+$\varepsilon_1=(h^2/2m)(3N/4\pi\omega V)^{2/3}$:
+\[
+PV^{5/3}=\Bigl(\frac6{\pi\omega}\Bigr)^{2/3}\frac{N^{5/3}h^2}{20m},
+\]
+which for $\omega=2$ is \eqref{eq:19-eos0}. Clearly $\varepsilon_1=\varepsilon_F$.
+\end{solution}
+
+\begin{problem}
+Find the energy $\varepsilon_F$ of the highest occupied level of a completely
+degenerate \emph{relativistic} fermion gas, and examine the limits $N/V\to0$
+and $N/V\to\infty$.
+\end{problem}
+\begin{solution}
+Use the relativistic density of states of Problem~16.3,
+$g(\varepsilon)=4\pi\omega(ch)^{-3}V(\varepsilon^2+2mc^2\varepsilon)^{1/2}(\varepsilon+mc^2)$
+($\varepsilon$ excluding the rest energy). Since
+$\frac{\dd}{\dd\varepsilon}(\varepsilon^2+2mc^2\varepsilon)^{3/2}=3(\varepsilon^2+2mc^2\varepsilon)^{1/2}(\varepsilon+mc^2)$,
+\[
+N=\int_0^{\varepsilon_F}g\,\dd\varepsilon=\frac{4\pi\omega V}{3(ch)^3}\bigl(\varepsilon_F^2+2mc^2\varepsilon_F\bigr)^{3/2}.
+\]
+(This is just $N=\omega V\frac43\pi p_F^3/h^3$ with $c^2p_F^2=\varepsilon_F^2+2mc^2\varepsilon_F$.)
+Solving the quadratic,
+\[
+\varepsilon_F=mc^2\bigl[(1+\Gamma^2)^{1/2}-1\bigr],\qquad
+\Gamma=\frac{p_F}{mc}=\Bigl(\frac{3h^3N}{4\pi\omega m^3c^3V}\Bigr)^{1/3}.
+\]
+For $N/V\to0$, $\Gamma\to0$ and $\varepsilon_F\simeq\frac12mc^2\Gamma^2=
+(h^2/2m)(3N/4\pi\omega V)^{2/3}$, the non-relativistic result. For
+$N/V\to\infty$, $\varepsilon_F\simeq mc^2\Gamma=hc(3N/4\pi\omega V)^{1/3}$,
+independent of $m$, as expected for ultra-relativistic particles.
+\end{solution}
+
+\begin{problem}
+For a fermion gas with density of states $g(\varepsilon)$, find a relation
+between the Fermi temperature $T_F$ and the temperature $T_0$ at which the
+chemical potential vanishes. Show that the ratio $T_F/T_0$ is a constant when
+$g=A\varepsilon^r$ ($A,r>0$).
+\end{problem}
+\begin{solution}
+Generally $X=kT\int g\ln(1+\lambda\e^{-\beta\varepsilon})\dd\varepsilon$, so
+$N=\beta\lambda\,\partial X/\partial\lambda=\int g\,\dd\varepsilon/(\lambda^{-1}
+\e^{\beta\varepsilon}+1)$. As $T\to0$ (which defines $\varepsilon_F$),
+$N=\int_0^{\varepsilon_F}g\,\dd\varepsilon$. At $T=T_0$, $\mu=0$, i.e.\
+$\lambda=1$. At fixed $N$ the required relation is therefore
+\[
+\int_0^{\varepsilon_F}g(\varepsilon)\dd\varepsilon=\int_0^\infty\frac{g(\varepsilon)\dd\varepsilon}{\e^{\varepsilon/kT_0}+1},
+\qquad \varepsilon_F=\tfrac52kT_F .
+\]
+For $g=A\varepsilon^r$ the factor $A$ cancels and, with $\varepsilon=kT_0t$,
+\[
+\Bigl(\frac{5T_F}{2T_0}\Bigr)^{r+1}=(r+1)\int_0^\infty\frac{t^r\dd t}{\e^t+1},
+\]
+a pure number. For the ordinary gas ($r=\frac12$) the integral is
+$(1-2^{-1/2})\Gamma(\frac32)\zeta(\frac32)\simeq0.678$, giving
+$\varepsilon_F/kT_0\simeq1.011$, i.e.\ $kT_0\simeq0.989\,\varepsilon_F$ and
+$T_0\simeq2.47\,T_F$.
+\end{solution}

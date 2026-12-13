@@ -1,0 +1,365 @@
+% =====================================================================
+\chapter{Thermodynamic Systems}\label{lec:2}
+% =====================================================================
+
+\section{Mechanical systems and deformation coordinates}\label{sec:2-mech}
+To say what a \emph{thermodynamic} system is, Buchdahl first recalls what a
+\emph{mechanical} system is, looking only at its equilibria and not at the
+dynamics of any change it may undergo.
+
+His model is a set of particles joined to one another by straight elastic
+rods, the whole at rest on a table, the particles touching the table being
+held fixed (\cref{fig:2-mech}). To describe this arrangement completely one
+must give the values of a \emph{finite} set of mutually independent variables
+$x_1,x_2,\dots,x_n$: for instance some Cartesian coordinates of some of the
+particles together with the lengths of some of the rods. A set of such values
+is a \term{configuration}.
+
+A change from one equilibrium configuration $x_1',\dots,x_n'$ to another,
+$x_1'',\dots,x_n''$, consists of nothing but displacements of parts of the
+system relative to one another, i.e.\ it is a \term{deformation}. Since every
+change of any of the $x_k$ describes some deformation, variables of this kind
+get a name of their own: they are \term{d-coordinates} (deformation
+coordinates).
+
+The decisive property is this: two identically built systems of this kind
+that happen to have the same configuration cannot be told apart in any
+respect. This is taken as the defining property of the whole class.
+
+\begin{bquote}{Mechanical system}{Lecture 2}
+In short, a system is mechanical if all relevant information about its
+equilibria is contained merely in the values of a set of d-coordinates.
+\end{bquote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  % table
+  \fill[pattern=north east lines,pattern color=softgray] (-0.4,-0.35) rectangle (6.6,0);
+  \draw[thick] (-0.4,0) -- (6.6,0);
+  \node[lbl,text=black!60,anchor=north] at (5.9,-0.38) {table};
+  % particles
+  \coordinate (A) at (0.4,0);
+  \coordinate (B) at (2.6,0);
+  \coordinate (C) at (5.6,0);
+  \coordinate (D) at (1.4,1.7);
+  \coordinate (E) at (3.9,2.1);
+  \coordinate (F) at (2.7,3.3);
+  % rods
+  \foreach \p/\q in {A/D,B/D,D/E,B/E,C/E,D/F,E/F}{\draw[line width=1.4pt,softblue!70!black] (\p)--(\q);}
+  % fixed particles
+  \foreach \p in {A,B,C}{\fill[black] (\p) circle (3.2pt); \fill[white] (\p) circle (1.2pt);}
+  % movable particles
+  \foreach \p in {D,E,F}{\fill[accent] (\p) circle (3.2pt);}
+  % coordinate of particle F
+  \draw[densely dotted] (F) -- (-0.3,3.3);
+  \draw[<->,accent] (-0.3,0.02) -- node[left,lbl]{$x_1$} (-0.3,3.28);
+  % a rod length
+  \draw[<->,softgreen!60!black,thick] ($(D)!0.1!(E)+(0.05,-0.32)$) -- node[below,lbl,sloped]{$x_2$} ($(D)!0.9!(E)+(0.05,-0.32)$);
+  % legend
+  \fill[accent] (4.6,3.6) circle (3.2pt); \node[lbl,anchor=west] at (4.8,3.6) {movable particle};
+  \fill[black] (4.6,3.15) circle (3.2pt); \fill[white] (4.6,3.15) circle (1.2pt);
+  \node[lbl,anchor=west] at (4.8,3.15) {fixed particle};
+  \draw[line width=1.4pt,softblue!70!black] (4.4,2.7) -- (4.75,2.7); \node[lbl,anchor=west] at (4.8,2.7) {elastic rod};
+\end{tikzpicture}
+\caption{Buchdahl's prototype of a mechanical system: particles joined by
+elastic rods, resting on a table. A configuration is fixed by a finite set of
+independent d-coordinates, here for instance a height $x_1$ of one particle
+and a rod length $x_2$ (together with enough further such variables). Any
+change in them is a deformation.}
+\label{fig:2-mech}
+\end{figure}
+
+\section{The sample system}\label{sec:2-sample}
+In contrast, Buchdahl now introduces a very simple phenomenological system
+that will turn out \emph{not} to be mechanical, and which he calls
+throughout our \term{sample system}: a gas in a cylinder that is permanently
+closed at one end and closed at the other by a movable piston, so that the
+volume can be varied. Inside there is a stirrer by which the gas can be
+agitated from outside (\cref{fig:2-sample}). Only the gas is the system;
+neither the cylinder, the piston nor the stirrer belongs to it.
+
+The gas can be deformed by moving the piston (\BNote{2}), so it has one
+d-coordinate, written indifferently $x$, whose value fixes the position of
+the piston; a natural choice is the volume $V$ occupied by the gas. No other
+non-redundant d-coordinate can be defined.
+
+\begin{bnote}{2}{Moving the piston really deforms the gas}
+One might object that moving the piston deforms the \emph{container}, which
+is not part of the system, so that this is a different kind of deformation
+from that of the rod-and-particle system. The objection is answered by
+noticing that when the piston moves, different portions of the gas are also
+displaced relative to one another: the gas itself is deformed.
+\end{bnote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % gas region
+  \fill[softblue!12] (0,0) rectangle (4.2,2.2);
+  \foreach \i in {1,...,38}{
+    \pgfmathsetmacro{\xx}{0.2+mod(\i*37,40)/10}
+    \pgfmathsetmacro{\yy}{0.2+mod(\i*53,19)/10}
+    \fill[softblue!70] (\xx,\yy) circle (0.8pt);}
+  % cylinder walls
+  \draw[line width=1.6pt] (5.6,2.2) -- (0,2.2) -- (0,0) -- (5.6,0);
+  % piston
+  \fill[softgray!60] (4.2,0.03) rectangle (4.55,2.17);
+  \draw[thick] (4.2,0.03) rectangle (4.55,2.17);
+  \fill[softgray!60] (4.55,0.97) rectangle (6.7,1.23);
+  \draw[thick] (4.55,0.97) rectangle (6.7,1.23);
+  \draw[<->,thick,accent] (5.3,1.55) -- node[above,lbl]{piston moves} (6.5,1.55);
+  % stirrer
+  \draw[line width=1.2pt] (1.6,3.0) -- (1.6,0.8);
+  \draw[line width=1.2pt] (1.0,0.8) -- (2.2,0.8);
+  \fill[softgray] (0.95,0.65) rectangle (1.25,0.95);
+  \fill[softgray] (1.95,0.65) rectangle (2.25,0.95);
+  \draw[->,thick,accent] (1.25,2.75) arc[start angle=200,end angle=520,x radius=0.35,y radius=0.12];
+  \node[lbl,accent,anchor=west] at (1.95,2.9) {stirrer turned from outside};
+  % labels
+  \draw[<->] (0,-0.35) -- node[below,lbl]{$x$ \ (e.g.\ the volume $V$)} (4.2,-0.35);
+  \node[lbl,align=center] at (3.2,1.5) {gas\\ $=$ the system};
+\end{tikzpicture}
+\caption{The sample system. Only the gas is the system; cylinder, piston and
+stirrer are external apparatus. The single d-coordinate $x$ fixes the piston
+position (conveniently $x=V$). The stirrer lets the surroundings do work on
+the gas without changing $x$.}
+\label{fig:2-sample}
+\end{figure}
+
+\section{h-coordinates and the definition of a thermodynamic system}\label{sec:2-thermo}
+Even the most elementary observation shows that $x$ alone does \emph{not}
+describe the equilibria of the sample system: touching the cylinder at the
+same piston position we may burn our fingers on one occasion and not on
+another. Two identically built sample systems with the same configuration can
+therefore be distinguishable, which is exactly what is excluded for a
+mechanical system.
+
+\begin{bquote}{h-coordinate}{Lecture 2}
+Clearly at least one other variable which is not a d-coordinate must be
+introduced. I shall call any such variable an h-coordinate.
+\end{bquote}
+
+For the sample system one \term{h-coordinate} is enough. It might be the
+pressure $P$ of the gas, but this choice is not compulsory
+(Problem~2.1). The equilibria of the sample system are thus
+labelled by two numbers, for example $(V,P)$, and can be represented as
+points of a plane (\cref{fig:2-state}).
+
+\begin{bquote}{Thermodynamic system}{Lecture 2}
+A thermodynamic system is a system whose equilibria are specified by the
+values of a finite number $n$ of coordinates (i.e.\ variables) at least one of
+which is an h-coordinate.
+\end{bquote}
+
+The definition of a \term{thermodynamic system} looks very general, but it
+already rules some systems out. In particular it excludes any substance whose
+properties at a given time depend on its previous history (hysteresis, memory
+effects): there are infinitely many possible histories, while only a finite
+number of coordinates is allowed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % two identical cylinders, same piston position
+  \begin{scope}[shift={(0,1.7)}]
+    \fill[softblue!10] (0,0) rectangle (2.4,1.0);
+    \draw[line width=1.3pt] (3.0,1.0) -- (0,1.0) -- (0,0) -- (3.0,0);
+    \fill[softgray!60] (2.4,0.02) rectangle (2.6,0.98);
+    \node[lbl] at (1.2,0.5) {$V,\ P_1$};
+    \node[lbl,anchor=west] at (3.1,0.5) {cool};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \fill[softred!18] (0,0) rectangle (2.4,1.0);
+    \draw[line width=1.3pt] (3.0,1.0) -- (0,1.0) -- (0,0) -- (3.0,0);
+    \fill[softgray!60] (2.4,0.02) rectangle (2.6,0.98);
+    \node[lbl] at (1.2,0.5) {$V,\ P_2$};
+    \node[lbl,anchor=west] at (3.1,0.5) {burns fingers};
+  \end{scope}
+  \draw[densely dashed,softgray] (2.4,-0.3) -- (2.4,3.0);
+  \node[lbl,align=center] at (1.3,-0.65) {same configuration $x=V$,\\ different equilibria};
+  % V-P plane
+  \begin{scope}[shift={(6.6,-0.4)}]
+    \draw[axis line] (0,0) -- (4.4,0) node[below] {$V$};
+    \draw[axis line] (0,0) -- (0,3.6) node[left] {$P$};
+    \draw[densely dashed,softgray] (2.0,0) node[below,black]{$V$} -- (2.0,3.3);
+    \node[state,label={[lbl]right:$\St_1[V,P_1]$}] at (2.0,1.1) {};
+    \node[state,label={[lbl]right:$\St_2[V,P_2]$}] at (2.0,2.6) {};
+    \node[state,label={[lbl]right:$\St_3$}] at (3.4,0.7) {};
+    \node[state,label={[lbl]right:$\St_4$}] at (0.9,3.0) {};
+    \node[lbl,align=center,anchor=north] at (2.2,-0.5) {each equilibrium $=$ one point};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why the sample system is not mechanical. Left: two copies with the
+piston in the same position may be in different equilibria. Right: one
+d-coordinate and one h-coordinate, e.g.\ $(V,P)$, do suffice; each
+equilibrium of the gas is then a point of the $V$--$P$ plane, and points on
+the same vertical line share the configuration but not the equilibrium.}
+\label{fig:2-state}
+\end{figure}
+
+\section{Standard systems}\label{sec:2-standard}
+To keep things simple and transparent, Buchdahl usually imposes further
+restrictions, which elementary treatments often take for granted without
+saying so:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item of the $n$ coordinates \emph{exactly one} is an h-coordinate (so there
+are $n-1$ d-coordinates, which we take to be $x_1,\dots,x_{n-1}$);
+\item effects of \term{surface tension} are negligible (always true if the
+system is large enough);
+\item effects of mutual \term{long-range interactions} between parts of the
+system are negligible (not true, e.g., for a body so massive that its
+self-gravitation competes with the other forces inside it);
+\item when any one d-coordinate $x_k$ changes slowly enough by a
+sufficiently small amount $\delta x_k$, the work $\delta W$ done \emph{by}
+the system on its surroundings is proportional to $\delta x_k$, and the ratio
+is a function of the coordinates alone:
+\begin{equation}\label{eq:2-force}
+\delta W = P_k(x_1,\dots,x_n)\,\delta x_k \qquad (k=1,\dots,n-1).
+\end{equation}
+\end{enumerate}
+\recon{Eq.~\eqref{eq:2-force} and the range $k=1,\dots,n-1$: the
+$\delta$'s and the subscript of the last force were garbled in the scan;
+restored from the text, which defines $P_k$ as the ratio of $\delta W$ to
+$\delta x_k$ for each of the $n-1$ d-coordinates.}
+
+\begin{bquote}{Generalised forces; standard system}{Lecture 2}
+The functions $P_1,\dots,P_{n-1}$ are called the (generalized) forces of the
+system. [\dots] A system which satisfies the various conditions just laid
+down will be called a standard system.
+\end{bquote}
+
+For the sample system with $x=V$ the \term{generalised force} is the
+pressure, $\delta W=P\,\delta V$: the gas does positive work when it expands.
+Note the sign convention, kept throughout the book: $W$ is work done
+\emph{by} the system. When several d-coordinates change together slowly and
+by small amounts, the contributions add to first order,
+$\delta W=\sum_{k=1}^{n-1}P_k\,\delta x_k$. Most systems considered in
+elementary thermodynamics are \term{standard systems}, a fact not always
+stressed.
+
+\paragraph{A model with $n$ coordinates.}
+The sample system is a standard system with $n=2$. As a (somewhat naive)
+model of a standard system with $n$ coordinates, take $n-1$ sample systems
+whose cylinders are metallic, each cylinder touching at least one other
+(\cref{fig:2-multi}). Each contributes one d-coordinate, $n-1$ in all; one
+h-coordinate must be added, e.g.\ the pressure in any one of the cylinders.
+That one h-coordinate is enough reflects the thermal contact through the
+metal walls: in equilibrium the cylinders are not independent in their
+non-mechanical properties. (Contrast Problem~3.5 of \Lec{3}, where adiabatic
+walls separate the parts and two h-coordinates are needed.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \k/\y/\len/\col in {1/0/2.6/softblue,2/1.4/3.4/softgreen,3/2.8/2.1/softorange}{
+    \fill[\col!14] (0,\y) rectangle (\len,\y+1.2);
+    \draw[line width=1.3pt] (4.6,\y) -- (0,\y) -- (0,\y+1.2) -- (4.6,\y+1.2);
+    \fill[softgray!60] (\len,\y+0.03) rectangle (\len+0.22,\y+1.17);
+    \fill[softgray!60] (\len+0.22,\y+0.5) rectangle (5.4,\y+0.7);
+    \draw[<->] (0,\y+0.22) -- node[above,lbl]{$x_{\k}$} (\len,\y+0.22);
+  }
+  % metal blocks joining the cylinders (thermal contact)
+  \fill[softred!35] (0,1.2) rectangle (4.6,1.4);
+  \fill[softred!35] (0,2.6) rectangle (4.6,2.8);
+  \node[lbl,anchor=west,align=left] at (5.7,2.1) {\textcolor{softred}{metal walls in contact}\\[2pt]
+     d-coordinates: $x_1,x_2,x_3$\\ h-coordinate: e.g.\ $P$ in cylinder 1\\[2pt] $n=4$};
+\end{tikzpicture}
+\caption{Buchdahl's model of a standard system with $n$ coordinates, here
+$n=4$: $n-1=3$ sample systems in metallic cylinders that touch (red bands).
+Each piston gives one d-coordinate; because the cylinders are in thermal
+contact a single h-coordinate (the pressure in any one cylinder) completes
+the description.}
+\label{fig:2-multi}
+\end{figure}
+
+Sometimes the theory of a non-standard system can be reduced to that of
+standard ones; whether this is possible depends on which defining condition
+fails. Allowing for surface tension when it is not negligible, for instance,
+is not difficult.
+
+\section{Chemical constitution deferred}\label{sec:2-chem}
+Nothing has been said about the nature of ``the gas''. It might be a mixture of
+several gases that can react chemically, and a chemist would want the
+equilibrium proportions. The extra variables describing the internal
+(physico-chemical) constitution, however, do not enter directly into the
+description of how the system interacts with its surroundings. So this
+generalisation is postponed until the general foundations have been laid.
+
+\begin{result}[Summary of Lecture 2]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item d-coordinates describe deformations; a system is \emph{mechanical} if
+its equilibria are fixed by d-coordinates alone.
+\item The sample system (gas, cylinder, piston, stirrer; the gas alone is the
+system) needs a further variable, an \emph{h-coordinate}, e.g.\ $P$.
+\item A \emph{thermodynamic system} has equilibria fixed by finitely many
+coordinates, at least one an h-coordinate; history-dependent substances are
+excluded.
+\item A \emph{standard system} has exactly one h-coordinate, negligible
+surface tension and long-range forces, and generalised forces $P_k$ with
+$\delta W=P_k\,\delta x_k$ for slow small changes ($W$ = work done \emph{by}
+the system).
+\item The sample system is standard with $n=2$; $n-1$ sample systems in
+thermal contact model a standard system with $n$ coordinates.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:2-hcoord}
+For a system consisting of a gas alone, suggest an h-coordinate other than
+the pressure $P$.
+\end{problem}
+\begin{solution}
+An h-coordinate need only distinguish, together with the d-coordinate $V$,
+all the equilibria of the gas. Any quantity $h$ such that $(V,h)$ and $(V,P)$
+determine one another uniquely will do. At fixed $V$ this requires $h$ to be
+a strictly monotonic function of $P$, e.g.\ $h=\sqrt{P}$ or $h=\ln P$. More
+generally one may take a function of both $P$ and $V$ that is monotonic in
+$P$ at each fixed $V$, for example $h=PV$: given $V$ and $PV$ one recovers
+$P$. (Later, once temperature is defined, the temperature of the gas is the
+most familiar choice.)
+\end{solution}
+
+\begin{problem}
+Work can be done on a block of iron by compressing it and also by an external
+magnetic field. Is the block a standard system?
+\end{problem}
+\begin{solution}
+No. Iron is ferromagnetic and shows magnetic hysteresis: its magnetic state
+at a given moment depends on the fields it has been exposed to in the past,
+not only on the present values of a finite set of coordinates. Such
+history dependence is excluded already by the definition of a thermodynamic
+system, and so a fortiori for a standard one.
+\end{solution}
+
+\begin{problem}
+Which, if any, of the following are standard systems: (i) the moon; (ii) rock
+salt dissolved in water; (iii) a gas made of oxygen and hydrogen; (iv) a
+raindrop? Discuss (iii) carefully.
+\end{problem}
+\begin{solution}
+(i) No. Apart from not being in equilibrium (it keeps cooling), the moon is so
+massive that the mutual gravitational attraction of its parts cannot be
+neglected: condition (iii) fails.
+
+(ii) Yes: the solution behaves like the sample system (one d-coordinate, the
+volume, and one h-coordinate) under the usual conditions.
+
+(iii) It depends, and the question is deliberately ambiguous. If the oxygen
+and hydrogen are present as water vapour, the gas is standard. If instead we
+start with a mixture of O$_2$ and H$_2$ under ordinary conditions, change its
+volume adiabatically and then restore it, we may or may not end up with the
+same mixture: if it was compressed strongly enough at some stage, water
+vapour can have formed by reaction. The present properties then depend on the
+past history, violating the conditions on a thermodynamic system. Strictly
+this reflects the fact that on a long enough time scale an oxygen--hydrogen
+mixture is \emph{not} in equilibrium at all (\BNote{1}), so its quantitative
+description lies outside equilibrium thermodynamics. Only under special
+circumstances (reaction negligible on every time scale of interest) can it be
+treated as standard.
+
+(iv) No. A raindrop is small, and surface tension is essential to it:
+condition (ii) fails.
+\end{solution}

@@ -1,0 +1,195 @@
+% =====================================================================
+%  preamble.tex -- shared set-up for the Buchdahl study notes
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgpagella}
+\usepackage[sc]{mathpazo}
+\linespread{1.06}
+\usepackage[a4paper,margin=2.6cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{esint}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,
+  decorations.markings,patterns,shapes.geometric,shapes.misc,fit,
+  backgrounds,intersections,3d}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage[most]{tcolorbox}
+\usepackage{imakeidx}
+\makeindex[intoc,columns=2,title=Index]
+\usepackage[hidelinks=false,colorlinks=true,linkcolor=linkblue,
+  citecolor=linkblue,urlcolor=linkblue,bookmarksnumbered=true,
+  bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Colours
+% ---------------------------------------------------------------------
+\definecolor{linkblue}{HTML}{1F4E9A}
+\definecolor{quotebg}{HTML}{F3F0E6}
+\definecolor{quoteframe}{HTML}{8A6D1F}
+\definecolor{lawbg}{HTML}{E9F0FA}
+\definecolor{lawframe}{HTML}{1F4E9A}
+\definecolor{resbg}{HTML}{EEF6EE}
+\definecolor{resframe}{HTML}{2E7D32}
+\definecolor{notebg}{HTML}{F6F6F6}
+\definecolor{noteframe}{HTML}{777777}
+\definecolor{reconbg}{HTML}{FFF4E0}
+\definecolor{reconframe}{HTML}{D9822B}
+\definecolor{probframe}{HTML}{6A1B9A}
+\definecolor{accent}{HTML}{B03A2E}
+\definecolor{softblue}{HTML}{4A7BC8}
+\definecolor{softred}{HTML}{C8504A}
+\definecolor{softgreen}{HTML}{4A9A5A}
+\definecolor{softorange}{HTML}{E08A2E}
+\definecolor{softgray}{HTML}{9A9A9A}
+
+% ---------------------------------------------------------------------
+%  Chapters are called "Lecture"
+% ---------------------------------------------------------------------
+\renewcommand{\chaptername}{Lecture}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\scshape\color{linkblue}}
+  {Lecture \thechapter}{8pt}
+  {\normalfont\huge\bfseries\color{black}}
+  [\vspace{2pt}{\color{linkblue}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\scshape Study notes on Buchdahl}
+\fancyhead[RO]{\small\scshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptermark}[1]{\markboth{Lecture \thechapter.\ #1}{}}
+
+% equations numbered within lectures
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+
+% ---------------------------------------------------------------------
+%  Notation macros (following Buchdahl)
+% ---------------------------------------------------------------------
+\newcommand{\St}{\mathfrak{S}}            % a state
+\newcommand{\Ens}{\mathscr{K}}            % representative ensemble
+\newcommand{\K}{K}                        % a system
+\newcommand{\Kad}{K_{0}}                  % adiabatically isolated system
+\newcommand{\Ksur}{\bar{K}}               % surroundings of K
+\newcommand{\dd}{\mathrm{d}}              % upright d
+\newcommand{\dbar}{\delta}                % "element" of heat or work (mnemonic only)
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^{2} #1}{\partial #2^{2}}}
+\newcommand{\avg}[1]{\overline{#1}}       % ensemble mean
+\newcommand{\Zg}{\mathcal{Z}}             % grand canonical partition function
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Lec}[1]{\hyperref[lec:#1]{Lecture~#1}}
+\newcommand{\BNote}[1]{\hyperref[bnote:#1]{Note~#1}}
+\newcommand{\term}[1]{\textbf{#1}\index{#1}}   % defined term, indexed
+
+% ---------------------------------------------------------------------
+%  Boxes
+% ---------------------------------------------------------------------
+% (1) Verbatim quotation of a short formal statement from the book.
+%     Use ONLY for definitions / laws / formal statements.
+%     #1 = title, #2 = reference (e.g. Lecture 4, p. 11)
+\newtcolorbox{bquote}[2]{enhanced,breakable,
+  colback=quotebg,colframe=quoteframe,boxrule=0.6pt,arc=1.5mm,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,coltitle=quoteframe,
+  attach boxed title to top left={xshift=8pt,yshift=-2mm},
+  boxed title style={colback=white,colframe=quoteframe,boxrule=0.5pt,arc=1mm},
+  title={#1},
+  after upper={\par\hfill{\footnotesize\itshape --- Buchdahl, #2}}}
+
+% (2) A law of thermodynamics (quoted).
+\newtcolorbox{blaw}[2]{enhanced,breakable,
+  colback=lawbg,colframe=lawframe,boxrule=0.8pt,arc=1.5mm,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries,coltitle=white,
+  title={#1},
+  after upper={\par\hfill{\footnotesize\itshape --- Buchdahl, #2}}}
+
+% (3) A result / key relation in our own words.
+\newtcolorbox{result}[1][]{enhanced,breakable,
+  colback=resbg,colframe=resframe,boxrule=0.6pt,arc=1.5mm,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\bfseries\small,coltitle=white,
+  title={#1}}
+
+% (4) Summary of one of Buchdahl's ancillary Notes (own words).
+\newtcolorbox{bnote}[2]{enhanced,breakable,
+  colback=notebg,colframe=noteframe,boxrule=0.4pt,arc=1mm,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,coltitle=black,colbacktitle=notebg!70!noteframe,
+  title={Buchdahl's Note #1: #2},label={bnote:#1}}
+
+% (5) Flag for an equation reconstructed from the damaged OCR text.
+\newcommand{\listreconname}{Equations reconstructed from the damaged scan}
+\newcommand{\recon}[1]{%
+  \begin{tcolorbox}[enhanced,colback=reconbg,colframe=reconframe,
+    boxrule=0.5pt,arc=1mm,left=5pt,right=5pt,top=3pt,bottom=3pt,
+    fontupper=\small]
+  \textbf{Reconstruction.} #1
+  \end{tcolorbox}%
+  \addcontentsline{lor}{reconentry}{\protect\numberline{\thechapter}#1}}
+\makeatletter
+\newcommand{\l@reconentry}{\@dottedtocline{1}{0em}{2.2em}}
+\newcommand{\listofreconstructions}{%
+  \chapter*{\listreconname}
+  \addcontentsline{toc}{chapter}{\listreconname}
+  \markboth{\listreconname}{}
+  \noindent The text these notes were made from is an OCR extract of a scan
+  of mediocre quality. Wherever an equation was garbled, it was rebuilt from
+  the surrounding argument and checked by re-deriving it. Each such place is
+  flagged in the text by an orange box, and all of them are listed here
+  with the lecture in which they occur.\par\medskip
+  \@starttoc{lor}}
+\makeatother
+
+% (6) Problems (paraphrased) and worked solutions (own words)
+\newcounter{prob}[chapter]
+\newenvironment{problem}[1][]{%
+  \refstepcounter{prob}%
+  \par\medskip\noindent{\color{probframe}\bfseries Problem~\thechapter.\theprob}%
+  \if\relax\detokenize{#1}\relax\else\ {\color{probframe}(#1)}\fi.\ %
+  \itshape}{\par}
+\newenvironment{solution}{\par\smallskip\noindent
+  {\color{probframe}\scshape Solution.}\ }{\hfill$\square$\par\medskip}
+
+% Remarks
+\newenvironment{remark}{\par\smallskip\noindent\textbf{Remark.}\ }{\par\smallskip}
+
+% Figures: shared TikZ styles
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  state/.style={circle,fill=black,inner sep=1.3pt},
+  sysbox/.style={draw,thick,rounded corners=2pt,fill=softblue!8},
+  adiabatic/.style={line width=2.4pt,draw=black!80},
+  diathermic/.style={line width=0.8pt,draw=black!80,dashed},
+  axis line/.style={->,thick},
+  lbl/.style={font=\small},
+}
+\pgfplotsset{
+  every axis/.append style={font=\small,line width=0.7pt,tick style={line width=0.5pt}},
+  buch/.style={axis lines=left,xlabel style={at={(ticklabel* cs:1)},anchor=north west},
+    ylabel style={at={(ticklabel* cs:1)},anchor=south west,rotate=-90},
+    samples=150,smooth,no markers},
+}

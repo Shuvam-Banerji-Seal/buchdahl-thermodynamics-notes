@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 5 · The First Law. Energy and Heat · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .hit { fill: transparent; }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .area { fill: var(--blue-soft); opacity: .16; }
+  svg .area-neg { fill: var(--red-soft); opacity: .16; }
+</style>
+</head>
+<body data-lecture="5">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 5</div>
+  <h1>The First Law. Energy and Heat</h1>
+  <p class="lede">In adiabatic transitions work depends only on the end states. That single
+  fact defines the internal energy, and heat is then simply the amount by which actual
+  work falls short of adiabatic work.</p>
+</header>
+
+<h2>Energy of a mechanical system</h2>
+<p>When a mechanical system is deformed slowly, the work done against its internal forces
+depends only on the initial and final configurations (for perfectly elastic parts, Note 12).
+So there is a function $E$ of the d-coordinates whose increase equals the work done on the
+system, defined up to an additive constant. "Conservation of energy" means here just that
+$E$ is unchanged when no net work is done.</p>
+
+<h2>The difficulty with thermodynamic systems</h2>
+<p>For a thermodynamic system the work done is <em>not</em> fixed by the change of the
+d-coordinates. Stirring a gas does work on it while the volume stays put, and nothing obliges
+the h-coordinate to end anywhere in particular. The work seems to vanish. The way out is to
+remember that there are two kinds of interaction and to exclude the thermal one again: look at
+adiabatic transitions only. Experiment then says:</p>
+<div class="box law"><div class="box-title">First Law (Buchdahl, Lecture 5)</div>
+the amount of work done by a system in an adiabatic transition depends on the terminal states alone.
+<span class="cite">Buchdahl, Lecture 5</span></div>
+<p>It does not matter whether the transition is reversible, nor which intermediate states (if
+any) it passes through.</p>
+
+<figure class="interactive" id="fig-paths">
+  <svg id="svg-paths" viewBox="0 0 640 360" role="img" aria-label="Adiabatic paths between two states and a bar chart of the work done along them"></svg>
+  <div class="controls">
+    <label>Stir at volume $V_\mathrm{s}$
+      <input type="range" id="pa-vs" min="0.5" max="3.4" step="0.01" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="pa-readout"></div>
+  <figcaption>A diatomic ideal gas ($\gamma=1.4$, $U=PV/(\gamma-1)$) goes adiabatically from S′
+  to S″ (drag S″). Each route is: slow adiabatic change of volume to $V_\mathrm s$, stirring at
+  fixed $V_\mathrm s$ until the gas reaches the adiabat of S″, then slow adiabatic change of
+  volume to S″. Slide $V_\mathrm s$: the pieces of work (bars) change a lot, but their sum, the
+  green bar, does not move. That is the first law. If you drag S″ below the adiabat of S′, it can
+  no longer be reached adiabatically; the figure then runs the transition the other way and
+  reverses the sign (Buchdahl's Note 14).</figcaption>
+</figure>
+
+<h2>The energy function</h2>
+<p>Write $x$ for the whole set of coordinates. By the first law the work done by $K_0$ in an
+adiabatic transition from $\mathfrak S^*[x^*]$ to $\mathfrak S^{**}[x^{**}]$ is some function
+$\Phi(x^*,x^{**})$. Going $x'\to x''\to x'''$ in two steps must give the same work as going
+directly, so</p>
+$$\Phi(x',x'')+\Phi(x'',x''')=\Phi(x',x''')\quad\text{for every } x''.$$
+<p>The intermediate $x''$ can only cancel if $\Phi(x',x'')=U(x')-U(x'')$ for some function $U$.
+This $U$ is the <strong>internal energy</strong> of $K$, defined up to an additive constant. In
+any adiabatic transition the work done by the system equals the decrease of its energy:</p>
+$$W_0+\Delta U=0 .$$
+
+<h2>Heat</h2>
+<p>Without adiabatic isolation the work $W$ actually done by $K$ between the same two states
+need not equal $W_0$. One abbreviates</p>
+$$Q = W+\Delta U$$
+<p>and, for historical reasons, calls $Q$ the heat absorbed by $K$. Buchdahl stresses what this
+means: $Q$ is the difference between two amounts of work, the work actually done and the work
+that an adiabatic transition between the same states would have done. In particular a
+transition is adiabatic exactly when $Q=0$; that is a consequence, not a definition, since
+"adiabatic" was needed to state the law. (Note the sign convention: $W$ is work done
+<em>by</em> the system, $Q$ heat taken <em>in</em> by it.)</p>
+
+<figure class="interactive" id="fig-heat">
+  <svg id="svg-heat" viewBox="0 0 640 360" role="img" aria-label="A quasi-static path between two states with the work shaded"></svg>
+  <div class="controls">
+    <button id="ht-straight">Straight path</button>
+    <button id="ht-adiabat">Follow the adiabat of S′</button>
+    <button id="ht-swap">Reverse direction</button>
+  </div>
+  <div class="readout" id="ht-readout"></div>
+  <figcaption>A quasi-static, non-adiabatic transition of the same gas from S′ to S″ along a curve
+  you shape with the control point (drag all three points). The shaded area is $W=\int P\,dV$
+  (blue where the volume grows, red where it shrinks). $\Delta U$ depends only on the end points;
+  $W$ and hence $Q=W+\Delta U$ depend on the path. The dashed curve is the adiabat through S′.
+  "Follow the adiabat" moves S″ onto it and makes the path run along it: then $Q=0$, and dragging
+  the control point away from it brings heat back in.</figcaption>
+</figure>
+
+<h2>Further properties</h2>
+<p>Experiment shows that the energy of a system has a lower bound; for most systems it has no
+upper bound, and Buchdahl assumes throughout (unless stated otherwise) that $U$ can be raised
+indefinitely, even by isometric means such as stirring.</p>
+<p>A <strong>perpetual motion machine of the first kind</strong> would be a cyclic device,
+interacting only mechanically, that keeps doing work. After each cycle it is back in its initial
+state, so $\Delta U=0$; with $Q=0$ this gives $W=0$. The failure of every attempt is evidence for
+the first law.</p>
+<p>For two standard systems $K_A$, $K_B$ taken together as $K_C$ the work done is the sum of the
+separate amounts (no surface forces, no long-range interactions), hence $U_C=U_A+U_B$ and
+$Q_C=Q_A+Q_B$: energy and heat are additive, for standard systems.</p>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>A rigid adiabatic box is divided by a partition, gas on one side, vacuum on the other. The
+partition is removed and the gas fills the box. What is $\Delta U$?</p>
+<details><summary>Answer</summary>$\Delta U=0$: the walls are adiabatic, so $Q=0$, and the box is
+rigid, so $W=0$.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+Adiabatic work depends only on the end states, so it is the decrease of a state function, the
+energy $U$: $W_0+\Delta U=0$. For any transition the heat absorbed is $Q=W+\Delta U$, the excess of
+actual over adiabatic work done by the system. Energy is bounded below, additive for standard
+systems, and a perpetual motion machine of the first kind is impossible.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const G = 1.4;
+  const U = (V, P) => P * V / (G - 1);
+  function handle(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 8, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 11, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  const place = (h, F, p) => h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`);
+
+  /* ---------- Figure 1: different adiabatic paths, same work ---------- */
+  (function () {
+    const svg = document.getElementById("svg-paths");
+    const read = document.getElementById("pa-readout");
+    const S1 = [1.0, 2.5];
+    let S2 = [2.6, 1.5], Vs = 1;
+    const F = BK.frame(svg, { x: [0.4, 3.5], y: [0, 6], xlabel: "", ylabel: "P", margin: { l: 40, r: 250, t: 16, b: 38 } });
+    BK.el("text", { x: 386, y: 330, "text-anchor": "end", "font-style": "italic", text: "V" }, F.g);
+    const B = BK.frame(svg, { x: [0, 4], y: [-6, 6], margin: { l: 440, r: 10, t: 16, b: 38 }, xticks: false, yticks: [-6, -3, 0, 3, 6], axisAtZero: true, ylabel: "work done by gas" });
+    const dyn = BK.el("g", {}, F.layer), bars = BK.el("g", {}, B.g);
+    BK.el("circle", { cx: F.sx(S1[0]), cy: F.sy(S1[1]), r: 7, class: "f-blue dot" }, F.g);
+    BK.el("text", { x: F.sx(S1[0]) + 10, y: F.sy(S1[1]) - 9, text: "S′", "font-weight": 600 }, F.g);
+    const h2 = handle(F.g, "f-orange", "S″");
+    const c = (p) => p[1] * Math.pow(p[0], G);
+    const Uc = (cc, V) => cc * Math.pow(V, 1 - G) / (G - 1);   // energy on adiabat cc at volume V
+    function draw() {
+      BK.clear(dyn); BK.clear(bars);
+      const c1 = c(S1), c2 = c(S2);
+      const fwd = c2 >= c1;                                       // S'' accessible from S'?
+      const [A, Bp, cA, cB] = fwd ? [S1, S2, c1, c2] : [S2, S1, c2, c1];
+      [c1, c2].forEach((cc, i) => { const p = F.plot((V) => cc * Math.pow(V, -G), (i ? "c-orange" : "c-blue") + " dashed"); p.setAttribute("stroke-width", 1); dyn.appendChild(p); });
+      // route from A to B: adiabat cA to Vs, stir to cB, adiabat cB to B
+      const leg1 = BK.num.linspace(A[0], Vs, 60).map((V) => [V, cA * Math.pow(V, -G)]);
+      const leg3 = BK.num.linspace(Vs, Bp[0], 60).map((V) => [V, cB * Math.pow(V, -G)]);
+      [leg1, [[Vs, cA * Math.pow(Vs, -G)], [Vs, cB * Math.pow(Vs, -G)]], leg3].forEach((pts, i) => {
+        const p = F.path(pts, "curve " + (i === 1 ? "c-red" : "c-green")); p.setAttribute("stroke-width", 3); dyn.appendChild(p);
+      });
+      place(h2, F, S2);
+      const Wa = Uc(cA, A[0]) - Uc(cA, Vs);
+      const Ws = -(Uc(cB, Vs) - Uc(cA, Vs));
+      const Wb = Uc(cB, Vs) - Uc(cB, Bp[0]);
+      const sgn = fwd ? 1 : -1;                                   // report work for S' -> S''
+      const vals = [[sgn * Wa, "f-green", "slow V₁"], [sgn * Ws, "f-red", "stir"], [sgn * Wb, "f-green", "slow V₂"], [sgn * (Wa + Ws + Wb), "f-blue", "total"]];
+      vals.forEach(([v, cls, lab], i) => {
+        const y0 = B.sy(0), y1 = B.sy(BK.num.clamp(v, -6, 6));
+        BK.el("rect", { x: B.sx(i + 0.15), width: B.sx(0.7) - B.sx(0), y: Math.min(y0, y1), height: Math.abs(y1 - y0), class: cls }, bars);
+        BK.el("text", { x: B.sx(i + 0.5), y: B.sy(-6) + 16, "text-anchor": "middle", "font-size": 11, text: lab }, bars);
+        BK.el("text", { x: B.sx(i + 0.5), y: v >= 0 ? y1 - 4 : y0 - 4, "text-anchor": "middle", "font-size": 11, text: v.toFixed(2) }, bars);
+      });
+      const dU = U(S2[0], S2[1]) - U(S1[0], S1[1]);
+      read.innerHTML = `Work done by the gas from S′ to S″: ${(sgn * Wa).toFixed(3)} + (${(sgn * Ws).toFixed(3)}) + ${(sgn * Wb).toFixed(3)} = <b>${(sgn * (Wa + Ws + Wb)).toFixed(3)}</b>, ` +
+        `and $-\\Delta U = ${(-dU).toFixed(3)}$. ` +
+        (fwd ? `<span class="ok">Independent of the route.</span>`
+             : `<span class="bad">S″ is not accessible from S′</span> (it lies below the adiabat of S′), so the figure measures the adiabatic work from S″ to S′ and changes its sign.`);
+      BK.renderMath(read);
+    }
+    BK.draggable(h2, svg, F, (x, y) => { S2 = [BK.num.clamp(x, 0.45, 3.45), BK.num.clamp(y, 0.1, 5.9)]; draw(); });
+    BK.slider("pa-vs", (v) => { Vs = v; draw(); }, (v) => v.toFixed(2));
+    draw();
+  })();
+
+  /* ---------- Figure 2: heat along a non-adiabatic path ---------- */
+  (function () {
+    const svg = document.getElementById("svg-heat");
+    const read = document.getElementById("ht-readout");
+    let A = [0.8, 3.2], Bp = [3.0, 1.2], C = [1.3, 1.0];
+    const F = BK.frame(svg, { x: [0.3, 3.6], y: [0, 4.5], xlabel: "V", ylabel: "P", margin: { l: 44, r: 16, t: 16, b: 38 } });
+    const dyn = BK.el("g", {}, F.layer);
+    const hA = handle(F.g, "f-blue", "S′"), hB = handle(F.g, "f-orange", "S″"), hC = handle(F.g, "f-green", "");
+    const N = 400;
+    let onAdiabat = false;                 // path follows the adiabat through S' exactly
+    const curve = () => onAdiabat
+      ? BK.num.linspace(0, 1, N + 1).map((t) => { const V = A[0] + (Bp[0] - A[0]) * t; return [V, A[1] * Math.pow(A[0] / V, G)]; })
+      : BK.num.linspace(0, 1, N + 1).map((t) => [
+      (1 - t) * (1 - t) * A[0] + 2 * t * (1 - t) * C[0] + t * t * Bp[0],
+      (1 - t) * (1 - t) * A[1] + 2 * t * (1 - t) * C[1] + t * t * Bp[1]]);
+    function draw() {
+      BK.clear(dyn);
+      const pts = curve();
+      // shade work: trapezoid strips coloured by sign of dV
+      let W = 0, run = [pts[0]], runSign = null;
+      const flush = () => {
+        if (run.length < 2) return;
+        const poly = [[run[0][0], 0], ...run, [run[run.length - 1][0], 0]].map((q) => `${F.sx(q[0]).toFixed(1)},${F.sy(q[1]).toFixed(1)}`).join(" ");
+        BK.el("polygon", { points: poly, class: runSign ? "area" : "area-neg" }, dyn);
+      };
+      for (let i = 0; i < N; i++) {
+        const [v0, p0] = pts[i], [v1, p1] = pts[i + 1];
+        W += 0.5 * (p0 + p1) * (v1 - v0);
+        const sg = v1 >= v0;
+        if (runSign !== null && sg !== runSign) { flush(); run = [pts[i]]; }
+        runSign = sg; run.push(pts[i + 1]);
+      }
+      flush();
+      const cA = A[1] * Math.pow(A[0], G);
+      const ad = F.plot((V) => cA * Math.pow(V, -G), "c-muted dashed"); ad.setAttribute("stroke-width", 1.2); dyn.appendChild(ad);
+      if (!onAdiabat) { const guide = F.path([A, C, Bp], "curve c-muted dashed"); guide.setAttribute("stroke-width", 0.8); dyn.appendChild(guide); }
+      dyn.appendChild(F.path(pts, "curve c-blue"));
+      place(hA, F, A); place(hB, F, Bp); place(hC, F, C);
+      const dU = U(Bp[0], Bp[1]) - U(A[0], A[1]), Q = W + dU;
+      read.innerHTML = `$W=\\int P\\,dV = ${W.toFixed(3)}$, $\\Delta U = ${dU.toFixed(3)}$, so $Q = W+\\Delta U = ${Q.toFixed(3)}$: ` +
+        (Math.abs(Q) < 0.02 ? `<span class="ok">no heat</span>; the transition is (as good as) adiabatic.`
+          : Q > 0 ? `heat is <b>absorbed</b> by the gas; it did ${Q.toFixed(3)} more work than an adiabatic transition between the same states would have.`
+                  : `heat is <b>given out</b>; it did ${(-Q).toFixed(3)} less work than an adiabatic transition between the same states would have.`);
+      BK.renderMath(read);
+    }
+    const cl = (x, y) => [BK.num.clamp(x, 0.35, 3.55), BK.num.clamp(y, 0.05, 4.45)];
+    BK.draggable(hA, svg, F, (x, y) => { onAdiabat = false; A = cl(x, y); draw(); });
+    BK.draggable(hB, svg, F, (x, y) => { onAdiabat = false; Bp = cl(x, y); draw(); });
+    BK.draggable(hC, svg, F, (x, y) => { onAdiabat = false; C = cl(x, y); draw(); });
+    document.getElementById("ht-straight").addEventListener("click", () => { onAdiabat = false; C = [(A[0] + Bp[0]) / 2, (A[1] + Bp[1]) / 2]; draw(); });
+    document.getElementById("ht-adiabat").addEventListener("click", () => {
+      const cA = A[1] * Math.pow(A[0], G);
+      Bp = [Bp[0], cA * Math.pow(Bp[0], -G)];
+      // control point that makes the quadratic hug the adiabat: tangent intersection
+      const slope = (V) => -G * cA * Math.pow(V, -G - 1);
+      const m1 = slope(A[0]), m2 = slope(Bp[0]);
+      if (Math.abs(m1 - m2) > 1e-9) {
+        const x = (Bp[1] - A[1] + m1 * A[0] - m2 * Bp[0]) / (m1 - m2);
+        C = cl(x, A[1] + m1 * (x - A[0]));
+      }
+      onAdiabat = true;
+      draw();
+    });
+    document.getElementById("ht-swap").addEventListener("click", () => { const t = A; A = Bp; Bp = t; if (onAdiabat) { C = cl(C[0], C[1]); } draw(); });
+    draw();
+  })();
+});
+</script>
+</body>
+</html>

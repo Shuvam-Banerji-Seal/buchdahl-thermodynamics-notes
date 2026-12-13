@@ -1,0 +1,533 @@
+% =====================================================================
+\chapter{Pseudo-States Revisited: Phenomenological Theory of Fluctuations. Ensembles}\label{lec:12}
+% =====================================================================
+
+\section{How does a system ``know'' it is in equilibrium?}\label{sec:12-know}
+Pseudo-states were introduced (\Lec{10}) to give concrete form to the idea that
+the stability of systems must formally be tied to the Entropy Principle. If an
+isolated standard system $\K$ were not stable it would eventually reach some
+state $\St'$ of entropy $S'$ greater than that of the initial ``state'' $\St$.
+The quotation marks matter: $\K$ was then not initially in a state at all, and
+no entropy could be ascribed to it. Interpreting the initial condition as a
+pseudo-state makes everything well defined.
+
+But a new worry arises. Suppose $\K$ is in a state $\St$; put naively, how does
+$\K$ ``know'' that every neighbouring pseudo-state $\St^*$ corresponding to
+$\St$ has smaller entropy? We made pseudo-states physically realisable by
+modifying $\K$, but $\K$ left to itself is not ``aware'' of what would happen
+under other circumstances.
+
+Nature resolves this. Closer inspection shows that, contrary to what has been
+assumed so far, \emph{no system is quiescent} when left alone, even on the
+phenomenological scale. The density of a gas is not strictly uniform but
+fluctuates about a mean value near any chosen point; the energy of a
+subsystem of $\K$ fluctuates about a mean value; and so on. A system nominally
+in a state $\St$ thus by itself explores neighbouring conditions, and each such
+neighbouring condition is equivalent to a pseudo-state corresponding to $\St$
+(\BNote{40}). These are \term{fluctuations}.
+
+\begin{bnote}{40}{Variational principles and fictitious comparisons}
+Other branches of physics also compare the actual course of events with
+fictitious ones, whenever their laws are cast as variational principles
+(Fermat's, Hamilton's). The question just raised applies to them equally,
+though it is mostly ignored. Such principles always belong to theories that
+approximate more complete and conceptually different ones. Non-relativistic
+quantum mechanics, for instance, supersedes Newtonian mechanics, and its
+``sum over histories'' formulation is a vivid reminder of how a dynamical
+system explores motions forbidden by Hamilton's Principle.
+\end{bnote}
+
+\section{Re-interpreting the value of a quantity}\label{sec:12-value}
+Does this restlessness not invalidate everything done so far, back to the very
+definition of a state? It does, unless we accept a significant
+re-interpretation of ``the value of a quantity $\mathsf A$'' that may fluctuate
+under given circumstances. Ignoring experimental error, the value was so far
+taken to be the result $A$ of a single measurement of $\mathsf A$.
+\emph{Henceforth} it is understood to be the \emph{mean} $\avg A$ of the results
+$A$ of a large number of repeated measurements of $\mathsf A$, all made by the
+same generic prescription (which is what defines the quantity $\mathsf A$ in the
+first place).
+
+On the whole it is wise to consider fluctuations of \emph{extensive}
+quantities only: the very interpretation of fluctuations of intensive
+quantities easily leads to difficulties.
+
+\section{Temporal means and ensemble means}\label{sec:12-ensembles}
+The mean just described is a \term{temporal mean}: it comes from a large
+number $\nu$ of measurements made one after the other on the one system $\K$.
+Conceptually it is often simpler to use another kind of mean, the
+\term{ensemble mean}. Imagine a very large number $\nu$ of copies of $\K$, each
+prepared consistently with whatever information is available about $\K$
+itself. If, say, $\K$ has a given volume and physico-chemical composition and
+is in diathermic equilibrium with surroundings at temperature $T$, then so is
+each copy.
+
+\begin{bquote}{Representative ensemble}{Lecture 12}
+$K$ together with its copies is called a representative ensemble $\Ens$ of $K$
+appropriate to the given information.
+\end{bquote}
+
+\noindent The value of $\mathsf A$ is now the mean $\avg A$ of the results of
+measuring $\mathsf A$ \emph{simultaneously} on all members of $\Ens$. It is
+taken for granted that the temporal and ensemble means are numerically equal,
+at least as $\nu\to\infty$. Correspondingly, a ``single measurement'' of
+$\mathsf A$ now means a measurement on a randomly selected member of $\Ens$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % heat bath background
+  \fill[softorange!12,rounded corners=4pt] (-0.3,-0.3) rectangle (6.3,4.3);
+  \node[font=\scriptsize,softorange!70!black,anchor=north west] at (-0.25,4.25) {surroundings at temperature $T$};
+  \foreach \i/\j/\h in {0/0/0.55,1/0/0.30,2/0/0.62,3/0/0.45,
+                        0/1/0.40,1/1/0.70,2/1/0.48,3/1/0.35,
+                        0/2/0.50,1/2/0.58,2/2/0.25,3/2/0.52}{
+    \begin{scope}[shift={(\i*1.55,\j*1.25)}]
+      \draw[diathermic,fill=softblue!10] (0,0) rectangle (1.2,0.95);
+      \fill[softblue] (0.95,0.08) rectangle (1.08,{0.08+\h});
+      \node[font=\tiny] at (0.45,0.47) {$\K$};
+    \end{scope}}
+  \node[font=\small,align=center] at (3,-0.75) {representative ensemble $\Ens$:
+     $\nu$ copies, same $V$, composition, $T$};
+  % arrow
+  \draw[->,very thick,accent] (6.6,2) -- node[above,font=\scriptsize,align=center]{measure $\mathsf A$\\ on all members} (8.4,2);
+  % histogram
+  \begin{scope}[shift={(8.8,0.3)}]
+    \draw[axis line] (0,0) -- (4.3,0) node[below,font=\small] {$A$};
+    \draw[axis line] (0,0) -- (0,3.4) node[left,font=\small] {$\psi$};
+    \foreach \x/\hh in {0.3/0.18,0.7/0.6,1.1/1.45,1.5/2.45,1.9/2.95,2.3/2.7,2.7/1.85,3.1/0.95,3.5/0.38,3.9/0.12}{
+      \fill[softblue!45,draw=softblue] (\x-0.2,0) rectangle (\x+0.2,\hh);}
+    \draw[thick,accent,domain=0:4.2,samples=80] plot (\x,{2.95*exp(-((\x-2.0)^2)/(2*0.72^2))});
+    \draw[densely dotted] (2.0,0) -- (2.0,3.05);
+    \node[font=\small,anchor=north] at (2.0,-0.02) {$\avg A$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The ensemble idea. Each member of $\Ens$ is a copy of $\K$ prepared
+with the same information (here: given volume and composition, diathermic
+contact with surroundings at $T$). The bar in each box indicates the value of
+the fluctuating quantity found in that member at the moment of measurement.
+The histogram of the results tends to the probability density $\psi(A)$, and
+its mean is the value $\avg A$ ascribed to $\mathsf A$.}
+\label{fig:12-ensemble}
+\end{figure}
+
+\section{The basic assumption about the probability}\label{sec:12-assumption}
+What is the probability $\psi(A)\,\dd A$ that a single measurement of
+$\mathsf A$ gives a result in $(A,A+\dd A)$? Suppose first that $\mathsf A$ is
+the only fluctuating quantity. $\K$ is a standard system, and so is the
+composite system $\K^+$ formed by $\K$ and its surroundings $\K^\dagger$, in
+keeping with the idea that the fluctuations occur under thermal interaction
+between $\K$ and $\K^\dagger$ (\BNote{41}).
+\recon{The superscripts in this lecture are hard to read in the scan; they are
+restored as $\K^\dagger$ for the surroundings, $\K^+$ for the composite of
+$\K$ and $\K^\dagger$, and $S^+$ for the entropy of the equilibrium state of
+$\K^+$, which is consistent with every formula in which they occur.}
+
+Having found the value $A$ in a single measurement, we say that at that moment
+the member of $\Ens$ concerned, together with its surroundings, was exploring
+a pseudo-state $\St^*$ in which $\mathsf A$ had just the value $A$. Unless
+$A=\avg A$, the entropy $S^*$ of $\St^*$ is less than the entropy $S^+$ of the
+state $\St^+$ that satisfies the equilibrium conditions. The same holds if
+several quantities $\mathsf A,\mathsf B,\dots$ fluctuate together; then
+$\psi(A,B,\dots)\,\dd A\,\dd B\cdots$ is the probability that a single
+simultaneous measurement gives values in $(A,A+\dd A)$, $(B,B+\dd B)$,
+$\dots$ In either case the complete absence of fluctuations corresponds to the
+vanishing of
+\begin{equation}\label{eq:12-sigma}
+\sigma=S^+-S^*\qquad(\ge 0),
+\end{equation}
+which suggests a close link between $\psi$ and $\sigma$.
+
+\begin{bquote}{Basic assumption}{Lecture 12}
+We therefore make the basic assumption that $\psi$ depends upon $A,B,\dots$
+only through $\sigma$, that is to say, that there exists a function $p$ of
+$\sigma$ such that $\psi=p(\sigma)$.
+\end{bquote}
+
+\begin{bnote}{41}{Why thermal contact with the surroundings is needed}
+If these conditions are not met, the problems become indeterminate with the
+information available. Example: let $\K$ be the sample system, adiabatically
+separated from surroundings $\K^\dagger$ consisting of a gas around it, itself
+enclosed in a rigid adiabatic envelope. The piston forming part of the wall of
+$\K$ is initially held at rest by the equal and opposite forces of $\K$ and
+$\K^\dagger$. Displace it and let go: it oscillates, the oscillations dying
+away through friction inside both $\K$ and $\K^\dagger$. Since nothing is known
+about these frictional forces, the final position of the piston cannot be
+predicted. With a diathermic piston matters are different: two further facts
+are known, namely that initially and finally the temperature of $\K$ equals
+that of $\K^\dagger$, and the problem is no longer indeterminate.
+\end{bnote}
+
+\section{The exponential law}\label{sec:12-exponential}
+Clearly $p$ must fall off rapidly as $\sigma$ grows, reflecting the increasing
+rarity of larger fluctuations. One can do much better. Consider a composite
+$\K$ of subsystems $\K_1$, $\K_2$ in mutual diathermic contact (\BNote{42}),
+of a kind for which, as regards fluctuations, the influence of the
+surroundings completely outweighs the influence of each subsystem on the
+other. Then the fluctuations in $\K_1$ and $\K_2$ are statistically independent
+and their probabilities multiply:
+\begin{equation}\label{eq:12-multiply}
+\psi(A_1,B_1,\dots,A_2,B_2,\dots)=\psi_1(A_1,B_1,\dots)\,\psi_2(A_2,B_2,\dots).
+\end{equation}
+Combined with the basic assumption and the additivity of entropy
+($\sigma=\sigma_1+\sigma_2$), this requires the functional equation
+\begin{equation}\label{eq:12-functional}
+p_1(\sigma_1)\,p_2(\sigma_2)=p(\sigma_1+\sigma_2),
+\end{equation}
+whose solution (\BNote{43}) is
+\begin{equation}\label{eq:12-exp}
+p_j=\kappa_j\,\e^{-\sigma_j/k}\qquad(j=1,2).
+\end{equation}
+Here $\kappa_j$ is a normalising constant, fixed by
+$\int p_j\,\dd A_j\,\dd B_j\cdots=1$, and $k$ is a \emph{universal} positive
+constant (it will turn out to be Boltzmann's constant).
+
+\begin{bnote}{42}{Ensembles of the subsystems}
+$\K_1$, $\K_2$ and $\K$ have representative ensembles $\Ens_1$, $\Ens_2$ and
+$\Ens$. Here it is convenient to take $\Ens_1$ ($\Ens_2$) to consist of all the
+members of $\Ens$ with the $\K_2$-part ($\K_1$-part) of each member ignored
+throughout.
+\end{bnote}
+
+\begin{bnote}{43}{Solving the functional equation}
+Differentiate \eqref{eq:12-functional} with respect to $\sigma_1$ and to
+$\sigma_2$: both give $p'(\sigma_1+\sigma_2)$, so $p_1'p_2=p_1p_2'$, i.e.\
+$p_1'/p_1=p_2'/p_2$ (primes: derivatives with respect to the argument). The
+left side depends only on $\sigma_1$, the right only on $\sigma_2$, and these
+are independent, so both equal one constant, written $-1/k$. Integrating,
+$p_j=\kappa_j\exp(-\sigma_j/k)$. Since $p_j>0$ and $p_j'<0$ (larger
+fluctuations are rarer), $k>0$. (Since any system may be paired with any
+other, the same $k$ serves for all systems.)
+\end{bnote}
+
+\section{Small fluctuations: the Gaussian law}\label{sec:12-gauss}
+Return to a single system and suppose all fluctuations relatively very small.
+Rename $\mathsf A,\mathsf B,\dots$ as $\mathsf A_1,\mathsf A_2,\dots$ and put
+$a_i=A_i-\avg A_i$; only the dominant terms of $\sigma$ are needed. Because of
+the equilibrium conditions $\sigma$ has no terms linear in the $a_i$, so
+generically (\BNote{44})
+\begin{equation}\label{eq:12-gauss}
+\psi(A_1,A_2,\dots)=\kappa\exp\Bigl(-\sum_{i,j}\alpha_{ij}a_ia_j\Bigr),
+\qquad \sigma/k=\sum_{i,j}\alpha_{ij}a_ia_j ,
+\end{equation}
+with constant symmetric coefficients $\alpha_{ij}$ (independent of the $a$'s).
+\recon{Eq.~\eqref{eq:12-gauss}: the double sum and the coefficients
+$\alpha_{ij}$ are garbled in the scan; restored
+as the quadratic form in the fluctuations, $\kappa$ being the normalising
+constant.}
+
+\begin{bnote}{44}{When there are no quadratic terms}
+The quadratic terms might happen to vanish. Cubic terms alone would not do;
+at least quartic terms would be needed for $\int\exp(-\sigma/k)\,\dd a_1\dd
+a_2\cdots$ to converge. But the simple-minded phenomenological theory is
+inadequate in such cases anyway. This happens for example at a critical point,
+where the dominant terms would indeed be quartic, but where terms of a quite
+different kind have been neglected.
+\end{bnote}
+
+\paragraph{Second moments.}
+A convenient overall measure of the fluctuations of individual quantities and
+of the correlations between them is the set of \term{second moments}
+\begin{equation}\label{eq:12-moments}
+A_{ij}=\avg{a_ia_j}=\kappa\int a_ia_j\exp(-\sigma/k)\,\dd a_1\,\dd a_2\cdots .
+\end{equation}
+In particular $\delta A_i=\sqrt{A_{ii}}$ is the \term{root mean square
+fluctuation} of $\mathsf A_i$. The $A_{ij}$ follow by mere differentiation once
+\begin{equation}\label{eq:12-J}
+J=\int\exp(-\sigma/k)\,\dd a_1\,\dd a_2\cdots
+\end{equation}
+is known. Normalisation $\int\psi\,\dd a_1\dd a_2\cdots=1$ gives $\kappa=1/J$.
+Differentiating $J$ under the integral sign with respect to $\alpha_{ii}$
+brings down $-a_i^2$; with respect to an off-diagonal $\alpha_{ik}$ ($=\alpha_{ki}$,
+which occurs twice in the sum) it brings down $-2a_ia_k$. Hence
+\begin{equation}\label{eq:12-Aij}
+A_{ii}=-\frac{\partial\ln J}{\partial\alpha_{ii}},\qquad
+A_{ik}=-\frac12\,\frac{\partial\ln J}{\partial\alpha_{ik}}\quad(i\ne k).
+\end{equation}
+If $r$ variables fluctuate (\BNote{45}),
+\begin{equation}\label{eq:12-Jvalue}
+J=\Bigl(\frac{\pi^r}{j}\Bigr)^{1/2},\qquad j=\det(\alpha_{ik}).
+\end{equation}
+\recon{Eqs.~\eqref{eq:12-Aij}--\eqref{eq:12-Jvalue}: the factors and indices are
+garbled in the scan; restored by differentiating the Gaussian integral and
+checked against the special cases worked in the text.}
+Thus $A_{ii}=\tfrac12\,\partial\ln j/\partial\alpha_{ii}$ and
+$A_{ik}=\tfrac14\,\partial\ln j/\partial\alpha_{ik}$; by the cofactor rule this
+is the compact statement $A=\tfrac12\,\alpha^{-1}$ (the matrix of second
+moments is half the inverse of the matrix of the quadratic form). For one
+variable: $A_{11}=1/2\alpha_{11}$. For two, with $j=\alpha_{11}\alpha_{22}-\alpha_{12}^2$:
+\begin{equation}\label{eq:12-two}
+A_{11}=\frac{\alpha_{22}}{2j},\qquad A_{22}=\frac{\alpha_{11}}{2j},\qquad A_{12}=-\frac{\alpha_{12}}{2j}.
+\end{equation}
+
+\begin{bnote}{45}{The Gaussian integral}
+To evaluate $J$, bring the quadratic form $\sum\alpha_{ij}a_ia_j$ to a sum of
+squares by a linear substitution $a=Lb$ (matrix notation) with
+$\tilde L\alpha L=1$, the tilde denoting the transpose. Taking determinants,
+$(\det L)^2\det\alpha=1$, so $\det L=j^{-1/2}$. The substitution turns $J$ into
+$(\det L)\int\exp(-\sum_ib_i^2)\,\dd b_1\dd b_2\cdots=j^{-1/2}\bigl(\int
+\e^{-b^2}\dd b\bigr)^r$. Only a small neighbourhood of $a=0$ contributes
+appreciably, so the integrations may safely be extended from $-\infty$ to
+$\infty$, each giving $\sqrt\pi$; hence $J=(\pi^r/j)^{1/2}$.
+\end{bnote}
+
+\section{Energy fluctuations at fixed volume}\label{sec:12-energy}
+The simplest example: energy fluctuations of the sample system $\K$ at fixed
+volume, in diathermic contact with surroundings $\K^\dagger$. If $\K$ takes
+the energy $U+u$, the surroundings have $U^\dagger-u$, since $U+U^\dagger$ is
+fixed. So
+\begin{equation}\label{eq:12-sigmaU}
+\sigma=S(U,V)+S^\dagger(U^\dagger,V^\dagger)-S(U+u,V)-S^\dagger(U^\dagger-u,V^\dagger).
+\end{equation}
+The linear terms cancel, as they must, because $T=T^\dagger$
+($\partial S/\partial U=\partial S^\dagger/\partial U^\dagger$). To the required
+order, using $\partial^2S/\partial U^2=-1/CT^2$ (cf.\
+\hyperref[prob:10-2]{Problem~10.2}),
+\begin{equation}\label{eq:12-sigmaU2}
+\sigma=-\frac12\Bigl(\frac{\partial^2S}{\partial U^2}+\frac{\partial^2S^\dagger}{\partial U^{\dagger2}}\Bigr)u^2
+=\frac12\bigl(C^{-1}+C^{\dagger-1}\bigr)T^{-2}u^2 .
+\end{equation}
+The surroundings are naturally taken very large compared with $\K$, so
+$C^{\dagger-1}$ is negligible beside $C^{-1}$. Then
+$j=\alpha_{11}=(2kCT^2)^{-1}$ and $A_{11}=\tfrac12\,\partial\ln j/\partial
+\alpha_{11}=1/2j=kCT^2$, i.e.
+\begin{equation}\label{eq:12-dU}
+\boxed{\;\delta U=(kC)^{1/2}\,T\;}
+\end{equation}
+\recon{Eqs.~\eqref{eq:12-sigmaU}--\eqref{eq:12-dU}: the arguments, the factor
+$\tfrac12$ and the exponent $\tfrac12$ (``$\delta U=(kC)^*T$'') are garbled in
+the scan; restored by expanding $\sigma$ to second order.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.46\textwidth,height=4.8cm,name=left,
+  xmin=-3.3,xmax=3.6,ymin=0,ymax=5,
+  xlabel={$u$},ylabel={$\sigma/k$},
+  xtick={-1,1},xticklabels={$-\delta U$,$\delta U$},ytick={0.5},yticklabels={$\tfrac12$}]
+  \addplot[very thick,softred,domain=-3.1:3.1] {0.5*x^2};
+  \addplot[densely dotted,softgray,sharp plot] coordinates {(-1,0) (-1,0.5) (1,0.5) (1,0)};
+\end{axis}
+\begin{axis}[buch,width=0.46\textwidth,height=4.8cm,at={(left.east)},anchor=west,xshift=1.5cm,
+  xmin=-3.3,xmax=3.6,ymin=0,ymax=0.5,
+  xlabel={$u$},ylabel={$\psi$},
+  xtick={-1,0,1},xticklabels={$-\delta U$,$0$,$\delta U$},ytick=\empty]
+  \addplot[very thick,softblue,domain=-3.2:3.2] {exp(-0.5*x^2)/sqrt(2*pi)};
+  \addplot[softblue!20,domain=-1:1] {exp(-0.5*x^2)/sqrt(2*pi)} \closedcycle;
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.1,0.33) {$\psi=\kappa\,\e^{-\sigma/k}$};
+  \node[font=\scriptsize] at (axis cs:0,0.12) {$68\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Energy fluctuations at fixed volume, plotted with $u$ in units of
+$\delta U=(kC)^{1/2}T$. Left: the entropy deficit $\sigma=u^2/2CT^2$ of the
+pseudo-state with energy excess $u$ is quadratic, with no linear term. Right:
+the resulting Gaussian probability density $\psi\propto\e^{-\sigma/k}$; the
+root mean square fluctuation is the point where $\sigma=k/2$, and about $68\%$
+of single measurements fall within $\pm\delta U$.}
+\label{fig:12-gauss}
+\end{figure}
+
+\begin{remark}
+Since $C$ is extensive, $\delta U\propto N^{1/2}$ while $U\propto N$ for a
+system of $N$ particles: the \emph{relative} fluctuation falls off as
+$N^{-1/2}$. For a monatomic ideal gas, for instance, $U=\tfrac32NkT$ and
+$C=\tfrac32Nk$ (anticipating the statistical theory), so
+$\delta U/U=(2/3N)^{1/2}$. This is why the fluctuations escape ordinary
+observation and the earlier, ``quiescent'' theory was so successful
+(\cref{fig:12-size}).
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=0.7\textwidth,height=5.4cm,
+  xmin=0.55,xmax=1.5,ymin=0,ymax=15.5,
+  xlabel={$U/\avg U$},ylabel={$\psi$},
+  xtick={0.6,0.8,1,1.2,1.4},ytick=\empty,samples=300]
+  \addplot[very thick,softgreen,domain=0.6:1.4] {exp(-((x-1)^2)/(2*0.11547^2))/(sqrt(2*pi)*0.11547)};
+  \addplot[very thick,softblue,domain=0.6:1.4] {exp(-((x-1)^2)/(2*0.057735^2))/(sqrt(2*pi)*0.057735)};
+  \addplot[very thick,softred,domain=0.6:1.4] {exp(-((x-1)^2)/(2*0.028868^2))/(sqrt(2*pi)*0.028868)};
+  \node[font=\small,softgreen,anchor=west] at (axis cs:1.15,2.4) {$N=50$};
+  \node[font=\small,softblue,anchor=west] at (axis cs:1.08,6.2) {$N=200$};
+  \node[font=\small,softred,anchor=west] at (axis cs:1.05,12.2) {$N=800$};
+\end{axis}
+\end{tikzpicture}
+\caption{Probability density of the energy of a monatomic ideal gas of $N$
+atoms in contact with a heat bath, in units of its mean, from
+\eqref{eq:12-dU} with $C=\tfrac32Nk$: a Gaussian of relative width
+$(2/3N)^{1/2}$ (all curves have unit area). Each fourfold increase of $N$
+halves the width; for a macroscopic $N\sim10^{23}$ the distribution is
+indistinguishable from a spike at $\avg U$.}
+\label{fig:12-size}
+\end{figure}
+
+\section{Allowing for large surroundings}\label{sec:12-large}
+When the volume can fluctuate too, $j=\alpha_{11}\alpha_{22}-\alpha_{12}^2$ and
+\eqref{eq:12-two} applies. Before finding the $\alpha_{ij}$, take account once
+and for all of the fact that $\K^\dagger$ is much larger than $\K$. For any
+quantity $X$ let $X''$ and $X'$ be its values, formally calculated, for a
+given pseudo-state and for the state to which it corresponds, and put
+$\Delta X=X''-X'$. Then $\sigma=-\Delta S-\Delta S^\dagger$. Because
+$\K^\dagger$ is so large, a fluctuation in $\K$ does not sensibly change its
+intensive variables, so for the surroundings
+$\Delta S^\dagger=(\Delta U^\dagger+P^\dagger\Delta V^\dagger)/T^\dagger$; and
+$\Delta U^\dagger=-\Delta U$, $\Delta V^\dagger=-\Delta V$, $T^\dagger=T$,
+$P^\dagger=P$. Hence
+\begin{equation}\label{eq:12-sigmaK}
+\boxed{\;\sigma=-\Delta S+\frac{\Delta U+P\,\Delta V}{T}\;}
+\qquad\bigl(=\Delta G/T\ \text{at the fixed } T,\,P\bigr),
+\end{equation}
+an expression referring to $\K$ alone.
+\recon{Eq.~\eqref{eq:12-sigmaK}: garbled in the scan; restored from
+$\sigma=-\Delta S-\Delta S^\dagger$ with the surroundings' intensive variables
+fixed.}
+
+\section{Simultaneous fluctuations of temperature and volume}\label{sec:12-TV}
+Previously $U$ served as the single variable; $T$ would have done as well,
+since any actual measurement is made after the selected member of $\Ens$ has
+been isolated (the ``temperature'' of a member is the temperature of the
+state it then settles into). When $V$ is not fixed it is formally simpler to
+consider first simultaneous fluctuations of $T$ and $V$ rather than of $U$ and
+$V$. So take $A_1=T$, $A_2=V$. The linear terms of \eqref{eq:12-sigmaK}
+cancel because $TS_T=U_T$ and $TS_V=U_V+P$ (from $T\dd S=\dd U+P\dd V$); since
+$\Delta V$ is exactly linear, the quadratic part gives
+\begin{equation}\label{eq:12-alpha}
+2k\,\alpha_{ij}=-\frac{\partial^2S}{\partial A_i\,\partial A_j}+\frac1T\,\frac{\partial^2U}{\partial A_i\,\partial A_j}.
+\end{equation}
+Differentiating $TS_T-U_T=0$ with respect to $T$ gives
+$S_T+TS_{TT}-U_{TT}=0$, i.e.\ $-S_{TT}+U_{TT}/T=S_T/T=C/T^2$, so
+$\alpha_{11}=C/2kT^2$; differentiating it with respect to $V$ gives
+$\alpha_{12}=0$. Likewise differentiating $TS_V-U_V=P$ with respect to $V$
+gives $-S_{VV}+U_{VV}/T=-P_V/T$, so $\alpha_{22}=-P_V/2kT$. Therefore, with
+primes as a reminder that these refer to fluctuations of $T$, not of $U$,
+\begin{equation}\label{eq:12-dTdV}
+\delta T=\sqrt{A'_{11}}=\Bigl(\frac kC\Bigr)^{1/2}T,\qquad
+\delta V=\sqrt{A'_{22}}=(-kTV_P)^{1/2},\qquad A'_{12}=0 ,
+\end{equation}
+where $V_P=1/P_V$ is the isothermal derivative ($V_P<0$ by the stability
+condition of \hyperref[prob:10-3]{Problem~10.3}).
+\recon{Eq.~\eqref{eq:12-dTdV}: square roots, signs and the derivative $V_P$
+are garbled in the scan; restored from $A=\frac12\alpha^{-1}$ with the
+$\alpha_{ij}$ just found.}
+
+Finally, the energy: from $\Delta U=C\,\Delta T+U_V\,\Delta V+\cdots$ one finds
+at once, since $A'_{12}=0$,
+\begin{equation}\label{eq:12-AUV}
+A_{11}=C^2A'_{11}+U_V^2A'_{22},\qquad A_{22}=A'_{22},\qquad A_{12}=U_VA'_{22},
+\end{equation}
+where now $A_1=U$, $A_2=V$. So when $V$ can fluctuate, $(\delta U)^2$ gains an
+additional term:
+\begin{equation}\label{eq:12-dU2}
+(\delta U)^2=kCT^2-kT\,U_V^2\,V_P .
+\end{equation}
+\recon{Eqs.~\eqref{eq:12-AUV}--\eqref{eq:12-dU2}: indices and primes are
+garbled in the scan; restored from $\Delta U=C\Delta T+U_V\Delta V$ and
+\eqref{eq:12-dTdV}.}
+
+\begin{result}[Summary of Lecture 12]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item No system is quiescent: through fluctuations it explores neighbouring
+pseudo-states, which is how it ``knows'' about them.
+\item The value of a quantity is henceforth a mean: a temporal mean, or, more
+conveniently, a mean over a representative ensemble $\Ens$ (assumed equal).
+\item Basic assumption: the probability of a fluctuation depends only on the
+entropy deficit $\sigma=S^+-S^*$ of the composite (system plus surroundings).
+Independence of subsystems forces $p=\kappa\,\e^{-\sigma/k}$ with a universal
+$k>0$.
+\item Small fluctuations: $\sigma/k=\sum\alpha_{ij}a_ia_j$, Gaussian law,
+second moments $A=\frac12\alpha^{-1}$, $J=(\pi^r/\det\alpha)^{1/2}$.
+\item With large surroundings $\sigma=-\Delta S+(\Delta U+P\Delta V)/T$.
+\item Results: $\delta U=(kC)^{1/2}T$ at fixed $V$; $\delta T=(k/C)^{1/2}T$,
+$\delta V=(-kTV_P)^{1/2}$, uncorrelated; $(\delta U)^2=kCT^2-kTU_V^2V_P$ when
+$V$ fluctuates. Relative fluctuations scale as $N^{-1/2}$.
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}\label{prob:12-1}
+A system has the equation of state $PV^{1/3}=\gamma T^2$, $\gamma$ a positive
+constant, and at fixed $T$ its heat capacity $C$ is proportional to $V^{2/3}$.
+$U$ and $V$ fluctuate simultaneously. Show that the two terms whose sum is
+$(\delta U)^2$ are always equal.
+\end{problem}
+\recon{Problem~12.1: the exponents of $V$ in the equation of state and in $C$
+are lost in the scan. They are restored as $1/3$ and $2/3$: these are the only
+values consistent with the surviving intermediate result
+$U_V=\gamma T^2V^{-1/3}$ of the book's solution, and for them the two terms are
+indeed equal. The book's final line is also damaged; the common value is
+$3\gamma kT^3V^{2/3}=2kTU$.}
+\begin{solution}
+$P=\gamma T^2V^{-1/3}$, so $P_T=2\gamma TV^{-1/3}$ and
+$U_V=TP_T-P=\gamma T^2V^{-1/3}$. Integrating at fixed $T$,
+$U=\tfrac32\gamma T^2V^{2/3}+f(T)$, hence $C=U_T=3\gamma TV^{2/3}+f'(T)$; for $C$
+to be proportional to $V^{2/3}$ we need $f'=0$, and we may take $f=0$. Also
+$P_V=-\tfrac13\gamma T^2V^{-4/3}$, so $V_P=1/P_V=-3V^{4/3}/\gamma T^2$. The
+two terms of \eqref{eq:12-dU2} are
+\[
+kCT^2=3\gamma kT^3V^{2/3},\qquad
+-kTU_V^2V_P=kT\,\gamma^2T^4V^{-2/3}\cdot\frac{3V^{4/3}}{\gamma T^2}=3\gamma kT^3V^{2/3},
+\]
+equal for every state; each equals $2kTU$.
+\end{solution}
+
+\begin{problem}\label{prob:12-2}
+$\K$ is a homogeneous open system of one constituent. How must the general
+expression \eqref{eq:12-sigmaK} for $\sigma$ be modified?
+\end{problem}
+\begin{solution}
+Matter can now pass between $\K$ and the surroundings. For the large
+surroundings $T^\dagger\Delta S^\dagger=\Delta U^\dagger+P\Delta V^\dagger-\mu\,\Delta
+n^\dagger$ with $\Delta n^\dagger=-\Delta n$, besides $\Delta
+U^\dagger=-\Delta U$, $\Delta V^\dagger=-\Delta V$. Hence $\sigma=-\Delta S-\Delta
+S^\dagger$ acquires the extra term $-\mu\Delta n/T$:
+\[
+\sigma=-\Delta S+\frac{\Delta U+P\,\Delta V-\mu\,\Delta n}{T}.
+\]
+\end{solution}
+
+\begin{problem}\label{prob:12-3}
+In the system of Problem~12.2, $T$ and $n$ fluctuate simultaneously (at fixed
+$V$). Show that $(\delta n)^2=kT\,(\partial\mu/\partial n)^{-1}$.
+\end{problem}
+\begin{solution}
+Take $A_1=T$, $A_2=n$. From $\dd S=(\dd U+P\dd V-\mu\dd n)/T$: $TS_T-U_T=0$ as
+before and $TS_n-U_n=-\mu$, so the linear terms of $\sigma$ cancel, and since
+$\Delta n$ is exactly linear, \eqref{eq:12-alpha} still gives the
+$\alpha_{ij}$. Differentiating $TS_T-U_T=0$ with respect to $n$ gives
+$\alpha_{12}=0$, so $A_{22}=1/2\alpha_{22}$. Differentiating $TS_n-U_n=-\mu$
+with respect to $n$:
+$2kT\alpha_{22}=-TS_{nn}+U_{nn}=\partial\mu/\partial n$. Therefore
+$(\delta n)^2=A_{22}=kT/(\partial\mu/\partial n)$, the derivative being taken
+at fixed $T$ and $V$. (Stability requires $\partial\mu/\partial n>0$.)
+\end{solution}
+
+\begin{problem}\label{prob:12-4}
+If the system of Problem~12.2 is an ideal gas, show that the relative
+fluctuation of $n$ is $\delta n/n=(k/Rn)^{1/2}$.
+\end{problem}
+\begin{solution}
+From \Lec{11}, for one ideal gas $\mu=g=RT\ln P+\chi(T)$. At fixed $V$ use
+$P=nRT/V$: $\mu=RT\ln(n/V)+\text{(function of }T)$, so $\partial\mu/\partial
+n=RT/n$. By Problem~12.3, $(\delta n)^2=kT\,n/RT=kn/R$, and
+$\delta n/n=(k/Rn)^{1/2}$. Since $R/k$ is Avogadro's number, $Rn/k=N$ is the
+number of molecules and $\delta n/n=N^{-1/2}$.
+\end{solution}
+
+\begin{problem}\label{prob:12-5}
+$U$ and $n$ fluctuate in an ideal gas of constant heat capacity, $U=CT$. Show
+that $(\delta U)^2=(1+C/nR)\,kCT^2$.
+\end{problem}
+\begin{solution}
+First let $T$ and $n$ fluctuate (at fixed $V$). As in Problems~12.3 and 12.4:
+$A'_{11}=1/2\alpha_{11}=kT^2/C$, $A'_{12}=0$, $A'_{22}=kn/R$. Since $U=n$ times
+a function of $T$ only, $U_n=U/n$ and
+$\Delta U=C\,\Delta T+(U/n)\,\Delta n+\cdots$. Hence
+\[
+(\delta U)^2=C^2A'_{11}+\frac{U^2}{n^2}A'_{22}=kCT^2+\frac{U^2}{n^2}\,\frac{kn}{R}
+=kCT^2+\frac{C^2T^2k}{nR}=\Bigl(1+\frac{C}{nR}\Bigr)kCT^2 ,
+\]
+using $U=CT$. Exchange of particles with the surroundings thus enlarges the
+energy fluctuation by the factor $1+C/nR$ compared with the closed system.
+\end{solution}

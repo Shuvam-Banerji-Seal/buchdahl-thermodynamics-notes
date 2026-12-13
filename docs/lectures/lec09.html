@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 9 · The Sign of T. The Third Law · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+</style>
+</head>
+<body data-lecture="9">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 9</div>
+  <h1>The Sign of T. The Third Law</h1>
+  <p class="lede">Absolute temperature cannot change sign, and one irreversible process shows
+  it is positive. Then the behaviour of entropy as $T\to0$: it becomes independent of every
+  other coordinate.</p>
+</header>
+
+<h2>Why $T&gt;0$</h2>
+<p>Compare two infinitesimal isometric transitions between the same two states. One is adiabatic,
+hence irreversible: $dS&gt;0$, and $dU&gt;0$ as well (stirring). The other is reversible, which
+means quasi-static and therefore diathermic: $dS=dU/T$. The same $dS$ and $dU$ appear in both, so
+$T&gt;0$. (Certain "abnormal" systems that violate the assumptions are excluded; see Lecture 20.)</p>
+<p>A second route separates two questions. For reversible transitions with one d-coordinate $x$ and
+the empirical temperature $t$ as coordinates, $T\,dS=dU+P\,dx$, and integrability of $dS$ (Note 28)
+gives, with subscripts for partial derivatives,</p>
+$$\frac{1}{T}\frac{dT}{dt}=\frac{P_t}{P+U_x}\qquad\Longrightarrow\qquad \frac{T''}{T'}=\exp\int_{t'}^{t''}\frac{P_t\,dt}{P+U_x}&gt;0 .$$
+<p>So any two states have absolute temperatures of the same sign, and since $T(t)$ is universal, one
+state of one system decides the sign for all. For an ordinary gas take $t=PV$ with $U_x=0$; then
+$T=bt$ and $S=\int dU/T+b^{-1}\ln V$. In a free expansion $Q=W=0$, so $\Delta U=0$, $\Delta t=0$ and
+$b\,\Delta S=\ln(V_2/V_1)&gt;0$. The process is irreversible, so $\Delta S&gt;0$, whence $b&gt;0$. The
+invariance of the sign follows from quasi-static processes alone; the sign itself needs one
+irreversible process (Note 29).</p>
+
+<h2>Approaching $T=0$</h2>
+<p>$T=0$ is now distinguished from all other temperatures, and $\int dQ/T$ might be singular there,
+unless systems behave so as to prevent it. "Low temperature" is a slippery notion: the heat capacity
+of hydrogen, once thought constant, falls below about 100 K; superconductivity appears at a few kelvin;
+some magnetic salts show heat-capacity peaks at millikelvins. Extrapolating to $T=0$ is dangerous.
+Yet two trends run through all the experiments:</p>
+<ul>
+  <li>all heat capacities tend to zero as $T\to0$, at least linearly in $T$; then the formal integral
+  $S=\int C\,dT/T$ (d-coordinates fixed) converges (Note 31);</li>
+  <li>cooling to $T=0$ by an adiabatic change of a d-coordinate never succeeds.</li>
+</ul>
+
+<figure class="interactive" id="fig-cint">
+  <svg id="svg-cint" viewBox="0 0 640 300" role="img" aria-label="Heat capacity against temperature and the resulting entropy"></svg>
+  <div class="controls" id="ci-pick">
+    <button data-k="pow" class="primary">$C=T^{\,n}$</button>
+    <button data-k="log">$C=1/(1+\ln(1/T))$</button>
+  </div>
+  <div class="controls">
+    <label>exponent $n$ <input type="range" id="ci-n" min="0" max="3" step="0.05" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="ci-readout"></div>
+  <figcaption>Left: heat capacity $C(T)$ for $0&lt;T\le1$ (arbitrary units). Right: the entropy
+  $S(T)-S(1)=-\int_T^1 C\,dT'/T'$. For $C=T^n$ with any $n&gt;0$ the curve reaches a finite value at
+  $T=0$ (Problem 9.3: $n\ge1$ is not needed for this). At $n=0$ (constant $C$, a classical ideal gas)
+  it plunges to $-\infty$. The second choice has $C\to0$ and still diverges, only very slowly: $C$
+  vanishing is not enough.</figcaption>
+</figure>
+
+<p>Now take a reversible adiabatic transition in which only $T$ and one d-coordinate $x$ change (a
+volume, or a magnetic moment along an applied field). Then $C\,dT+(U_x+P)\,dx=0$, and with $t=T$ in the
+relation above,</p>
+$$dT=-\frac{T\,P_T}{C}\,dx .$$
+<p>Since $C/T$ does not tend to zero, a finite change of $x$ would carry the system to $T=0$ unless
+$P_T$ itself vanishes in that limit. As all such attempts fail (Note 32), $P_T\to0$. Integrability of
+$dF$ gives $P_T=S_x$, so</p>
+$$\frac{\partial S}{\partial x}\to0\qquad\text{as } T\to0 .$$
+
+<figure class="interactive" id="fig-stairs">
+  <svg id="svg-stairs" viewBox="0 0 640 340" role="img" aria-label="Entropy against temperature at two field values with alternating isothermal and adiabatic steps"></svg>
+  <div class="controls">
+    <label>Start temperature <input type="range" id="st-t0" min="0.4" max="1.5" step="0.01" value="1"><span class="val"></span></label>
+    <label>High field $x_2$ <input type="range" id="st-b2" min="0.5" max="2" step="0.01" value="0.8"><span class="val"></span></label>
+  </div>
+  <div class="controls">
+    <button id="st-step" class="primary">Next step</button>
+    <button id="st-run">Run 10 steps</button>
+    <button id="st-reset">Reset</button>
+    <button id="st-law">Break the third law</button>
+  </div>
+  <div class="readout" id="st-readout"></div>
+  <figcaption>Cooling by alternate steps, the way paramagnetic salts are cooled (schematic model:
+  two-level spins, $S=\ln(2\cosh y)-y\tanh y$ with $y=x/T$, low field $x_1=0.25$, lattice ignored). Orange:
+  isothermal step from $x_1$ to $x_2$ (entropy drops); green: reversible adiabatic step back to $x_1$
+  (temperature drops). When $S(T,x_1)$ and $S(T,x_2)$ meet at $T=0$, every step lowers $T$ by the same
+  factor $x_1/x_2$ and $T=0$ is never reached. "Break the third law" gives the low-field curve an extra
+  constant entropy at $T=0$; then a step lands on $T=0$ after a finite number of steps. Buchdahl's own
+  formulation is the vanishing of $\partial S/\partial x$, and he rejects the phrase "in a finite number of
+  operations" (Note 32); the staircase is just a picture of that slope condition.</figcaption>
+</figure>
+
+<h2>Internal coordinates and the law</h2>
+<p>What about dependence on internal coordinates? Buchdahl's example: one mole each of iron and sulphur
+reacting to iron sulphide, the degree of advancement $\xi$ held fixed by keeping the three substances in
+separate compartments with flexible diathermic walls. The conversion can be done reversibly (heat FeS until
+it dissociates, separate with semipermeable membranes, cool), so specific heats and heats of reaction let one
+compare entropies at different $\xi$. As $T\to0$ the entropy becomes independent of $\xi$ too. Generalised:</p>
+<div class="box law"><div class="box-title">Third Law (Buchdahl, Lecture 9)</div>
+the entropy function of a closed system has the same finite value for all states which have T = 0.
+<span class="cite">Buchdahl, Lecture 9</span></div>
+<p>This is a statement about the limiting behaviour of a function; the system itself is never at $T=0$. The
+variables need not be the standard coordinates: using the forces instead, one finds for instance that the
+isobaric expansion coefficient $(\ln V)_T$ must vanish as $T\to0$.</p>
+
+<h2>"Exceptions"</h2>
+<p>There are none, Buchdahl insists: the law, like the others, is about states, so it presupposes
+equilibrium, and at very low temperatures equilibrium may take practically forever to arrive. A substance
+may freeze into an amorphous form instead of the true equilibrium crystal. The third law still applies
+if it is amorphous at the end of the experiment, but its zero-point entropy $S_0$ need not be the
+crystal's; trouble comes only from ignoring the measurable difference $\Delta S_0$. In effect a
+history-dependent substance is present, so the system is not quite standard.</p>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>Show that no substance can have exactly the equation of state $PV=RT$ with $R$ constant.</p>
+<details><summary>Answer</summary>$S_V=P_T=R/V$, which does not tend to zero as $T\to0$; so $S$ cannot
+become independent of $V$, contradicting the third law.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+$T$ has one sign for all states of all systems (from integrability) and that sign is positive (from one
+irreversible process). Heat capacities vanish as $T\to0$ and adiabatic cooling never reaches $T=0$, so
+$\partial S/\partial x\to0$. The third law: the entropy of a closed system has one and the same finite value for
+all states with $T=0$, independent of external and internal coordinates.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- Figure 1: convergence of S = int C/T dT ---------- */
+  (function () {
+    const svg = document.getElementById("svg-cint");
+    const read = document.getElementById("ci-readout");
+    let k = "pow", n = 1;
+    const C = (T) => k === "pow" ? Math.pow(T, n) : 1 / (1 + Math.log(1 / T));
+    // S(1) - S(eps) = int_eps^1 C/T dT, analytically
+    const dS = (e) => k === "log" ? Math.log(1 + Math.log(1 / e)) : n < 1e-9 ? Math.log(1 / e) : (1 - Math.pow(e, n)) / n;
+    function draw() {
+      BK.clear(svg);
+      const L = BK.frame(svg, { x: [0, 1], y: [0, 1.05], xlabel: "T", ylabel: "C", margin: { l: 40, r: 340, t: 16, b: 36 }, xticks: [0, 0.5, 1], yticks: [0, 0.5, 1] });
+      const R = BK.frame(svg, { x: [0, 1], y: [-6, 0.3], xlabel: "T", ylabel: "S(T) − S(1)", margin: { l: 370, r: 14, t: 16, b: 36 }, xticks: [0, 0.5, 1], yticks: [-6, -4, -2, 0] });
+      L.plot(C, "c-blue", [1e-6, 1], 400);
+      // dense sampling near T = 0 for the entropy curve
+      const pts = [];
+      for (let i = 0; i <= 400; i++) { const T = Math.pow(10, -12 + 12 * i / 400); pts.push([T, -dS(T)]); }
+      R.path(pts.map((p) => [p[0], Math.max(p[1], -50)]), "curve c-red");
+      const lim = k === "pow" && n > 1e-9 ? -1 / n : null;
+      if (lim !== null && lim > -6) BK.el("line", { x1: R.sx(0), x2: R.sx(1), y1: R.sy(lim), y2: R.sy(lim), class: "curve c-muted dashed", "stroke-width": 1 }, R.layer);
+      const e = [1e-3, 1e-6, 1e-12];
+      read.innerHTML = `$S(1)-S(\\varepsilon)$ for $\\varepsilon=10^{-3},10^{-6},10^{-12}$: ${e.map((x) => dS(x).toFixed(3)).join(", ")}. ` +
+        (lim !== null ? `<span class="ok">Converges</span> to $1/n=${(1 / n).toFixed(3)}$: $S$ has a finite value at $T=0$.`
+                      : `<span class="bad">Diverges</span>: $S\\to-\\infty$ as $T\\to0$, which no real substance shows.`);
+      BK.renderMath(read);
+    }
+    document.querySelectorAll("#ci-pick button").forEach((b) => b.addEventListener("click", () => {
+      k = b.dataset.k;
+      document.querySelectorAll("#ci-pick button").forEach((x) => x.classList.toggle("primary", x === b));
+      document.getElementById("ci-n").disabled = k !== "pow";
+      draw();
+    }));
+    BK.slider("ci-n", (v) => { n = v; draw(); }, (v) => v.toFixed(2));
+    draw();
+  })();
+
+  /* ---------- Figure 2: demagnetisation staircase ---------- */
+  (function () {
+    const svg = document.getElementById("svg-stairs");
+    const read = document.getElementById("st-readout");
+    const b1 = 0.25, DELTA = 0.12;
+    let b2 = 0.8, T0 = 1, broken = false, steps = [];          // steps: list of temperatures after each cycle
+    const sSpin = (y) => Math.log1p(Math.exp(-2 * y)) + y * (1 - Math.tanh(y)); // ln(2cosh y) - y tanh y, stable
+    const S1 = (T) => (T <= 0 ? 0 : sSpin(b1 / T)) + (broken ? DELTA : 0);
+    const S2 = (T) => (T <= 0 ? 0 : sSpin(b2 / T));
+    function next(T) {
+      // isothermal x1 -> x2 at T, then adiabatic x2 -> x1: find T' with S1(T') = S2(T)
+      // both curves depend on x/T only, so with the law intact the step is exactly T' = T x1/x2
+      // (computed analytically to avoid underflow of S at very small T)
+      if (!broken) return T * b1 / b2;
+      const target = S2(T);
+      if (target <= S1(0) + 1e-15) return 0;
+      return BK.num.root((u) => S1(u) - target, 1e-12, T, 1e-14);
+    }
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1.6], y: [0, 0.85], xlabel: "T", ylabel: "S", margin: { l: 46, r: 16, t: 16, b: 38 }, yticks: [0, 0.2, 0.4, 0.6, 0.8] });
+      F.plot(S1, "c-blue", [1e-4, 1.6], 500);
+      F.plot(S2, "c-red", [1e-4, 1.6], 500);
+      BK.el("text", { x: F.sx(1.45), y: F.sy(S1(1.45)) - 8, "text-anchor": "middle", text: "x₁ (low)" }, F.layer);
+      BK.el("text", { x: F.sx(1.45), y: F.sy(S2(1.45)) + 18, "text-anchor": "middle", text: "x₂ (high)" }, F.layer);
+      BK.el("line", { x1: F.sx(0), x2: F.sx(0), y1: F.sy(0), y2: F.sy(S1(0)), class: "curve c-blue" }, F.layer);
+      let T = T0;
+      BK.el("circle", { cx: F.sx(T), cy: F.sy(S1(T)), r: 5, class: "f-blue" }, F.layer);
+      steps.forEach((Tn) => {
+        F.path([[T, S1(T)], [T, S2(T)]], "curve c-orange");
+        F.path([[T, S2(T)], [Tn, S1(Tn)]], "curve c-green");
+        BK.el("circle", { cx: F.sx(Tn), cy: F.sy(S1(Tn)), r: 4, class: Tn === 0 ? "f-red" : "f-green" }, F.layer);
+        T = Tn;
+      });
+      const last = steps.length ? steps[steps.length - 1] : T0;
+      const list = [T0, ...steps].map((t) => t === 0 ? "0" : t < 1e-3 ? t.toExponential(2) : t.toFixed(4)).join(" → ");
+      read.innerHTML = `Temperatures after each cycle: ${list}. ` +
+        (last === 0 ? `<span class="bad">$T=0$ reached</span> after ${steps.length} step${steps.length > 1 ? "s" : ""}: possible only because $S(0,x_1)\\neq S(0,x_2)$, which the third law forbids.`
+          : broken ? `With different entropies at $T=0$ the adiabatic step will eventually hit $T=0$.`
+                   : `Each cycle multiplies $T$ by $x_1/x_2=${(b1 / b2).toFixed(3)}$: <span class="ok">$T$ shrinks but never reaches 0</span>, because both curves end at the same $S$.`);
+      BK.renderMath(read);
+    }
+    const reset = () => { steps = []; draw(); };
+    const one = () => { const T = steps.length ? steps[steps.length - 1] : T0; if (T > 0 && steps.length < 30) steps.push(next(T)); };
+    BK.slider("st-t0", (v) => { T0 = v; reset(); }, (v) => v.toFixed(2));
+    BK.slider("st-b2", (v) => { b2 = v; reset(); }, (v) => v.toFixed(2));
+    document.getElementById("st-step").addEventListener("click", () => { one(); draw(); });
+    document.getElementById("st-run").addEventListener("click", () => { for (let i = 0; i < 10; i++) one(); draw(); });
+    document.getElementById("st-reset").addEventListener("click", reset);
+    document.getElementById("st-law").addEventListener("click", (e) => {
+      broken = !broken;
+      e.currentTarget.textContent = broken ? "Restore the third law" : "Break the third law";
+      reset();
+    });
+    draw();
+  })();
+});
+</script>
+</body>
+</html>

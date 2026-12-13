@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 17 · The Quantum-Statistical Canonical and Grand Canonical Ensembles · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  .two-up { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; align-items: center; }
+  @media (max-width: 640px) { .two-up { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-lecture="17">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 17</div>
+  <h1>The Quantum-Statistical Canonical and Grand Canonical Ensembles</h1>
+  <p class="lede">Replace the probability in phase by a probability of state,
+  $\varphi_j = \gamma e^{(F-E_j)/kT}$. The central relation still holds, the Entropy Principle
+  still holds, and now the Third Law holds too, because the levels are discrete.</p>
+</header>
+
+<h2>The probability of state</h2>
+<p>Classically $\varphi$ depended on the microstate only through the value of $H$. The natural
+quantum counterpart is that $\varphi_j$ depends only on the eigenvalue $E_j$. Guided by the
+classical form Buchdahl simply <em>prescribes</em></p>
+<div class="box law"><div class="box-title">Quantum canonical ensemble</div>
+$$\varphi_j = \gamma\,e^{(F-E_j)/kT},\qquad F = -kT\ln Z,\qquad Z = \gamma\sum_j e^{-E_j/kT},$$
+the sum running over all states (a level of weight $g_j$ contributes $g_j$ terms), and
+$S = -k\sum_j\varphi_j\ln(\varphi_j/\gamma)$.</div>
+<p>and then checks it. Varying the coordinates in $\sum_j\varphi_j = 1$ gives
+$\delta(F/T) + T^{-2}\delta T\sum E_j\varphi_j - T^{-1}\sum(\delta E_j)\varphi_j = 0$. Here
+$\sum E_j\varphi_j = U$, and since $\delta E_j$ is the expectation value of $\delta H$ in the
+$j$th state, $\sum(\delta E_j)\varphi_j = -\delta W$. The result is exactly
+$T\,\delta S = \delta U + \delta W$. The Entropy Principle carries over word for word:
+$\Delta F = kT\sum[(\eta_j - 1)e^{\eta_j}+1]\varphi_j > 0$ for any non-canonical
+$\varphi^*_j = \varphi_je^{\eta_j}$.</p>
+
+<h2>The Third Law is now satisfied</h2>
+<p>Order the levels $E'_0 &lt; E'_1 &lt; \dots$ with weights $g_0, g_1,\dots$. At low enough $T$
+the terms $e^{-E'_i/kT}$ fall off so steeply that only the first survives,
+$Z\approx\gamma g_0e^{-E'_0/kT}$, and</p>
+$$\lim_{T\to0}S = k\ln(\gamma g_0).$$
+<div class="box quote"><div class="box-title">Result</div>
+$S$ thus indeed tends to a finite limit as $T\to0$, a limit which is, moreover, independent of
+the other thermodynamic coordinates.
+<span class="cite">Buchdahl, Lecture 17</span></div>
+<p>Formally this is due to discreteness: in the classical theory an integration produced a
+temperature-dependent factor in $Z$ that made $S$ diverge.</p>
+
+<figure class="interactive" id="fig-third">
+  <div class="two-up">
+    <svg viewBox="0 0 260 300" role="img" aria-label="Energy levels with their occupation probabilities"></svg>
+    <svg viewBox="0 0 400 300" role="img" aria-label="Entropy against temperature for two values of a coordinate"></svg>
+  </div>
+  <div class="controls">
+    <label>$kT/\Delta$
+      <input type="range" id="th-t" min="0.02" max="3" step="0.02" value="0.6"><span class="val"></span></label>
+    <label>Ground weight $g_0$
+      <input type="range" id="th-g" min="1" max="4" step="1" value="2"><span class="val"></span></label>
+    <label>Coordinate change: spacing ×
+      <input type="range" id="th-r" min="0.3" max="3" step="0.05" value="2"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="th-read"></div>
+  <figcaption>A model system: a ground level of weight $g_0$ and non-degenerate levels at
+  $\Delta, 2\Delta, 3\Delta,\dots$, where the spacing $\Delta$ depends on a coordinate (think of
+  the volume of a box). Left: the probabilities $\varphi_j$ at the chosen temperature. Right:
+  $S/k$ against $kT/\Delta$ for the original spacing (blue) and after changing the coordinate
+  (red). Lower the temperature: both curves reach $\ln g_0$, whatever the spacing. The dashed
+  curves are the classical oscillator entropies $k[1+\ln(kT/\Delta)]$, which diverge to $-\infty$
+  and stay separated, the classical conflict with the Third Law.</figcaption>
+</figure>
+
+<h2>Grand canonical ensemble and the ideal gas</h2>
+<p>For an open system the probability that a member holds $N$ particles and is in its $j$th
+state is $\varphi_{Nj} = \gamma_N e^{(-X+\mu N - E_{Nj})/kT}$, with $X = kT\ln\mathcal Z$ and
+$\mathcal Z = \sum_N\sum_j\gamma_N\lambda^Ne^{-E_{Nj}/kT}$.</p>
+<p>Take $N$ identical non-interacting structureless particles (spin allowed) at high
+temperature. A state of the whole system is fixed by the occupation numbers of the
+single-particle levels. At high $T$ the particles are spread over very many levels, so multiply
+occupied levels can be ignored. Then the expansion of $z^N$, with
+$z = \sum_i e^{-\varepsilon_i/kT}$, contains each relevant term exactly $N!$ times:</p>
+$$Z_N = \frac{z^N}{N!},\qquad z = \int g(\varepsilon)e^{-\varepsilon/kT}d\varepsilon = \omega\left(\frac{2\pi mkT}{h^2}\right)^{3/2}V .$$
+<p>Linearity of $\ln\mathcal Z$ in $V$ makes $\gamma^*$ independent of $N$; all the constants may
+be set to 1. With $\omega = 1$ this is <em>formally identical</em> to the classical result, and we
+learn that the classical constant $h$ is Planck's constant. Buchdahl stresses that the $1/N!$
+was already forced in the classical theory (Lecture 15): indistinguishability within a species
+is built into the grand ensemble, and is not purely quantum mechanical. For $N$ distinct
+particles of equal mass one simply omits the $1/N!$, consistently with quantum mechanics.</p>
+
+<figure class="interactive" id="fig-heat">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Heat capacity of quantum and classical oscillators or of a two-level system"></svg>
+  <div class="controls">
+    <label>System
+      <select id="ht-sys">
+        <option value="osc">harmonic oscillators (Einstein)</option>
+        <option value="two">two-level systems (Schottky)</option>
+      </select></label>
+    <label>$kT/\epsilon$
+      <input type="range" id="ht-t" min="0.02" max="2.5" step="0.01" value="0.3"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="ht-read"></div>
+  <figcaption>$N$ distinguishable, weakly coupled units, each with level spacing $\epsilon$
+  ($\epsilon = h\nu$ for the oscillator). Blue: quantum heat capacity per unit, computed from
+  $Z = z^N$; dashed: the classical oscillator value $C = Nk$. The oscillator's $C$ climbs to the
+  classical value only when $kT \gtrsim \epsilon$, and vanishes exponentially as $T\to0$. The
+  two-level system has a finite number of states, so its $C$ rises and falls again (Schottky
+  peak, about $0.44\,Nk$); keep this in mind for Lecture 20.</figcaption>
+</figure>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>For $N$ distinguishable classical oscillators $z = kT/h\nu$. Find $S$ and compare its
+behaviour as $T\to0$ with the quantum result
+$S = Nk[\zeta/(e^\zeta-1) - \ln(1-e^{-\zeta})]$, $\zeta = h\nu/kT$.</p>
+<details><summary>Answer</summary>Classically $S = Nk[1+\ln(kT/h\nu)]\to-\infty$, against the
+Third Law; quantum mechanically $S\approx Nk\zeta e^{-\zeta}\to0$. Classically each oscillator
+also has $U = kT$ and $C = k$ at all $T$.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+$\varphi_j = \gamma e^{(F-E_j)/kT}$ with $Z = \gamma\sum_je^{-E_j/kT}$ embeds
+$T\delta S = \delta U + \delta W$ and the Entropy Principle, and gives
+$S\to k\ln(\gamma g_0)$, independent of the coordinates: the Third Law. For a dilute ideal gas
+$Z_N = z^N/N!$ with $z = \omega(2\pi mkT/h^2)^{3/2}V$, the classical result with $h$ identified as
+Planck's constant.</div>
+</main>
+
+<script>
+/*NUM-BEGIN*/
+const QS = {
+  /* model: ground level weight g0 at 0, levels j*D (j>=1) weight 1; x = D/kT */
+  model(x, g0) {
+    const q = Math.exp(-x), Z = g0 + q / (1 - q), Uover = (q / ((1 - q) * (1 - q))) / Z; // U/D
+    return { Z, U: Uover, S: Math.log(Z) + x * Uover };
+  },
+  probs(x, g0, n) { const m = QS.model(x, g0), out = [g0 / m.Z]; for (let j = 1; j < n; j++) out.push(Math.exp(-j * x) / m.Z); return out; },
+  Sclass(kT) { return 1 + Math.log(kT); },
+  osc(z) { // z = hv/kT; per unit, in k and hv units
+    const em = Math.expm1(z);
+    return { C: z * z * Math.exp(z) / (em * em), S: z / em - Math.log(-Math.expm1(-z)), U: 0.5 + 1 / em };
+  },
+  two(z) { // gap e, equal weights
+    const e = Math.exp(z);
+    return { C: z * z * e / ((1 + e) * (1 + e)), S: Math.log(1 + Math.exp(-z)) + z / (1 + e), U: 1 / (1 + e) };
+  },
+};
+/*NUM-END*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- figure 1 ---------- */
+  const [svgL, svgR] = document.querySelectorAll("#fig-third svg");
+  const read = document.getElementById("th-read");
+  let kT = 0.6, g0 = 2, r = 2;
+  function draw() {
+    BK.clear(svgL); BK.clear(svgR);
+    // level diagram
+    const nl = 8, ps = QS.probs(1 / kT, g0, nl);
+    const y0 = 270, dy = 30, x0 = 60, wmax = 180;
+    BK.el("text", { x: 10, y: 18, "font-size": 12, class: "muted", text: "levels (spacing Δ) and φ per level" }, svgL);
+    ps.forEach((p, j) => {
+      const y = y0 - j * dy;
+      BK.el("line", { x1: x0 - 30, x2: x0 - 6, y1: y, y2: y, class: "axis" }, svgL);
+      BK.el("text", { x: 6, y: y + 4, "font-size": 11, class: "muted", text: j === 0 ? `g=${g0}` : `${j}Δ` }, svgL);
+      BK.el("rect", { x: x0, y: y - 9, width: Math.max(0.5, wmax * p), height: 18, class: "f-blue", "fill-opacity": 0.75 }, svgL);
+      BK.el("text", { x: x0 + wmax * p + 4, y: y + 4, "font-size": 11, text: p.toFixed(3) }, svgL);
+    });
+    // entropy curves
+    const ymax = Math.max(2.2, Math.log(g0) + 1.2);
+    const F = BK.frame(svgR, { x: [0, 3], y: [-1.5, ymax], xlabel: "kT/Δ", ylabel: "S/k", axisAtZero: true, xticks: [0, 1, 2, 3], margin: { l: 40, r: 10, t: 16, b: 36 } });
+    F.plot((t) => QS.Sclass(t), "c-blue dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
+    F.plot((t) => QS.Sclass(t / r), "c-red dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
+    F.plot((t) => QS.model(1 / t, g0).S, "c-blue", [0.01, 3]);
+    F.plot((t) => QS.model(r / t, g0).S, "c-red", [0.01, 3]);
+    F.path([[0, Math.log(g0)], [3, Math.log(g0)]], "curve c-green dashed").setAttribute("stroke-width", 1);
+    BK.el("text", { x: F.sx(2.95), y: F.sy(Math.log(g0)) - 5, "text-anchor": "end", "font-size": 11, text: "ln g₀" }, F.layer);
+    F.path([[kT, -1.5], [kT, ymax]], "curve c-muted").setAttribute("stroke-width", 1);
+    const s1 = QS.model(1 / kT, g0).S, s2 = QS.model(r / kT, g0).S;
+    read.innerHTML = `kT = ${kT.toFixed(2)}Δ: S/k = ${s1.toFixed(4)} (spacing Δ) and ${s2.toFixed(4)} (spacing ${r.toFixed(2)}Δ). Limit as T → 0: ln g₀ = ${Math.log(g0).toFixed(4)} for both.
+      Classical oscillator: ${QS.Sclass(kT).toFixed(3)} and ${QS.Sclass(kT / r).toFixed(3)}, diverging as T → 0.`;
+  }
+  BK.slider("th-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+  BK.slider("th-g", (v) => { g0 = v; draw(); }, (v) => v.toFixed(0));
+  BK.slider("th-r", (v) => { r = v; draw(); }, (v) => v.toFixed(2));
+
+  /* ---------- figure 2 ---------- */
+  const svg2 = document.querySelector("#fig-heat svg"), read2 = document.getElementById("ht-read"), sel = document.getElementById("ht-sys");
+  let t2 = 0.3;
+  function draw2() {
+    BK.clear(svg2);
+    const sys = sel.value, fn = sys === "osc" ? QS.osc : QS.two;
+    const F = BK.frame(svg2, { x: [0, 2.5], y: [0, 1.2], xlabel: "kT/ε", ylabel: "C/Nk", yticks: [0, 0.25, 0.5, 0.75, 1] });
+    F.path([[0, 1], [2.5, 1]], "curve c-muted dashed");
+    F.plot((t) => fn(1 / t).C, "c-blue", [0.005, 2.5], 500);
+    const v = fn(1 / t2);
+    F.path([[t2, 0], [t2, 1.2]], "curve c-muted").setAttribute("stroke-width", 1);
+    BK.el("circle", { cx: F.sx(t2), cy: F.sy(v.C), r: 5, class: "f-orange" }, F.layer);
+    if (sys === "osc") {
+      read2.innerHTML = `kT = ${t2.toFixed(2)}hν. Quantum: C = ${v.C.toFixed(4)} Nk, U = ${(v.U).toFixed(4)} Nhν (zero-point ½hν included), S = ${v.S.toFixed(4)} Nk.
+        Classical: C = Nk, U = ${t2.toFixed(4)} Nhν, S = ${(1 + Math.log(t2)).toFixed(4)} Nk.`;
+    } else {
+      read2.innerHTML = `kT = ${t2.toFixed(2)}ε. C = ${v.C.toFixed(4)} Nk, U = ${v.U.toFixed(4)} Nε, S = ${v.S.toFixed(4)} Nk (at most ln 2 = 0.6931).
+        Only two states per unit: U can never exceed ½Nε at positive T, and C → 0 at both ends.`;
+    }
+  }
+  BK.slider("ht-t", (v) => { t2 = v; draw2(); }, (v) => v.toFixed(2));
+  sel.addEventListener("change", draw2);
+});
+</script>
+</body>
+</html>

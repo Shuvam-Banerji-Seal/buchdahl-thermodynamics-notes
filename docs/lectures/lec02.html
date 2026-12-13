@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 2 · Thermodynamic Systems · Buchdahl study notes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+<style>
+  svg .wall { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
+  svg .gas { fill: var(--red-soft); }
+  svg .piston { fill: var(--muted); }
+  svg .paddle { stroke: var(--text); stroke-width: 2; fill: none; }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+</style>
+</head>
+<body data-lecture="2">
+<main class="wrap">
+<header class="lecture-head">
+  <div class="kicker">Lecture 2</div>
+  <h1>Thermodynamic Systems</h1>
+  <p class="lede">What makes a system thermodynamic rather than mechanical: deformation
+  coordinates are not enough, and at least one coordinate of a different kind is needed.
+  Then the restrictions that define a "standard system".</p>
+</header>
+
+<h2>Mechanical systems and d-coordinates</h2>
+<p>Buchdahl starts from a purely mechanical arrangement: particles joined by elastic rods,
+resting on a table. An equilibrium configuration is fixed by a finite set of independent
+variables $x_1,\dots,x_n$ (positions of some particles, lengths of some rods). Every change
+in any of them is a <em>deformation</em>, a displacement of parts relative to each other.
+Variables with this property he calls <strong>d-coordinates</strong>.</p>
+<p>What singles out mechanical systems is that two identically built copies in the same
+configuration cannot be told apart: the d-coordinates carry all there is to know about the
+equilibrium.</p>
+<div class="box quote"><div class="box-title">Definition (mechanical system)</div>
+A system is mechanical if all relevant information about its equilibria is contained merely
+in the values of a set of d-coordinates.
+<span class="cite">Buchdahl, Lecture 2</span></div>
+
+<h2>The sample system: a gas in a cylinder</h2>
+<p>The running example of the whole course is a gas in a cylinder closed by a movable
+piston, with a stirrer that can be turned from outside. Only the gas is "the system"; the
+cylinder and stirrer are surroundings. Moving the piston deforms the gas, so there is one
+d-coordinate $x$, for instance the volume $V$, and no second independent one.</p>
+<p>Yet $V$ alone does not fix the equilibrium: at the same piston position the gas may burn
+your fingers one day and not the next. A variable that is not a d-coordinate must be added.
+Buchdahl calls it an <strong>h-coordinate</strong>. For the gas the pressure $P$ will do, but
+nothing forces that choice: any variable that, together with $V$, labels the equilibria
+one-to-one is just as good (for example $1/P$, $\ln P$ or $PV$).</p>
+
+<figure class="interactive" id="fig-hcoord">
+  <svg id="svg-hcoord" viewBox="0 0 640 330" role="img" aria-label="Two identical cylinders at the same piston position, and their states plotted in a plane of V against a chosen h-coordinate"></svg>
+  <div class="controls">
+    <label>Piston position $V$
+      <input type="range" id="hc-v" min="0.6" max="2.5" step="0.01" value="1"><span class="val"></span></label>
+    <button id="hc-stirA">Stir A</button>
+    <button id="hc-stirB">Stir B</button>
+    <button id="hc-reset">Reset</button>
+  </div>
+  <div class="controls" id="hc-choice">
+    <span>h-coordinate:</span>
+    <button data-h="P" class="primary">$P$</button>
+    <button data-h="invP">$1/P$</button>
+    <button data-h="lnP">$\ln P$</button>
+    <button data-h="PV">$PV$</button>
+  </div>
+  <div class="readout" id="hc-readout"></div>
+  <figcaption>Two identically built cylinders A and B share one piston setting (the slider
+  moves both pistons slowly, with the walls insulated, so $PV^{5/3}$ stays fixed for a
+  monatomic ideal gas). Stir B a few times: the pistons still agree, so the d-coordinate is
+  the same, but B is now hotter (redder). The two states sit on one vertical line in the
+  right-hand plane: $V$ cannot tell them apart, an h-coordinate can. Switch the h-coordinate:
+  the picture is relabelled, but distinct states stay distinct.</figcaption>
+</figure>
+
+<div class="box quote"><div class="box-title">Definition (thermodynamic system)</div>
+A thermodynamic system is a system whose equilibria are specified by the values of a finite
+number n of coordinates (i.e. variables) at least one of which is an h-coordinate.
+<span class="cite">Buchdahl, Lecture 2</span></div>
+
+<h2>What the definition excludes</h2>
+<p>The word <em>finite</em> carries real weight. A substance whose present properties depend
+on its past history cannot be described by finitely many coordinates, because there are
+infinitely many possible histories. Magnetised iron is the classic case (Problem 2.2): at
+one and the same applied field its magnetisation depends on how the field got there.</p>
+
+<figure class="interactive" id="fig-hyst">
+  <svg id="svg-hyst" viewBox="0 0 640 330" role="img" aria-label="Magnetisation against applied field with hysteresis"></svg>
+  <div class="controls">
+    <label>Applied field $H$
+      <input type="range" id="hy-h" min="-1.2" max="1.2" step="0.005" value="0"><span class="val"></span></label>
+    <button id="hy-clear">Clear trace</button>
+    <button id="hy-reset">Demagnetise</button>
+  </div>
+  <div class="readout" id="hy-readout"></div>
+  <figcaption>A schematic ferromagnet (a Preisach model: many tiny elements, each flipping up
+  at one field and down at a lower one; not real data for iron). Sweep the field up to the
+  right end, then down to the left, then back to zero, then make small excursions. The
+  dot shows where the sample is now; the grey trace is its history. At a single value of
+  $H$ several magnetisations are possible, depending on the path taken: $H$ (with any
+  finite set of companions) does not fix the state.</figcaption>
+</figure>
+
+<h2>Standard systems</h2>
+<p>To keep the theory transparent Buchdahl adds further restrictions, often taken for
+granted silently elsewhere. A <strong>standard system</strong> is a thermodynamic system
+that also satisfies:</p>
+<ul>
+  <li>exactly <em>one</em> of its $n$ coordinates is an h-coordinate, the other $n-1$ being
+  d-coordinates;</li>
+  <li>surface tension is negligible (true for a large enough system);</li>
+  <li>long-range interactions between its parts are negligible (false for, say, a
+  self-gravitating star);</li>
+  <li>when a d-coordinate $x_k$ changes slowly by a small $\delta x_k$, the work done
+  <em>by</em> the system is proportional to it, $\delta W = P_k\,\delta x_k$, with $P_k$ a
+  function of the coordinates alone.</li>
+</ul>
+<p>The functions $P_1,\dots,P_{n-1}$ are the <strong>generalized forces</strong>. For the gas,
+$x=V$ and the force is the pressure, $\delta W = P\,\delta V$. The sample system is a standard
+system with $n=2$. A crude model of a standard system with $n$ coordinates is $n-1$ gas
+cylinders in mutual (metallic) contact: each contributes a d-coordinate, and one pressure
+serves as the single h-coordinate.</p>
+<p>Finally, a gas might be a reacting mixture. The extra variables describing its chemical
+make-up do not enter the way the system interacts with its surroundings, so Buchdahl
+postpones them until Lecture 8.</p>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>1. For a gas, name an h-coordinate other than $P$.</p>
+<details><summary>Answer</summary>Any function of $P$ that is monotonic, e.g. $1/P$; more
+generally any function of $P$ and $V$ monotonic in $P$ at fixed $V$, e.g. $PV$ (the figure
+above lets you try these).</details>
+<p>2. Which are standard systems: the moon, brine, a raindrop?</p>
+<details><summary>Answer</summary>Brine, yes. The moon, no: self-gravitation matters (and it is
+not in equilibrium). A raindrop, no: surface tension is not negligible.</details>
+</div>
+
+<div class="box result"><div class="box-title">In short</div>
+A mechanical system is described by d-coordinates (deformations) alone. A thermodynamic
+system needs at least one h-coordinate as well, and only finitely many coordinates in all,
+which rules out history-dependent substances. A standard system has exactly one
+h-coordinate, no surface or long-range effects, and quasi-static work $\delta W=\sum P_k\,\delta x_k$
+with forces that are functions of state.</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- Figure 1: same d-coordinate, different states ---------- */
+  (function () {
+    const svg = document.getElementById("svg-hcoord");
+    const read = document.getElementById("hc-readout");
+    const G = 5 / 3;                       // monatomic ideal gas
+    const CMAX = 3;                        // cap on P V^gamma (stirring limit)
+    const st = { V: 1, A: 1, B: 1 };       // pressures of A and B
+    let h = "P";
+    const H = {
+      P:    { f: (P) => P,           r: [0, 7.5],    lab: "P" },
+      invP: { f: (P) => 1 / P,       r: [0, 4.8],    lab: "1/P" },
+      lnP:  { f: (P) => Math.log(P), r: [-1.7, 2.1], lab: "ln P" },
+      PV:   { f: (P, V) => P * V,    r: [0, 4.5],    lab: "PV" },
+    };
+    const spin = { A: 0, B: 0 };
+    const anim = BK.animator((dt) => {
+      let any = false;
+      for (const k of ["A", "B"]) if (spin[k] > 0) { spin[k] = Math.max(0, spin[k] - dt); any = true; }
+      draw();
+      if (!any) anim.stop();
+    });
+
+    function cylinder(y0, k) {
+      const x0 = 20, L = 200, hgt = 70;
+      const xp = x0 + 10 + (st.V - 0.4) / (2.6 - 0.4) * (L - 30);
+      BK.el("rect", { x: x0, y: y0, width: L, height: hgt, class: "wall", rx: 4 }, svg);
+      const P = st[k], T = P * st.V;       // T proportional to PV
+      const op = BK.num.clamp(0.08 + 0.17 * T, 0.08, 0.85);
+      BK.el("rect", { x: x0 + 2, y: y0 + 2, width: xp - x0 - 2, height: hgt - 4, class: "gas", opacity: op.toFixed(2) }, svg);
+      BK.el("rect", { x: xp, y: y0 - 6, width: 8, height: hgt + 12, class: "piston" }, svg);
+      BK.el("line", { x1: xp + 8, x2: x0 + L + 12, y1: y0 + hgt / 2, y2: y0 + hgt / 2, class: "axis" }, svg);
+      // stirrer
+      const cx = x0 + 28, cy = y0 + hgt / 2, a = (spin[k] * 25) % Math.PI;
+      BK.el("line", { x1: cx, x2: cx, y1: y0 - 14, y2: cy, class: "paddle" }, svg);
+      BK.el("line", { x1: cx - 12 * Math.cos(a), x2: cx + 12 * Math.cos(a), y1: cy - 10 * Math.sin(a) * 0.3, y2: cy + 10 * Math.sin(a) * 0.3, class: "paddle" }, svg);
+      BK.el("text", { x: x0, y: y0 - 18, text: "System " + k, "font-weight": 600 }, svg);
+      BK.el("text", { x: x0 + 80, y: y0 - 18, class: "muted", "font-size": 12, text: `V = ${st.V.toFixed(2)},  P = ${P.toFixed(2)}` }, svg);
+    }
+
+    function draw() {
+      BK.clear(svg);
+      cylinder(50, "A");
+      cylinder(200, "B");
+      const hh = H[h];
+      const F = BK.frame(svg, { x: [0.4, 2.7], y: hh.r, margin: { l: 300, r: 16, t: 20, b: 40 }, xlabel: "V", ylabel: hh.lab, axisAtZero: h === "lnP" });
+      // adiabats of A and B (dashed) for orientation
+      ["A", "B"].forEach((k, i) => {
+        const c = st[k] * Math.pow(st.V, G);
+        F.plot((V) => hh.f(c * Math.pow(V, -G), V), (i ? "c-red" : "c-blue") + " dashed", [0.45, 2.7]).setAttribute("stroke-width", 1.2);
+      });
+      BK.el("line", { x1: F.sx(st.V), x2: F.sx(st.V), y1: F.sy(hh.r[0]), y2: F.sy(hh.r[1]), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
+      [["A", "f-blue"], ["B", "f-red"]].forEach(([k, cls], i) => {
+        const y = hh.f(st[k], st.V);
+        BK.el("circle", { cx: F.sx(st.V), cy: F.sy(y), r: 7, class: cls + " dot" }, F.layer);
+        BK.el("text", { x: F.sx(st.V) + (i ? 10 : -22), y: F.sy(y) + 4, text: k, "font-weight": 600 }, F.layer);
+      });
+      const same = Math.abs(st.A - st.B) < 1e-9;
+      const hot = st.A * st.V > st.B * st.V ? "A" : "B";
+      read.innerHTML = `Both pistons at $x = V = ${st.V.toFixed(2)}$. ` +
+        (same ? `The two systems are in the <span class="ok">same state</span>: nothing distinguishes them yet.`
+              : `Same d-coordinate, but <span class="bad">different states</span>: ${hot} is hotter ` +
+                `($P_A=${st.A.toFixed(2)}$, $P_B=${st.B.toFixed(2)}$). ` +
+                `In the chosen coordinate: $${hh.lab.replace("ln", "\\ln ")}_A = ${hh.f(st.A, st.V).toFixed(2)}$, ` +
+                `$${hh.lab.replace("ln", "\\ln ")}_B = ${hh.f(st.B, st.V).toFixed(2)}$.`);
+      BK.renderMath(read);
+    }
+
+    BK.slider("hc-v", (v) => {
+      for (const k of ["A", "B"]) st[k] *= Math.pow(st.V / v, G);
+      st.V = v; draw();
+    }, (v) => v.toFixed(2));
+    const stir = (k) => {
+      const c = st[k] * Math.pow(st.V, G);
+      if (c * 1.15 <= CMAX) st[k] *= 1.15;
+      spin[k] = 0.6; anim.start(); draw();
+    };
+    document.getElementById("hc-stirA").addEventListener("click", () => stir("A"));
+    document.getElementById("hc-stirB").addEventListener("click", () => stir("B"));
+    document.getElementById("hc-reset").addEventListener("click", () => {
+      const p = Math.pow(st.V, -G); st.A = p; st.B = p; draw();
+    });
+    document.querySelectorAll("#hc-choice button").forEach((b) => b.addEventListener("click", () => {
+      h = b.dataset.h;
+      document.querySelectorAll("#hc-choice button").forEach((x) => x.classList.toggle("primary", x === b));
+      draw();
+    }));
+    draw();
+  })();
+
+  /* ---------- Figure 2: hysteresis (Preisach model) ---------- */
+  (function () {
+    const svg = document.getElementById("svg-hyst");
+    const read = document.getElementById("hy-readout");
+    const N = 60, hc = 0.4, sc = 0.15, su = 0.2;
+    const hyst = [];                       // {a: up-threshold, b: down-threshold, w, s}
+    let wsum = 0, seed = 7;
+    const jit = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+    for (let i = 0; i < N; i++) for (let j = 0; j <= i; j++) {
+      // thresholds on a jittered grid (jitter smooths the staircase); keep a >= b
+      let a = -1 + (2 * i + 1 + jit()) / N, b = -1 + (2 * j + 1 + jit()) / N;
+      if (b > a) { const t = a; a = b; b = t; }
+      const w = Math.exp(-Math.pow((a - b) / 2 - hc, 2) / (2 * sc * sc)) * Math.exp(-Math.pow((a + b) / 2, 2) / (2 * su * su));
+      hyst.push({ a, b, w, s: 0 }); wsum += w;
+    }
+    let H = 0, trace = [];
+    function demag() { hyst.forEach((e) => { e.s = (e.a + e.b < 0) ? 1 : -1; if (Math.abs(e.a + e.b) < 1e-9) e.s = 0; }); }
+    function M() { let m = 0; hyst.forEach((e) => { m += e.w * e.s; }); return m / wsum; }
+    function apply(h) {
+      hyst.forEach((e) => { if (h >= e.a) e.s = 1; else if (h <= e.b) e.s = -1; });
+      H = h; trace.push([H, M()]); if (trace.length > 4000) trace.shift();
+    }
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-1.25, 1.25], y: [-1.1, 1.1], axisAtZero: true, xlabel: "applied field H", ylabel: "magnetisation M", margin: { l: 40, r: 16, t: 18, b: 34 }, xticks: [-1, -0.5, 0.5, 1], yticks: [-1, -0.5, 0.5, 1] });
+      if (trace.length > 1) F.path(trace, "curve c-muted").setAttribute("stroke-width", 1.4);
+      const m = M();
+      BK.el("line", { x1: F.sx(H), x2: F.sx(H), y1: F.sy(-1.1), y2: F.sy(1.1), class: "curve c-orange dashed", "stroke-width": 1 }, F.layer);
+      BK.el("circle", { cx: F.sx(H), cy: F.sy(m), r: 7, class: "f-blue dot" }, F.layer);
+      // magnetisations seen at (nearly) this field
+      const seen = trace.filter((p) => Math.abs(p[0] - H) < 0.006).map((p) => p[1]);
+      const lo = Math.min(...seen, m), hi = Math.max(...seen, m);
+      seen.forEach((v) => BK.el("circle", { cx: F.sx(H), cy: F.sy(v), r: 3, class: "f-orange" }, F.layer));
+      read.innerHTML = `Now $H = ${H.toFixed(3)}$, $M = ${m.toFixed(3)}$. ` +
+        (hi - lo > 0.03
+          ? `At this same field the sample has already had $M$ between ${lo.toFixed(2)} and ${hi.toFixed(2)} (orange marks): <span class="bad">the field does not fix the state</span>; the past does.`
+          : `So far only one magnetisation has occurred at this field. Sweep to an end and come back.`);
+      BK.renderMath(read);
+    }
+    const inp = document.getElementById("hy-h");
+    BK.slider("hy-h", (v) => {
+      // step in small increments so fast slider moves still sweep every threshold
+      const n = Math.max(1, Math.ceil(Math.abs(v - H) / 0.005));
+      const h0 = H;
+      for (let i = 1; i <= n; i++) apply(h0 + (v - h0) * i / n);
+      draw();
+    }, (v) => v.toFixed(3));
+    document.getElementById("hy-clear").addEventListener("click", () => { trace = [[H, M()]]; draw(); });
+    document.getElementById("hy-reset").addEventListener("click", () => {
+      demag(); H = 0; inp.value = 0; inp.dispatchEvent(new Event("input")); trace = [[0, M()]]; draw();
+    });
+    demag(); trace = [[0, M()]]; draw();
+  })();
+});
+</script>
+</body>
+</html>

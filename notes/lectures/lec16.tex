@@ -1,0 +1,422 @@
+% =====================================================================
+\chapter{The Entropy Principle. Implications of the Third Law}\label{lec:16}
+% =====================================================================
+
+\section{What the formalism has not yet been tested against}\label{sec:16-intro}
+So far the only guide in building the statistical formalism has been the
+central relation $T\dd S-\dd U-\dbar W=0$. The phenomenological theory says
+much more. In the first place, the \emph{Entropy Principle} has not been
+mentioned at all. Here we meet the old difficulty that the approach to
+equilibrium cannot be studied directly, and we help ourselves as before with
+\emph{pseudo-states} (\Lec{10}, \Lec{12}): $K$ is in a pseudo-state $\St^*$
+corresponding to the state $\St$ fixed by the given coordinates, either because
+material partitions have temporarily been inserted or spontaneously, as the
+result of a large fluctuation. The basic assumption was that, once the
+partitions are removed (or spontaneously), the system necessarily changes so as
+to end up in $\St$. For $K$ at given volume in diathermic equilibrium with its
+surroundings, which is the only situation of interest now, the Entropy
+Principle then implied that \emph{the Helmholtz potential of every pseudo-state
+$\St^*$ corresponding to $\St$ exceeds that of $\St$}.
+
+\section{The statistical form of the Entropy Principle}\label{sec:16-entropy}
+In the statistical theory a pseudo-state of $K$ (closed, say) is represented by
+an ensemble that is \emph{not} canonically distributed. If $F^*$ is the mean of
+$f=H-Tw$ computed for such an ensemble, then $F^*$ must always exceed the
+canonical mean $F$ of $f$. Otherwise what has been built so far would have to
+be abandoned.
+
+Let $\varphi$ and $\varphi^*$ be the canonical and the non-canonical
+probabilities in phase; each is separately normalised,
+$\int\varphi\,\dd\Gamma=1=\int\varphi^*\dd\Gamma$. Since $w=-k\ln(\varphi/a)$
+is a universal function of the probability in phase,
+\begin{equation}\label{eq:16-Fstar}
+F^*=\int\bigl[H+kT\ln(\varphi^*/a)\bigr]\varphi^*\,\dd\Gamma .
+\end{equation}
+It is convenient to write $\varphi^*=\varphi\,\e^\eta$, where $\eta$ is an
+arbitrary phase function. With $\ln(\varphi/a)=(F-H)/kT$ the square bracket in
+\eqref{eq:16-Fstar} becomes $F+kT\eta$, and since $\int\varphi\e^\eta\dd\Gamma=1$,
+\[
+F^*=F+kT\int\eta\,\e^\eta\varphi\,\dd\Gamma .
+\]
+The two normalisations also give $\int(\e^\eta-1)\varphi\,\dd\Gamma=0$; subtracting
+$kT$ times this,
+\begin{equation}\label{eq:16-DeltaF}
+\Delta F\equiv F^*-F=kT\int g(\eta)\,\varphi\,\dd\Gamma,\qquad
+g(\eta)=(\eta-1)\e^\eta+1 .
+\end{equation}
+Now $g(0)=0$ and $g'(\eta)=\eta\e^\eta$, which is negative for $\eta<0$ and
+positive for $\eta>0$. So $g$ decreases monotonically from $1$ to $0$ as $\eta$
+runs from $-\infty$ to $0$, and then increases monotonically to $\infty$
+(\cref{fig:16-g}). Thus $g\ge0$, with equality only at $\eta=0$. Since
+$\varphi>0$, it follows that
+\begin{equation}\label{eq:16-ineq}
+\Delta F>0\quad\text{unless}\quad\eta\equiv0,\ \text{i.e.\ unless the ensemble is canonical.}
+\end{equation}
+Happily, then, the phenomenological extremal property $\Delta F>0$ has its
+exact counterpart in the statistical theory.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=10cm,height=6cm,xmin=-5,xmax=3.2,ymin=-0.85,ymax=2.6,
+  axis lines=middle,xlabel={$\eta$},ylabel={$g(\eta)$},xtick={-4,-2,1,2},ytick={1,2},
+  xlabel style={anchor=west},ylabel style={anchor=south}]
+  \addplot[softgray,dashed,domain=-5:3.1] {1};
+  \addplot[softblue,very thick,domain=-5:1.62,samples=200] {(x-1)*exp(x)+1};
+  \addplot[softred,thin,domain=-5:1.05,samples=150] {x*exp(x)};
+  \node[lbl,softblue,anchor=east] at (axis cs:-1.0,2.0) {$g=(\eta-1)\e^\eta+1$};
+  \node[lbl,softred] at (axis cs:-1.6,-0.66) {$g'=\eta\e^\eta$};
+  \node[lbl,softgray,anchor=south] at (axis cs:-3.6,1.0) {asymptote $g\to1$};
+  \fill[accent] (axis cs:0,0) circle (1.8pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The function $g(\eta)=(\eta-1)\e^\eta+1$ of \eqref{eq:16-DeltaF}. It
+tends to $1$ as $\eta\to-\infty$, has its only zero, a minimum, at $\eta=0$
+(red dot), and grows without bound for $\eta>0$. Its derivative $\eta\e^\eta$
+(thin red) changes sign at $\eta=0$.
+Since $\Delta F$ is $kT$ times the canonical mean of $g(\eta)$, any departure
+from the canonical distribution raises $F$.}
+\label{fig:16-g}
+\end{figure}
+
+\section{Trouble with specific heats}\label{sec:16-heat}
+This success does not prove the theory right; only experiment can do that, and
+experiment soon causes trouble. A diatomic gas such as oxygen or nitrogen is
+effectively ideal under ordinary conditions. If each molecule is a rigid union
+of two structureless atoms, $H$ consists of five additive quadratic terms (three
+translational, two rotational), and equipartition predicts $C=\tfrac52Nk$, which
+is just what is observed. Yet this should make us uneasy: surely the atoms
+vibrate relative to each other. With linear restoring forces, as a first
+approximation, two more quadratic terms appear in $H$ (kinetic and potential
+energy of the vibration), so $C$ should be $\tfrac72Nk$. In fact $C$ rises
+towards $\tfrac72Nk$ only as the temperature is increased: at normal
+temperatures and below, the vibrational degree of freedom somehow does not take
+part. Moreover the atoms themselves have internal structure and internal
+motions, which evidently do not contribute to $C$ at ordinary temperatures
+either. Putting two and two together: is it perhaps true that \emph{all}
+degrees of freedom cease to contribute to $C$ when $T$ is low enough?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,xmode=log,width=11.5cm,height=6cm,xmin=0.05,xmax=2000,ymin=0,ymax=4.3,
+  xlabel={$T/\theta_{\mathrm r}$},ylabel={$C/Nk$},ytick={0,1.5,2.5,3.5},
+  yticklabels={$0$,$\tfrac32$,$\tfrac52$,$\tfrac72$},smooth=false,
+  log basis x=10]
+  \addplot[softgray,dashed,domain=0.05:2000] {3.5};
+  \addplot[softgray,dashed,domain=0.05:2000] {2.5};
+  \addplot[softblue,very thick] coordinates {(0.05,1.5) (0.05236,1.5) (0.05482,1.5) (0.05741,1.5) (0.06011,1.5) (0.06295,1.5) (0.06591,1.5) (0.06902,1.5) (0.07227,1.5) (0.07568,1.5) (0.07924,1.5) (0.08298,1.5) (0.08689,1.5) (0.09099,1.5) (0.09527,1.5) (0.09976,1.5) (0.1045,1.5) (0.1094,1.5) (0.1145,1.5) (0.1199,1.5) (0.1256,1.5) (0.1315,1.5) (0.1377,1.5) (0.1442,1.501) (0.151,1.501) (0.1581,1.502) (0.1656,1.502) (0.1734,1.504) (0.1815,1.506) (0.1901,1.509) (0.1991,1.513) (0.2084,1.519) (0.2183,1.526) (0.2285,1.536) (0.2393,1.549) (0.2506,1.565) (0.2624,1.585) (0.2748,1.609) (0.2877,1.638) (0.3013,1.672) (0.3155,1.711) (0.3303,1.755) (0.3459,1.804) (0.3622,1.857) (0.3793,1.915) (0.3972,1.976) (0.4159,2.04) (0.4355,2.104) (0.456,2.169) (0.4775,2.233) (0.5,2.294) (0.5236,2.351) (0.5482,2.404) (0.5741,2.45) (0.6011,2.491) (0.6295,2.524) (0.6591,2.551) (0.6902,2.571) (0.7227,2.585) (0.7568,2.594) (0.7924,2.597) (0.8298,2.597) (0.8689,2.594) (0.9099,2.588) (0.9527,2.581) (0.9976,2.573) (1.045,2.565) (1.094,2.557) (1.145,2.55) (1.199,2.543) (1.256,2.537) (1.315,2.532) (1.377,2.528) (1.442,2.524) (1.51,2.521) (1.581,2.518) (1.656,2.515) (1.734,2.513) (1.815,2.512) (1.901,2.51) (1.991,2.509) (2.084,2.508) (2.183,2.507) (2.285,2.506) (2.393,2.506) (2.506,2.505) (2.624,2.505) (2.748,2.504) (2.877,2.504) (3.013,2.503) (3.155,2.503) (3.303,2.503) (3.459,2.502) (3.622,2.502) (3.793,2.502) (3.972,2.502) (4.159,2.502) (4.355,2.502) (4.56,2.502) (4.775,2.502) (5,2.502) (5.236,2.502) (5.482,2.503) (5.741,2.504) (6.011,2.505) (6.295,2.507) (6.591,2.51) (6.902,2.513) (7.227,2.518) (7.568,2.523) (7.924,2.53) (8.298,2.538) (8.689,2.548) (9.099,2.56) (9.527,2.574) (9.976,2.589) (10.45,2.607) (10.94,2.626) (11.45,2.647) (11.99,2.671) (12.56,2.696) (13.15,2.722) (13.77,2.75) (14.42,2.779) (15.1,2.809) (15.81,2.839) (16.56,2.87) (17.34,2.901) (18.15,2.932) (19.01,2.963) (19.91,2.993) (20.84,3.023) (21.83,3.052) (22.85,3.08) (23.93,3.107) (25.06,3.133) (26.24,3.158) (27.48,3.182) (28.77,3.205) (30.13,3.226) (31.55,3.246) (33.03,3.265) (34.59,3.283) (36.22,3.3) (37.93,3.315) (39.72,3.33) (41.59,3.343) (43.55,3.356) (45.6,3.367) (47.75,3.378) (50,3.388) (52.36,3.397) (54.82,3.406) (57.41,3.414) (60.11,3.421) (62.95,3.428) (65.91,3.434) (69.02,3.439) (72.27,3.444) (75.68,3.449) (79.24,3.454) (82.98,3.458) (86.89,3.461) (90.99,3.465) (95.27,3.468) (99.76,3.47) (104.5,3.473) (109.4,3.475) (114.5,3.477) (119.9,3.479) (125.6,3.481) (131.5,3.483) (137.7,3.484) (144.2,3.486) (151,3.487) (158.1,3.488) (165.6,3.489) (173.4,3.49) (181.5,3.491) (190.1,3.492) (199.1,3.492) (208.4,3.493) (218.3,3.494) (228.5,3.494) (239.3,3.495) (250.6,3.495) (262.4,3.496) (274.8,3.496) (287.7,3.496) (301.3,3.497) (315.5,3.497) (330.3,3.497) (345.9,3.497) (362.2,3.498) (379.3,3.498) (397.2,3.498) (415.9,3.498) (435.5,3.498) (456,3.499) (477.5,3.499) (500,3.499) (523.6,3.499) (548.2,3.499) (574.1,3.499) (601.1,3.499) (629.5,3.499) (659.1,3.499) (690.2,3.499) (722.7,3.499) (756.8,3.499) (792.4,3.5) (829.8,3.5) (868.9,3.5) (909.9,3.5) (952.7,3.5) (997.6,3.5) (1045,3.5) (1094,3.5) (1145,3.5) (1199,3.5) (1256,3.5) (1315,3.5) (1377,3.5) (1442,3.5) (1510,3.5) (1581,3.5) (1656,3.5) (1734,3.5) (1815,3.5) (1901,3.5) (1991,3.5)};
+  \node[lbl,softgray,anchor=south west] at (axis cs:0.06,3.5) {classical, vibrating molecule};
+  \node[lbl,softgray,anchor=south west] at (axis cs:0.06,2.5) {classical, rigid molecule};
+  \node[lbl,anchor=north,align=center] at (axis cs:0.25,1.4) {translation\\ only};
+  \node[lbl,anchor=north,align=center] at (axis cs:12,2.4) {+ rotation};
+  \node[lbl,anchor=north,align=center] at (axis cs:800,3.4) {+ vibration};
+  \draw[->,accent] (axis cs:60,1.0) node[below,lbl,accent] {$\theta_{\mathrm v}$} -- (axis cs:60,1.6);
+\end{axis}
+\end{tikzpicture}
+\caption{Specific heat of an ideal diatomic gas, computed from the
+quantum-mechanical energy levels of a rigid rotor (characteristic temperature
+$\theta_{\mathrm r}$) and a harmonic vibration ($\theta_{\mathrm
+v}=60\,\theta_{\mathrm r}$ chosen for illustration; for N$_2$ the ratio is
+about $1200$), with translation treated classically. Each kind of motion
+contributes its classical (equipartition) share only when $kT$ is large
+compared with its level spacing, and \emph{freezes out} below. At still lower
+temperatures (Lectures 17--19) the translational part goes to zero as well, as
+the Third Law demands.}
+\label{fig:16-cdia}
+\end{figure}
+
+\section{The Third Law}\label{sec:16-third}
+This brings us to the last major part of the phenomenological theory so far
+ignored in the statistical one.
+
+\begin{blaw}{The Third Law}{Lecture 9}
+The entropy function of a closed system has the same finite value for all
+states which have $T=0$.
+\end{blaw}
+
+The Third Law certainly requires $C\to0$ as $T\to0$ (\Lec{9}), and so confirms
+the suspicion quite generally. Besides, we have seen that the entropy of any
+ideal gas contains $V$ only through the additive term $Nk\ln V$ (Problems~13.5,
+15.1). This term persists at all temperatures, so $\partial S/\partial V=Nk/V$
+does not vanish as $T\to0$ and $S$ does not become independent of $V$: a
+conflict with the Third Law. (The classical $S$ even contains $\tfrac32Nk\ln T$,
+which tends to $-\infty$.) A fundamental modification of the theory is
+unavoidable.
+
+Where does the formalism fail? Whenever the mean energies it predicts, of
+translation, rotation or whatever, become small enough. That is the crucial
+clue, for precisely then the motions in question cannot be described, even
+approximately, by classical dynamics. The part of the theory that explicitly
+used classical dynamics must be demolished and replaced by a quantum-mechanical
+counterpart.
+
+\section{Microstates in quantum mechanics}\label{sec:16-quantum}
+In hindsight this is no surprise: we were rather foolish from the start. The
+\emph{phase} (microstate) was defined as a set of values of coordinates and
+momenta, yet by Heisenberg's uncertainty principle a coordinate and its
+conjugate momentum cannot both be measured with arbitrary precision; the
+classical microstate is meaningless. Henceforth the \term{microstate} of $K$
+means its \emph{state in the basic quantum-mechanical sense}. The notion of
+phase space must be abandoned, but the device of the representative ensemble
+survives essentially unchanged (\BNote{58}).
+
+\begin{bnote}{58}{An ensemble of ensembles}
+In quantum statistics two kinds of ensemble are involved at once. Even for a
+simple system $K$ in a definite normalised state $|\ \rangle$, a single
+measurement of an observable $A$ does not in general give a predictable value:
+the result is one of the eigenvalues $A',A'',\dots$, the value $A'$ occurring
+with probability $|\langle A'|\ \rangle|^2$ ($|A'\rangle$ the eigenstate
+belonging to $A'$). Only if the state happens to be $|A'\rangle$ is $A'$
+obtained with certainty. Otherwise ``the value of $A$'' means the mean over
+simultaneous measurements on many copies of $K$, all prepared identically
+within the limits set by quantum mechanics: the expectation value $\langle
+A\rangle=\langle\ |A|\ \rangle$, itself an ensemble mean. The thermodynamic
+value of $A$ is then the mean $\avg{\langle A\rangle}$ of these expectation
+values over the representative ensemble.
+\end{bnote}
+
+Experience with the passage from classical to quantum mechanics suggests looking
+for a quantum observable (a Hermitian operator) to replace the probability in
+phase, which is no longer defined. It exists: the \term{statistical operator}
+(\BNote{59}). Its explicit use, and the quantum-theoretical background, can be
+avoided at the price of a small restriction, of no consequence here, on the
+quantities whose means are computed: every such observable $A$ must have a
+definite value in each \emph{stationary state} (eigenstate of $H$) of $K$; in
+technical terms, $A$ commutes with $H$. Then, as the counterpart of $\varphi$,
+one introduces directly the \term{probability of state} $\varphi_j$ that a
+randomly selected member of $\Ens$ is in its $j$th stationary state, of energy
+$E_j$. In that state $A$ has a definite value $A_j$, and the thermodynamic
+counterpart of $A$ is
+\begin{equation}\label{eq:16-Abar}
+\avg A=\sum_jA_j\varphi_j ,\qquad \sum_j\varphi_j=1 .
+\end{equation}
+There may be several states with the same energy, say $g_j$ of them, and the
+sum then contains $g_j$ corresponding terms.
+
+\begin{bquote}{Weight of an energy level}{Lecture 16}
+One says that $g_j$ is the multiplicity or weight of the energy level $E_j$.
+\end{bquote}
+
+\begin{bnote}{59}{The statistical operator}
+Let a randomly selected member $K_a$ be in a state $|n\rangle$ belonging to a
+discrete orthonormal set, and let $P_n$ be the probability that this is so. The
+expectation value of $A$ in that state is $\langle n|A|n\rangle$, so by the
+previous Note the thermodynamic value is $\avg A=\sum_nP_n\langle
+n|A|n\rangle$. Inserting a complete set $|\nu\rangle$ (any representation),
+$\avg A=\sum_\nu\langle\nu|\rho A|\nu\rangle=\operatorname{tr}(\rho A)$, with
+\[
+\rho=\sum_n|n\rangle P_n\langle n| ,
+\]
+the \emph{statistical operator}. The trace does not depend on the
+representation; in particular $\operatorname{tr}\rho=1$, the analogue of
+$\int\varphi\,\dd\Gamma=1$. (In the Schr\"odinger representation $\rho$ has the
+kernel $\sum_n\psi_n(\xi)P_n\psi_n^*(\xi')$.) If the $|n\rangle$ are
+eigenstates $|E_n\rangle$ of $H$ and $A$ is diagonal in them, $\avg
+A=\sum_nA_n\langle E_n|\rho|E_n\rangle=\sum_nA_n\varphi_n$, and if $\rho$ is a
+function of $H$, $\varphi_n=\rho(E_n)$. There is also a quantum analogue of the
+postulate of equal \emph{a priori} probabilities (\BNote{50}), not pursued.
+\end{bnote}
+
+\section{A particle in a box: the density of states}\label{sec:16-box}
+Consider a single structureless particle in a rigid cubical box of volume
+$V=l^3$. Its wave function must vanish on the walls, and Schr\"odinger's
+equation then allows only the energies
+\begin{equation}\label{eq:16-levels}
+\epsilon_i=\frac{h^2}{8m}V^{-2/3}(a_i^2+b_i^2+c_i^2),
+\end{equation}
+with $a_i,b_i,c_i$ positive integers (\BNote{60}). The number of states with
+energy less than $\epsilon$ is therefore the number of vertices of the unit
+cubic lattice inside one octant of the sphere of radius
+$\varrho=(8mh^{-2}V^{2/3}\epsilon)^{1/2}$ in the space of $(a,b,c)$. Unless
+$\epsilon$ is very small this is adequately approximated by the volume of the
+octant (\cref{fig:16-lattice}),
+\begin{equation}\label{eq:16-count}
+\mathcal N(\epsilon)=\frac18\cdot\frac{4\pi}3\varrho^3
+=\frac\pi6\,(8mh^{-2}\epsilon)^{3/2}V .
+\end{equation}
+Its derivative gives the number $g(\epsilon)\dd\epsilon$ of states with
+energy in $(\epsilon,\epsilon+\dd\epsilon)$, i.e.\ the \term{density of states}
+\begin{equation}\label{eq:16-g}
+g(\epsilon)=\frac{\dd\mathcal N}{\dd\epsilon}=4\pi mh^{-3}V(2m\epsilon)^{1/2}.
+\end{equation}
+\recon{Eqs.~\eqref{eq:16-levels}--\eqref{eq:16-g}: several exponents are
+damaged in the scan (e.g.\ ``$V^{-j}$'' for $V^{-2/3}$); restored from Note 60
+with $l^2=V^{2/3}$, and checked by differentiating \eqref{eq:16-count}.}
+$g(\epsilon)$ is the continuum analogue of the one-particle weight $g_j$. If the
+particle has internal structure, each translational state carries a weight
+$\omega$, and $g(\epsilon)$ acquires this extra factor; for a particle of
+intrinsic spin $s$ and non-zero rest mass, $\omega=2s+1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[softblue!12] (0,0) -- (6.4,0) arc (0:90:6.4) -- cycle;
+  \foreach \a/\b in {1/1,1/2,1/3,1/4,1/5,1/6,2/1,2/2,2/3,2/4,2/5,2/6,3/1,3/2,3/3,3/4,3/5,4/1,4/2,4/3,4/4,5/1,5/2,5/3,6/1,6/2}{
+    \draw[softblue!45,fill=softblue!22] (\a-1,\b-1) rectangle (\a,\b);}
+  \draw[thick,softblue] (6.4,0) arc (0:90:6.4);
+  \draw[axis line] (0,0) -- (7.8,0) node[below] {$a$};
+  \draw[axis line] (0,0) -- (0,7.8) node[left] {$b$};
+  \foreach \i in {1,...,7}{\draw (\i,0.1) -- (\i,-0.1) node[below,font=\scriptsize] {\i};
+                           \draw (0.1,\i) -- (-0.1,\i) node[left,font=\scriptsize] {\i};}
+  \foreach \a/\b in {1/1,1/2,1/3,1/4,1/5,1/6,2/1,2/2,2/3,2/4,2/5,2/6,3/1,3/2,3/3,3/4,3/5,4/1,4/2,4/3,4/4,5/1,5/2,5/3,6/1,6/2}{\fill[softblue!70!black] (\a,\b) circle (2.6pt);}
+  \foreach \a/\b in {1/7,2/7,3/6,3/7,4/5,4/6,4/7,5/4,5/5,5/6,5/7,6/3,6/4,6/5,6/6,6/7,7/1,7/2,7/3,7/4,7/5,7/6,7/7}{\draw[softgray] (\a,\b) circle (2.6pt);}
+  \draw[->,accent] (0,0) -- node[above,sloped,font=\small] {$\varrho$} (40:6.4);
+\end{tikzpicture}
+\caption{Counting states, in two dimensions for clarity. Each allowed state
+is a lattice point with positive integer coordinates; give each point the unit
+square to its lower left. The number of points inside the quarter circle of
+radius $\varrho$ is then nearly the area $\tfrac14\pi\varrho^2$: here $26$
+points against an area of $32.2$, the deficit (about $\varrho$) coming from the
+excluded points on the axes. The relative error falls like $1/\varrho$, so for
+$\epsilon$ not too small the volume of the octant \eqref{eq:16-count} counts
+the states accurately in three dimensions.}
+\label{fig:16-lattice}
+\end{figure}
+
+\begin{bnote}{60}{Energy levels in a cubical box}
+The equation is $\nabla^2\psi+8\pi^2mh^{-2}E\psi=0$, and $\psi$ must vanish for
+$x=0$ and $x=l$ ($l=V^{1/3}$), and likewise in $y$ and $z$. Hence
+$\psi=\text{const}\times\sin(\pi ax/l)\sin(\pi by/l)\sin(\pi cz/l)$ is admissible
+provided $a,b,c$ are positive integers; negative integers would reproduce the
+same states and must not be counted again. Substitution gives
+$8mh^{-2}E=(a^2+b^2+c^2)/l^2$. (Non-relativistic case only.)
+\end{bnote}
+
+\section{Identical particles: bosons and fermions}\label{sec:16-identical}
+For a system $K$ of many non-interacting particles of one kind it turns out that
+the one-particle density of states is all we need to know. But then the
+fundamental requirement of quantum mechanics must be respected: the wave
+functions of $K$ must be either \emph{symmetric} or \emph{antisymmetric} under
+interchange of the coordinates of any two particles (\BNote{61}), according as
+the particles are \term{bosons} (integral spin) or \term{fermions} (half-odd
+integral spin). Consequently each single-fermion state can be occupied at most
+once (the Pauli principle), whereas bosons are not so limited. This is the
+starting point of \Lec{17}.
+
+\begin{bnote}{61}{Why only symmetric or antisymmetric states}
+The particles cannot be distinguished physically, so formally interchanging two
+of them must leave the state, more precisely $|\psi|^2$, unchanged. Interchanging
+particles $i$ and $j$ therefore multiplies $\psi$ by a phase factor
+$\lambda_{ij}$; interchanging them again restores $\psi$, so $\lambda_{ij}^2=1$,
+$\lambda_{ij}=\pm1$. By permuting two at a time within a set of three particles
+one shows that $\lambda_{ij}=\lambda_{kl}$ for all pairs. Hence for a given
+system either $\lambda_{ij}=+1$ for all pairs (symmetric) or $\lambda_{ij}=-1$
+for all pairs (antisymmetric).
+\end{bnote}
+
+\begin{result}[Summary of Lecture 16]
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item A pseudo-state is a non-canonical ensemble $\varphi^*=\varphi\e^\eta$.
+Then $\Delta F=kT\,\avg{(\eta-1)\e^\eta+1}>0$ unless $\eta\equiv0$: the
+Entropy Principle (minimum of $F$ at given $V,T$) holds exactly in the
+statistical theory.
+\item Experiment contradicts the classical theory: vibrational and internal
+degrees of freedom of diatomic molecules do not contribute to $C$ at ordinary
+temperatures. The Third Law requires $C\to0$ and $S$ independent of $V$ as
+$T\to0$, which the classical ideal gas (whose $S$ contains $Nk\ln V$) violates.
+\item The failure occurs when mean energies are small, where classical dynamics
+fails. Microstates become quantum states; phase space is abandoned; the
+representative ensemble survives.
+\item For observables commuting with $H$: $\avg A=\sum_jA_j\varphi_j$, with
+$\varphi_j$ the probability of the $j$th stationary state; levels have weights
+$g_j$.
+\item Particle in a box: $g(\epsilon)=4\pi\omega mh^{-3}V(2m\epsilon)^{1/2}$,
+$\omega=2s+1$. Identical particles: symmetric (bosons) or antisymmetric
+(fermions, single-particle occupancy $0$ or $1$).
+\end{itemize}
+\end{result}
+
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+
+\begin{problem}
+An open system of fixed volume $V$ is in diathermic equilibrium with its
+surroundings. Show that $\Delta X<0$ unless the ensemble is grand canonical.
+\end{problem}
+\begin{solution}
+Take a single constituent. With $a^*_N=1/N!$ (\Lec{15}) the universal entropy
+function is $w=-k\ln(N!\varphi_N)$, and the grand potential
+$X=TS-U+\mu\avg N$ is the mean of $\mu N-H_N-kT\ln(N!\varphi_N)$. For a
+non-grand-canonical ensemble $\varphi^*_N=\varphi_N\e^{\eta_N}$,
+\[
+X^*=\sum_N\int\bigl[\mu N-H_N-kT\ln(N!\varphi^*_N)\bigr]\varphi^*_N\,\dd\Gamma_N .
+\]
+Since $\ln(N!\varphi_N)=(\mu N-X-H_N)/kT$, the bracket equals $X-kT\eta_N$. Using
+$\sum_N\int\varphi^*_N\dd\Gamma_N=1$ and subtracting $kT\sum_N\int(\e^{\eta_N}-1)
+\varphi_N\dd\Gamma_N=0$,
+\[
+\Delta X=X^*-X=-kT\sum_N\int\bigl[(\eta_N-1)\e^{\eta_N}+1\bigr]\varphi_N\,\dd\Gamma_N .
+\]
+The bracket is $g(\eta_N)\ge0$ for every $N$ (\cref{fig:16-g}), so $\Delta X<0$
+unless $\eta_N\equiv0$ for all $N$. (Phenomenologically, $X$ is a maximum in
+equilibrium at given $V,T,\mu$, just as $F$ is a minimum at given $V,T$.)
+\end{solution}
+
+\begin{problem}
+A two-dimensional harmonic oscillator has the energy levels
+$\epsilon(n_1,n_2)=h[(n_1+\tfrac12)\nu_1+(n_2+\tfrac12)\nu_2]$, with $n_1,n_2$
+non-negative integers and $\nu_1,\nu_2$ given frequencies. What can be said
+about the weight of a level?
+\end{problem}
+\begin{solution}
+If $\nu_1/\nu_2$ is irrational, distinct pairs $(n_1,n_2)$ give distinct
+energies, so every weight is $1$. If $\nu_1/\nu_2=r/s$ with $r,s$ positive
+integers without common divisor, write $\nu_1=r\nu$, $\nu_2=s\nu$ with
+$\nu=\nu_2/s$. Then
+\[
+\epsilon=\tfrac12h(\nu_1+\nu_2)+h\nu\,n,\qquad n=rn_1+sn_2 ,
+\]
+and the weight of the level labelled $n$ is the number of solutions of
+$rn_1+sn_2=n$ in non-negative integers. (This number is $\lfloor
+n/rs\rfloor$ or $\lfloor n/rs\rfloor+1$, so it grows roughly like $n/rs$; some
+small $n$ have weight $0$, i.e.\ give no level.) The isotropic case
+$\nu_1=\nu_2$ ($r=s=1$) is especially important: the weight of level $n$ is
+then $n+1$.
+\end{solution}
+
+\begin{problem}
+Show that in the relativistic domain the density of states is
+$g(\epsilon)=4\pi\omega(ch)^{-3}V(\epsilon^2+2mc^2\epsilon)^{1/2}(\epsilon+mc^2)$.
+\end{problem}
+\begin{solution}
+Non-relativistically $\epsilon=|\mathbf p|^2/2m$, and \eqref{eq:16-count} says
+that the number of states with momentum less than $p$ is
+$\omega\cdot\tfrac{4\pi}3p^3V/h^3$ (check: $\tfrac{4\pi}3(2m\epsilon)^{3/2}=
+\tfrac\pi6(8m\epsilon)^{3/2}$). This counting of momentum states is unchanged
+relativistically (by \BNote{60} the momentum components are integral multiples
+of $h/2l$ in either case). Relativistically, with $m$ the rest mass and the
+rest energy excluded, $\epsilon=c(m^2c^2+p^2)^{1/2}-mc^2$, i.e.\
+$c^2p^2=(\epsilon+mc^2)^2-m^2c^4=\epsilon^2+2mc^2\epsilon$, and $c^2p\,\dd
+p=(\epsilon+mc^2)\dd\epsilon$. Hence
+\[
+g(\epsilon)=\frac{4\pi\omega V}{h^3}p^2\frac{\dd p}{\dd\epsilon}
+=\frac{4\pi\omega V}{h^3}\,\frac{p(\epsilon+mc^2)}{c^2}
+=4\pi\omega(ch)^{-3}V(\epsilon^2+2mc^2\epsilon)^{1/2}(\epsilon+mc^2).
+\]
+Equivalently, it follows from the non-relativistic formula by the formal
+substitution $\epsilon\to\epsilon+\epsilon^2/2mc^2$ in $\mathcal N(\epsilon)$.
+For $\epsilon\ll mc^2$ it reduces to \eqref{eq:16-g} (times $\omega$); for
+$\epsilon\gg mc^2$ it becomes $4\pi\omega V\epsilon^2/(ch)^3$, the
+photon-like form (\cref{fig:16-dos}).
+\end{solution}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[buch,width=8cm,height=5.4cm,xmin=0,xmax=3.2,ymin=0,ymax=13,
+  xlabel={$\epsilon/mc^2$},ylabel={$g(\epsilon)\,/\,g_0$},xtick={0,1,2,3},ytick={0,5,10},
+  legend style={draw=none,fill=none,at={(1.03,0.5)},anchor=west,font=\small,cells={anchor=west}}]
+  \addplot[softblue,very thick,domain=0:3.2,samples=200] {sqrt(x^2+2*x)*(x+1)};
+  \addplot[softgreen,thick,dashed,domain=0:3.2,samples=200] {sqrt(2*x)};
+  \addplot[softred,thick,dotted,domain=0:3.2] {x^2};
+  \legend{relativistic,non-relativistic $\sqrt{2\epsilon/mc^2}$,ultra-relativistic $(\epsilon/mc^2)^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{One-particle density of states of Problem~16.3 in units of
+$g_0=4\pi\omega V(mc^2)^2/(ch)^3$. The relativistic curve
+$\sqrt{x^2+2x}\,(x+1)$, $x=\epsilon/mc^2$, follows the non-relativistic
+$\epsilon^{1/2}$ law for $\epsilon\ll mc^2$ and approaches the $\epsilon^2$ law
+for $\epsilon\gg mc^2$.}
+\label{fig:16-dos}
+\end{figure}
