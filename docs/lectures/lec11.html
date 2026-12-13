@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 11 · The Idea of ‘Applications of Thermodynamics’ · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
+<style>
+  .sorter-item { font-family: var(--sans); font-size: 14.5px; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); min-height: 2.6em; }
+  .sorter-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+</style>
 </head>
 <body data-lecture="11">
 <main class="wrap">
@@ -18,13 +23,69 @@
   functions are “proper applications”.</p>
 </header>
 
-<h2>Formal and proper applications</h2>
+<h2 id="sec-formal-and-proper-applications">Formal and proper applications</h2>
 <p>Calling everything after some arbitrary point “applications” blurs concepts: the phase
 rule, for instance, is often listed as an application, although it is part of the theory.
 Buchdahl therefore says that the theory contains <em>every</em> result derivable without
-information about specific systems. Such results, if one insists on the traditional word,
-are <strong>formal applications</strong>. <strong>Proper applications</strong> concern
-specific systems or classes of systems, whose characteristic functions have particular forms.</p>
+information about specific systems.</p>
+
+<div class="box quote" id="def-formal-application" data-term="formal application"
+     data-aliases="formal applications">
+  <div class="box-title">Formal and proper applications</div>
+  <p class="q">If we nevertheless insist on calling some results of this kind ‘applications’—for
+  the sake of tradition—we shall wisely refer to them as ‘formal applications’; whereas ‘proper
+  applications’ will be concerned with specific systems, or specific classes of systems.</p>
+  <span class="cite">Buchdahl, Lecture 11</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The test is not how “useful” a result is but what it needs as input. If a statement
+    follows from the existence of $U$, $S$, $T$ and the relation $T\,dS = dU + dW$, from the
+    generic content of the Third Law, or from the equilibrium conditions, it holds for every
+    substance and is part of the theory. Such results are “applications” only in name. The
+    common mistake is to treat the phase rule or the Maxwell relations as applications: they
+    are theorems of thermodynamics.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The identity $\beta = \alpha/P\kappa$ below is formal: it holds for anything with an
+    equation of state. Check it on an ideal gas, $PV = nRT$: $\alpha = 1/T$,
+    $\kappa = 1/P$, $\beta = 1/T$, and indeed $\alpha/(P\kappa) = (1/T)/(P/P) = 1/T$. The
+    statement “an ideal gas has $\beta = 1/T$” is, by contrast, a proper application,
+    because it uses the specific equation of state.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-proper-application" data-term="proper application"
+     data-aliases="proper applications">
+  <div class="box-title">Proper application</div>
+  <p>A result that depends on the particular form of the characteristic functions of a
+  specific system, or class of systems (an ideal gas, a van der Waals fluid, an ideal
+  mixture). It is obtained by inserting such forms into the generic relations of the
+  theory.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Proper applications are where measured or modelled material properties enter. Their
+    range is unlimited, which is why a book about principles can only sample them. The
+    generic relations act as a scaffold: once $G(P,T)$ is known for a substance, everything
+    else about it follows by differentiation and the formal results.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The formal Joule-expansion law $\Delta T/\Delta V = (P - TP_T)/C$ says nothing about the
+    sign of $\Delta T$. Insert the van der Waals form $P = RT/(V-b) - a/V^2$: then
+    $TP_T = RT/(V-b)$, so $P - TP_T = -a/V^2 &lt; 0$ and the gas always cools. That
+    conclusion is a proper application.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-sorter">
+      <svg viewBox="0 0 420 46" role="img" aria-label="Score: one dot per statement, green when classified correctly"></svg>
+      <div class="sorter-item" id="w-sorter-item"></div>
+      <div class="sorter-btns">
+        <button id="w-sorter-formal">Formal</button>
+        <button id="w-sorter-proper">Proper</button>
+        <button id="w-sorter-next" class="primary">Next statement</button>
+      </div>
+      <div class="readout" id="w-sorter-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Formal applications rest on three things: (i) the mere existence of the functions
 guaranteed by the Zeroth, First and Second Laws, tied together by $T\,dS = dU + dW$; (ii) the
 generic restrictions imposed by the Third Law; (iii) the Entropy Principle, mainly through the
@@ -32,45 +93,251 @@ equilibrium conditions. It is enough to illustrate them with two external coordi
 volume $V$ and pressure $P$.</p>
 
 <h3>Examples of formal results</h3>
-<p>The existence of an empirical temperature $t(V,P)$ alone gives the identity
-$\beta = \alpha/P\kappa$ between the isometric pressure coefficient, the expansion coefficient
-and the isothermal compressibility. Joule expansion (adiabatic, no work) keeps $U$ fixed,
-which is an algebraic relation between $\Delta V$ and $\Delta T$.</p>
+<p>The existence of an empirical temperature $t(V,P)$ alone links three measurable response
+coefficients.</p>
+
+<div class="box def" id="def-response-coefficients" data-term="isothermal compressibility"
+     data-aliases="expansion coefficient|coefficient of expansion|isometric pressure coefficient|pressure coefficient">
+  <div class="box-title">Expansion coefficient, pressure coefficient, compressibility</div>
+  <p>The isobaric expansion coefficient $\alpha = (\partial\ln V/\partial T)_P$, the isometric
+  pressure coefficient $\beta = (\partial\ln P/\partial T)_V$ and the isothermal
+  compressibility $\kappa = -(\partial\ln V/\partial P)_T$. For any system with an equation of
+  state they satisfy $\beta = \alpha/P\kappa$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The three coefficients are derivatives of one surface $t(V,P) = $ const, taken along
+    different directions. Differentiating the identity $V(P(V,t),t) = V$ at fixed $V$ gives
+    $V_P\,P_t = -V_t$, which is the relation in other symbols. So only two of the three need
+    to be measured; the third is fixed by geometry, not by physics. Since $\alpha$ and $\beta$
+    each contain one temperature derivative, the relation holds on any temperature scale.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For liquid water near room temperature, $\alpha \approx 2.1\times10^{-4}\,$K$^{-1}$ and
+    $\kappa \approx 4.6\times10^{-10}\,$Pa$^{-1}$. Then
+    $P\beta = \alpha/\kappa \approx 4.6\times10^{5}\,$Pa/K: heating water in a rigid container
+    by one kelvin raises the pressure by about 4.6 bar. This is why sealed pipes burst.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-abk">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Van der Waals isotherms with the chosen state point"></svg>
+      <div class="controls">
+        <label>$v = V/V_c$ <input type="range" id="w-abk-v" min="0.6" max="4" step="0.01" value="2"><span class="val"></span></label>
+        <label>$t = T/T_c$ <input type="range" id="w-abk-t" min="0.9" max="2" step="0.01" value="1.3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-abk-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-joule-expansion" data-term="joule expansion"
+     data-aliases="joule expansions|free expansion">
+  <div class="box-title">Joule expansion</div>
+  <p>The adiabatic expansion of a fluid into a vacuum, so that no work is done. Since
+  $Q = W = 0$, the energy is unchanged: $U(V+\Delta V, T+\Delta T) = U(V,T)$. For a small
+  expansion this gives</p>
+  $$\frac{\Delta T}{\Delta V} = \frac{P - TP_T}{C}.$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Constant $U$ is a single algebraic condition linking $\Delta V$ and $\Delta T$. To turn it
+    into the formula one needs $U_V$, and the integrability of $(dU + P\,dV)/T$ supplies it:
+    $U_V = TP_T - P$. The numerator therefore measures how far the fluid departs from
+    behaving like an ideal gas, for which $P = TP_T$ and nothing happens to $T$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A van der Waals gas has $U = CT - a/V$. Let one mole of carbon dioxide
+    ($a = 0.364\,$Pa$\,$m$^6$/mol$^2$, $C \approx 28.5\,$J/K) expand freely from 1 litre to
+    2 litres. Then $\Delta T = -(a/C)(1/V_1 - 1/V_2) = -(0.364/28.5)(1000 - 500)\,$K
+    $\approx -6.4\,$K. The same expansion at a hundredfold larger molar volume would cool it
+    by only 0.06 K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-joule">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Temperature against volume during a free expansion"></svg>
+      <div class="controls">
+        <label>$a$ (Pa m⁶/mol²) <input type="range" id="w-joule-a" min="0" max="0.6" step="0.005" value="0.364"><span class="val"></span></label>
+        <label>$V_1$ (L/mol) <input type="range" id="w-joule-v" min="0.5" max="25" step="0.1" value="1"><span class="val"></span></label>
+        <label>$V_2/V_1$ <input type="range" id="w-joule-r" min="1" max="10" step="0.1" value="2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-joule-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>A second class of results merely expresses that $(dU+dW)/T$ is a total differential.
 Writing $dJ = \sum_k Y_k\,dy_k$ for any function $J$ and demanding
-$\partial Y_i/\partial y_j = \partial Y_j/\partial y_i$ gives, with $J = U, F, G, H$ in turn
-and natural variables $(S,V), (T,V), (T,P), (S,P)$, Maxwell's relations (subscripts denote
-partial derivatives):</p>
-$$P_S = -T_V,\qquad P_T = S_V,\qquad V_T = -S_P,\qquad V_S = T_P .$$
-<p>Taking $J = F/T$ with variables $(V,T)$ gives $U_V/T^2 = (P/T)_T$, and from it the
-temperature change in a small Joule expansion,</p>
-$$\frac{\Delta T}{\Delta V} = \frac{P - T P_T}{C}.$$
+$\partial Y_i/\partial y_j = \partial Y_j/\partial y_i$ gives, with $J = U, F, G, H$ in turn,
+four relations between derivatives.</p>
 
-<h2>Phase changes: the Clapeyron–Clausius equation</h2>
+<div class="box law" id="def-maxwell-relations" data-kind="Theorem" data-term="maxwell's relations"
+     data-aliases="maxwell relations|maxwell relation|maxwell's relation">
+  <div class="box-title">Maxwell's relations</div>
+  <p>With natural variables $(S,V)$, $(T,V)$, $(T,P)$, $(S,P)$ for $U$, $F$, $G$, $H$
+  (subscripts denote partial derivatives within each pair):</p>
+  $$P_S = -T_V,\qquad P_T = S_V,\qquad V_T = -S_P,\qquad V_S = T_P .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Each potential has a differential such as $dF = -S\,dT - P\,dV$; mixed second
+    derivatives commute, so $\partial(-S)/\partial V = \partial(-P)/\partial T$. Their value is
+    practical: entropy derivatives cannot be measured directly, but $P_T$ and $V_T$ can. The
+    second and third relations also carry the Third Law's message that $P_T$ and $V_T$
+    vanish as $T\to 0$, because $S$ becomes independent of $V$ and $P$ there.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>How much does the entropy of a van der Waals gas grow in an isothermal expansion?
+    By $S_V = P_T = R/(V-b)$, integrating at fixed $T$ from $V_1$ to $V_2$ gives
+    $\Delta S = R\ln[(V_2-b)/(V_1-b)]$. For one mole doubling from 1 L with
+    $b = 0.0427\,$L: $\Delta S = 8.314\ln(1.9573/0.9573) \approx 5.95\,$J/K, a little more than
+    the ideal-gas value $R\ln 2 = 5.76\,$J/K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-maxwell">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Thermodynamic square: potentials on the edges, variables on the corners"></svg>
+      <div class="controls">
+        <button id="w-mx-U">U(S,V)</button><button id="w-mx-F" class="primary">F(T,V)</button>
+        <button id="w-mx-G">G(T,P)</button><button id="w-mx-H">H(S,P)</button>
+      </div>
+      <div class="readout" id="w-mx-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Taking $J = F/T$ with variables $(V,T)$ gives $U_V/T^2 = (P/T)_T$, i.e. $U_V = TP_T - P$,
+which is the ingredient used in the <a href="#def-joule-expansion">Joule expansion</a> formula
+above.</p>
+
+<h2 id="sec-phase-changes-the-clapeyron-clausius-equation">Phase changes: the Clapeyron–Clausius equation</h2>
 <p>Let a substance change reversibly from phase 1 to phase 2 at pressure $P$ and transition
 temperature $T_\pi(P)$. With molar quantities in lower case, equilibrium requires
 $\Delta g = g_1(P,T_\pi) - g_2(P,T_\pi) = 0$ all along the coexistence curve. Differentiating
-along the curve, $0 = \Delta v - \Delta s\, dT_\pi/dP$, and with the latent heat
-$\lambda = T_\pi \Delta s$:</p>
-<div class="box law"><div class="box-title">Clapeyron–Clausius equation</div>
-$$\frac{dP}{dT_\pi} = \frac{\lambda}{T_\pi\,\Delta v}.$$</div>
+along the curve, $0 = \Delta v - \Delta s\, dT_\pi/dP$.</p>
+
+<div class="box def" id="def-latent-heat" data-term="latent heat" data-aliases="latent heats|heat of transition">
+  <div class="box-title">Latent heat</div>
+  <p>The heat $\lambda = T_\pi\,\Delta s$ absorbed per mole when a substance passes reversibly
+  from one phase to the other at the fixed transition temperature and pressure. Since $P$ is
+  constant it also equals the jump in molar enthalpy, $\lambda = \Delta h$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>During the transition the temperature does not move, yet heat flows in: it goes into
+    the entropy difference between the phases, not into warming. Because
+    $g = h - Ts$ is equal in both phases at $T_\pi$, the enthalpy and entropy jumps are tied by
+    $\Delta h = T_\pi\Delta s$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Boiling water at 100 °C: $\lambda = 40.7\,$kJ/mol, so the entropy of steam exceeds that of
+    the liquid by $\Delta s = 40700/373.15 \approx 109\,$J/(mol K), about $13R$. Melting ice:
+    $\lambda = 6.01\,$kJ/mol, $\Delta s = 22.0\,$J/(mol K). Disordering a liquid into a gas costs
+    far more entropy than melting a crystal.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-clapeyron-clausius" data-term="clapeyron–clausius equation"
+     data-aliases="clapeyron-clausius equation|clapeyron equation|clausius–clapeyron equation">
+  <div class="box-title">Clapeyron–Clausius equation</div>
+  <p>Along a coexistence curve of two phases,</p>
+  $$\frac{dP}{dT_\pi} = \frac{\lambda}{T_\pi\,\Delta v}.$$
+  <details class="explain"><summary>What this means</summary>
+    <p>It follows from $\Delta g = 0$ holding all along the curve, with $\partial g/\partial P = v$
+    and $\partial g/\partial T = -s$; nothing about the substance is used, so it is a formal
+    application. The sign of the slope is the sign of $\Delta v$: evaporation (vapour much
+    larger) gives a steep positive slope, while melting of ice, whose solid is less dense than
+    the liquid, gives a negative one.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Water at 100 °C: $\Delta v = 30.1 - 0.019 \approx 30.1\,$L/mol, so
+    $dP/dT = 40700/(373.15\times 0.0301)\,$Pa/K $\approx 3.6\,$kPa/K; the steam tables give
+    105.0 kPa at 101 °C against 101.3 kPa at 100 °C, as predicted. Ice at 0 °C:
+    $\Delta v = 18.02 - 19.65 = -1.63\,$cm$^3$/mol, so $dP/dT \approx -135\,$bar/K; the melting
+    point drops by only 0.0074 K per bar of extra pressure.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cc">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Vapour pressure curve for constant latent heat with tangent at the chosen temperature"></svg>
+      <div class="controls">
+        <label>$\lambda$ (kJ/mol) <input type="range" id="w-cc-l" min="10" max="60" step="0.5" value="40.7"><span class="val"></span></label>
+        <label>$T$ (K) <input type="range" id="w-cc-t" min="300" max="450" step="1" value="373"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-cc-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Here $g$ is continuous but its first derivatives $s$ and $v$ jump: a
-<em>first order</em> transition.</p>
-<div class="box quote"><div class="box-title">Definition (order of a transition)</div>
-In an $s$th order transition $g$ and its derivatives to order $s-1$ are continuous but those
-of order $s$ are not.
-<span class="cite">Buchdahl, Lecture 11</span></div>
+<em>first order</em> transition. The next figure shows where the coexistence curve comes from:
+the crossing of the two Gibbs functions.</p>
 
-<p>To see the equation at work we need a model that actually has a phase transition, and that
-is already a <em>proper</em> application. The van der Waals equation
-$(P + a/V^2)(V-b) = RT$ is the classic heuristic choice. In reduced variables
-$p = P/P_c$, $v = V/V_c$, $t = T/T_c$ it reads $p = 8t/(3v-1) - 3/v^2$. Below $T_c$ its isotherms
-have an unstable stretch where $\partial p/\partial v > 0$. The equilibrium condition
-$g_1 = g_2$ fixes the vapour pressure: the horizontal line must cut off <em>equal areas</em>
-above and below the isotherm (Maxwell's construction, since $\Delta g = \int v\,dp$ along the
-isotherm).</p>
+<figure class="interactive" id="fig-gcross" data-title="Coexistence from crossing Gibbs functions">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Molar Gibbs functions of two phases against temperature, and the coexistence curve they generate"></svg>
+  <div class="controls">
+    <label>Pressure $P$ (reduced) <input type="range" id="gx-p" min="0.6" max="1.4" step="0.005" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="gx-read"></div>
+  <figcaption>Left: the molar Gibbs functions $g_1(T)$ (blue, low entropy, small volume) and
+  $g_2(T)$ (red, high entropy, large volume) at the chosen pressure; the lower curve is the
+  stable phase (thick), the other is metastable (dashed). Slide the pressure: since
+  $\partial g/\partial P = v$, the large-volume phase rises faster, and the crossing point
+  $T_\pi$ moves to the right. Right: the crossing points trace the coexistence curve, and the
+  readout compares its numerical slope with $\Delta s/\Delta v$, i.e. with
+  Clapeyron–Clausius. Schematic functions (each $g_i$ is a simple concave function of $T$).</figcaption>
+</figure>
 
-<figure class="interactive" id="fig-vdw">
+<div class="box quote" id="def-order-of-transition" data-term="order of a transition"
+     data-aliases="first order transition|first-order transition|second order transition|second-order transition|order of the transition">
+  <div class="box-title">Order of a transition</div>
+  <p class="q">In an $s$th order transition $g$ and its derivatives to order $s-1$ are continuous
+  but those of order $s$ are not.</p>
+  <span class="cite">Buchdahl, Lecture 11</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>This is Ehrenfest's classification. In a first order transition $s = -g_T$ and
+    $v = g_P$ jump, so there is a latent heat and a volume change. In a second order
+    transition $s$ and $v$ are continuous but the heat capacity $c = -Tg_{TT}$ and the
+    compressibility jump, so there is no latent heat. Clapeyron–Clausius then becomes $0/0$,
+    and Ehrenfest's equations replace it.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Boiling and melting are first order. The superconducting transition of a metal in zero
+    magnetic field is second order: no latent heat, but the specific heat jumps (for aluminium
+    roughly by a factor of 2.4 at $T_c = 1.2\,$K). Lecture 19 meets an ideal Bose gas whose
+    transition is of third order in this counting.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-order">
+      <svg viewBox="0 0 420 210" role="img" aria-label="Gibbs function, entropy and heat capacity near a transition"></svg>
+      <div class="controls">
+        <button id="w-order-1" class="primary">1st order</button>
+        <button id="w-order-2">2nd order</button>
+        <button id="w-order-3">3rd order</button>
+      </div>
+      <div class="readout" id="w-order-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>To see the Clapeyron–Clausius equation at work on a model, we need one that actually has a
+phase transition, and choosing one is already a <em>proper</em> application. The van der Waals
+equation is the classic heuristic choice.</p>
+
+<div class="box def" id="def-van-der-waals" data-term="van der waals equation"
+     data-aliases="van der waals gas|van der waals fluid">
+  <div class="box-title">Van der Waals equation</div>
+  <p>The closed-form equation of state $(P + a/V^2)(V - b) = RT$ for one mole, with positive
+  constants $a$ (attraction between molecules) and $b$ (their own volume). In reduced variables
+  $p = P/P_c$, $v = V/V_c$, $t = T/T_c$ it reads $p = 8t/(3v-1) - 3/v^2$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>It is valued for its heuristic power rather than its accuracy. Below $T_c$ its isotherms
+    have a stretch with $\partial p/\partial v > 0$, which violates stability; the equilibrium
+    condition $g_1 = g_2$ replaces that stretch by a horizontal tie line that cuts off equal
+    areas (Maxwell's construction, since $\Delta g = \int v\,dp$ along the isotherm). Buchdahl
+    warns that fitting one feature, such as the critical value of $PV/RT$, proves little: the
+    van der Waals value $3/8$ and the three-term virial value $1/3$ both sit near the measured
+    values of about 0.29.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At the critical point $P_V = P_{VV} = 0$, which gives $V_c = 3b$,
+    $P_c = a/27b^2$, $RT_c = 8a/27b$. For carbon dioxide ($a = 0.364\,$Pa$\,$m$^6$/mol$^2$,
+    $b = 4.27\times10^{-5}\,$m$^3$/mol) this yields $T_c \approx 304\,$K and
+    $P_c \approx 7.39\,$MPa, both close to the measured 304.1 K and 7.38 MPa (the constants were
+    fitted there), while $P_cV_c/RT_c = 0.375$ against a measured 0.274.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-vdw" data-title="Van der Waals isotherm and equal areas">
   <svg viewBox="0 0 640 360" role="img" aria-label="Van der Waals isotherm in the v-p plane with Maxwell equal-area construction"></svg>
   <div class="controls">
     <label>Temperature $T/T_c$
@@ -85,43 +352,136 @@ isotherm).</p>
   shrink to nothing. Computed from the formula, not schematic.</figcaption>
 </figure>
 
-<figure class="interactive" id="fig-cc">
+<figure class="interactive" id="fig-cc" data-title="Clapeyron slope on the coexistence curve">
   <svg viewBox="0 0 640 340" role="img" aria-label="Vapour pressure curve of the van der Waals fluid with a draggable point and its tangent"></svg>
   <div class="readout" id="cc-read"></div>
   <figcaption>The coexistence curve $p(t)$ obtained from the equal-area rule at each
-  temperature. Drag the dot along the curve. The orange tangent has the slope predicted by the
-  Clapeyron–Clausius equation from the jumps $\Delta s$ and $\Delta v$ at that temperature
+  temperature. Drag the orange dot along the curve. The orange tangent has the slope predicted
+  by the Clapeyron–Clausius equation from the jumps $\Delta s$ and $\Delta v$ at that temperature
   alone; the readout compares it with the slope of the computed curve. The two always agree,
   because the equation is a formal consequence of $g_1 = g_2$, valid for <em>any</em>
   substance.</figcaption>
 </figure>
 
-<h2>Proper applications</h2>
-<p>Proper applications insert specific forms of the functions into the generic relations. For
-$n$ moles of an ideal gas, $PV = nRT$ implies $G = n[\chi(T) + RT\ln P]$, where $\chi$ is fixed
-by the equation of state and the measured specific heat only up to an added linear function of
-$T$. No real substance can be ideal in the strict sense, since $P_T$ does not vanish at $T=0$,
-contrary to the Third Law.</p>
-<p>In a mixture of ideal gases each constituent behaves as if alone at its partial pressure
-$P_j = c_j P$, so its chemical potential is $\mu_j = g_j + RT\ln c_j$. Non-ideal gases are
-described by the virial series $PV/RT = 1 + \sum_r B_{r+1}(T)V^{-r}$ or by closed forms like
-van der Waals; with two virial terms a small Joule expansion gives
-$\Delta T = -(RT^2 V^{-2} C^{-1}\, dB_2/dT)\,\Delta V$. For a van der Waals gas
-$P - TP_T = -a/V^2$, so Joule expansion always cools it.</p>
-<p>A richer example is a chemically reacting ideal phase. The equilibrium condition
-$\sum_i \nu_i\mu_i = 0$ gives the <strong>law of mass action</strong>,</p>
-$$\prod_i c_i^{\nu_i} = K_c(P,T),\qquad K_c = \exp\Big(-\sum_i \nu_i g_i/RT\Big).$$
+<h2 id="sec-proper-applications">Proper applications</h2>
+<p>Proper applications insert specific forms of the functions into the generic relations. The
+simplest is the ideal gas.</p>
+
+<div class="box def" id="def-ideal-gas-gibbs" data-term="ideal gas" data-aliases="ideal gases">
+  <div class="box-title">Ideal gas (Gibbs function)</div>
+  <p>$n$ moles of an ideal gas have $PV = nRT$ and a Gibbs function of the form
+  $G = n[\chi(T) + RT\ln P]$, where $\chi$ is fixed by the equation of state and the measured
+  heat capacity $c^* = -T\ddot\chi$ only up to an added linear function $a + bT$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Differentiating gives $V = G_P = nRT/P$, $S = -G_T = -n(\dot\chi + R\ln P)$ and
+    $U = G + TS - PV = n(\chi - T\dot\chi - RT)$, which depends on $T$ only. The unknown
+    $a + bT$ merely shifts the zeros of energy and entropy. No real substance is strictly ideal:
+    $P_T = nR/V$ does not vanish as $T\to0$, contrary to the Third Law.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Take a monatomic gas with $c^* = \tfrac52 R$. Integrating $\ddot\chi = -c^*/T$ twice gives
+    $\chi = -\tfrac52RT\ln T + aT + b$. Then $\chi - T\dot\chi = b + \tfrac52RT$, so
+    $U = n(\tfrac32RT + b)$: the familiar $\tfrac32RT$ per mole, plus an arbitrary constant.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-ideal-phase" data-term="ideal phase"
+     data-aliases="ideal phases|ideal mixture|ideal mixtures|partial pressure|partial pressures">
+  <div class="box-title">Ideal mixture and ideal phase</div>
+  <p>In a mixture of ideal gases each constituent behaves as if alone at its partial pressure
+  $P_j = c_jP$, so that $\mu_j = g_j(P,T) + RT\ln c_j$ with $c_j$ the mole fraction. More
+  generally a phase is called ideal if $\mu_j = g_j^*(P,T) + RT\ln c_j$ for every constituent,
+  where $g_j^*$ may depend on more than $C_j$ alone.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The whole effect of mixing sits in the term $RT\ln c_j$, which is negative: a constituent
+    is “more comfortable” diluted. That term produces both the entropy of mixing and, through
+    the equilibrium condition, the law of mass action below.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Mixing nitrogen and oxygen in the ratio 0.79 : 0.21 at fixed $P$ and $T$ raises the entropy
+    by $-R(0.79\ln0.79 + 0.21\ln0.21) \approx 0.514R \approx 4.27\,$J/K per mole of air. The
+    process is irreversible: it happens by itself in an adiabatic enclosure with $Q = W = 0$.</p>
+  </details>
+</div>
+
+<p>Non-ideal gases need more terms.</p>
+
+<div class="box def" id="def-virial-expansion" data-term="virial expansion"
+     data-aliases="virial series|virial coefficient|virial coefficients|second virial coefficient">
+  <div class="box-title">Virial expansion</div>
+  <p>A power series for the equation of state of a gas in the inverse molar volume,
+  $PV/RT = 1 + \sum_{r\ge1} B_{r+1}(T)\,V^{-r}$; $B_{r+1}(T)$ is the $(r+1)$th virial
+  coefficient. With two terms, a small Joule expansion gives
+  $\Delta T = -(RT^2/V^2C)(dB_2/dT)\,\Delta V$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The series measures departures from ideality order by order in the density. $B_2$
+    describes pairs of molecules, $B_3$ triples, and so on. Since $TP_T - P = RT^2V^{-2}dB_2/dT$
+    to this order, the sign of the Joule effect is the sign of $-dB_2/dT$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Expanding the van der Waals equation gives $B_2 = b - a/RT$ and $B_3 = b^2$. $B_2$ is
+    negative at low $T$ (attraction wins) and positive at high $T$; it vanishes at the Boyle
+    temperature $T_B = a/Rb = \tfrac{27}{8}T_c$. Since $dB_2/dT = a/RT^2 > 0$ at every
+    temperature, a van der Waals gas cools in a Joule expansion, as found above.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-virial">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Compressibility factor against density: exact van der Waals and truncated virial series"></svg>
+      <div class="controls">
+        <label>$t = T/T_c$ <input type="range" id="w-vir-t" min="1" max="6" step="0.05" value="1.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-vir-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>A richer example is a chemically reacting ideal phase. Its equilibrium condition
+$\sum_i \nu_i\mu_i = 0$, with the ideal form of $\mu_i$, gives:</p>
+
+<div class="box law" id="def-mass-action" data-term="law of mass action"
+     data-aliases="mass action|equilibrium constant|equilibrium constants">
+  <div class="box-title">Law of mass action</div>
+  <p>For a single reaction $\sum_i\nu_iC_i = 0$ in an ideal phase, the equilibrium mole fractions
+  satisfy</p>
+  $$\prod_i c_i^{\nu_i} = K_c(P,T),\qquad K_c = \exp\Big(-\sum_i \nu_i g^*_i/RT\Big),$$
+  <p>and for ideal gases $K_c = P^{-\nu}\exp(-\sum_i\nu_i\chi_i/RT)$ with $\nu = \sum_i\nu_i$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The left side depends only on composition, the right only on $P$ and $T$. So at given
+    $P$ and $T$ one number fixes the equilibrium mixture. The factor $P^{-\nu}$ is
+    Le Chatelier's principle made exact: raising the pressure favours the side with fewer
+    moles of gas.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For $\mathrm{N_2O_4 \rightleftharpoons 2NO_2}$, $\nu = 2 - 1 = 1$. If a fraction $x$ of the
+    $\mathrm{N_2O_4}$ dissociates, $c_{\mathrm{NO_2}} = 2x/(1+x)$, $c_{\mathrm{N_2O_4}} = (1-x)/(1+x)$,
+    and $c_{\mathrm{NO_2}}^2/c_{\mathrm{N_2O_4}} = 4x^2/(1-x^2) = K_p/P$. With $K_p \approx 0.15\,$bar at
+    25 °C and $P = 1\,$bar: $x = \sqrt{K_p/(K_p+4P)} \approx 0.19$, so about a fifth is
+    dissociated.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-mass">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Degree of dissociation of dinitrogen tetroxide against pressure"></svg>
+      <div class="controls">
+        <label>$P$ (bar, log) <input type="range" id="w-mass-p" min="-2" max="1.5" step="0.01" value="0"><span class="val"></span></label>
+        <label>$T$ (K) <input type="range" id="w-mass-t" min="260" max="400" step="1" value="298"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-mass-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Can $K_c$ be found from calorimetry alone? The entropies follow from measured $c^*_P$ up to
 constants $s_{0i}$, and the heat of reaction $\Lambda$ enters, giving
-$R\ln K_c = \Lambda/T + \sum\nu_i\int (c^*_i/T)\,dT + \sum \nu_i s_{0i}$. The Third Law says
-$\sum\nu_i s_{0i} = 0$, so yes. When measured equilibria disagree, the reason is usually that
-low-temperature specific heats were measured on samples not truly in equilibrium (Lecture 9).</p>
+$R\ln K_c = \Lambda/T + \sum\nu_i\int_0^T (c^*_i/T')\,dT' + \sum \nu_i s_{0i}$. The Third Law
+says $\sum\nu_i s_{0i} = 0$, so yes. When measured equilibria disagree, the reason is usually
+that low-temperature specific heats were measured on samples not truly in equilibrium
+(Lecture 9); the discrepancy then measures the frozen-in entropy differences.</p>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>1. Assume $\lambda$ is constant and the liquid volume negligible against the vapour, which
 behaves as an ideal gas. Integrate the Clapeyron–Clausius equation.</p>
 <details><summary>Answer</summary>$dP/dT = \lambda P/RT^2$, so $P = \text{const}\times e^{-\lambda/RT}$: the
-vapour pressure rises exponentially, as the steep start of the curve above suggests.</details>
+vapour pressure rises exponentially, as the steep start of the coexistence curve suggests.</details>
 <p>2. For $\mathrm{H_2 + I_2 \rightleftharpoons 2HI}$, how does $K_c$ depend on pressure?</p>
 <details><summary>Answer</summary>Not at all: $\nu = \sum\nu_i = -1-1+2 = 0$, so the factor
 $P^{-\nu}$ is 1.</details>
@@ -155,93 +515,407 @@ const VDW = {
   },
   /* Clapeyron slope dp/dt (reduced) from the jumps: (8/3) Δs/R / Δv */
   clapeyron(r) { return 8 / 3 * Math.log((3 * r.g - 1) / (3 * r.l - 1)) / (r.g - r.l); },
+  /* local inverse v(p,t) by Newton from a nearby guess */
+  vOf(p, t, g) {
+    let v = g;
+    for (let i = 0; i < 60; i++) {
+      const f = VDW.p(v, t) - p, d = VDW.dp(v, t), nv = v - f / d;
+      if (!isFinite(nv)) break;
+      v = Math.max(1 / 3 + 1e-6, nv);
+      if (Math.abs(f) < 1e-14) break;
+    }
+    return v;
+  },
+};
+/* reduced van der Waals with R = 8/3, a = 3, b = 1/3, constant C_V = 4 (= 3R/2) */
+const RV = {
+  R: 8 / 3, a: 3, b: 1 / 3, C: 4,
+  P(V, T) { return RV.R * T / (V - RV.b) - RV.a / (V * V); },
+  S(V, T) { return RV.C * Math.log(T) + RV.R * Math.log(V - RV.b); },
+  T_SV(S, V) { return Math.exp((S - RV.R * Math.log(V - RV.b)) / RV.C); },
+  V_TP(T, P, g) { let V = g; for (let i = 0; i < 80; i++) { const h = 1e-7, f = RV.P(V, T) - P, d = (RV.P(V + h, T) - RV.P(V - h, T)) / (2 * h); V -= f / d; } return V; },
+  VT_SP(S, P, g) { let V = g; const T = (v) => RV.T_SV(S, v); for (let i = 0; i < 80; i++) { const h = 1e-7, f = RV.P(V, T(V)) - P, d = (RV.P(V + h, T(V + h)) - RV.P(V - h, T(V - h))) / (2 * h); V -= f / d; } return [V, T(V)]; },
+};
+const MA = { /* N2O4 <-> 2 NO2, K_p(298 K) = 0.15 bar, ΔH = 57.2 kJ/mol */
+  Kp(T) { return 0.15 * Math.exp(-57200 / 8.314462618 * (1 / T - 1 / 298.15)); },
+  x(Kp, P) { return Math.sqrt(Kp / (Kp + 4 * P)); },
 };
 /*NUM-END*/
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- figure 1: isotherm with equal areas ---------- */
-  const svg = document.querySelector("#fig-vdw svg");
-  const read = document.getElementById("vdw-read");
-  const dome = [];
-  for (let t = 0.78; t < 0.9995; t += 0.0025) { const r = VDW.maxwell(t); dome.push([t, r]); }
-  function draw(t) {
-    BK.clear(svg);
-    const F = BK.frame(svg, { x: [0.35, 5], y: [0, 1.8], xlabel: "v = V/Vc", ylabel: "p = P/Pc", xticks: [0.5, 1, 2, 3, 4, 5], yticks: [0, 0.5, 1, 1.5] });
-    [0.85, 0.95, 1.0, 1.05].forEach((tt) => {
-      const c = F.plot((v) => VDW.p(v, tt), "c-muted", [0.36, 5]);
-      c.setAttribute("stroke-width", tt === 1 ? 1.4 : 0.8); c.setAttribute("opacity", 0.6);
-    });
-    // binodal dome
-    const pts = dome.map(([, r]) => [r.l, r.ps]).concat([[1, 1]]).concat(dome.slice().reverse().map(([, r]) => [r.g, r.ps]));
-    const d = F.path(pts, "curve c-muted dashed"); d.setAttribute("stroke-width", 1.3);
-    BK.el("circle", { cx: F.sx(1), cy: F.sy(1), r: 3.5, class: "muted" }, F.layer);
-    BK.el("text", { x: F.sx(1) + 6, y: F.sy(1) - 6, class: "muted", "font-size": 11, text: "critical point" }, F.layer);
-    if (t < 0.9995) {
-      const r = VDW.maxwell(t);
-      const lobe = (a, b) => {
-        const n = 80, top = [], bot = [];
-        for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; top.push([v, VDW.p(v, t)]); }
-        return top.concat([[b, r.ps], [a, r.ps]]);
-      };
-      const l1 = F.path(lobe(r.l, r.m), "f-red", true); l1.setAttribute("fill-opacity", 0.25);
-      const l2 = F.path(lobe(r.m, r.g), "f-blue", true); l2.setAttribute("fill-opacity", 0.25);
-      F.plot((v) => VDW.p(v, t), "c-blue", [0.36, r.vmin]);
-      F.plot((v) => VDW.p(v, t), "c-red dashed", [r.vmin, r.vmax]);
-      F.plot((v) => VDW.p(v, t), "c-blue", [r.vmax, 5]);
-      F.path([[r.l, r.ps], [r.g, r.ps]], "curve c-green");
-      [[r.l, "liquid"], [r.g, "vapour"]].forEach(([v, s]) => {
-        BK.el("circle", { cx: F.sx(v), cy: F.sy(r.ps), r: 4.5, class: "f-green" }, F.layer);
-        BK.el("text", { x: F.sx(v), y: F.sy(r.ps) + 18, "text-anchor": "middle", "font-size": 12, text: s }, F.layer);
-      });
-      const A1 = r.ps * (r.m - r.l) - (VDW.Pint(r.m, t) - VDW.Pint(r.l, t));
-      const A2 = (VDW.Pint(r.g, t) - VDW.Pint(r.m, t)) - r.ps * (r.g - r.m);
-      const ds = Math.log((3 * r.g - 1) / (3 * r.l - 1));
-      read.innerHTML = `Vapour pressure p = ${r.ps.toFixed(4)}; coexisting volumes v<sub>liq</sub> = ${r.l.toFixed(3)},
-        v<sub>vap</sub> = ${r.g.toFixed(3)}. Lobe areas: <span class="bad">${A1.toFixed(4)}</span> (below the line) and
-        <span style="color:var(--blue-soft);font-weight:600">${A2.toFixed(4)}</span> (above): equal, so g<sub>liq</sub> = g<sub>vap</sub>.
-        Latent heat λ/RT<sub>c</sub> = t·Δs/R = ${(t * ds).toFixed(3)}.`;
-    } else {
-      F.plot((v) => VDW.p(v, t), "c-blue", [0.36, 5]);
-      read.innerHTML = t < 1.0025
-        ? `At the critical temperature the two coexisting phases merge: Δv = 0, λ = 0, and the isotherm has an inflection with zero slope.`
-        : `Above T<sub>c</sub> the isotherm falls monotonically: there is a single fluid phase and no Maxwell construction is needed.`;
-    }
-  }
-  BK.slider("vdw-t", draw, (v) => v.toFixed(3));
+const byId = (id) => document.getElementById(id);
+function widget(name, fn) { try { fn(); } catch (e) { console.error("widget " + name, e); } }
+function fmt(x, d) { return (Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-3 && x !== 0)) ? x.toExponential(d === undefined ? 2 : d) : x.toFixed(d === undefined ? 3 : d); }
 
-  /* ---------- figure 2: coexistence curve and Clapeyron slope ---------- */
-  const svg2 = document.querySelector("#fig-cc svg");
-  const read2 = document.getElementById("cc-read");
-  const curve = [];
-  for (let t = 0.5; t < 0.99951; t += 0.005) curve.push([t, VDW.maxwell(t).ps]);
-  curve.push([1, 1]);
-  const F2 = BK.frame(svg2, { x: [0.5, 1.08], y: [0, 1.25], xlabel: "t = T/Tc", ylabel: "p = P/Pc", xticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], yticks: [0, 0.25, 0.5, 0.75, 1] });
-  F2.path(curve, "curve c-blue");
-  BK.el("circle", { cx: F2.sx(1), cy: F2.sy(1), r: 4, class: "f-blue" }, F2.layer);
-  BK.el("text", { x: F2.sx(1) + 6, y: F2.sy(1) + 4, "font-size": 12, class: "muted", text: "C" }, F2.layer);
-  BK.el("text", { x: F2.sx(0.66), y: F2.sy(0.55), "font-size": 13, class: "muted", text: "liquid" }, F2.layer);
-  BK.el("text", { x: F2.sx(0.86), y: F2.sy(0.2), "font-size": 13, class: "muted", text: "vapour" }, F2.layer);
-  const dyn = BK.el("g", {}, F2.layer);
-  const handle = BK.el("circle", { r: 9, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F2.g);
-  let tt = 0.8;
-  function update2() {
-    const r = VDW.maxwell(tt);
-    BK.clear(dyn);
-    const k = VDW.clapeyron(r);
-    const w = 0.12;
-    F2.path([[tt - w, r.ps - k * w], [tt + w, r.ps + k * w]], "curve c-orange").setAttribute("stroke-width", 2);
-    dyn.appendChild(F2.layer.lastChild);
-    handle.setAttribute("cx", F2.sx(tt)); handle.setAttribute("cy", F2.sy(r.ps));
-    const h = 1e-4, num = (VDW.maxwell(tt + h).ps - VDW.maxwell(tt - h).ps) / (2 * h);
-    const ds = Math.log((3 * r.g - 1) / (3 * r.l - 1));
-    read2.innerHTML = `t = ${tt.toFixed(3)}, p = ${r.ps.toFixed(4)}. Jumps: Δv = ${(r.g - r.l).toFixed(3)} V<sub>c</sub>,
-      Δs = ${ds.toFixed(3)} R, so λ = TΔs = ${(tt * ds).toFixed(3)} RT<sub>c</sub>.<br>
-      Clapeyron–Clausius slope λ/(TΔv) = <span class="ok">${k.toFixed(4)}</span> P<sub>c</sub>/T<sub>c</sub>;
-      slope of the computed curve = <span class="ok">${num.toFixed(4)}</span>.
-      ${tt > 0.97 ? "Near C both λ and Δv go to zero, but their ratio stays finite (it tends to 4 for van der Waals)." : ""}`;
-  }
-  BK.draggable(handle, svg2, F2, (x) => { tt = BK.num.clamp(x, 0.5, 0.995); update2(); });
-  update2();
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- sorter: formal or proper ---------- */
+  widget("sorter", () => {
+    const items = [
+      ["Maxwell's relation P<sub>T</sub> = S<sub>V</sub> holds for every fluid.", "formal", "It uses only the integrability of dF."],
+      ["A van der Waals gas cools in a Joule expansion.", "proper", "It needs the specific form P − TP<sub>T</sub> = −a/V²."],
+      ["Along any coexistence curve, dP/dT = λ/(TΔv).", "formal", "It follows from Δg = 0 alone."],
+      ["The vapour pressure of an ideal vapour with constant λ grows like e<sup>−λ/RT</sup>.", "proper", "It assumes an ideal-gas vapour and constant λ."],
+      ["β = α/(Pκ) for any substance.", "formal", "Only the existence of an equation of state t(V,P) is used."],
+      ["The phase rule limits the number of coexisting phases.", "formal", "Buchdahl's own example: it is part of the theory."],
+      ["The energy of an ideal gas depends on T only.", "proper", "It uses PV = nRT."],
+      ["K<sub>c</sub> for H₂ + I₂ ⇌ 2HI does not depend on pressure.", "proper", "It uses the ideal-mixture form of μ."],
+      ["C* − C = T P<sub>T</sub> V<sub>T</sub> for any fluid.", "formal", "A Maxwell relation and the chain rule suffice."],
+      ["The second virial coefficient of a van der Waals gas vanishes at T = 27T<sub>c</sub>/8.", "proper", "It uses the van der Waals equation."],
+    ];
+    const svg = document.querySelector("#w-sorter svg"), item = byId("w-sorter-item"), out = byId("w-sorter-out");
+    let i = 0, answered = false;
+    const res = items.map(() => 0);
+    function dots() {
+      BK.clear(svg);
+      items.forEach((_, k) => {
+        const cls = res[k] === 1 ? "f-green" : res[k] === -1 ? "f-red" : "f-surface";
+        BK.el("circle", { cx: 24 + k * 41, cy: 23, r: k === i ? 11 : 8, class: cls, style: "stroke:var(--border);stroke-width:1.5" }, svg);
+      });
+    }
+    function show() {
+      item.innerHTML = items[i][0];
+      answered = false; dots();
+      const right = res.filter((r) => r === 1).length, done = res.filter((r) => r !== 0).length;
+      out.innerHTML = `Statement ${i + 1} of ${items.length}. Formal or proper? Score so far: ${right} / ${done}.`;
+    }
+    function answer(kind) {
+      if (answered) return;
+      answered = true;
+      const ok = items[i][1] === kind;
+      res[i] = ok ? 1 : -1; dots();
+      out.innerHTML = `<span class="${ok ? "ok" : "bad"}">${ok ? "Right" : "Not quite"}: ${items[i][1]}.</span> ${items[i][2]}`;
+    }
+    byId("w-sorter-formal").addEventListener("click", () => answer("formal"));
+    byId("w-sorter-proper").addEventListener("click", () => answer("proper"));
+    byId("w-sorter-next").addEventListener("click", () => { i = (i + 1) % items.length; show(); });
+    show();
+  });
+
+  /* ---------- alpha, beta, kappa ---------- */
+  widget("abk", () => {
+    const svg = document.querySelector("#w-abk svg"), out = byId("w-abk-out");
+    let v = 2, t = 1.3;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.5, 4.2], y: [0, 3], xlabel: "v", ylabel: "p", xticks: [1, 2, 3, 4], yticks: [0, 1, 2, 3], margin: { l: 40, b: 30, t: 10 } });
+      F.plot((x) => VDW.p(x, t), "c-blue", [0.45, 4.2]);
+      F.plot((x) => VDW.p(x, t + 0.15), "c-muted dashed", [0.45, 4.2]).setAttribute("stroke-width", 1.2);
+      const p0 = VDW.p(v, t);
+      BK.el("circle", { cx: F.sx(v), cy: F.sy(Math.min(3, Math.max(0, p0))), r: 5, class: "f-orange" }, F.layer);
+      BK.el("text", { x: 405, y: 24, "text-anchor": "end", "font-size": 11, class: "muted", text: "dashed: t + 0.15" }, svg);
+      const h = 1e-5;
+      const V1 = VDW.vOf(p0, t + h, v), V0 = VDW.vOf(p0, t - h, v);
+      const alpha = (V1 - V0) / (2 * h) / v;
+      const beta = (VDW.p(v, t + h) - VDW.p(v, t - h)) / (2 * h) / p0;
+      const kappa = -(VDW.vOf(p0 + h, t, v) - VDW.vOf(p0 - h, t, v)) / (2 * h) / v;
+      const stable = kappa > 0;
+      out.innerHTML = `p = ${p0.toFixed(4)}. Measured separately (in reduced units): α = ${fmt(alpha)}, κ = ${fmt(kappa)}, β = <b>${fmt(beta)}</b>.
+        Then α/(pκ) = <span class="ok">${fmt(alpha / (p0 * kappa))}</span>: equal to β, as geometry demands.
+        ${stable ? "" : "<span class='bad'>κ &lt; 0: this state is mechanically unstable,</span> yet the identity still holds."}`;
+    }
+    BK.slider("w-abk-v", (x) => { v = x; draw(); }, (x) => x.toFixed(2));
+    BK.slider("w-abk-t", (x) => { t = x; draw(); }, (x) => x.toFixed(2));
+  });
+
+  /* ---------- Joule expansion ---------- */
+  widget("joule", () => {
+    const svg = document.querySelector("#w-joule svg"), out = byId("w-joule-out");
+    const C = 28.5, T1 = 300;
+    let a = 0.364, V1 = 1, r = 2;
+    function draw() {
+      BK.clear(svg);
+      const V2 = V1 * r, v1 = V1 * 1e-3;
+      const T = (V) => T1 - (a / C) * (1 / v1 - 1 / (V * 1e-3));
+      const dT = T(V2) - T1;
+      const lo = Math.min(-1, dT * 1.2);
+      const F = BK.frame(svg, { x: [V1, Math.max(V2, V1 * 1.05)], y: [T1 + lo, T1 + 0.5], xlabel: "V (L/mol)", ylabel: "T (K)", margin: { l: 52, b: 30, t: 10 } });
+      F.plot(T, "c-blue");
+      F.path([[V1, T1], [V2, T1]], "curve c-muted dashed").setAttribute("stroke-width", 1.2);
+      BK.el("circle", { cx: F.sx(V2), cy: F.sy(T(V2)), r: 5, class: "f-orange" }, F.layer);
+      const slope0 = -a / (C * v1 * v1) * 1e-3; // K per litre at the start, from (P - TP_T)/C = -a/(C V^2)
+      out.innerHTML = `One mole, C = 28.5 J/K, starting at 300 K. Expanding from ${V1.toFixed(1)} L to ${V2.toFixed(1)} L
+        changes T by <b>${dT.toFixed(dT > -0.1 ? 4 : 2)} K</b>. Initial rate from (P − TP<sub>T</sub>)/C = −a/(CV²): ${slope0.toFixed(4)} K per litre.
+        ${a === 0 ? "With a = 0 the gas is ideal and its temperature does not change." : ""}`;
+    }
+    BK.slider("w-joule-a", (x) => { a = x; draw(); }, (x) => x.toFixed(3));
+    BK.slider("w-joule-v", (x) => { V1 = x; draw(); }, (x) => x.toFixed(1));
+    BK.slider("w-joule-r", (x) => { r = x; draw(); }, (x) => x.toFixed(1));
+  });
+
+  /* ---------- Maxwell relations: thermodynamic square ---------- */
+  widget("maxwell", () => {
+    const svg = document.querySelector("#w-maxwell svg"), out = byId("w-mx-out");
+    const V0 = 2, T0 = 1.2, S0 = RV.S(V0, T0), P0 = RV.P(V0, T0), h = 1e-5;
+    const info = {
+      U: { vars: ["S", "V"], d: "dU = T dS − P dV", rel: "(∂P/∂S)<sub>V</sub> = −(∂T/∂V)<sub>S</sub>",
+        lhs: () => (RV.P(V0, RV.T_SV(S0 + h, V0)) - RV.P(V0, RV.T_SV(S0 - h, V0))) / (2 * h),
+        rhs: () => -(RV.T_SV(S0, V0 + h) - RV.T_SV(S0, V0 - h)) / (2 * h) },
+      F: { vars: ["T", "V"], d: "dF = −S dT − P dV", rel: "(∂P/∂T)<sub>V</sub> = (∂S/∂V)<sub>T</sub>",
+        lhs: () => (RV.P(V0, T0 + h) - RV.P(V0, T0 - h)) / (2 * h),
+        rhs: () => (RV.S(V0 + h, T0) - RV.S(V0 - h, T0)) / (2 * h) },
+      G: { vars: ["T", "P"], d: "dG = −S dT + V dP", rel: "(∂V/∂T)<sub>P</sub> = −(∂S/∂P)<sub>T</sub>",
+        lhs: () => (RV.V_TP(T0 + h, P0, V0) - RV.V_TP(T0 - h, P0, V0)) / (2 * h),
+        rhs: () => -(RV.S(RV.V_TP(T0, P0 + h, V0), T0) - RV.S(RV.V_TP(T0, P0 - h, V0), T0)) / (2 * h) },
+      H: { vars: ["S", "P"], d: "dH = T dS + V dP", rel: "(∂V/∂S)<sub>P</sub> = (∂T/∂P)<sub>S</sub>",
+        lhs: () => (RV.VT_SP(S0 + h, P0, V0)[0] - RV.VT_SP(S0 - h, P0, V0)[0]) / (2 * h),
+        rhs: () => (RV.VT_SP(S0, P0 + h, V0)[1] - RV.VT_SP(S0, P0 - h, V0)[1]) / (2 * h) },
+    };
+    const corner = { V: [150, 40], T: [270, 40], S: [150, 160], P: [270, 160] };
+    const edge = { F: ["V", "T"], G: ["T", "P"], H: ["S", "P"], U: ["V", "S"] };
+    let cur = "F";
+    function draw() {
+      BK.clear(svg);
+      Object.entries(edge).forEach(([k, [A, B]]) => {
+        const on = k === cur;
+        const ln = BK.el("line", { x1: corner[A][0], y1: corner[A][1], x2: corner[B][0], y2: corner[B][1], class: on ? "c-orange hot" : "c-muted hot", "stroke-width": on ? 5 : 2 }, svg);
+        ln.addEventListener("click", () => { cur = k; draw(); });
+        const mx = (corner[A][0] + corner[B][0]) / 2, my = (corner[A][1] + corner[B][1]) / 2;
+        const ox = mx === 150 ? -24 : mx === 270 ? 24 : 0, oy = my === 40 ? -12 : my === 160 ? 26 : 5;
+        const tx = BK.el("text", { x: mx + ox, y: my + oy, "text-anchor": "middle", "font-size": 16, "font-weight": on ? 700 : 400, class: "hot", text: k }, svg);
+        tx.addEventListener("click", () => { cur = k; draw(); });
+      });
+      Object.entries(corner).forEach(([k, [x, y]]) => {
+        const on = info[cur].vars.includes(k);
+        BK.el("circle", { cx: x, cy: y, r: 14, class: on ? "f-orange" : "f-surface", style: "stroke:var(--border);stroke-width:1.5" }, svg);
+        BK.el("text", { x, y: y + 5, "text-anchor": "middle", "font-size": 14, "font-style": "italic", text: k }, svg);
+      });
+      BK.el("text", { x: 10, y: 197, "font-size": 11, class: "muted", text: "Click an edge: its two corners are the natural variables." }, svg);
+      const I = info[cur], L = I.lhs(), Rr = I.rhs();
+      out.innerHTML = `${I.d}. Mixed derivatives commute, so ${I.rel}.<br>
+        Numerical check for a van der Waals gas (reduced units, V = 2, T = 1.2): left side = <span class="ok">${L.toFixed(6)}</span>, right side = <span class="ok">${Rr.toFixed(6)}</span>.`;
+      ["U", "F", "G", "H"].forEach((k) => byId("w-mx-" + k).classList.toggle("primary", k === cur));
+    }
+    ["U", "F", "G", "H"].forEach((k) => byId("w-mx-" + k).addEventListener("click", () => { cur = k; draw(); }));
+    draw();
+  });
+
+  /* ---------- Clapeyron–Clausius with ideal vapour ---------- */
+  widget("cc", () => {
+    const svg = document.querySelector("#w-cc svg"), out = byId("w-cc-out");
+    const R = 8.314462618, T0 = 373.15, P0 = 101.325;
+    let lam = 40.7, T = 373;
+    function draw() {
+      BK.clear(svg);
+      const L = lam * 1000, Pf = (x) => P0 * Math.exp(-(L / R) * (1 / x - 1 / T0));
+      const pmax = Math.max(Pf(450), 120);
+      const F = BK.frame(svg, { x: [300, 450], y: [0, pmax * 1.05], xlabel: "T (K)", ylabel: "P (kPa)", margin: { l: 56, b: 30, t: 10 } });
+      F.plot(Pf, "c-blue");
+      const p = Pf(T), k = L * p / (R * T * T), w = 20;
+      F.path([[T - w, p - k * w], [T + w, p + k * w]], "curve c-orange").setAttribute("stroke-width", 2);
+      BK.el("circle", { cx: F.sx(T), cy: F.sy(p), r: 5, class: "f-orange" }, F.layer);
+      BK.el("circle", { cx: F.sx(T0), cy: F.sy(P0), r: 3.5, class: "f-text" }, F.layer);
+      const h = 0.01, num = (Pf(T + h) - Pf(T - h)) / (2 * h), dv = R * T / (p * 1000);
+      out.innerHTML = `Curve through 1 atm at 373.15 K, ideal vapour, negligible liquid volume. At T = ${T} K: P = ${p.toFixed(1)} kPa,
+        Δv ≈ RT/P = ${(dv * 1000).toFixed(1)} L/mol, so λ/(TΔv) = <span class="ok">${(L / (T * dv) / 1000).toFixed(3)} kPa/K</span>
+        (slope of the curve: ${num.toFixed(3)} kPa/K). Larger λ makes the curve steeper.`;
+    }
+    BK.slider("w-cc-l", (x) => { lam = x; draw(); }, (x) => x.toFixed(1));
+    BK.slider("w-cc-t", (x) => { T = x; draw(); }, (x) => x.toFixed(0));
+  });
+
+  /* ---------- figure: crossing Gibbs functions ---------- */
+  widget("gcross", () => {
+    const svg = document.querySelector("#fig-gcross svg"), read = byId("gx-read");
+    const ph = [{ s: 1.0, c: 1.0, v: 0.25 }, { s: 2.5, c: 0.6, v: 1.6 }];
+    const g = (i, T, P) => -ph[i].s * (T - 1) - 0.5 * ph[i].c * (T - 1) ** 2 + ph[i].v * (P - 1);
+    const Tpi = (P) => VDW.bis((T) => g(0, T, P) - g(1, T, P), 0.3, 2.2);
+    const curve = [];
+    for (let P = 0.6; P <= 1.4001; P += 0.01) curve.push([Tpi(P), P]);
+    let P = 1;
+    function twoStyle(F, fn, cls, solid, dashed) {
+      F.plot(fn, cls, solid);
+      const d = F.plot(fn, cls + " dashed", dashed); d.setAttribute("stroke-width", 1.3); d.setAttribute("opacity", 0.7);
+    }
+    function draw() {
+      BK.clear(svg);
+      const FL = BK.frame(svg, { x: [0.4, 1.8], y: [-2.2, 1.6], xlabel: "T", ylabel: "g", xticks: [0.5, 1, 1.5], yticks: false, margin: { l: 40, r: 330, t: 14, b: 36 } });
+      const Tp = Tpi(P);
+      twoStyle(FL, (T) => g(0, T, P), "c-blue", [0.4, Tp], [Tp, 1.8]);
+      twoStyle(FL, (T) => g(1, T, P), "c-red", [Tp, 1.8], [0.4, Tp]);
+      BK.el("circle", { cx: FL.sx(Tp), cy: FL.sy(g(0, Tp, P)), r: 5, class: "f-orange" }, FL.layer);
+      FL.path([[Tp, -2.2], [Tp, g(0, Tp, P)]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      BK.el("text", { x: FL.sx(0.45), y: FL.sy(g(0, 0.45, P)) - 8, "font-size": 12, class: "muted", text: "phase 1" }, FL.layer);
+      BK.el("text", { x: FL.sx(1.45), y: FL.sy(g(1, 1.45, P)) + 18, "font-size": 12, class: "muted", text: "phase 2" }, FL.layer);
+      const FR = BK.frame(svg, { x: [0.7, 1.5], y: [0.6, 1.4], xlabel: "T", ylabel: "P", xticks: [0.8, 1, 1.2, 1.4], yticks: [0.6, 0.8, 1, 1.2, 1.4], margin: { l: 380, r: 16, t: 14, b: 36 } });
+      FR.path(curve, "curve c-blue");
+      BK.el("text", { x: FR.sx(0.75), y: FR.sy(1.3), "font-size": 12, class: "muted", text: "phase 1" }, FR.layer);
+      BK.el("text", { x: FR.sx(1.25), y: FR.sy(0.72), "font-size": 12, class: "muted", text: "phase 2" }, FR.layer);
+      const s1 = ph[0].s + ph[0].c * (Tp - 1), s2 = ph[1].s + ph[1].c * (Tp - 1);
+      const ds = s2 - s1, dv = ph[1].v - ph[0].v, k = ds / dv, w = 0.12;
+      FR.path([[Tp - w, P - k * w], [Tp + w, P + k * w]], "curve c-orange").setAttribute("stroke-width", 2);
+      BK.el("circle", { cx: FR.sx(Tp), cy: FR.sy(P), r: 5, class: "f-orange" }, FR.layer);
+      const hh = 1e-4, num = (2 * hh) / (Tpi(P + hh) - Tpi(P - hh));
+      read.innerHTML = `At P = ${P.toFixed(3)} the curves cross at T<sub>π</sub> = ${Tp.toFixed(4)}. There s₁ = ${s1.toFixed(3)}, s₂ = ${s2.toFixed(3)}, v₁ = ${ph[0].v}, v₂ = ${ph[1].v}.
+        Clapeyron–Clausius: dP/dT = Δs/Δv = λ/(TΔv) = <span class="ok">${k.toFixed(4)}</span>; slope of the traced curve: <span class="ok">${num.toFixed(4)}</span>.`;
+    }
+    BK.slider("gx-p", (x) => { P = x; draw(); }, (x) => x.toFixed(3));
+  });
+
+  /* ---------- order of a transition ---------- */
+  widget("order", () => {
+    const svg = document.querySelector("#w-order svg"), out = byId("w-order-out");
+    let ord = 1;
+    const gA = (T) => -1.0 * (T - 1) - 0.5 * (T - 1) ** 2;
+    const G = {
+      1: (T) => Math.min(gA(T), -2.0 * (T - 1) - 0.3 * (T - 1) ** 2),
+      2: (T) => (T <= 1 ? gA(T) : gA(T) - 0.6 * (T - 1) ** 2),
+      3: (T) => (T <= 1 ? gA(T) : gA(T) - 1.2 * (T - 1) ** 3),
+    };
+    function draw() {
+      BK.clear(svg);
+      const g = G[ord], h = 1e-3;
+      const s = (T) => -(g(T + h) - g(T - h)) / (2 * h);
+      const c = (T) => -T * (g(T + h) - 2 * g(T) + g(T - h)) / (h * h);
+      const panels = [[g, "g", [-1.2, 0.6], 36], [s, "s = −∂g/∂T", [0.4, 2.6], 172], [c, "c = −T ∂²g/∂T²", [0, 3.5], 308]];
+      panels.forEach(([fn, lab, yr, x0]) => {
+        const F = BK.frame(svg, { x: [0.5, 1.5], y: yr, xticks: [1], yticks: false, fmt: () => "Tπ", margin: { l: x0, r: 420 - x0 - 95, t: 22, b: 28 } });
+        F.plot(fn, "c-blue", [0.5, 0.998], 120);
+        F.plot(fn, "c-red", [1.002, 1.5], 120);
+        BK.el("text", { x: x0 + 2, y: 14, "font-size": 11, text: lab }, svg);
+        if (ord === 1 && fn === c) {
+          F.path([[1, 0], [1, 3.5]], "curve c-orange").setAttribute("stroke-width", 2.5);
+          BK.el("text", { x: F.sx(1) + 6, y: F.sy(2.8), "font-size": 12, class: "muted", text: "λ" }, F.layer);
+        }
+      });
+      const txt = {
+        1: "First order: g has a kink, s jumps (latent heat λ = TΔs, shown as a spike in c), v jumps.",
+        2: "Second order: g and s are continuous; the heat capacity c jumps. No latent heat, and Clapeyron–Clausius becomes 0/0.",
+        3: "Third order: g, s and c are continuous; only the slope of c jumps. Very hard to see in a calorimeter.",
+      };
+      out.innerHTML = txt[ord] + " (Schematic: blue below T<sub>π</sub>, red above.)";
+      [1, 2, 3].forEach((k) => byId("w-order-" + k).classList.toggle("primary", k === ord));
+    }
+    [1, 2, 3].forEach((k) => byId("w-order-" + k).addEventListener("click", () => { ord = k; draw(); }));
+    draw();
+  });
+
+  /* ---------- virial expansion of van der Waals ---------- */
+  widget("virial", () => {
+    const svg = document.querySelector("#w-virial svg"), out = byId("w-vir-out");
+    const R = 8 / 3, a = 3, b = 1 / 3;
+    let t = 1.5;
+    function draw() {
+      BK.clear(svg);
+      const B2 = b - a / (R * t);
+      const Zx = (rho) => 1 / (1 - b * rho) - a * rho / (R * t);
+      const F = BK.frame(svg, { x: [0, 1.5], y: [0.4, 1.6], xlabel: "density 1/v", ylabel: "PV/RT", xticks: [0, 0.5, 1, 1.5], yticks: [0.5, 1, 1.5], margin: { l: 44, b: 30, t: 10 } });
+      F.path([[0, 1], [1.5, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      F.plot(Zx, "c-blue", [0, 1.5]);
+      F.plot((r) => 1 + B2 * r, "c-orange dashed", [0, 1.5]);
+      F.plot((r) => 1 + B2 * r + b * b * r * r, "c-green dashed", [0, 1.5]);
+      BK.el("text", { x: 410, y: 24, "text-anchor": "end", "font-size": 11, text: "blue exact · orange B₂ · green B₂+B₃" }, svg);
+      out.innerHTML = `t = ${t.toFixed(2)}: B₂ = b − a/RT = ${B2.toFixed(3)} V<sub>c</sub>, B₃ = b² = ${(b * b).toFixed(3)} V<sub>c</sub>².
+        ${Math.abs(t - 27 / 8) < 0.06 ? "<span class='ok'>Boyle temperature (27/8 T<sub>c</sub>): B₂ = 0, the gas looks ideal at low density.</span>" : B2 < 0 ? "B₂ &lt; 0: attraction dominates (below the Boyle temperature 3.375 T<sub>c</sub>)." : "B₂ &gt; 0: the excluded volume dominates."}
+        dB₂/dT = a/RT² &gt; 0, so a Joule expansion cools the gas.`;
+    }
+    BK.slider("w-vir-t", (x) => { t = x; draw(); }, (x) => x.toFixed(2));
+  });
+
+  /* ---------- mass action: N2O4 dissociation ---------- */
+  widget("mass", () => {
+    const svg = document.querySelector("#w-mass svg"), out = byId("w-mass-out");
+    let lp = 0, T = 298;
+    function draw() {
+      BK.clear(svg);
+      const Kp = MA.Kp(T), P = Math.pow(10, lp), x = MA.x(Kp, P);
+      const F = BK.frame(svg, { x: [-2, 1.5], y: [0, 1], xlabel: "log₁₀ P (bar)", ylabel: "x", xticks: [-2, -1, 0, 1], yticks: [0, 0.5, 1], margin: { l: 40, b: 30, t: 10 } });
+      F.plot((l) => MA.x(Kp, Math.pow(10, l)), "c-blue");
+      F.plot((l) => MA.x(MA.Kp(298.15), Math.pow(10, l)), "c-muted dashed").setAttribute("stroke-width", 1.2);
+      BK.el("circle", { cx: F.sx(lp), cy: F.sy(x), r: 5, class: "f-orange" }, F.layer);
+      const cB = 2 * x / (1 + x), cA = (1 - x) / (1 + x);
+      out.innerHTML = `T = ${T} K: K<sub>p</sub> = ${fmt(Kp)} bar. At P = ${fmt(P)} bar the dissociated fraction is x = <b>${x.toFixed(3)}</b>
+        (c<sub>NO₂</sub> = ${cB.toFixed(3)}, c<sub>N₂O₄</sub> = ${cA.toFixed(3)}; check: c<sub>NO₂</sub>²/c<sub>N₂O₄</sub> = ${fmt(cB * cB / cA)} = K<sub>p</sub>/P = ${fmt(Kp / P)}).
+        Higher P pushes back toward N₂O₄ (ν = +1); higher T favours NO₂ (endothermic). Dashed: 298 K.`;
+    }
+    BK.slider("w-mass-p", (v) => { lp = v; draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+    BK.slider("w-mass-t", (v) => { T = v; draw(); }, (v) => v.toFixed(0));
+  });
+
+  /* ---------- figure: isotherm with equal areas ---------- */
+  widget("fig-vdw", () => {
+    const svg = document.querySelector("#fig-vdw svg");
+    const read = byId("vdw-read");
+    const dome = [];
+    for (let t = 0.78; t < 0.9995; t += 0.0025) { const r = VDW.maxwell(t); dome.push([t, r]); }
+    function draw(t) {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.35, 5], y: [0, 1.8], xlabel: "v = V/Vc", ylabel: "p = P/Pc", xticks: [0.5, 1, 2, 3, 4, 5], yticks: [0, 0.5, 1, 1.5] });
+      [0.85, 0.95, 1.0, 1.05].forEach((tt) => {
+        const c = F.plot((v) => VDW.p(v, tt), "c-muted", [0.36, 5]);
+        c.setAttribute("stroke-width", tt === 1 ? 1.4 : 0.8); c.setAttribute("opacity", 0.6);
+      });
+      const pts = dome.map(([, r]) => [r.l, r.ps]).concat([[1, 1]]).concat(dome.slice().reverse().map(([, r]) => [r.g, r.ps]));
+      const d = F.path(pts, "curve c-muted dashed"); d.setAttribute("stroke-width", 1.3);
+      BK.el("circle", { cx: F.sx(1), cy: F.sy(1), r: 3.5, class: "muted" }, F.layer);
+      BK.el("text", { x: F.sx(1) + 6, y: F.sy(1) - 6, class: "muted", "font-size": 11, text: "critical point" }, F.layer);
+      if (t < 0.9995) {
+        const r = VDW.maxwell(t);
+        const lobe = (a, b) => {
+          const n = 80, top = [];
+          for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; top.push([v, VDW.p(v, t)]); }
+          return top.concat([[b, r.ps], [a, r.ps]]);
+        };
+        const l1 = F.path(lobe(r.l, r.m), "f-red", true); l1.setAttribute("fill-opacity", 0.25);
+        const l2 = F.path(lobe(r.m, r.g), "f-blue", true); l2.setAttribute("fill-opacity", 0.25);
+        F.plot((v) => VDW.p(v, t), "c-blue", [0.36, r.vmin]);
+        F.plot((v) => VDW.p(v, t), "c-red dashed", [r.vmin, r.vmax]);
+        F.plot((v) => VDW.p(v, t), "c-blue", [r.vmax, 5]);
+        F.path([[r.l, r.ps], [r.g, r.ps]], "curve c-green");
+        [[r.l, "liquid"], [r.g, "vapour"]].forEach(([v, s]) => {
+          BK.el("circle", { cx: F.sx(v), cy: F.sy(r.ps), r: 4.5, class: "f-green" }, F.layer);
+          BK.el("text", { x: F.sx(v), y: F.sy(r.ps) + 18, "text-anchor": "middle", "font-size": 12, text: s }, F.layer);
+        });
+        const A1 = r.ps * (r.m - r.l) - (VDW.Pint(r.m, t) - VDW.Pint(r.l, t));
+        const A2 = (VDW.Pint(r.g, t) - VDW.Pint(r.m, t)) - r.ps * (r.g - r.m);
+        const ds = Math.log((3 * r.g - 1) / (3 * r.l - 1));
+        read.innerHTML = `Vapour pressure p = ${r.ps.toFixed(4)}; coexisting volumes v<sub>liq</sub> = ${r.l.toFixed(3)},
+          v<sub>vap</sub> = ${r.g.toFixed(3)}. Lobe areas: <span class="bad">${A1.toFixed(4)}</span> (below the line) and
+          <span style="color:var(--blue-soft);font-weight:600">${A2.toFixed(4)}</span> (above): equal, so g<sub>liq</sub> = g<sub>vap</sub>.
+          Latent heat λ/RT<sub>c</sub> = t·Δs/R = ${(t * ds).toFixed(3)}.`;
+      } else {
+        F.plot((v) => VDW.p(v, t), "c-blue", [0.36, 5]);
+        read.innerHTML = t < 1.0025
+          ? `At the critical temperature the two coexisting phases merge: Δv = 0, λ = 0, and the isotherm has an inflection with zero slope.`
+          : `Above T<sub>c</sub> the isotherm falls monotonically: there is a single fluid phase and no Maxwell construction is needed.`;
+      }
+    }
+    BK.slider("vdw-t", draw, (v) => v.toFixed(3));
+  });
+
+  /* ---------- figure: coexistence curve and Clapeyron slope ---------- */
+  widget("fig-cc", () => {
+    const svg2 = document.querySelector("#fig-cc svg");
+    const read2 = byId("cc-read");
+    const curve = [];
+    for (let t = 0.5; t < 0.99951; t += 0.005) curve.push([t, VDW.maxwell(t).ps]);
+    curve.push([1, 1]);
+    const F2 = BK.frame(svg2, { x: [0.5, 1.08], y: [0, 1.25], xlabel: "t = T/Tc", ylabel: "p = P/Pc", xticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], yticks: [0, 0.25, 0.5, 0.75, 1] });
+    F2.path(curve, "curve c-blue");
+    BK.el("circle", { cx: F2.sx(1), cy: F2.sy(1), r: 4, class: "f-blue" }, F2.layer);
+    BK.el("text", { x: F2.sx(1) + 6, y: F2.sy(1) + 4, "font-size": 12, class: "muted", text: "C" }, F2.layer);
+    BK.el("text", { x: F2.sx(0.66), y: F2.sy(0.55), "font-size": 13, class: "muted", text: "liquid" }, F2.layer);
+    BK.el("text", { x: F2.sx(0.86), y: F2.sy(0.2), "font-size": 13, class: "muted", text: "vapour" }, F2.layer);
+    const dyn = BK.el("g", {}, F2.layer);
+    const handle = BK.el("circle", { r: 9, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F2.g);
+    let tt = 0.8;
+    function update2() {
+      const r = VDW.maxwell(tt);
+      BK.clear(dyn);
+      const k = VDW.clapeyron(r);
+      const w = 0.12;
+      F2.path([[tt - w, r.ps - k * w], [tt + w, r.ps + k * w]], "curve c-orange").setAttribute("stroke-width", 2);
+      dyn.appendChild(F2.layer.lastChild);
+      handle.setAttribute("cx", F2.sx(tt)); handle.setAttribute("cy", F2.sy(r.ps));
+      const h = 1e-4, num = (VDW.maxwell(tt + h).ps - VDW.maxwell(tt - h).ps) / (2 * h);
+      const ds = Math.log((3 * r.g - 1) / (3 * r.l - 1));
+      read2.innerHTML = `t = ${tt.toFixed(3)}, p = ${r.ps.toFixed(4)}. Jumps: Δv = ${(r.g - r.l).toFixed(3)} V<sub>c</sub>,
+        Δs = ${ds.toFixed(3)} R, so λ = TΔs = ${(tt * ds).toFixed(3)} RT<sub>c</sub>.<br>
+        Clapeyron–Clausius slope λ/(TΔv) = <span class="ok">${k.toFixed(4)}</span> P<sub>c</sub>/T<sub>c</sub>;
+        slope of the computed curve = <span class="ok">${num.toFixed(4)}</span>.
+        ${tt > 0.97 ? "Near C both λ and Δv go to zero, but their ratio stays finite (it tends to 4 for van der Waals)." : ""}`;
+    }
+    BK.draggable(handle, svg2, F2, (x) => { tt = BK.num.clamp(x, 0.5, 0.995); update2(); });
+    update2();
+  });
 });
 </script>
 </body>

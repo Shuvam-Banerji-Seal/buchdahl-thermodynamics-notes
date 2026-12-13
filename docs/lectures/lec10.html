@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 10 · Pseudo-States. Equilibrium Conditions. The Phase Rule · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .hit { fill: transparent; }
@@ -27,34 +28,124 @@
   degrees of freedom: Gibbs's phase rule.</p>
 </header>
 
-<h2>Pseudo-states</h2>
+<h2 id="sec-pseudo-states">Pseudo-states</h2>
 <p>Two questions are still open: given the external state of a closed system, what is its internal
 state; and how many degrees of freedom does an open system have? Buchdahl's tool is the
-<strong>pseudo-state</strong>. Take an isolated standard system $K$ and a modified copy $K^*$ that
-differs only by extra internal partitions, or by "anti-catalysts" that block reactions otherwise
-possible. If $K^*$ is in a state $\mathfrak S^*$, and removing the partitions and anti-catalysts leaves
-$K$ in the state $\mathfrak S$, then $\mathfrak S^*$ is a pseudo-state of $K$ corresponding to
-$\mathfrak S$.</p>
+pseudo-state.</p>
+
+<div class="box def" id="def-pseudo-state" data-term="pseudo-state" data-aliases="pseudo-states">
+  <div class="box-title">Pseudo-state</div>
+  <p>Take an isolated standard system $K$ and a modified copy $K^*$ that differs only by extra internal
+  partitions, or by anti-catalysts that block reactions otherwise possible. If $K^*$ is in a state
+  $\mathfrak S^*$, and removing the partitions and anti-catalysts leaves $K$ in the state $\mathfrak S$, then
+  $\mathfrak S^*$ is a pseudo-state of $K$ corresponding to $\mathfrak S$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Equilibrium thermodynamics only knows equilibrium states, so to compare "the actual state" with
+    "slightly different arrangements" one needs those arrangements to be equilibrium states too. Extra
+    constraints achieve that: a partition can hold two parts at different temperatures, an anti-catalyst can
+    freeze a reaction at any degree of advancement. Many pseudo-states correspond to one state; they share
+    its external coordinates and, for an isolated system, its energy.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two compartments, each with one mole of monatomic gas ($C=\tfrac32R=12.47$ J/K), fixed volumes, kept at
+    400 K and 200 K by an adiabatic partition. Removing the partition (or making it diathermic) gives the state
+    with $T=300$ K. The pseudo-state has $S^*-S=C\ln\tfrac{400}{300}+C\ln\tfrac{200}{300}=C\ln\tfrac89=-1.47$ J/K. So would
+    the pseudo-state at 350 K and 250 K, with $S^*-S=-0.35$ J/K: same state, different pseudo-states.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-pseudo">
+      <svg id="w-ps-svg" viewBox="0 0 420 200" role="img" aria-label="Line of pseudo-states with fixed total energy in the plane of the two compartment temperatures"></svg>
+      <div class="readout" id="w-ps-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-anti-catalyst" data-term="anti-catalyst" data-aliases="anti-catalysts|anticatalyst|anticatalysts">
+  <div class="box-title">Anti-catalyst</div>
+  <p>An idealised agent that stops a particular chemical reaction from proceeding while changing nothing
+  else, so that the degree of advancement can be held at any value. It plays for reactions the role a
+  partition plays for exchanges of heat or matter.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A catalyst speeds a reaction up without being used; the anti-catalyst is the reverse thought
+    experiment. Its use is to make states with "the wrong" composition into genuine equilibrium states of
+    a constrained system, so that their entropy is defined and can be compared with the actual state.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A mixture of hydrogen and oxygen at room temperature hardly reacts at all: it behaves as if an
+    anti-catalyst were present, and its states are pseudo-states of the system in which the reaction runs.
+    Adding a little platinum (a real catalyst) removes the constraint and the mixture goes over to water,
+    with an increase of entropy of the isolated whole.</p>
+  </details>
+</div>
+
 <p>Example: the sample system with a fixed adiabatic partition. With the compartment volumes fixed,
 the pseudo-state is given by the two temperatures $T_A$, $T_B$, and it corresponds to the state of
 temperature $T$ reached after the partition is removed provided
 $U_A(V_A,T_A)+U_B(V_B,T_B)=U(V,T)$.</p>
 
-<h2>Equilibrium conditions</h2>
+<h2 id="sec-equilibrium-conditions">Equilibrium conditions</h2>
 <p>Removing partitions is an adiabatic transition of the isolated system, so by the entropy principle
 $S^*\le S$. This suggests the general principle:</p>
-<div class="box quote"><div class="box-title">Equilibrium principle</div>
-the entropy of any state of an isolated system is not less than the entropy of any corresponding
-neighbouring pseudo-state.
-<span class="cite">Buchdahl, Lecture 10</span></div>
+
+<div class="box quote" id="def-equilibrium-principle" data-kind="Principle" data-term="equilibrium principle" data-aliases="principle of equilibrium">
+  <div class="box-title">Equilibrium principle</div>
+  <p class="q">the entropy of any state of an isolated system is not less than the entropy of any corresponding
+  neighbouring pseudo-state.</p>
+  <span class="cite">Buchdahl, Lecture 10</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Among all constrained versions of the system with the same energy and d-coordinates, the actual
+    state has the largest entropy, at least locally. In formulas: $\delta S^*=0$ and $\delta^2S^*&lt;0$ for all
+    allowed variations. The word "neighbouring" matters: a state can be a local maximum and still not the
+    largest; it is then metastable, like supercooled water.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the two-compartment gas above, $S^*(U_A)=C_A\ln(U_A/C_A)+C_B\ln\big((U-U_A)/C_B\big)$ + const. Setting
+    $dS^*/dU_A=C_A/U_A-C_B/(U-U_A)=0$ gives $U_A/C_A=U_B/C_B$, i.e. $T_A=T_B$: the principle reproduces the
+    familiar equilibrium condition. With $C_A=1.5$, $C_B=2.5$, $U=10$ this is $U_A=3.75$, $T=2.5$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-eqp">
+      <svg id="w-eq-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy of pseudo-states against an internal coordinate with two maxima"></svg>
+      <div class="controls"><label>Candidate state $\xi$ <input type="range" id="w-eq-x" min="0" max="1" step="0.005" value="0.28"><span class="val"></span></label></div>
+      <div class="readout" id="w-eq-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Isolation keeps $U^*=U$, so with $U^*$ and the d-coordinates fixed, and all constraints (closedness,
 reactions) respected,</p>
 $$\delta S^*=0,\qquad \delta^2S^*&lt;0 .$$
-<p>The second condition, ensuring a maximum, is often called the <strong>stability condition</strong>.
-Only <em>neighbouring</em> pseudo-states are compared, like a ball resting in a valley that could still
+<p>Only <em>neighbouring</em> pseudo-states are compared, like a ball resting in a valley that could still
 end up in a deeper valley nearby after a large push (Note 33).</p>
 
-<figure class="interactive" id="fig-pseudo">
+<div class="box def" id="def-stability-condition" data-term="stability condition" data-aliases="stability conditions|condition of stability">
+  <div class="box-title">Stability condition</div>
+  <p>The second-order requirement $\delta^2S^*&lt;0$ (at fixed energy and d-coordinates), which makes the
+  stationary point $\delta S^*=0$ a maximum rather than a minimum or saddle. At fixed temperature the
+  equivalent form is $\delta^2F^*&gt;0$, or $\delta^2G^*&gt;0$ at fixed temperature and forces.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$\delta S^*=0$ only says the state is stationary. Whether a small fluctuation dies away or grows is decided
+    by the second variation. For heat exchange between two parts it turns into the requirement that heat
+    capacities be positive; for a fluid it also demands a positive compressibility.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two bodies at 300 K with $C_A=C_B=10$ J/K. Move $\delta U=30$ J from B to A: $T_A=303$ K, $T_B=297$ K, and
+    $\delta^2S^*=10\ln(303/300)+10\ln(297/300)=10\ln(1-10^{-4})=-1.0\times10^{-3}$ J/K. The general second-order
+    formula $-\tfrac{\delta U^2}{2T^2}\big(\tfrac1{C_A}+\tfrac1{C_B}\big)$ gives the same $-1.0\times10^{-3}$ J/K. Negative: stable.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-stab">
+      <svg id="w-st-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy change against energy transferred between two bodies"></svg>
+      <div class="controls">
+        <label>$C_A$ <input type="range" id="w-st-a" min="0.5" max="4" step="0.05" value="2"><span class="val"></span></label>
+        <label>$C_B$ <input type="range" id="w-st-b" min="-4" max="4" step="0.05" value="2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-st-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-pseudo" data-title="Pseudo-states of the sample system">
   <svg id="svg-pseudo" viewBox="0 0 640 320" role="img" aria-label="Two compartments sharing a fixed energy and the total entropy against the energy of one of them"></svg>
   <div class="controls">
     <label>Pseudo-state: $U_A$ <input type="range" id="ps-ua" min="0.3" max="9.7" step="0.01" value="7.5"><span class="val"></span></label>
@@ -65,7 +156,7 @@ end up in a deeper valley nearby after a large push (Note 33).</p>
     <label>$C_B$ <input type="range" id="ps-cb" min="0.5" max="4" step="0.05" value="2.5"><span class="val"></span></label>
   </div>
   <div class="readout" id="ps-readout"></div>
-  <figcaption>Problem 10.2. Two ideal-gas compartments with heat capacities $C_A$, $C_B$ (so $U=CT$),
+  <figcaption>Slide $U_A$ to pick a pseudo-state, then make the partition diathermic. Problem 10.2. Two ideal-gas compartments with heat capacities $C_A$, $C_B$ (so $U=CT$),
   fixed volumes and fixed total energy $U_A+U_B=10$, kept apart by an adiabatic partition. Each value of
   $U_A$ is a pseudo-state; $S^*=C_A\ln T_A+C_B\ln T_B$ (+ const) is plotted on the right, measured
   from the entropy $S$ of the equilibrium state. Its maximum,
@@ -75,29 +166,140 @@ end up in a deeper valley nearby after a large push (Note 33).</p>
 </figure>
 
 <p>If instead $K$ is held at fixed temperature by diathermic contact with surroundings at $T$, and the
-d-coordinates are fixed so that no work is done, Lecture 8 shows that $F^*$ can only decrease: the
-conditions become $\delta F^*=0$, $\delta^2F^*&gt;0$. For small variations these are equivalent to the
-entropy conditions. Likewise, at fixed $T$ and fixed forces,</p>
+d-coordinates are fixed so that no work is done, Lecture 8 shows that $F^*$ can only decrease.</p>
+
+<div class="box law" id="def-minimum-free-energy" data-kind="Principle" data-term="minimum of the free energy" data-aliases="free-energy minimum|minimum of F|minimum of G">
+  <div class="box-title">Free energy is a minimum at fixed temperature</div>
+  <p>For a system in diathermic contact with surroundings at temperature $T$, with d-coordinates fixed, the
+  equilibrium state satisfies $\delta F^*=0$, $\delta^2F^*&gt;0$ against neighbouring pseudo-states. At fixed $T$ and
+  fixed forces the same holds for $G^*$: $\delta G^*=0$, $\delta^2G^*&gt;0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>At fixed $T$ a spontaneous change of a system that does no work lowers $F$ (Lecture 8), so equilibrium
+    sits at the bottom of $F^*$. For small variations these conditions are equivalent to the entropy maximum of
+    the isolated system made of $K$ and its surroundings. Fixed forces (pressure) instead of fixed volume
+    turn $F$ into $G$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A cylinder of 4 L at 300 K, split by a freely sliding diathermic piston, holds 1 mol of ideal gas on the left
+    and 3 mol on the right. $F^*(V_A)=-RT\big[n_A\ln V_A+n_B\ln(V-V_A)\big]$ + const is least where $n_A/V_A=n_B/V_B$,
+    equal pressures: $V_A=1$ L. Holding the piston at $V_A=2$ L instead costs
+    $F^*(2)-F^*(1)=RT\big[3\ln3-4\ln2\big]=2494\times0.523=1.31$ kJ.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-fmin">
+      <svg id="w-fm-svg" viewBox="0 0 420 200" role="img" aria-label="Free energy of a cylinder with a movable piston against the piston position"></svg>
+      <div class="controls">
+        <label>$n_A$ <input type="range" id="w-fm-a" min="0.5" max="4" step="0.1" value="1"><span class="val"></span></label>
+        <label>$n_B$ <input type="range" id="w-fm-b" min="0.5" max="4" step="0.1" value="3"><span class="val"></span></label>
+        <label>Piston at $V_A$ (L) <input type="range" id="w-fm-v" min="0.2" max="3.8" step="0.01" value="2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-fm-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Likewise, at fixed $T$ and fixed forces,</p>
 $$\delta G^*=0,\qquad \delta^2G^*&gt;0 .$$
 
-<h2>Counting degrees of freedom</h2>
+<h2 id="sec-counting-degrees-of-freedom">Counting degrees of freedom</h2>
 <p>Let the pseudo-states differ from $\mathfrak S$ only in the mole numbers $n_{\alpha j}$ (inert
 system). Then $\delta G^*=0$ requires $\sum_\alpha\sum_j\mu_{\alpha j}\,\delta n_{\alpha j}=0$, subject to
 fixed totals $\sum_\alpha\delta n_{\alpha j}=0$ for each constituent. With Lagrange multipliers
-$\lambda_j$,</p>
-$$\mu_{\alpha j}=\lambda_j:\qquad\text{each constituent has the same chemical potential in every phase.}$$
+$\lambda_j$:</p>
+
+<div class="box law" id="def-phase-equilibrium" data-kind="Theorem" data-term="phase equilibrium" data-aliases="equilibrium between phases|condition of phase equilibrium">
+  <div class="box-title">Equal chemical potentials across phases</div>
+  <p>In equilibrium each constituent has the same chemical potential in every phase in which it is present:
+  $\mu_{\alpha j}=\lambda_j$ for all phases $\alpha$. These are $z(\varphi-1)$ equations.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Move $\delta n$ moles of constituent $j$ from phase $\alpha$ to phase $\beta$ at fixed $T$ and $P$: $\delta G=(\mu_{\beta j}-\mu_{\alpha j})\,\delta n$.
+    If the potentials differed, moving matter towards the lower one would lower $G$, so the state could not be
+    a minimum. Matter flows from high chemical potential to low, as heat flows from high temperature to low.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Water at 1 atm: the entropy of vaporisation at 373.15 K is $40.66\text{ kJ/mol}/373.15\text{ K}=109$ J/(K mol). Since
+    $\partial\mu/\partial T=-s$, 10 K below the boiling point $\mu_{\text{vap}}-\mu_{\text{liq}}\approx109\times10=1.09$ kJ/mol &gt; 0: vapour
+    condenses. Only at 373.15 K are the two equal and both phases can coexist in any proportion.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-mueq">
+      <svg id="w-me-svg" viewBox="0 0 420 200" role="img" aria-label="Chemical potentials of liquid and vapour against temperature at fixed pressure"></svg>
+      <div class="controls"><label>Temperature (K) <input type="range" id="w-me-t" min="343" max="403" step="0.05" value="365"><span class="val"></span></label></div>
+      <div class="readout" id="w-me-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>These are $z(\varphi-1)$ equations among the $n+z\varphi$ variables $x_k$, $n_{\alpha j}$, leaving $n+z$
 free. The total masses of the $\varphi$ phases are usually of no interest (the $\mu$'s depend only on
-concentrations, Note 34), so they are not counted. That gives the <strong>phase rule</strong></p>
-$$f=z-\varphi+n ,$$
-<p>in words: only $z-\varphi+n$ of the $n+(z-1)\varphi$ intensive variables (forces $P_k$, $T$,
-concentrations) can be chosen freely. Each of $R$ independent chemical reactions adds an equation
-$\sum_j\mu_{\alpha j}\nu^{(r)}_{\alpha j}=0$, so</p>
-$$f=z-\varphi+n-R .$$
-<p>Further conditions on concentrations ($R'$ of them, e.g. electrolytic dissociation) can be absorbed by
-counting only $\bar z=z-R-R'$ independent constituents, $f=\bar z-\varphi+n$.</p>
+concentrations, Note 34), so they are not counted.</p>
 
-<figure class="interactive" id="fig-rule">
+<div class="box def" id="def-degrees-of-freedom" data-term="number of degrees of freedom" data-aliases="variance of the system">
+  <div class="box-title">Degrees of freedom</div>
+  <p>The number $f$ of intensive variables (forces $P_k$, temperature, concentrations) that can be varied
+  independently without changing the number or kind of phases present in equilibrium.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Of the $n+(z-1)\varphi$ intensive variables, the equilibrium equations tie some together; what is left can be
+    chosen freely. The amounts of each phase are extensive and do not count: you can boil away half the
+    water in a kettle without changing $T$ or $P$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A boiling mixture of ethanol and water, a fluid with $P$ and $T$ as external variables: intensive variables
+    $T$, $P$, the ethanol fraction in the liquid and the ethanol fraction in the vapour, four in all. Equations: equal
+    $\mu$ for water and for ethanol in the two phases, two. So $f=2$: fix $P$ and the liquid composition, and the
+    boiling temperature and the vapour composition follow.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-phase-rule" data-kind="Theorem" data-term="phase rule" data-aliases="Gibbs phase rule|Gibbs's phase rule|phase rule of Gibbs">
+  <div class="box-title">Phase rule</div>
+  <p>For $z$ constituents distributed over $\varphi$ phases, with $n$ external coordinates and $R$ independent
+  chemical reactions, the number of degrees of freedom is $f=z-\varphi+n-R$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Count: $n+(z-1)\varphi$ intensive variables, minus $z(\varphi-1)$ phase-equilibrium equations, minus one
+    equation $\sum_j\nu^{(r)}_j\mu_j=0$ per reaction. Since $f\ge0$, the rule also caps the number of phases that can
+    coexist: $\varphi\le z+n-R$. Extra constraints on concentrations can be absorbed into a reduced count of constituents.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Calcium carbonate heated in a closed vessel: CaCO$_3$(s), CaO(s), CO$_2$(g), so $z=3$, $\varphi=3$, $n=2$, and one
+    reaction, CaCO$_3\rightleftharpoons$ CaO + CO$_2$, $R=1$. Then $f=3-3+2-1=1$: at each temperature the CO$_2$
+    pressure has one definite value, the dissociation pressure.</p>
+  </details>
+</div>
+
+<p>In words: only $z-\varphi+n$ of the $n+(z-1)\varphi$ intensive variables can be chosen freely when no reaction
+runs. Each of $R$ independent chemical reactions adds an equation
+$\sum_j\mu_{\alpha j}\nu^{(r)}_{\alpha j}=0$. Further conditions on concentrations ($R'$ of them, e.g. electrolytic
+dissociation) can be absorbed by counting only $\bar z=z-R-R'$ independent constituents, $f=\bar z-\varphi+n$.</p>
+
+<div class="box def" id="def-independent-reactions" data-term="independent reactions" data-aliases="independent reaction|independent chemical reactions">
+  <div class="box-title">Independent reactions</div>
+  <p>A set of chemical reactions among the constituents is independent if no one of them is a linear
+  combination of the others. $R$ is the largest number of such reactions; with no further restriction it
+  equals the number of constituents minus the rank of their matrix of element compositions.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A reaction that can be written as the sum of others adds no new equilibrium condition, because its
+    condition $\sum\nu_j\mu_j=0$ follows from theirs. Only the independent ones reduce $f$. Which reactions you pick as
+    a basis does not matter; their number does.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>H$_2$, O$_2$, H$_2$O, H$_2$O$_2$ are built from two elements, and their composition matrix has rank 2, so $R=4-2=2$.
+    A basis: $2\,$H$_2$ + O$_2$ → $2\,$H$_2$O and H$_2$ + O$_2$ → H$_2$O$_2$. The decomposition $2\,$H$_2$O$_2$ → $2\,$H$_2$O + O$_2$
+    is twice the first minus twice the second, so it adds nothing.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-react">
+      <svg id="w-re-svg" viewBox="0 0 420 200" role="img" aria-label="Element composition matrix of the chosen species"></svg>
+      <div class="controls" id="w-re-pick">
+        <span>Species present:</span>
+        <button data-k="0" class="primary">H₂</button><button data-k="1" class="primary">O₂</button><button data-k="2" class="primary">H₂O</button><button data-k="3">H₂O₂</button><button data-k="4">OH</button><button data-k="5">H</button><button data-k="6">O</button>
+      </div>
+      <div class="readout" id="w-re-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-rule" data-title="Counting with the phase rule">
   <svg id="svg-rule" viewBox="0 0 640 120" role="img" aria-label="Intensive variables, constraints and free variables as rows of cells"></svg>
   <div class="controls">
     <label>$z$ constituents <input class="int" type="range" id="pr-z" min="1" max="4" step="1" value="1"><span class="val"></span></label>
@@ -116,21 +318,37 @@ counting only $\bar z=z-R-R'$ independent constituents, $f=\bar z-\varphi+n$.</p
     <button data-v="3,1,2,1">H₂, O₂, H₂O gas</button>
   </div>
   <div class="readout" id="pr-readout"></div>
-  <figcaption>Blue cells: the intensive variables $n+(z-1)\varphi$. Red: the equilibrium equations,
+  <figcaption>Move the sliders or pick an example and watch the green row. Blue cells: the intensive variables $n+(z-1)\varphi$. Red: the equilibrium equations,
   $z(\varphi-1)$ equalities of chemical potentials plus $R$ reaction conditions. Green: what is left, $f$.
   Here $n$ counts the external coordinates in Buchdahl's sense: $n=2$ for a fluid ($V$ and $T$, or $P$
   and $T$), $n=1$ when the pressure is held fixed (Problem 10.5), $n=3$ for a magnetic substance (Problem
   10.1, which allows four coexisting phases).</figcaption>
 </figure>
 
-<h2>One constituent: the triple point</h2>
+<h2 id="sec-one-constituent-the-triple-point">One constituent: the triple point</h2>
 <p>For a single inert constituent with external coordinates $P$, $T$: $z=1$, $n=2$, so $f=3-\varphi$. At
-most three phases can coexist, and three only at one state, the <strong>triple point</strong>, the pair
-$(P,T)$ solving $\mu_{11}=\mu_{21}=\mu_{31}$. (For water it is the fixed point 273.16 K of the Kelvin
-scale, Note 29.) Real equilibria must also pass the stability test $\delta^2G^*&gt;0$, including against
-the appearance of phases absent from the candidate state.</p>
+most three phases can coexist, and three only at one state.</p>
 
-<figure class="interactive" id="fig-pt">
+<div class="box def" id="def-triple-point" data-term="triple point" data-aliases="triple points">
+  <div class="box-title">Triple point</div>
+  <p>The single state $(P,T)$ at which three phases of one constituent coexist in equilibrium, the solution
+  of $\mu_{1}=\mu_{2}=\mu_{3}$ for the three phases. It has no degrees of freedom, $f=0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Two equations in the two unknowns $P$ and $T$ generically have isolated solutions: the three coexistence
+    curves meet at a point. Because it is fixed by nature, not by a choice of pressure, it makes an excellent
+    reference point for a temperature scale.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Water: ice, liquid and vapour coexist only at 273.16 K and about 611.7 Pa; 273.16 K is the defining fixed
+    point of the Kelvin scale (Note 29). Carbon dioxide's triple point lies at about 217 K and 5.2 bar, above
+    atmospheric pressure, so at 1 atm solid CO$_2$ goes straight to vapour: dry ice does not melt.</p>
+  </details>
+</div>
+
+<p>Real equilibria must also pass the stability test $\delta^2G^*&gt;0$, including against the appearance of
+phases absent from the candidate state.</p>
+
+<figure class="interactive" id="fig-pt" data-title="Phase diagram of one substance">
   <svg id="svg-pt" viewBox="0 0 640 360" role="img" aria-label="Pressure-temperature phase diagram of a single substance"></svg>
   <div class="controls">
     <button id="pt-slope">Water-like melting line</button>
@@ -162,7 +380,7 @@ substance $f=3-\varphi$.</div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Figure 1: entropy of pseudo-states ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-pseudo");
     const read = document.getElementById("ps-readout");
     const U = 10;
@@ -209,10 +427,10 @@ document.addEventListener("DOMContentLoaded", () => {
     BK.slider("ps-cb", (v) => { CB = v; draw(); }, (v) => v.toFixed(2));
     document.getElementById("ps-remove").addEventListener("click", () => { anim.start(); });
     draw();
-  })();
+  });
 
   /* ---------- Figure 2: phase rule counter ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-rule");
     const read = document.getElementById("pr-readout");
     const v = { z: 1, p: 3, n: 2, r: 0 };
@@ -241,10 +459,10 @@ document.addEventListener("DOMContentLoaded", () => {
       Object.entries({ z, p, n, r }).forEach(([k, x]) => { const inp = document.getElementById(ids[k]); inp.value = x; inp.dispatchEvent(new Event("input")); });
     }));
     draw();
-  })();
+  });
 
   /* ---------- Figure 3: P-T phase diagram ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-pt");
     const read = document.getElementById("pt-readout");
     const TC = 1.6;
@@ -326,7 +544,221 @@ document.addEventListener("DOMContentLoaded", () => {
       build(); draw();
     });
     build(); draw();
-  })();
+  });
+
+  /* ================= definition-box widgets (helpers are hoisted declarations) ================= */
+  function $(id) { return document.getElementById(id); }
+  function guard(name, f) { try { f(); } catch (e) { console.error(name, e); } }
+  function setR(el, html) { el.innerHTML = html; BK.renderMath(el); }
+  function pickBtn(id, cb) {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.classList.toggle("primary", x === b)); cb(b.dataset.k); }));
+  }
+  function knob(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 7, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 10, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  function placeK(h, F, p) { h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`); }
+  const M = { l: 44, r: 12, t: 14, b: 28 };
+
+  /* ---------- Widget: line of pseudo-states ---------- */
+  guard("w-pseudo", function () {
+    const svg = $("w-ps-svg"), read = $("w-ps-out");
+    const CA = 1.5, CB = 2.5, U = 10, T = U / (CA + CB);
+    const F = BK.frame(svg, { x: [0, 7], y: [0, 4.4], xlabel: "T_A", ylabel: "T_B", margin: M });
+    F.plot((ta) => (U - CA * ta) / CB, "c-blue", [0, U / CA], 2);
+    F.plot((ta) => ta, "c-muted dashed", [0, 4.4], 2);
+    BK.el("circle", { cx: F.sx(T), cy: F.sy(T), r: 5, class: "f-green dot" }, F.g);
+    BK.el("text", { x: F.sx(T) + 8, y: F.sy(T) - 8, "font-size": 11, text: "the state (T_A = T_B)" }, F.g);
+    BK.el("text", { x: F.sx(6.95), y: F.sy(4.15), "text-anchor": "end", "font-size": 11, class: "muted", text: "C_A T_A + C_B T_B = U" }, F.g);
+    const h = knob(F.g, "f-orange", "S*");
+    let ta = 5;
+    function draw() {
+      const tb = (U - CA * ta) / CB;
+      placeK(h, F, [ta, tb]);
+      const dS = CA * Math.log(ta / T) + CB * Math.log(tb / T);
+      setR(read, `Pseudo-state $T_A=${ta.toFixed(2)}$, $T_B=${tb.toFixed(2)}$ (drag it along the line of fixed energy). ` +
+        `Removing the partition gives the same state $T=${T.toFixed(2)}$ from every point of the line; $S^*-S=${dS.toFixed(4)}$` +
+        (Math.abs(dS) < 5e-4 ? ", zero only at the state itself." : ` &lt; 0.`) + ` ($C_A=1.5$, $C_B=2.5$, $U=10$.)`);
+    }
+    BK.draggable(h, svg, F, (x) => { ta = BK.num.clamp(x, 0.2, U / CA - 0.2 * CB / CA); draw(); });
+    draw();
+  });
+
+  /* ---------- Widget: local versus global maximum ---------- */
+  guard("w-eqp", function () {
+    const svg = $("w-eq-svg"), read = $("w-eq-out");
+    const S = (x) => 0.6 * Math.exp(-Math.pow((x - 0.28) / 0.12, 2)) + 1.0 * Math.exp(-Math.pow((x - 0.74) / 0.14, 2));
+    const d1 = (x) => (S(x + 1e-4) - S(x - 1e-4)) / 2e-4, d2 = (x) => (S(x + 1e-3) - 2 * S(x) + S(x - 1e-3)) / 1e-6;
+    const maxima = [];
+    for (let i = 1; i < 1000; i++) { const a = (i - 1) / 1000, b = i / 1000; if (d1(a) > 0 && d1(b) <= 0) maxima.push(BK.num.root(d1, a, b)); }
+    let x = 0.28;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1], y: [0, 1.15], xlabel: "internal coordinate ξ of the pseudo-states", ylabel: "S*", margin: M });
+      F.plot(S, "c-blue", [0, 1], 300);
+      maxima.forEach((m) => BK.el("line", { x1: F.sx(m), x2: F.sx(m), y1: F.sy(0), y2: F.sy(S(m)), class: "grid" }, F.layer));
+      const w = 0.05;
+      F.plot(S, "c-orange", [Math.max(0, x - w), Math.min(1, x + w)], 40);
+      BK.el("circle", { cx: F.sx(x), cy: F.sy(S(x)), r: 6, class: "f-orange dot" }, F.layer);
+      const near = maxima.find((m) => Math.abs(m - x) < 0.008);
+      const glob = maxima.reduce((p, m) => (S(m) > S(p) ? m : p), maxima[0]);
+      let msg;
+      if (near === undefined) msg = `$dS^*/d\\xi=${d1(x).toFixed(3)}\\ne0$: some neighbouring pseudo-state (orange stretch) has higher entropy, so this is <span class="bad">not an equilibrium state</span>.`;
+      else if (near === glob) msg = `$\\delta S^*=0$, $\\delta^2S^*&lt;0$, and no other pseudo-state is higher: <span class="ok">stable equilibrium</span>.`;
+      else msg = `$\\delta S^*=0$ and $\\delta^2S^*=${(d2(near) * 1e-4).toFixed(4)}&lt;0$ for small $\\delta\\xi=0.01$: the principle is satisfied, since it compares <em>neighbouring</em> pseudo-states only. A large change would reach higher $S^*$ at $\\xi=${glob.toFixed(2)}$: <span class="ok">metastable</span>.`;
+      setR(read, `Candidate $\\xi=${x.toFixed(3)}$. ` + msg + " (Schematic.)");
+    }
+    BK.slider("w-eq-x", (v) => { x = v; draw(); }, (v) => (+v).toFixed(3));
+  });
+
+  /* ---------- Widget: stability and the sign of heat capacities ---------- */
+  guard("w-stab", function () {
+    const svg = $("w-st-svg"), read = $("w-st-out");
+    const T = 1;
+    let ca = 2, cb = 2;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-0.5, 0.5], y: [-0.2, 0.2], xlabel: "δU moved from B to A", ylabel: "S* − S", axisAtZero: true, margin: M, fmt: (v) => String(+v.toFixed(2)) });
+      const exact = (u) => { const ta = T + u / ca, tb = T - u / cb; return ta > 0 && tb > 0 ? ca * Math.log(ta / T) + cb * Math.log(tb / T) : NaN; };
+      const quad = (u) => -0.5 * u * u / (T * T) * (1 / ca + 1 / (Math.abs(cb) < 1e-9 ? 1e-9 : cb));
+      const pts = BK.num.linspace(-0.5, 0.5, 201).map((u) => [u, exact(u)]).filter((p) => isFinite(p[1]) && Math.abs(p[1]) < 0.2);
+      if (pts.length > 1) F.path(pts, "curve c-blue");
+      F.plot(quad, "c-orange dashed", [-0.5, 0.5], 100);
+      const k = 1 / ca + 1 / cb;
+      let msg;
+      if (Math.abs(cb) < 0.05) msg = "With $C_B\\approx0$ the second variation blows up; choose a value away from zero.";
+      else msg = `$\\delta^2S^*=-\\dfrac{\\delta U^2}{2T^2}\\Big(\\dfrac1{C_A}+\\dfrac1{C_B}\\Big)$ with $1/C_A+1/C_B=${k.toFixed(3)}$: ` +
+        (k > 0 ? `<span class="ok">negative, a maximum: stable</span>.` : `<span class="bad">positive, a minimum: the equal-temperature state is unstable</span>, any small heat flow runs away.`) +
+        (cb < 0 ? " A body with negative heat capacity (schematic, as for a self-gravitating star) breaks the usual stability condition." : "");
+      setR(read, msg + " Blue: exact $S^*-S$ for $U=CT$ bodies starting at $T=1$; orange dashed: second-order formula.");
+    }
+    BK.slider("w-st-a", (v) => { ca = v; draw(); });
+    BK.slider("w-st-b", (v) => { cb = v; draw(); });
+  });
+
+  /* ---------- Widget: free energy with a movable piston ---------- */
+  guard("w-fmin", function () {
+    const svg = $("w-fm-svg"), read = $("w-fm-out");
+    const V = 4, RT = 8.314 * 300 / 1000; // kJ/mol
+    let na = 1, nb = 3, va = 2;
+    const Fs = (v) => -RT * (na * Math.log(v) + nb * Math.log(V - v));
+    function draw() {
+      BK.clear(svg);
+      const veq = V * na / (na + nb), f0 = Fs(veq);
+      const F = BK.frame(svg, { x: [0, 4], y: [-0.5, 8], xlabel: "V_A (L)", ylabel: "F* − F (kJ)", margin: { l: 44, r: 12, t: 50, b: 28 }, fmt: (v) => String(+v.toFixed(2)) });
+      F.plot((v) => Fs(v) - f0, "c-blue", [0.05, 3.95], 300);
+      BK.el("line", { x1: F.sx(veq), x2: F.sx(veq), y1: F.sy(-0.5), y2: F.sy(8), class: "grid" }, F.layer);
+      const y = Math.min(8, Fs(va) - f0);
+      BK.el("circle", { cx: F.sx(va), cy: F.sy(y), r: 6, class: "f-orange dot" }, F.layer);
+      // little cylinder
+      const x0 = 250, w = 150, yy = 6, hh = 30, px = x0 + w * va / V;
+      BK.el("rect", { x: x0, y: yy, width: w, height: hh, class: "curve c-muted", fill: "none" }, svg);
+      BK.el("rect", { x: x0, y: yy, width: px - x0, height: hh, class: "f-blue", opacity: 0.25 }, svg);
+      BK.el("rect", { x: px, y: yy, width: x0 + w - px, height: hh, class: "f-red", opacity: 0.25 }, svg);
+      BK.el("line", { x1: px, x2: px, y1: yy, y2: yy + hh, class: "curve c-orange", "stroke-width": 4 }, svg);
+      const pa = na * RT / va, pb = nb * RT / (V - va); // kJ/L = MPa
+      setR(read, `Piston held at $V_A=${va.toFixed(2)}$ L: $P_A=${(pa * 10).toFixed(2)}$ bar, $P_B=${(pb * 10).toFixed(2)}$ bar, $F^*-F=${(Fs(va) - f0).toFixed(3)}$ kJ. ` +
+        `The minimum is at $V_A=${veq.toFixed(2)}$ L, where $n_A/V_A=n_B/V_B$ and the pressures are equal. Released, the piston slides towards it at fixed $T=300$ K.`);
+    }
+    BK.slider("w-fm-a", (v) => { na = v; draw(); }, (v) => (+v).toFixed(1));
+    BK.slider("w-fm-b", (v) => { nb = v; draw(); }, (v) => (+v).toFixed(1));
+    BK.slider("w-fm-v", (v) => { va = v; draw(); });
+  });
+
+  /* ---------- Widget: liquid and vapour chemical potentials ---------- */
+  guard("w-mueq", function () {
+    const svg = $("w-me-svg"), read = $("w-me-out");
+    const Tb = 373.15, sl = 87, sv = sl + 40660 / Tb; // J/(K mol); liquid molar entropy ~ 87 J/(K mol)
+    const ml = (T) => -sl * (T - Tb) / 1000, mv = (T) => -sv * (T - Tb) / 1000; // kJ/mol, relative to mu at Tb
+    let T = 365;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [343, 403], y: [-6, 7], xlabel: "T (K), at 1 atm", ylabel: "μ − μ(T_b) (kJ/mol)", axisAtZero: false, margin: M, fmt: (v) => String(+v.toFixed(1)) });
+      F.plot(ml, "c-blue", [343, 403], 2);
+      F.plot(mv, "c-red", [343, 403], 2);
+      BK.el("text", { x: F.sx(398), y: F.sy(ml(398)) - 8, "text-anchor": "end", "font-size": 11, text: "liquid" }, F.layer);
+      BK.el("text", { x: F.sx(388), y: F.sy(mv(388)) + 16, "text-anchor": "end", "font-size": 11, text: "vapour" }, F.layer);
+      BK.el("line", { x1: F.sx(T), x2: F.sx(T), y1: F.sy(-6), y2: F.sy(7), class: "grid" }, F.layer);
+      BK.el("circle", { cx: F.sx(T), cy: F.sy(ml(T)), r: 5, class: "f-blue dot" }, F.layer);
+      BK.el("circle", { cx: F.sx(T), cy: F.sy(mv(T)), r: 5, class: "f-red dot" }, F.layer);
+      const d = mv(T) - ml(T);
+      const msg = Math.abs(T - Tb) < 0.1 ? `<span class="ok">Equal potentials</span>: liquid and vapour coexist in any proportion.`
+        : d > 0 ? `Moving $\\delta n$ mol from liquid to vapour would change $G$ by $+${d.toFixed(3)}\\,\\delta n$ kJ, so vapour condenses: the liquid is the stable phase.`
+          : `Moving $\\delta n$ mol from liquid to vapour changes $G$ by $${d.toFixed(3)}\\,\\delta n$ kJ, so the liquid boils away: the vapour is the stable phase.`;
+      setR(read, `$\\mu_{\\text{vap}}-\\mu_{\\text{liq}}=${d.toFixed(3)}$ kJ/mol at ${T.toFixed(1)} K. ` + msg + " (Water, straight-line approximation with slopes $-s$.)");
+    }
+    BK.slider("w-me-t", (v) => { T = v; draw(); }, (v) => (+v).toFixed(1));
+  });
+
+  /* ---------- Widget: counting independent reactions ---------- */
+  guard("w-react", function () {
+    const svg = $("w-re-svg"), read = $("w-re-out");
+    const SP = [["H₂", 2, 0], ["O₂", 0, 2], ["H₂O", 2, 1], ["H₂O₂", 2, 2], ["OH", 1, 1], ["H", 1, 0], ["O", 0, 1]];
+    const on = [true, true, true, false, false, false, false];
+    const btns = document.querySelectorAll("#w-re-pick button");
+    function rank(rows) {
+      const A = rows.map((r) => r.slice()); let rk = 0;
+      const cols = A.length ? A[0].length : 0;
+      for (let c = 0; c < cols && rk < A.length; c++) {
+        let p = -1; for (let i = rk; i < A.length; i++) if (Math.abs(A[i][c]) > 1e-9) { p = i; break; }
+        if (p < 0) continue; [A[rk], A[p]] = [A[p], A[rk]];
+        for (let i = 0; i < A.length; i++) if (i !== rk) { const f = A[i][c] / A[rk][c]; for (let j = 0; j < cols; j++) A[i][j] -= f * A[rk][j]; }
+        rk++;
+      }
+      return rk;
+    }
+    // integer basis of reactions: null space of the 2 x s element matrix (columns = species)
+    function basis(idx) {
+      const s = idx.length, E = [idx.map((i) => SP[i][1]), idx.map((i) => SP[i][2])];
+      // reduced row echelon form of E (2 x s)
+      const A = E.map((r) => r.slice()), piv = []; let rk = 0;
+      for (let c = 0; c < s && rk < 2; c++) {
+        let p = -1; for (let i = rk; i < 2; i++) if (Math.abs(A[i][c]) > 1e-9) { p = i; break; }
+        if (p < 0) continue; [A[rk], A[p]] = [A[p], A[rk]];
+        const d = A[rk][c]; for (let j = 0; j < s; j++) A[rk][j] /= d;
+        for (let i = 0; i < 2; i++) if (i !== rk) { const f = A[i][c]; for (let j = 0; j < s; j++) A[i][j] -= f * A[rk][j]; }
+        piv.push(c); rk++;
+      }
+      const out = [];
+      for (let c = 0; c < s; c++) {
+        if (piv.includes(c)) continue;
+        const v = new Array(s).fill(0); v[c] = 1;
+        piv.forEach((pc, r) => { v[pc] = -A[r][c]; });
+        let m = 1; while (m < 24 && v.some((x) => Math.abs(x * m - Math.round(x * m)) > 1e-6)) m++;
+        out.push(v.map((x) => Math.round(x * m)));
+      }
+      return out.map((v) => {
+        const L = [], R = [];
+        v.forEach((x, j) => { if (x < 0) L.push((x === -1 ? "" : -x + " ") + SP[idx[j]][0]); if (x > 0) R.push((x === 1 ? "" : x + " ") + SP[idx[j]][0]); });
+        return L.join(" + ") + " ⇌ " + R.join(" + ");
+      });
+    }
+    function draw() {
+      BK.clear(svg);
+      const idx = on.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+      const cw = 50, x0 = 70, y0 = 40;
+      BK.el("text", { x: 10, y: y0 + 28, "font-size": 12, text: "H atoms" }, svg);
+      BK.el("text", { x: 10, y: y0 + 58, "font-size": 12, text: "O atoms" }, svg);
+      idx.forEach((i, k) => {
+        BK.el("text", { x: x0 + k * cw + cw / 2, y: y0, "text-anchor": "middle", "font-size": 12, text: SP[i][0] }, svg);
+        [1, 2].forEach((e, r) => {
+          BK.el("rect", { x: x0 + k * cw + 4, y: y0 + 10 + r * 30, width: cw - 8, height: 24, rx: 4, class: "f-purple", opacity: 0.2 }, svg);
+          BK.el("text", { x: x0 + k * cw + cw / 2, y: y0 + 27 + r * 30, "text-anchor": "middle", "font-size": 12, text: String(SP[i][e]) }, svg);
+        });
+      });
+      const s = idx.length, rk = s ? rank([idx.map((i) => SP[i][1]), idx.map((i) => SP[i][2])]) : 0, R = s - rk;
+      const B = R > 0 ? basis(idx) : [];
+      B.forEach((t, k) => BK.el("text", { x: 14, y: 128 + k * 16, "font-size": 12, text: t }, svg));
+      if (!B.length) BK.el("text", { x: 14, y: 128, "font-size": 12, class: "muted", text: "no reaction is possible among these species" }, svg);
+      setR(read, `${s} species, composition matrix of rank ${rk}, so $R=${s}-${rk}=${R}$ independent reactions; one possible basis is listed. With $\\varphi=1$ (a gas mixture) and $n=2$ the phase rule gives $f=${s}-1+2-${R}=${s + 1 - R}$.`);
+    }
+    btns.forEach((b) => b.addEventListener("click", () => { const k = +b.dataset.k; on[k] = !on[k]; b.classList.toggle("primary", on[k]); draw(); }));
+    draw();
+  });
 });
 </script>
 </body>

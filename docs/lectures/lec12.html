@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 12 · Pseudo-States Revisited: Phenomenological Theory of Fluctuations. Ensembles · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 </head>
 <body data-lecture="12">
@@ -17,62 +18,319 @@
   into a probability, $\psi \propto e^{-\sigma/k}$, and introduces the idea of an ensemble.</p>
 </header>
 
-<h2>How does a system “know” its neighbours?</h2>
+<h2 id="sec-how-does-a-system-know-its-neighbours">How does a system “know” its neighbours?</h2>
 <p>Pseudo-states were introduced so that stability could be tied to the Entropy Principle: a
 state $\mathfrak S$ is stable because every neighbouring pseudo-state $\mathfrak S^*$ has
 smaller entropy. But a system left alone is not aware of what would happen under other
-circumstances. Nature resolves the puzzle: on close inspection no system is quiescent. The
-density of a gas near a point, or the energy of a part of a system, <em>fluctuates</em> about
-a mean. The system itself keeps visiting neighbouring conditions, and each such condition is
-equivalent to a pseudo-state.</p>
+circumstances. Nature resolves the puzzle: on close inspection no system is quiescent.</p>
+
+<div class="box def" id="def-fluctuation" data-term="fluctuation" data-aliases="fluctuations|fluctuate|fluctuates">
+  <div class="box-title">Fluctuation</div>
+  <p>The spontaneous, irregular wandering of a quantity (the density near a point, the energy
+  of a part of a system) about its mean value, in a system that is nominally in a definite
+  state. Each momentary departure is equivalent to the system exploring one of the
+  pseudo-states that belong to its state.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Fluctuations answer the puzzle of how a system “tests” its neighbours: it actually
+    visits them, briefly and with small amplitude. They are largest for small systems and for
+    extensive quantities measured on small parts; for a whole macroscopic body they are far
+    below instrumental resolution, which is why Lectures 1 to 11 could ignore them.
+    Buchdahl advises discussing fluctuations of extensive quantities only, since interpreting
+    a fluctuating intensive quantity is delicate.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Brownian motion is the classic visible case: a pollen grain is pushed about because the
+    momentum delivered by molecules on its two sides fluctuates. A quantitative example comes
+    below: the energy of one mole of monatomic gas in a heat bath at 300 K fluctuates by about
+    $4\times10^{-9}\,$J out of $3.7\,$kJ, one part in $10^{12}$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-fluct">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Simulated energy of a small subsystem against time"></svg>
+      <div class="controls">
+        <label>Particles $N = 10^{x}$ <input type="range" id="w-fl-n" min="0" max="6" step="0.1" value="1"><span class="val"></span></label>
+        <button id="w-fl-new">New trace</button>
+      </div>
+      <div class="readout" id="w-fl-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Does this ruin the very notion of a state? Only if we refuse to reinterpret “the value of a
-quantity”. From now on the value of a fluctuating quantity $A$ is the <em>mean</em> $\bar A$
-of many repeated measurements, not a single result. It is safest to talk only about
-fluctuations of extensive quantities.</p>
+quantity”.</p>
 
-<h2>Ensembles</h2>
-<p>Rather than a time average over many successive measurements on one system $K$, it is
-conceptually simpler to imagine a very large number of copies of $K$, each prepared consistently
-with what is known about $K$ (same volume, same composition, same surrounding temperature, and
-so on). This collection is a <strong>representative ensemble</strong>. The value of $A$ is the
-mean over all members measured at once; a “single measurement” is one on a randomly chosen
-member. Time and ensemble means are taken to agree.</p>
+<div class="box def" id="def-value-of-quantity" data-term="value of a quantity"
+     data-aliases="value of a fluctuating quantity">
+  <div class="box-title">Value of a fluctuating quantity</div>
+  <p>From now on the value of a quantity $\mathsf A$ is the mean $\bar A$ of the results of a
+  large number of repeated measurements of $\mathsf A$, all made by the same generic
+  prescription, rather than the result of a single measurement.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A single reading of a fluctuating quantity is a random number; only its average is a
+    property of the state. Everything in the earlier lectures survives, provided “value” is
+    read in this sense. Experimental error is a separate matter and is ignored here.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>If single readings scatter with r.m.s. spread $\delta A$, the mean of $n$ independent
+    readings is uncertain by $\delta A/\sqrt n$. With $\delta A = 1$ unit, 100 readings fix
+    $\bar A$ to $\pm0.1$ and 10 000 readings to $\pm0.01$: the value becomes sharp even though
+    no single reading is.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-value">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Individual measurement results and their running mean"></svg>
+      <div class="controls">
+        <button id="w-val-1">Measure once</button>
+        <button id="w-val-10" class="primary">Measure 10 times</button>
+        <button id="w-val-100">Measure 100 times</button>
+        <button id="w-val-reset">Reset</button>
+      </div>
+      <div class="readout" id="w-val-out"></div>
+    </div>
+  </details>
+</div>
 
-<h2>Probability from entropy</h2>
-<p>Let $K$ sit in thermal contact with its surroundings $K^\dagger$, and let a single
-measurement give the value $A$. We say the member, with its surroundings, was then exploring a
-pseudo-state $\mathfrak S^*_\dagger$ with entropy $S^*_\dagger$ below the equilibrium value
-$S_\dagger$. The deficit</p>
-$$\sigma = S_\dagger - S^*_\dagger \;\ge 0$$
-<p>vanishes only in the absence of fluctuations, which suggests:</p>
-<div class="box quote"><div class="box-title">Basic assumption</div>
-… that $\psi$ depends upon $A, B, \dots$ only through $\sigma$, that is to say, that there
-exists a function $p$ of $\sigma$ such that $\psi = p(\sigma)$.
-<span class="cite">Buchdahl, Lecture 12</span></div>
+<h2 id="sec-ensembles">Ensembles</h2>
+<p>Repeated measurements on one system give one kind of mean. A conceptually simpler kind
+uses many systems at once.</p>
+
+<div class="box def" id="def-ensemble-mean" data-term="ensemble mean"
+     data-aliases="ensemble means|temporal mean|temporal means|time average|time averages|ensemble average|ensemble averages">
+  <div class="box-title">Temporal mean and ensemble mean</div>
+  <p>A temporal mean is taken over many measurements made one after another on the single
+  system $K$. An ensemble mean is taken over simultaneous measurements on all members of a very
+  large collection of copies of $K$, each prepared consistently with what is known about $K$.
+  The two are taken to agree, at least in the limit of infinitely many measurements.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The ensemble trades time for copies. Its advantage is conceptual: there is no question of
+    how long to wait between measurements, and a “single measurement” simply means a
+    measurement on a member chosen at random. The equality of the two means is an assumption
+    here; in Lecture 13 it becomes the ergodic problem, which Buchdahl deliberately sidesteps.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>To find the mean energy of a small gas sample in a bath, you could read its energy once
+    a minute for a week (temporal mean), or build 10 000 identical samples in identical baths
+    and read them all at noon (ensemble mean). Both should give $\bar U = \tfrac32NkT$ with the
+    same scatter $\delta U$; Figure 12.1 below does exactly this experiment.</p>
+  </details>
+</div>
+
+<div class="box quote" id="def-representative-ensemble" data-term="representative ensemble"
+     data-aliases="representative ensembles">
+  <div class="box-title">Representative ensemble</div>
+  <p class="q">$K$ together with its copies is called a representative ensemble of $K$ appropriate
+  to the given information.</p>
+  <span class="cite">Buchdahl, Lecture 12</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The copies agree with $K$ in everything that is known and controlled (volume, composition,
+    the temperature of the surroundings, whether walls are diathermic) and differ in everything
+    that is not. Change the information and you change the ensemble: an isolated $K$ and a $K$ in
+    a heat bath have different representative ensembles even if their mean energies agree.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For a rigid, closed flask of gas in a thermostat at 300 K, every member is a flask of the
+    same volume with the same amount of gas in contact with a 300 K bath. The members then show
+    a spread of energies (Figure 12.1). If instead the flask were thermally insulated with a
+    known energy, every member would have that energy and the spread would vanish.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-ensemble" data-title="A representative ensemble at work">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Forty-eight copies of a system in a heat bath, each with a bar showing its momentary energy, and histograms of measured values"></svg>
+  <div class="controls">
+    <button id="en-play" class="primary">Play</button>
+    <button id="en-snap">Measure all members now</button>
+    <button id="en-follow">Measure member 1 forty times</button>
+    <button id="en-clear">Clear</button>
+  </div>
+  <div class="readout" id="en-read"></div>
+  <figcaption>Left: 48 copies of $K$, all in contact with surroundings at the same temperature.
+  Each bar shows the momentary excess energy of that member (in units of $\delta U$). Press
+  Play to watch them fluctuate. “Measure all members now” records one simultaneous reading of
+  every member (an ensemble mean, blue histogram); “Measure member 1 forty times” follows the
+  outlined member and reads it at well-separated times (a temporal mean, orange). Both
+  histograms approach the same Gaussian, with the same mean and the same spread. Simulated
+  with independent random processes of unit variance.</figcaption>
+</figure>
+
+<h2 id="sec-probability-from-entropy">Probability from entropy</h2>
+<p>Let $K$ sit in thermal contact with its surroundings $K^\dagger$; the two together form the
+composite $K^+$, whose equilibrium state has entropy $S^+$. Suppose a single measurement gives
+the value $A$. We say the member, with its surroundings, was then exploring a pseudo-state
+$\mathfrak S^*$ in which $\mathsf A$ had just that value.</p>
+
+<div class="box def" id="def-entropy-deficit" data-term="entropy deficit" data-aliases="deficit">
+  <div class="box-title">Entropy deficit of a fluctuation</div>
+  <p>The amount $\sigma = S^+ - S^* \ge 0$ by which the entropy of the pseudo-state explored
+  during a fluctuation falls short of the equilibrium entropy of the composite of system and
+  surroundings. When the surroundings are much larger than $K$ it can be written in terms of $K$
+  alone:</p>
+  $$\sigma = -\Delta S + \frac{\Delta U + P\,\Delta V}{T},$$
+  <p>with $\Delta$ the change of the (formally calculated) values of $K$ between pseudo-state and
+  state.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$\sigma$ vanishes only when there is no fluctuation, and grows with its size. Because the
+    equilibrium conditions hold, the change of $S^+$ has no first-order term: $\sigma$ starts
+    quadratically. Large surroundings do not change their temperature or pressure noticeably, so
+    their entropy change is simply $(\Delta U^\dagger + P\Delta V^\dagger)/T$ with
+    $\Delta U^\dagger = -\Delta U$ and $\Delta V^\dagger = -\Delta V$; that gives the second form,
+    which at fixed $T$ and $P$ is $\Delta G/T$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Let a body of heat capacity $C$ at temperature $T$ borrow energy $u$ from a huge bath. Its
+    own entropy changes by $u/T - u^2/2CT^2$, the bath's by $-u/T$. So
+    $\sigma = u^2/2CT^2$. For $C = 1\,$J/K, $T = 300\,$K and $u = 10^{-9}\,$J this is
+    $5.6\times10^{-24}\,$J/K, about $0.4k$: such a fluctuation is not rare at all.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-deficit">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Entropy of system, surroundings and composite against the energy transferred"></svg>
+      <div class="controls">
+        <label>Surroundings $C^\dagger/C$ <input type="range" id="w-def-r" min="1" max="100" step="1" value="5"><span class="val"></span></label>
+        <label>Energy lent $u/kT$ <input type="range" id="w-def-u" min="-6" max="6" step="0.1" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-def-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>The absence of fluctuations corresponds to $\sigma = 0$, which suggests a close link between
+the probability density $\psi$ of the measured values and $\sigma$:</p>
+
+<div class="box quote" id="def-basic-assumption" data-term="basic assumption"
+     data-aliases="basic assumption about the probability">
+  <div class="box-title">Basic assumption</div>
+  <p class="q">… that $\psi$ depends upon $A, B, \dots$ only through $\sigma$, that is to say, that
+  there exists a function $p$ of $\sigma$ such that $\psi = p(\sigma)$.</p>
+  <span class="cite">Buchdahl, Lecture 12</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Two fluctuations that cost the same entropy are equally likely, whatever quantities they
+    involve and however they were brought about. The thermal contact with the surroundings
+    matters: without it, as Buchdahl shows with an oscillating adiabatic piston, the final state
+    would depend on unknown frictional forces and the problem would be indeterminate.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Suppose a density fluctuation in one corner of a vessel and an energy fluctuation of a
+    small immersed body both lower $S^+$ by $2k$. The assumption says they occur equally often,
+    even though they concern quite different quantities. The next box finds that the common
+    probability factor is $e^{-2} \approx 0.14$ relative to no fluctuation.</p>
+  </details>
+</div>
+
 <p>Now take a composite of two sub-systems whose fluctuations are statistically independent,
 so probabilities multiply, while entropy deficits add. Hence
-$p_1(\sigma_1)\,p_2(\sigma_2) = p(\sigma_1+\sigma_2)$, and the only solution falling off with
-$\sigma$ is the exponential:</p>
-<div class="box law"><div class="box-title">Fluctuation law</div>
-$$\psi = \kappa\, e^{-\sigma/k},$$
-with $\kappa$ a normalising constant and $k$ a universal positive constant (later identified
-with Boltzmann's constant).</div>
-<p>For small fluctuations $a_i = A_i - \bar A_i$, the equilibrium conditions remove all linear
-terms from $\sigma$, so $\sigma/k \approx \sum a_{ij}a_i a_j$ and $\psi$ is Gaussian. The
-second moments $A_{ij} = \overline{a_i a_j}$ follow from the normalising integral
-$J = \int e^{-\sigma/k}\,da_1 da_2\cdots = (\pi^r/j)^{1/2}$, with $j = \det(a_{ik})$:
-$A_{ii} = -\partial\ln J/\partial a_{ii}$, and $\delta A_i = \sqrt{A_{ii}}$ is the r.m.s.
-fluctuation.</p>
+$p_1(\sigma_1)\,p_2(\sigma_2) = p(\sigma_1+\sigma_2)$:</p>
+
+<div class="box law" id="def-fluctuation-law" data-term="fluctuation law" data-aliases="exponential law">
+  <div class="box-title">Fluctuation law</div>
+  <p>The probability density of a fluctuation with entropy deficit $\sigma$ is</p>
+  $$\psi = \kappa\, e^{-\sigma/k},$$
+  <p>with $\kappa$ a normalising constant and $k$ a universal positive constant (later identified
+  with Boltzmann's constant).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Differentiating $p_1(\sigma_1)p_2(\sigma_2) = p(\sigma_1+\sigma_2)$ with respect to each
+    argument gives $p_1'/p_1 = p_2'/p_2$; one side depends only on $\sigma_1$, the other only on
+    $\sigma_2$, so both are a constant, written $-1/k$. Larger fluctuations must be rarer, so
+    $k > 0$; and since any system can be paired with any other, $k$ is the same for all.
+    Entropy is thus “logarithm of probability” in disguise, a theme the statistical lectures
+    make explicit.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A fluctuation costing $\sigma = 10k$ is $e^{-10} \approx 4.5\times10^{-5}$ times as likely as
+    one costing nothing. One costing $1\,$J/K of entropy, about $7\times10^{22}k$, has relative
+    probability $e^{-7\times10^{22}}$: it never happens. This is the precise sense in which the
+    Second Law is statistical yet absolutely reliable for macroscopic changes.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-funeq">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Logarithm of trial probability functions against sigma"></svg>
+      <div class="controls">
+        <button id="w-fe-exp" class="primary">exponential</button>
+        <button id="w-fe-gau">Gaussian in σ</button>
+        <button id="w-fe-pow">power law</button>
+        <label>$\sigma_1/k$ <input type="range" id="w-fe-s1" min="0" max="3" step="0.05" value="1"><span class="val"></span></label>
+        <label>$\sigma_2/k$ <input type="range" id="w-fe-s2" min="0" max="3" step="0.05" value="1.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-fe-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>For small fluctuations $a_i = A_i - \bar A_i$ the equilibrium conditions remove all linear
+terms from $\sigma$, so generically $\sigma/k \approx \sum_{ij}\alpha_{ij}a_i a_j$ with constant
+symmetric coefficients, and $\psi$ is Gaussian.</p>
+
+<div class="box def" id="def-second-moments" data-term="second moments"
+     data-aliases="root mean square fluctuation|r.m.s. fluctuation|rms fluctuation|second moment">
+  <div class="box-title">Second moments and r.m.s. fluctuation</div>
+  <p>The second moments $A_{ij} = \overline{a_ia_j}$ measure the sizes of the fluctuations and
+  their correlations; $\delta A_i = \sqrt{A_{ii}}$ is the root mean square fluctuation of
+  $\mathsf A_i$. For the Gaussian law they are $A = \tfrac12\alpha^{-1}$, half the inverse of the
+  matrix of the quadratic form; they follow from $J = \int e^{-\sigma/k}\,da_1da_2\cdots
+  = (\pi^r/\det\alpha)^{1/2}$ by $A_{ii} = -\partial\ln J/\partial\alpha_{ii}$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Differentiating $J$ with respect to $\alpha_{ii}$ brings down $-a_i^2$ under the integral,
+    which is why moments come from derivatives of one integral. A stiff direction (large
+    $\alpha$) means small fluctuations. A non-zero $\alpha_{12}$ tilts the probability ellipse
+    and correlates the two quantities, with $A_{12}$ of the opposite sign to $\alpha_{12}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Take $\alpha_{11} = 2$, $\alpha_{22} = 1$, $\alpha_{12} = 0.5$, so $\det\alpha = 1.75$. Then
+    $A_{11} = \alpha_{22}/2j = 0.286$, $A_{22} = \alpha_{11}/2j = 0.571$ and
+    $A_{12} = -\alpha_{12}/2j = -0.143$: the r.m.s. fluctuations are 0.53 and 0.76, and the two
+    quantities are anticorrelated (correlation coefficient $-0.35$).</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-moments">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Probability ellipse and sampled fluctuations for two variables"></svg>
+      <div class="controls">
+        <label>$\alpha_{11}$ <input type="range" id="w-mo-a11" min="0.3" max="4" step="0.05" value="2"><span class="val"></span></label>
+        <label>$\alpha_{22}$ <input type="range" id="w-mo-a22" min="0.3" max="4" step="0.05" value="1"><span class="val"></span></label>
+        <label>$\alpha_{12}$ <input type="range" id="w-mo-a12" min="-0.95" max="0.95" step="0.01" value="0.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-mo-out"></div>
+    </div>
+  </details>
+</div>
 
 <h3>Energy fluctuations at fixed volume</h3>
 <p>Let $K$ (heat capacity $C$) pass energy $u$ to or from its surroundings (heat capacity
 $C_\dagger$). To second order the linear terms cancel because $T = T_\dagger$, and</p>
 $$\sigma = \tfrac12\left(\frac1C + \frac1{C_\dagger}\right)\frac{u^2}{T^2}.$$
-<p>With surroundings much larger than $K$, $1/C_\dagger$ drops out and</p>
-<div class="box result"><div class="box-title">Energy fluctuation</div>
-$$\delta U = (kC)^{1/2}\,T .$$</div>
+<p>With surroundings much larger than $K$, $1/C_\dagger$ drops out:</p>
 
-<figure class="interactive" id="fig-sigma">
+<div class="box law" id="def-energy-fluctuation" data-kind="Result" data-term="energy fluctuation"
+     data-aliases="energy fluctuations">
+  <div class="box-title">Energy fluctuation at fixed volume</div>
+  <p>A system of heat capacity $C$ in diathermic contact with large surroundings at temperature
+  $T$, its volume fixed, has r.m.s. energy fluctuation</p>
+  $$\delta U = (kC)^{1/2}\,T .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Here $\alpha_{11} = 1/2kCT^2$ and $A_{11} = 1/2\alpha_{11} = kCT^2$. A large heat capacity
+    means the system can absorb energy with little entropy cost, so it fluctuates more in
+    energy. Since $C$ and $U$ are both proportional to size, $\delta U/U \propto N^{-1/2}$. The
+    same reasoning with $T$ as variable gives a temperature fluctuation
+    $\delta T = (k/C)^{1/2}T$, large only for tiny systems.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of monatomic gas at 300 K: $C = \tfrac32R = 12.5\,$J/K, so
+    $\delta U = (1.38\times10^{-23}\times12.5)^{1/2}\times300\,$J $\approx 3.9\times10^{-9}\,$J,
+    against $U = 3.7\,$kJ: $\delta U/U = (2/3N)^{1/2} \approx 1.05\times10^{-12}$. A nanoparticle
+    of 1000 atoms ($C \approx 3000k$) has $\delta T/T \approx 1.8\%$, easily measurable.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-energy">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Relative temperature fluctuation against heat capacity on logarithmic axes"></svg>
+      <div class="controls">
+        <label>Heat capacity $C = 10^{x}$ J/K <input type="range" id="w-en-c" min="-23" max="3" step="0.1" value="1.1"><span class="val"></span></label>
+        <label>$T$ (K) <input type="range" id="w-en-t" min="1" max="1000" step="1" value="300"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-en-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-sigma" data-title="Entropy deficit and the Gaussian law">
   <svg viewBox="0 0 640 210" role="img" aria-label="Entropy deficit sigma over k as a function of the energy transferred"></svg>
   <svg viewBox="0 0 640 230" role="img" aria-label="Probability density of the energy fluctuation with a histogram of simulated measurements"></svg>
   <div class="controls">
@@ -94,7 +352,7 @@ $$\delta U = (kC)^{1/2}\,T .$$</div>
 $\delta U/U = (2/3N)^{1/2}$. For a macroscopic sample this is far below any instrumental
 resolution, which is why the phenomenological theory could ignore fluctuations until now.</p>
 
-<figure class="interactive" id="fig-size">
+<figure class="interactive" id="fig-size" data-title="Energy distribution against particle number">
   <svg viewBox="0 0 640 300" role="img" aria-label="Distribution of the energy of an ideal gas for different particle numbers"></svg>
   <div class="controls">
     <label>Number of particles $N = 10^{x}$
@@ -104,21 +362,45 @@ resolution, which is why the phenomenological theory could ignore fluctuations u
   <figcaption>Distribution of the measured energy of an ideal monatomic gas in a heat bath,
   plotted against $U/\bar U$ and scaled to unit peak height. Blue: the exact canonical result
   (derived later, in Lecture 14). Orange dashed: the Gaussian of the phenomenological theory
-  with $\delta U = (kC)^{1/2}T$. For a handful of particles they differ, because the
+  with $\delta U = (kC)^{1/2}T$. Slide $N$: for a handful of particles they differ, because the
   fluctuations are not small; from a few hundred particles on they coincide, and the peak
   narrows like $N^{-1/2}$ until it is a spike.</figcaption>
 </figure>
 
 <h3>Several fluctuating quantities</h3>
-<p>Since the surroundings are much larger than $K$, their intensive variables are unaffected,
-and the deficit can be written in terms of $K$ alone:</p>
-$$\sigma = -\Delta S + \frac{\Delta U + P\,\Delta V}{T}\;\left(=\frac{\Delta G}{T}\right).$$
-<p>Letting $T$ and $V$ fluctuate (any measurement is made after the member has been isolated,
-so $T$ is as good a variable as $U$), the cross term vanishes and</p>
-$$\delta T' = (k/C)^{1/2}\,T,\qquad \delta V' = (-kT\,V_P)^{1/2},\qquad \overline{\delta T'\,\delta V'} = 0 .$$
-<p>Translating back with $\Delta U = C\,\Delta T + U_V\,\Delta V$, when $V$ can fluctuate too
-the energy fluctuation picks up a second term:
-$(\delta U)^2 = kCT^2 - kT\,U_V^2\,V_P$ (positive, as $V_P &lt; 0$).</p>
+<p>Letting $T$ and $V$ fluctuate together (any measurement is made after the member has been
+isolated, so $T$ is as good a variable as $U$), the linear terms of $\sigma$ cancel because
+$TS_T = U_T$ and $TS_V = U_V + P$, and the quadratic form turns out to be diagonal.</p>
+
+<div class="box law" id="def-tv-fluctuations" data-kind="Result" data-term="volume fluctuation"
+     data-aliases="volume fluctuations|temperature fluctuation|temperature fluctuations">
+  <div class="box-title">Temperature and volume fluctuations</div>
+  <p>For a system in contact with large surroundings at fixed $T$ and $P$,</p>
+  $$\delta T = (k/C)^{1/2}\,T,\qquad \delta V = (-kT\,V_P)^{1/2},\qquad \overline{\delta T\,\delta V} = 0,$$
+  <p>and when $V$ can fluctuate the energy fluctuation becomes
+  $(\delta U)^2 = kCT^2 - kT\,U_V^2\,V_P$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$T$ and $V$ fluctuate independently; $\alpha_{11} = C/2kT^2$, $\alpha_{22} = -P_V/2kT$,
+    $\alpha_{12} = 0$. Stability ($V_P &lt; 0$, Lecture 10) makes $\delta V$ real. Energy, by
+    contrast, picks up an extra term through $\Delta U = C\Delta T + U_V\Delta V$; the extra term
+    is positive because $V_P &lt; 0$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas: $V_P = -V/P$, so $(\delta V)^2 = kTV/P = V^2/N$ and $\delta V/V = N^{-1/2}$; and
+    $U_V = 0$, so the extra energy term vanishes. For a van der Waals gas $U_V = a/V^2 \ne 0$, and
+    letting the volume fluctuate adds to the energy fluctuation.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-tv">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Scatter of simultaneous temperature and volume fluctuations of an ideal gas"></svg>
+      <div class="controls">
+        <label>Particles $N = 10^{x}$ <input type="range" id="w-tv-n" min="1" max="8" step="0.1" value="2"><span class="val"></span></label>
+        <button id="w-tv-new">Sample again</button>
+      </div>
+      <div class="readout" id="w-tv-out"></div>
+    </div>
+  </details>
+</div>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>For an open one-constituent ideal gas the mole number $n$ fluctuates. Using
@@ -150,64 +432,312 @@ const FL = {
   },
   logGauss(y, k) { const s = 1 / Math.sqrt(k); return -0.5 * ((y - 1) / s) ** 2 - Math.log(s * Math.sqrt(2 * Math.PI)); },
   relWidth(N) { return Math.sqrt(2 / (3 * N)); },
+  kB: 1.380649e-23,
+  /* second moments of the Gaussian law: A = (1/2) alpha^{-1} */
+  moments(a11, a22, a12) { const j = a11 * a22 - a12 * a12; return { j, A11: a22 / (2 * j), A22: a11 / (2 * j), A12: -a12 / (2 * j) }; },
+  /* composite entropy (units k, T = 1): system c ln(1+u/c), surroundings cb ln(1-u/cb) */
+  Ssys(u, c) { return c * Math.log1p(u / c); },
+  Sbath(u, cb) { return cb * Math.log1p(-u / cb); },
 };
 /*NUM-END*/
 
+const byId = (id) => document.getElementById(id);
+function widget(name, fn) { try { fn(); } catch (e) { console.error("widget " + name, e); } }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return (s + 0.5) / 4294967296; }; }
+function gaussFrom(r) { return () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); }
+
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- figure 1 ---------- */
-  const [svgA, svgB] = document.querySelectorAll("#fig-sigma svg");
-  const read = document.getElementById("sg-read");
-  let r = 1, samples = [];
-  const gauss = () => { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  function draw() {
-    BK.clear(svgA); BK.clear(svgB);
-    const FA = BK.frame(svgA, { x: [-4, 4], y: [0, 6], xlabel: "u / (kC)½T", ylabel: "σ/k", yticks: [0, 2, 4, 6], margin: { b: 34 } });
-    FA.plot((x) => FL.sigmaK(x, 1e9), "c-muted dashed");
-    FA.plot((x) => FL.sigmaK(x, r), "c-red");
-    BK.el("text", { x: FA.sx(2.6), y: FA.sy(5.2), class: "muted", "font-size": 11, text: "dashed: infinite surroundings" }, FA.layer);
-    const FB = BK.frame(svgB, { x: [-4, 4], y: [0, 0.75], xlabel: "u / (kC)½T", ylabel: "ψ", yticks: [0, 0.25, 0.5, 0.75], margin: { b: 34 } });
-    const w = FL.width(r);
-    if (samples.length) {
-      const nb = 40, lo = -4, hi = 4, bw = (hi - lo) / nb, cnt = new Array(nb).fill(0);
-      samples.forEach((s) => { const x = s * w; const i = Math.floor((x - lo) / bw); if (i >= 0 && i < nb) cnt[i]++; });
+  /* ---------- fluctuation trace ---------- */
+  widget("fluct", () => {
+    const svg = document.querySelector("#w-fluct svg"), out = byId("w-fl-out");
+    let lg = 1, seed = 7;
+    function draw() {
+      BK.clear(svg);
+      const N = Math.round(Math.pow(10, lg)), eps = FL.relWidth(N);
+      const g = gaussFrom(rng(seed)), n = 400, dt = 0.05, pts = [];
+      let x = g();
+      for (let i = 0; i <= n; i++) { pts.push([i * dt, 1 + eps * x]); x += -x * dt + Math.sqrt(2 * dt) * g(); }
+      const F = BK.frame(svg, { x: [0, n * dt], y: [0, 2], xlabel: "time", ylabel: "U / Ū", xticks: false, yticks: [0, 0.5, 1, 1.5, 2], margin: { l: 44, b: 26, t: 10 } });
+      const band = F.path([[0, 1 - eps], [n * dt, 1 - eps], [n * dt, 1 + eps], [0, 1 + eps]], "region-ok", true);
+      band.setAttribute("class", "region-ok");
+      F.path(pts.map(([t, y]) => [t, Math.max(-1, Math.min(3, y))]), "curve c-blue").setAttribute("stroke-width", 1.4);
+      F.path([[0, 1], [n * dt, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      out.innerHTML = `N = ${N}: r.m.s. relative fluctuation δU/Ū = (2/3N)<sup>½</sup> = ${eps < 1e-3 ? eps.toExponential(2) : eps.toFixed(3)} (green band).
+        ${N < 10 ? "A few particles: the energy wanders wildly; a single reading says little." : N >= 1e5 ? "The trace is practically flat: the system looks quiescent." : ""} (Schematic time scale.)`;
+    }
+    BK.slider("w-fl-n", (v) => { lg = v; draw(); }, (v) => String(Math.round(Math.pow(10, v))));
+    byId("w-fl-new").addEventListener("click", () => { seed = (seed * 7 + 13) % 100003; draw(); });
+  });
+
+  /* ---------- value as a mean ---------- */
+  widget("value", () => {
+    const svg = document.querySelector("#w-value svg"), out = byId("w-val-out");
+    let data = [];
+    const g = gaussFrom(rng(42));
+    function draw() {
+      BK.clear(svg);
+      const n = data.length, xmax = Math.max(20, n);
+      const F = BK.frame(svg, { x: [0, xmax], y: [2, 8], xlabel: "measurement number", ylabel: "A", yticks: [2, 4, 5, 6, 8], margin: { l: 40, b: 30, t: 10 } });
+      F.path([[0, 5], [xmax, 5]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      let d = "", sum = 0; const run = [];
+      data.forEach((a, i) => { d += `M${F.sx(i + 1).toFixed(1)},${F.sy(Math.max(2, Math.min(8, a))).toFixed(1)}h0.01`; sum += a; run.push([i + 1, sum / (i + 1)]); });
+      if (d) BK.el("path", { d, class: "c-muted", "stroke-width": 4, "stroke-linecap": "round", fill: "none" }, F.layer);
+      if (run.length > 1) F.path(run, "curve c-orange");
+      const m = n ? sum / n : NaN;
+      out.innerHTML = n ? `${n} readings (grey dots, spread 1 unit). Running mean (orange) = <b>${m.toFixed(3)}</b> ± ${(1 / Math.sqrt(n)).toFixed(3)}.
+        ${n >= 100 ? "<span class='ok'>The mean has settled near the true value 5, though single readings still scatter by ±1.</span>" : ""}`
+        : "No readings yet. The value of A is defined as the mean of many readings.";
+    }
+    const add = (k) => { for (let i = 0; i < k; i++) data.push(5 + g()); if (data.length > 2000) data = data.slice(-2000); draw(); };
+    byId("w-val-1").addEventListener("click", () => add(1));
+    byId("w-val-10").addEventListener("click", () => add(10));
+    byId("w-val-100").addEventListener("click", () => add(100));
+    byId("w-val-reset").addEventListener("click", () => { data = []; draw(); });
+    draw();
+  });
+
+  /* ---------- the ensemble figure ---------- */
+  widget("ensemble", () => {
+    const svg = document.querySelector("#fig-ensemble svg"), read = byId("en-read"), playBtn = byId("en-play");
+    const M = 48, g = gaussFrom(rng(2024));
+    let x = Array.from({ length: M }, () => g());
+    let ens = [], tmp = [];
+    const cols = 8, cw = 44, ch = 40, x0 = 16, y0 = 30;
+    function hist(F, data, cls, off) {
+      const nb = 16, lo = -4, hi = 4, bw = (hi - lo) / nb, cnt = new Array(nb).fill(0);
+      data.forEach((v) => { const i = Math.floor((v - lo) / bw); if (i >= 0 && i < nb) cnt[i]++; });
       cnt.forEach((c, i) => {
-        const h = c / (samples.length * bw);
-        BK.el("rect", { x: FB.sx(lo + i * bw) + 0.5, y: FB.sy(h), width: FB.sx(bw) - FB.sx(0) - 1, height: FB.sy(0) - FB.sy(h), class: "f-green", "fill-opacity": 0.45 }, FB.layer);
+        if (!c) return;
+        const h = c / (data.length * bw);
+        BK.el("rect", { x: F.sx(lo + i * bw) + off, y: F.sy(h), width: (F.sx(bw) - F.sx(0)) / 2 - 1, height: F.sy(0) - F.sy(h), class: cls, "fill-opacity": 0.55 }, F.layer);
       });
     }
-    FB.plot((x) => Math.exp(-x * x / (2 * w * w)) / (w * Math.sqrt(2 * Math.PI)), "c-blue");
-    const sr = samples.length ? Math.sqrt(samples.reduce((a, s) => a + (s * w) ** 2, 0) / samples.length) : null;
-    read.innerHTML = `C<sub>†</sub>/C = ${r < 10 ? r.toFixed(2) : r.toFixed(0)}. Predicted r.m.s. fluctuation δU = ${w.toFixed(3)} × (kC)<sup>½</sup>T
-      ${sr !== null ? `; simulated (${samples.length} members): ${sr.toFixed(3)}` : ""}.
-      ${r > 100 ? "<span class='ok'>Large surroundings: δU → (kC)<sup>½</sup>T.</span>" : r < 1 ? "Small surroundings: the deficit rises steeply, so large u is improbable." : ""}`;
-  }
-  BK.slider("sg-r", (v) => { r = Math.pow(10, v); draw(); }, (v) => Math.pow(10, v).toPrecision(2));
-  document.getElementById("sg-measure").addEventListener("click", () => { for (let i = 0; i < 2000; i++) samples.push(gauss()); draw(); });
-  document.getElementById("sg-clear").addEventListener("click", () => { samples = []; draw(); });
+    const stats = (d) => { if (!d.length) return null; const m = d.reduce((a, b) => a + b, 0) / d.length; const s = Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / d.length); return [m, s]; };
+    function draw() {
+      BK.clear(svg);
+      BK.el("rect", { x: 6, y: 6, width: 370, height: 288, rx: 10, class: "f-orange", "fill-opacity": 0.08 }, svg);
+      BK.el("text", { x: 14, y: 22, "font-size": 12, class: "muted", text: "surroundings at temperature T" }, svg);
+      for (let i = 0; i < M; i++) {
+        const cx = x0 + (i % cols) * cw, cy = y0 + Math.floor(i / cols) * ch + 10;
+        BK.el("rect", { x: cx, y: cy, width: cw - 8, height: ch - 8, rx: 3, class: "f-surface", style: `stroke:var(--${i === 0 ? "orange" : "border"});stroke-width:${i === 0 ? 2.5 : 1}` }, svg);
+        const mid = cy + (ch - 8) / 2, hgt = Math.max(-14, Math.min(14, x[i] * 6));
+        BK.el("rect", { x: cx + cw - 18, y: hgt > 0 ? mid - hgt : mid, width: 6, height: Math.abs(hgt) + 0.5, class: hgt > 0 ? "f-red" : "f-blue" }, svg);
+        BK.el("line", { x1: cx + cw - 21, x2: cx + cw - 9, y1: mid, y2: mid, class: "c-muted", "stroke-width": 1 }, svg);
+        BK.el("text", { x: cx + 5, y: cy + 14, "font-size": 9, class: "muted", text: "K" + (i + 1) }, svg);
+      }
+      const F = BK.frame(svg, { x: [-4, 4], y: [0, 0.6], xlabel: "A (units δU)", ylabel: "ψ", xticks: [-2, 0, 2], yticks: [0, 0.2, 0.4], margin: { l: 420, r: 14, t: 16, b: 34 } });
+      hist(F, ens, "f-blue", 0);
+      hist(F, tmp, "f-orange", (F.sx(0.5) - F.sx(0)) / 2);
+      F.plot((v) => Math.exp(-v * v / 2) / Math.sqrt(2 * Math.PI), "c-text").setAttribute("stroke-width", 1.4);
+      const se = stats(ens), st = stats(tmp);
+      read.innerHTML = `Ensemble readings: ${ens.length}${se ? `, mean ${se[0].toFixed(3)}, r.m.s. spread ${se[1].toFixed(3)}` : ""}.
+        Temporal readings of K1: ${tmp.length}${st ? `, mean ${st[0].toFixed(3)}, r.m.s. spread ${st[1].toFixed(3)}` : ""}.
+        ${se && st && ens.length > 200 && tmp.length > 200 ? "<span class='ok'>Both means approach 0 and both spreads approach 1: temporal and ensemble means agree.</span>" : "Theory: mean 0, spread 1."}`;
+    }
+    const step = (dt) => { for (let i = 0; i < M; i++) x[i] += -x[i] * dt + Math.sqrt(2 * dt) * g(); };
+    const anim = BK.animator((dt) => { step(Math.min(dt, 0.05) * 1.5); draw(); });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("en-snap").addEventListener("click", () => { ens = ens.concat(x); draw(); });
+    byId("en-follow").addEventListener("click", () => {
+      for (let k = 0; k < 40; k++) { for (let s = 0; s < 30; s++) { x[0] += -x[0] * 0.1 + Math.sqrt(0.2) * g(); } tmp.push(x[0]); }
+      draw();
+    });
+    byId("en-clear").addEventListener("click", () => { ens = []; tmp = []; draw(); });
+    draw();
+  });
 
-  /* ---------- figure 2 ---------- */
-  const svg2 = document.querySelector("#fig-size svg");
-  const read2 = document.getElementById("sz-read");
-  function draw2(lg) {
-    const N = Math.pow(10, lg), k = 1.5 * N, s = 1 / Math.sqrt(k);
-    BK.clear(svg2);
-    const F = BK.frame(svg2, { x: [0, 3], y: [0, 1.1], xlabel: "U / Ū", ylabel: "ψ (peak = 1)", yticks: [0, 0.5, 1] });
-    // sample points: uniform grid plus a dense grid around the peak
-    const xs = [];
-    for (let i = 1; i <= 600; i++) xs.push(3 * i / 600);
-    for (let i = -400; i <= 400; i++) { const y = 1 + s * i / 50; if (y > 0 && y < 3) xs.push(y); }
-    xs.sort((a, b) => a - b);
-    const mode = (k - 1) / k;
-    const peakG = FL.logGamma(Math.max(mode, 1e-9), k), peakN = FL.logGauss(1, k);
-    const ex = xs.map((y) => [y, Math.exp(FL.logGamma(y, k) - peakG)]);
-    const ga = xs.map((y) => [y, Math.exp(FL.logGauss(y, k) - peakN)]);
-    F.path(ex, "curve c-blue");
-    F.path(ga, "curve c-orange dashed");
-    const rw = FL.relWidth(N);
-    read2.innerHTML = `N = ${N < 1e4 ? Math.round(N) : N.toExponential(1)}: relative fluctuation δU/Ū = (2/3N)<sup>½</sup> = ${rw < 1e-3 ? rw.toExponential(2) : rw.toFixed(3)}.
-      ${N < 30 ? "The fluctuations are not small, so the quadratic (Gaussian) approximation is visibly off." : N > 1e15 ? "<span class='ok'>Macroscopic: the distribution is a spike far narrower than any instrument can resolve.</span>" : ""}`;
-  }
-  BK.slider("sz-n", draw2, (v) => "10^" + v.toFixed(1));
+  /* ---------- entropy deficit ---------- */
+  widget("deficit", () => {
+    const svg = document.querySelector("#w-deficit svg"), out = byId("w-def-out");
+    const c = 10;
+    let r = 5, u = 3;
+    function draw() {
+      BK.clear(svg);
+      const cb = c * r, tot = (x) => FL.Ssys(x, c) + FL.Sbath(x, cb);
+      const F = BK.frame(svg, { x: [-7, 7], y: [-9, 9], xlabel: "u / kT", ylabel: "ΔS / k", xticks: [-6, -3, 0, 3, 6], yticks: [-8, -4, 0, 4, 8], margin: { l: 40, b: 28, t: 10 }, axisAtZero: false });
+      F.plot((x) => FL.Ssys(x, c), "c-blue");
+      F.plot((x) => FL.Sbath(x, cb), "c-red");
+      F.plot(tot, "c-purple");
+      F.path([[-7, 0], [7, 0]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      const s = tot(u);
+      F.path([[u, 0], [u, s]], "curve c-orange").setAttribute("stroke-width", 3);
+      BK.el("circle", { cx: F.sx(u), cy: F.sy(s), r: 4.5, class: "f-orange" }, F.layer);
+      BK.el("text", { x: 410, y: 22, "text-anchor": "end", "font-size": 11, text: "blue K · red surroundings · purple sum" }, svg);
+      const sig = -s, quad = 0.5 * (1 / c + 1 / cb) * u * u;
+      out.innerHTML = `K (C = 10k) takes energy u = ${u.toFixed(1)} kT from surroundings with C<sup>†</sup> = ${cb}k. The linear terms cancel (equal temperatures),
+        so the composite loses σ/k = <b>${sig.toFixed(4)}</b> (orange bar); the quadratic formula ½(1/C + 1/C<sup>†</sup>)u²/T² gives ${quad.toFixed(4)}.
+        Relative probability e<sup>−σ/k</sup> = ${Math.exp(-sig).toFixed(4)}.`;
+    }
+    BK.slider("w-def-r", (v) => { r = v; draw(); }, (v) => v.toFixed(0));
+    BK.slider("w-def-u", (v) => { u = v; draw(); }, (v) => v.toFixed(1));
+  });
+
+  /* ---------- functional equation ---------- */
+  widget("funeq", () => {
+    const svg = document.querySelector("#w-funeq svg"), out = byId("w-fe-out");
+    const P = { exp: (s) => Math.exp(-s), gau: (s) => Math.exp(-s * s), pow: (s) => 1 / ((1 + s) * (1 + s)) };
+    const name = { exp: "e<sup>−σ</sup>", gau: "e<sup>−σ²</sup>", pow: "1/(1+σ)²" };
+    let kind = "exp", s1 = 1, s2 = 1.5;
+    function draw() {
+      BK.clear(svg);
+      const p = P[kind];
+      const F = BK.frame(svg, { x: [0, 6], y: [-8, 0.5], xlabel: "σ / k", ylabel: "ln p", xticks: [0, 1, 2, 3, 4, 5, 6], yticks: [-8, -6, -4, -2, 0], margin: { l: 40, b: 28, t: 10 } });
+      F.plot((s) => Math.log(p(s)), "c-blue", [0, 6]);
+      const lp = Math.log(p(s1)) + Math.log(p(s2)), ls = Math.log(p(s1 + s2));
+      BK.el("circle", { cx: F.sx(s1 + s2), cy: F.sy(Math.max(-8, ls)), r: 5, class: "f-blue" }, F.layer);
+      BK.el("circle", { cx: F.sx(s1 + s2), cy: F.sy(Math.max(-8, lp)), r: 5, class: "f-orange" }, F.layer);
+      F.path([[s1 + s2, Math.max(-8, lp)], [s1 + s2, Math.max(-8, ls)]], "curve c-orange dashed").setAttribute("stroke-width", 1.4);
+      const ok = Math.abs(lp - ls) < 1e-9;
+      out.innerHTML = `Trial p(σ) = ${name[kind]} (κ = 1). Independent subsystems: p(σ₁)p(σ₂) = <b>${Math.exp(lp).toFixed(4)}</b> (orange);
+        additivity demands p(σ₁+σ₂) = <b>${Math.exp(ls).toFixed(4)}</b> (blue). ${ok ? "<span class='ok'>Equal for every σ₁, σ₂: the exponential is the solution (ln p is a straight line).</span>" : "<span class='bad'>Not equal: this p is incompatible with independence plus additivity of entropy.</span>"}`;
+      ["exp", "gau", "pow"].forEach((k) => byId("w-fe-" + k).classList.toggle("primary", k === kind));
+    }
+    ["exp", "gau", "pow"].forEach((k) => byId("w-fe-" + k).addEventListener("click", () => { kind = k; draw(); }));
+    BK.slider("w-fe-s1", (v) => { s1 = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-fe-s2", (v) => { s2 = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- second moments ---------- */
+  widget("moments", () => {
+    const svg = document.querySelector("#w-moments svg"), out = byId("w-mo-out");
+    let a11 = 2, a22 = 1, a12 = 0.5;
+    const rr = rng(99), g = gaussFrom(rr);
+    const base = Array.from({ length: 400 }, () => [g(), g()]);
+    function draw() {
+      BK.clear(svg);
+      const lim = 0.95 * Math.sqrt(a11 * a22), b12 = Math.max(-lim, Math.min(lim, a12));
+      const M = FL.moments(a11, a22, b12);
+      const F = BK.frame(svg, { x: [-2.6, 2.6], y: [-2, 2], xlabel: "a₁", ylabel: "a₂", xticks: [-2, -1, 0, 1, 2], yticks: [-2, -1, 0, 1, 2], margin: { l: 110, r: 110, b: 28, t: 10 } });
+      const L11 = Math.sqrt(M.A11), L21 = M.A12 / L11, L22 = Math.sqrt(Math.max(0, M.A22 - L21 * L21));
+      let d = "", s11 = 0, s22 = 0, s12 = 0;
+      base.forEach(([z1, z2]) => {
+        const p1 = L11 * z1, p2 = L21 * z1 + L22 * z2;
+        s11 += p1 * p1; s22 += p2 * p2; s12 += p1 * p2;
+        d += `M${F.sx(p1).toFixed(1)},${F.sy(p2).toFixed(1)}h0.01`;
+      });
+      BK.el("path", { d, class: "c-blue", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.55 }, F.layer);
+      const ell = [];
+      for (let i = 0; i <= 120; i++) { const th = 2 * Math.PI * i / 120, c = Math.cos(th), s = Math.sin(th); const q = a11 * c * c + 2 * b12 * c * s + a22 * s * s; const rad = Math.sqrt(1 / q); ell.push([rad * c, rad * s]); }
+      F.path(ell, "curve c-orange");
+      const n = base.length;
+      out.innerHTML = `det α = ${M.j.toFixed(3)}${b12 !== a12 ? " (α₁₂ limited to keep the form positive)" : ""}. Formula A = ½α<sup>−1</sup>: A₁₁ = ${M.A11.toFixed(3)}, A₂₂ = ${M.A22.toFixed(3)}, A₁₂ = ${M.A12.toFixed(3)};
+        from ${n} sampled fluctuations: ${(s11 / n).toFixed(3)}, ${(s22 / n).toFixed(3)}, ${(s12 / n).toFixed(3)}.
+        r.m.s. fluctuations δA₁ = ${Math.sqrt(M.A11).toFixed(3)}, δA₂ = ${Math.sqrt(M.A22).toFixed(3)}. Orange: the contour σ/k = 1.`;
+    }
+    BK.slider("w-mo-a11", (v) => { a11 = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-mo-a22", (v) => { a22 = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-mo-a12", (v) => { a12 = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- energy and temperature fluctuations ---------- */
+  widget("energy", () => {
+    const svg = document.querySelector("#w-energy svg"), out = byId("w-en-out");
+    const k = FL.kB;
+    let lc = 1.1, T = 300;
+    function draw() {
+      BK.clear(svg);
+      const C = Math.pow(10, lc);
+      const F = BK.frame(svg, { x: [-24, 3], y: [-13, 1], xlabel: "log₁₀ C (J/K)", ylabel: "log₁₀ δT/T", xticks: [-20, -15, -10, -5, 0], yticks: [-12, -8, -4, 0], margin: { l: 44, b: 28, t: 10 } });
+      F.plot((x) => 0.5 * (Math.log10(k) - x), "c-blue");
+      const y = 0.5 * (Math.log10(k) - lc);
+      BK.el("circle", { cx: F.sx(lc), cy: F.sy(y), r: 5, class: "f-orange" }, F.layer);
+      [[Math.log10(1.5 * k), "1 atom"], [Math.log10(3000 * k), "1000 atoms"], [Math.log10(12.47), "1 mol gas"]].forEach(([xx, lab]) => {
+        const yy = 0.5 * (Math.log10(k) - xx);
+        BK.el("circle", { cx: F.sx(xx), cy: F.sy(yy), r: 2.5, class: "f-text" }, F.layer);
+        BK.el("text", { x: F.sx(xx) + 5, y: F.sy(yy) - 6, "font-size": 10, class: "muted", text: lab }, F.layer);
+      });
+      const dU = Math.sqrt(k * C) * T, dT = Math.sqrt(k / C) * T;
+      out.innerHTML = `C = ${C.toExponential(2)} J/K at T = ${T} K: δU = (kC)<sup>½</sup>T = <b>${dU.toExponential(2)} J</b>, δT = (k/C)<sup>½</sup>T = <b>${dT.toExponential(2)} K</b>
+        (δT/T = ${Math.sqrt(k / C).toExponential(2)}). ${C < 1e-19 ? "Tiny system: temperature is a very rough notion here." : C > 1e-3 ? "Macroscopic: fluctuations far below any thermometer's resolution." : ""}`;
+    }
+    BK.slider("w-en-c", (v) => { lc = v; draw(); }, (v) => "10^" + v.toFixed(1));
+    BK.slider("w-en-t", (v) => { T = v; draw(); }, (v) => v.toFixed(0));
+  });
+
+  /* ---------- T and V fluctuations of an ideal gas ---------- */
+  widget("tv", () => {
+    const svg = document.querySelector("#w-tv svg"), out = byId("w-tv-out");
+    let lg = 2, seed = 5;
+    function draw() {
+      BK.clear(svg);
+      const N = Math.pow(10, lg), sT = Math.sqrt(2 / (3 * N)), sV = 1 / Math.sqrt(N);
+      const g = gaussFrom(rng(seed)), n = 500;
+      const F = BK.frame(svg, { x: [-3.2, 3.2], y: [-3.2, 3.2], xlabel: "√N · δT/T", ylabel: "√N · δV/V", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-3, -2, -1, 0, 1, 2, 3], margin: { l: 110, r: 110, b: 28, t: 10 } });
+      let d = "", sxx = 0, syy = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        const t = sT * g(), v = sV * g();
+        sxx += t * t; syy += v * v; sxy += t * v;
+        d += `M${F.sx(t * Math.sqrt(N)).toFixed(1)},${F.sy(v * Math.sqrt(N)).toFixed(1)}h0.01`;
+      }
+      BK.el("path", { d, class: "c-blue", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.55 }, F.layer);
+      const ell = []; for (let i = 0; i <= 100; i++) { const th = 2 * Math.PI * i / 100; ell.push([Math.sqrt(2 / 3) * Math.cos(th), Math.sin(th)]); }
+      F.path(ell, "curve c-orange");
+      const rho = sxy / Math.sqrt(sxx * syy);
+      out.innerHTML = `Ideal monatomic gas, N = ${N < 1e4 ? Math.round(N) : N.toExponential(1)}: δT/T = (2/3N)<sup>½</sup> = ${sT.toExponential(2)}, δV/V = N<sup>−½</sup> = ${sV.toExponential(2)}.
+        Sample (${n} members): δT/T = ${Math.sqrt(sxx / n).toExponential(2)}, δV/V = ${Math.sqrt(syy / n).toExponential(2)}, correlation ${rho.toFixed(3)} (theory 0).
+        U<sub>V</sub> = 0, so (δU)² = kCT² exactly.`;
+    }
+    BK.slider("w-tv-n", (v) => { lg = v; draw(); }, (v) => "10^" + v.toFixed(1));
+    byId("w-tv-new").addEventListener("click", () => { seed = (seed * 31 + 7) % 100003; draw(); });
+  });
+
+  /* ---------- figure: sigma and Gaussian ---------- */
+  widget("fig-sigma", () => {
+    const [svgA, svgB] = document.querySelectorAll("#fig-sigma svg");
+    const read = byId("sg-read");
+    let r = 1, samples = [];
+    const gauss = () => { let u = 0; while (u === 0) u = Math.random(); const v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    function draw() {
+      BK.clear(svgA); BK.clear(svgB);
+      const FA = BK.frame(svgA, { x: [-4, 4], y: [0, 6], xlabel: "u / (kC)½T", ylabel: "σ/k", yticks: [0, 2, 4, 6], margin: { b: 34 } });
+      FA.plot((x) => FL.sigmaK(x, 1e9), "c-muted dashed");
+      FA.plot((x) => FL.sigmaK(x, r), "c-red");
+      BK.el("text", { x: FA.sx(-3.8), y: FA.sy(5.4), class: "muted", "font-size": 11, text: "grey dashed: infinite surroundings" }, FA.layer);
+      const FB = BK.frame(svgB, { x: [-4, 4], y: [0, 0.75], xlabel: "u / (kC)½T", ylabel: "ψ", yticks: [0, 0.25, 0.5, 0.75], margin: { b: 34 } });
+      const w = FL.width(r);
+      if (samples.length) {
+        const nb = 40, lo = -4, hi = 4, bw = (hi - lo) / nb, cnt = new Array(nb).fill(0);
+        samples.forEach((s) => { const x = s * w; const i = Math.floor((x - lo) / bw); if (i >= 0 && i < nb) cnt[i]++; });
+        cnt.forEach((c, i) => {
+          const h = c / (samples.length * bw);
+          BK.el("rect", { x: FB.sx(lo + i * bw) + 0.5, y: FB.sy(h), width: FB.sx(bw) - FB.sx(0) - 1, height: FB.sy(0) - FB.sy(h), class: "f-green", "fill-opacity": 0.45 }, FB.layer);
+        });
+      }
+      FB.plot((x) => Math.exp(-x * x / (2 * w * w)) / (w * Math.sqrt(2 * Math.PI)), "c-blue");
+      const sr = samples.length ? Math.sqrt(samples.reduce((a, s) => a + (s * w) ** 2, 0) / samples.length) : null;
+      read.innerHTML = `C<sub>†</sub>/C = ${r < 10 ? r.toFixed(2) : r.toFixed(0)}. Predicted r.m.s. fluctuation δU = ${w.toFixed(3)} × (kC)<sup>½</sup>T
+        ${sr !== null ? `; simulated (${samples.length} members): ${sr.toFixed(3)}` : ""}.
+        ${r > 100 ? "<span class='ok'>Large surroundings: δU → (kC)<sup>½</sup>T.</span>" : r < 1 ? "Small surroundings: the deficit rises steeply, so large u is improbable." : ""}`;
+    }
+    BK.slider("sg-r", (v) => { r = Math.pow(10, v); draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+    byId("sg-measure").addEventListener("click", () => { for (let i = 0; i < 2000; i++) samples.push(gauss()); if (samples.length > 40000) samples = samples.slice(-40000); draw(); });
+    byId("sg-clear").addEventListener("click", () => { samples = []; draw(); });
+  });
+
+  /* ---------- figure: size dependence ---------- */
+  widget("fig-size", () => {
+    const svg2 = document.querySelector("#fig-size svg");
+    const read2 = byId("sz-read");
+    function draw2(lg) {
+      const N = Math.pow(10, lg), k = 1.5 * N, s = 1 / Math.sqrt(k);
+      BK.clear(svg2);
+      const F = BK.frame(svg2, { x: [0, 3], y: [0, 1.1], xlabel: "U / Ū", ylabel: "ψ (peak = 1)", yticks: [0, 0.5, 1] });
+      const xs = [];
+      for (let i = 1; i <= 600; i++) xs.push(3 * i / 600);
+      for (let i = -400; i <= 400; i++) { const y = 1 + s * i / 50; if (y > 0 && y < 3) xs.push(y); }
+      xs.sort((a, b) => a - b);
+      const mode = (k - 1) / k;
+      const peakG = FL.logGamma(Math.max(mode, 1e-9), k), peakN = FL.logGauss(1, k);
+      const ex = xs.map((y) => [y, Math.exp(FL.logGamma(y, k) - peakG)]);
+      const ga = xs.map((y) => [y, Math.exp(FL.logGauss(y, k) - peakN)]);
+      F.path(ex, "curve c-blue");
+      F.path(ga, "curve c-orange dashed");
+      const rw = FL.relWidth(N);
+      read2.innerHTML = `N = ${N < 1e4 ? Math.round(N) : N.toExponential(1)}: relative fluctuation δU/Ū = (2/3N)<sup>½</sup> = ${rw < 1e-3 ? rw.toExponential(2) : rw.toFixed(3)}.
+        ${N < 30 ? "The fluctuations are not small, so the quadratic (Gaussian) approximation is visibly off." : N > 1e15 ? "<span class='ok'>Macroscopic: the distribution is a spike far narrower than any instrument can resolve.</span>" : ""}`;
+    }
+    BK.slider("sz-n", draw2, (v) => "10^" + v.toFixed(1));
+  });
 });
 </script>
 </body>

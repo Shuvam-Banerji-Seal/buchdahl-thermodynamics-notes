@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 9 · The Sign of T. The Third Law · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .hit { fill: transparent; }
 </style>
 </head>
 <body data-lecture="9">
@@ -20,35 +22,147 @@
   other coordinate.</p>
 </header>
 
-<h2>Why $T&gt;0$</h2>
+<h2 id="sec-why">Why $T&gt;0$</h2>
 <p>Compare two infinitesimal isometric transitions between the same two states. One is adiabatic,
 hence irreversible: $dS&gt;0$, and $dU&gt;0$ as well (stirring). The other is reversible, which
 means quasi-static and therefore diathermic: $dS=dU/T$. The same $dS$ and $dU$ appear in both, so
 $T&gt;0$. (Certain "abnormal" systems that violate the assumptions are excluded; see Lecture 20.)</p>
+
+<div class="box law" id="def-sign-of-temperature" data-kind="Theorem" data-term="sign of the absolute temperature" data-aliases="sign of T|sign of absolute temperature">
+  <div class="box-title">The absolute temperature is positive</div>
+  <p>For standard systems the absolute temperature $T$ has one and the same sign in every state of
+  every system, and with the usual choice of the constant in $T$ that sign is positive. The
+  invariance of the sign follows from reversible transitions alone; fixing which sign takes one
+  irreversible process.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$T$ was defined only up to a constant factor (Lecture 7). Integrability shows that the ratio
+    of the temperatures of any two states is an exponential, hence positive, so a factor of $-1$ would
+    flip every state at once. What decides the overall sign is the entropy principle: in an adiabatic
+    irreversible process $S$ must increase. If $S$ is built with the wrong sign of $T$, a free expansion
+    would make it decrease.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of ideal gas with $t=PV$: then $T=bt$ and $S=\int dU/T+b^{-1}\ln V$. Let it expand freely
+    from 10 L to 20 L. Nothing is exchanged with the surroundings, so $U$ and $t$ do not change and
+    $\Delta S=b^{-1}\ln2$. The process is adiabatic and irreversible, so $\Delta S&gt;0$, which forces $b&gt;0$.
+    With $b=1/R$ (the Kelvin choice) $\Delta S=R\ln2=5.76$ J/K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-sign">
+      <svg id="w-sg-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy change in a free expansion for either sign of the constant b"></svg>
+      <div class="controls" id="w-sg-b">
+        <span>Suppose</span><button data-k="pos" class="primary">$b&gt;0$</button><button data-k="neg">$b&lt;0$</button>
+      </div>
+      <div class="controls"><label>Expansion ratio $V_2/V_1$ <input type="range" id="w-sg-r" min="1" max="4" step="0.01" value="2"><span class="val"></span></label></div>
+      <div class="readout" id="w-sg-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>A second route separates two questions. For reversible transitions with one d-coordinate $x$ and
 the empirical temperature $t$ as coordinates, $T\,dS=dU+P\,dx$, and integrability of $dS$ (Note 28)
-gives, with subscripts for partial derivatives,</p>
-$$\frac{1}{T}\frac{dT}{dt}=\frac{P_t}{P+U_x}\qquad\Longrightarrow\qquad \frac{T''}{T'}=\exp\int_{t'}^{t''}\frac{P_t\,dt}{P+U_x}&gt;0 .$$
+gives a condition on $T(t)$.</p>
+
+<div class="box def" id="def-integrability-condition" data-term="integrability condition" data-aliases="integrability conditions">
+  <div class="box-title">Integrability condition for $T(t)$</div>
+  <p>With $t$ and $x$ as coordinates and subscripts for partial derivatives, requiring $dS=(dU+P\,dx)/T$
+  to be exact gives</p>
+  $$\frac{1}{T}\frac{dT}{dt}=\frac{P_t}{P+U_x},\qquad \frac{T''}{T'}=\exp\int_{t'}^{t''}\frac{P_t\,dt}{P+U_x}&gt;0 .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Write $dS=\big(U_t\,dt+(U_x+P)\,dx\big)/T(t)$ and equate the cross derivatives; the terms in
+    $U_{tx}$ cancel and only $T'/T$ survives. The left side depends on $t$ alone, so the right side must
+    too: a hidden consistency demand on the equations of state. The ratio of two temperatures comes out
+    as an exponential, which can never be negative or zero.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas, $t=PV$, $U_V=0$: $P=t/V$, $P_t=1/V$, so the right side is $(1/V)/(t/V)=1/t$ and $T=bt$.
+    A gas with $P=t/(V-c)-a/V^2$ and $U_V=a/V^2$ (van der Waals type) gives $P+U_V=t/(V-c)$ and
+    $P_t=1/(V-c)$, again $1/t$: the same $T=bt$, now with $t=(P+a/V^2)(V-c)$.</p>
+  </details>
+</div>
+
 <p>So any two states have absolute temperatures of the same sign, and since $T(t)$ is universal, one
 state of one system decides the sign for all. For an ordinary gas take $t=PV$ with $U_x=0$; then
-$T=bt$ and $S=\int dU/T+b^{-1}\ln V$. In a free expansion $Q=W=0$, so $\Delta U=0$, $\Delta t=0$ and
-$b\,\Delta S=\ln(V_2/V_1)&gt;0$. The process is irreversible, so $\Delta S&gt;0$, whence $b&gt;0$. The
-invariance of the sign follows from quasi-static processes alone; the sign itself needs one
-irreversible process (Note 29).</p>
+$T=bt$ and $S=\int dU/T+b^{-1}\ln V$.</p>
 
-<h2>Approaching $T=0$</h2>
+<div class="box def" id="def-free-expansion" data-term="free expansion" data-aliases="free expansions|expansion into a vacuum">
+  <div class="box-title">Free expansion</div>
+  <p>A gas in an adiabatic enclosure of fixed total volume is released, by removing a partition, into an
+  evacuated part of the enclosure. No heat enters and no work is done on the surroundings, so
+  $\Delta U=0$; the process is irreversible.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The rigid outer walls make $W=0$ and the adiabatic walls make $Q=0$. Nothing pushes back on the
+    gas as it rushes in, so it passes through non-equilibrium states and cannot be reversed without
+    outside help. For a gas with $U_V=0$, $t=PV$ is unchanged as well, which is why it is the cleanest
+    process for fixing the sign of $T$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>2 mol of helium at 300 K fill 5 L and expand freely into 15 L in total. Final temperature 300 K
+    (ideal gas), final pressure one third of the initial. Restoring the original state needs a
+    reversible isothermal compression doing $nRT\ln3=2\times8.314\times300\times1.0986\approx5.48$ kJ of work, with
+    the same amount of heat given to a reservoir: the entropy gained, $nR\ln3=18.3$ J/K, has gone to the
+    reservoir.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-joule" data-title="Free expansion fixes the sign of b">
+  <svg id="svg-joule" viewBox="0 0 640 260" role="img" aria-label="Gas molecules spreading into an evacuated chamber after a partition is removed"></svg>
+  <div class="controls">
+    <label>Final volume $V_2/V_1$ <input type="range" id="jl-r" min="1.2" max="4" step="0.05" value="2"><span class="val"></span></label>
+    <button id="jl-go" class="primary">Remove partition</button>
+    <button id="jl-reset">Reset</button>
+  </div>
+  <div class="readout" id="jl-readout"></div>
+  <figcaption>Set the size of the evacuated chamber, then remove the partition and watch the molecules
+  (schematic: a few dozen dots doing a random walk) spread through the whole enclosure. The bars on the right
+  track what the outside world sees: no heat, no work, so $U$ and, for an ideal gas, $t=PV$ never move, while
+  $b\,\Delta S=\ln(V_2/V_1)$ is positive. Pressing Reset puts the molecules back, which no actual adiabatic process
+  can do.</figcaption>
+</figure>
+
+<p>In a free expansion $Q=W=0$, so $\Delta U=0$, $\Delta t=0$ and $b\,\Delta S=\ln(V_2/V_1)&gt;0$. The
+process is irreversible, so $\Delta S&gt;0$, whence $b&gt;0$. The invariance of the sign follows from
+quasi-static processes alone; the sign itself needs one irreversible process (Note 29).</p>
+
+<h2 id="sec-approaching">Approaching $T=0$</h2>
 <p>$T=0$ is now distinguished from all other temperatures, and $\int dQ/T$ might be singular there,
 unless systems behave so as to prevent it. "Low temperature" is a slippery notion: the heat capacity
 of hydrogen, once thought constant, falls below about 100 K; superconductivity appears at a few kelvin;
-some magnetic salts show heat-capacity peaks at millikelvins. Extrapolating to $T=0$ is dangerous.
-Yet two trends run through all the experiments:</p>
+some magnetic salts show heat-capacity peaks at millikelvins. Extrapolating to $T=0$ is dangerous.</p>
+
+<div class="box def" id="def-heat-capacity" data-term="heat capacity" data-aliases="heat capacities|specific heat|specific heats">
+  <div class="box-title">Heat capacity along a path</div>
+  <p>For a reversible transition along a prescribed curve, the heat capacity is $C=dQ/dT$ along that
+  curve. It depends on the curve: $C_V$ with the d-coordinates fixed, $C_P$ at fixed pressure, and so on.
+  Per unit mass or per mole it is the specific heat.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$dQ$ is not a differential of anything, so "the" heat capacity of a system means nothing until the
+    path is named. Along some paths $C$ is negative (heat flows in while $T$ falls) or infinite
+    (isothermal). Near $T=0$ the experiments say that every $C$ goes to zero, at least as fast as $T$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of monatomic ideal gas compressed along $PV^{1.4}=$ const: $C=R\big(\tfrac32-\tfrac1{0.4}\big)=-R=-8.31$
+    J/K. The gas warms as it is compressed, yet gives off heat. At low temperature, the lattice heat
+    capacity of copper follows Debye's law $C\approx1944\,(T/343\text{ K})^3$ J/(K mol): at 10 K that is
+    $0.048$ J/(K mol), and the corresponding entropy $\int_0^{10\text{ K}}C\,dT/T=C/3=0.016$ J/(K mol) is finite.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cpath">
+      <svg id="w-cp-svg" viewBox="0 0 420 200" role="img" aria-label="Molar heat capacity of a monatomic ideal gas along polytropic paths"></svg>
+      <div class="controls"><label>Path exponent $k$ in $PV^k=$ const <input type="range" id="w-cp-k" min="-1" max="4" step="0.01" value="0"><span class="val"></span></label></div>
+      <div class="readout" id="w-cp-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Yet two trends run through all the experiments:</p>
 <ul>
   <li>all heat capacities tend to zero as $T\to0$, at least linearly in $T$; then the formal integral
   $S=\int C\,dT/T$ (d-coordinates fixed) converges (Note 31);</li>
   <li>cooling to $T=0$ by an adiabatic change of a d-coordinate never succeeds.</li>
 </ul>
 
-<figure class="interactive" id="fig-cint">
+<figure class="interactive" id="fig-cint" data-title="Does the entropy integral converge?">
   <svg id="svg-cint" viewBox="0 0 640 300" role="img" aria-label="Heat capacity against temperature and the resulting entropy"></svg>
   <div class="controls" id="ci-pick">
     <button data-k="pow" class="primary">$C=T^{\,n}$</button>
@@ -58,7 +172,7 @@ Yet two trends run through all the experiments:</p>
     <label>exponent $n$ <input type="range" id="ci-n" min="0" max="3" step="0.05" value="1"><span class="val"></span></label>
   </div>
   <div class="readout" id="ci-readout"></div>
-  <figcaption>Left: heat capacity $C(T)$ for $0&lt;T\le1$ (arbitrary units). Right: the entropy
+  <figcaption>Switch between the two heat-capacity laws and slide the exponent toward zero. Left: heat capacity $C(T)$ for $0&lt;T\le1$ (arbitrary units). Right: the entropy
   $S(T)-S(1)=-\int_T^1 C\,dT'/T'$. For $C=T^n$ with any $n&gt;0$ the curve reaches a finite value at
   $T=0$ (Problem 9.3: $n\ge1$ is not needed for this). At $n=0$ (constant $C$, a classical ideal gas)
   it plunges to $-\infty$. The second choice has $C\to0$ and still diverges, only very slowly: $C$
@@ -69,12 +183,44 @@ Yet two trends run through all the experiments:</p>
 volume, or a magnetic moment along an applied field). Then $C\,dT+(U_x+P)\,dx=0$, and with $t=T$ in the
 relation above,</p>
 $$dT=-\frac{T\,P_T}{C}\,dx .$$
+
+<div class="box law" id="def-unattainability" data-kind="Principle" data-term="unattainability of absolute zero" data-aliases="unattainability of T = 0|unattainability principle">
+  <div class="box-title">Adiabatic cooling never reaches $T=0$</div>
+  <p>Experience: no reversible adiabatic change of a d-coordinate, however large, brings a system to
+  $T=0$. With $dT=-(T P_T/C)\,dx$ and $C/T$ not tending to zero, this requires $P_T\to0$, that is
+  $\partial S/\partial x\to0$ as $T\to0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Write the equation as $d\ln T=-(P_T/C)\,dx$. If $P_T/C$ stayed finite near $T=0$, $\ln T$ would change by a
+    finite amount for a finite $\Delta x$, so $T$ could not reach zero; but if $P_T$ stayed finite while
+    $C\to0$, the right side would blow up and a finite step would get there. Buchdahl reads the
+    experimental failure as the slope condition $S_x\to0$, using $P_T=S_x$ from the integrability of $dF$; he
+    does not phrase it as "in a finite number of operations".</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>An ideal paramagnet has $S$ depending on field and temperature only through $x/T$. Magnetise it
+    isothermally at 1 K in a field equivalent to $x_2=1$ T, then lower the field adiabatically to
+    $x_1=0.01$ T: $x/T$ is conserved, so $T_f=1\text{ K}\times0.01=10$ mK. Lower $x_1$ would give lower $T_f$, but
+    $x_1=0$ is not available (internal fields), and real salts carry lattice entropy too.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-demag">
+      <svg id="w-dm-svg" viewBox="0 0 420 200" role="img" aria-label="One step of adiabatic demagnetisation on an entropy-temperature diagram"></svg>
+      <div class="controls">
+        <label>Start $T_i$ <input type="range" id="w-dm-t" min="0.3" max="2" step="0.01" value="1"><span class="val"></span></label>
+        <label>Low field $x_1$ <input type="range" id="w-dm-x" min="0.02" max="0.8" step="0.01" value="0.2"><span class="val"></span></label>
+      </div>
+      <div class="controls" id="w-dm-pick"><span>Lattice entropy</span><button data-k="off" class="primary">off</button><button data-k="on">on</button></div>
+      <div class="readout" id="w-dm-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Since $C/T$ does not tend to zero, a finite change of $x$ would carry the system to $T=0$ unless
 $P_T$ itself vanishes in that limit. As all such attempts fail (Note 32), $P_T\to0$. Integrability of
 $dF$ gives $P_T=S_x$, so</p>
 $$\frac{\partial S}{\partial x}\to0\qquad\text{as } T\to0 .$$
 
-<figure class="interactive" id="fig-stairs">
+<figure class="interactive" id="fig-stairs" data-title="Cooling step by step">
   <svg id="svg-stairs" viewBox="0 0 640 340" role="img" aria-label="Entropy against temperature at two field values with alternating isothermal and adiabatic steps"></svg>
   <div class="controls">
     <label>Start temperature <input type="range" id="st-t0" min="0.4" max="1.5" step="0.01" value="1"><span class="val"></span></label>
@@ -87,7 +233,7 @@ $$\frac{\partial S}{\partial x}\to0\qquad\text{as } T\to0 .$$
     <button id="st-law">Break the third law</button>
   </div>
   <div class="readout" id="st-readout"></div>
-  <figcaption>Cooling by alternate steps, the way paramagnetic salts are cooled (schematic model:
+  <figcaption>Press Next step repeatedly, then try Break the third law. Cooling by alternate steps, the way paramagnetic salts are cooled (schematic model:
   two-level spins, $S=\ln(2\cosh y)-y\tanh y$ with $y=x/T$, low field $x_1=0.25$, lattice ignored). Orange:
   isothermal step from $x_1$ to $x_2$ (entropy drops); green: reversible adiabatic step back to $x_1$
   (temperature drops). When $S(T,x_1)$ and $S(T,x_2)$ meet at $T=0$, every step lowers $T$ by the same
@@ -97,26 +243,102 @@ $$\frac{\partial S}{\partial x}\to0\qquad\text{as } T\to0 .$$
   operations" (Note 32); the staircase is just a picture of that slope condition.</figcaption>
 </figure>
 
-<h2>Internal coordinates and the law</h2>
+<h2 id="sec-internal-coordinates-and-the-law">Internal coordinates and the law</h2>
 <p>What about dependence on internal coordinates? Buchdahl's example: one mole each of iron and sulphur
 reacting to iron sulphide, the degree of advancement $\xi$ held fixed by keeping the three substances in
 separate compartments with flexible diathermic walls. The conversion can be done reversibly (heat FeS until
 it dissociates, separate with semipermeable membranes, cool), so specific heats and heats of reaction let one
 compare entropies at different $\xi$. As $T\to0$ the entropy becomes independent of $\xi$ too. Generalised:</p>
-<div class="box law"><div class="box-title">Third Law (Buchdahl, Lecture 9)</div>
-the entropy function of a closed system has the same finite value for all states which have T = 0.
-<span class="cite">Buchdahl, Lecture 9</span></div>
+
+<div class="box law" id="def-third-law" data-term="third law" data-aliases="third law of thermodynamics">
+  <div class="box-title">Third Law</div>
+  <p class="q">the entropy function of a closed system has the same finite value for all states which have T = 0.</p>
+  <span class="cite">Buchdahl, Lecture 9</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Two claims: the limit of $S$ as $T\to0$ is finite (the heat-capacity integral converges), and the limit
+    does not depend on any other coordinate, external ($V$, a field) or internal ($\xi$). It is about the
+    limiting value of a function; no state at $T=0$ is ever reached. Because the common value is the same for
+    all states, it can be set to zero, which gives entropies an absolute origin.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Illustrative numbers: a substance has two crystal forms, $\alpha$ stable below 370 K and $\beta$ above, with
+    heat of transition 400 J/mol at 370 K, so $S_\beta-S_\alpha=400/370=1.08$ J/(K mol) there. If $\beta$ can be
+    supercooled, calorimetry from near 0 K up to 370 K gives $S_\alpha(370)-S_\alpha(0)$ and $S_\beta(370)-S_\beta(0)$
+    separately. The third law predicts that these differ by exactly 1.08 J/(K mol); a measured difference
+    of, say, 1.00 would point to $S_\beta(0)\ne S_\alpha(0)$ or to an experimental error.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-third">
+      <svg id="w-th-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy against temperature at several fixed degrees of advancement"></svg>
+      <div class="controls"><label>Temperature $T$ <input type="range" id="w-th-t" min="0" max="1" step="0.01" value="0.6"><span class="val"></span></label></div>
+      <div class="controls" id="w-th-pick"><button data-k="law" class="primary">Obeys the law</button><button data-k="viol">Violates it</button></div>
+      <div class="readout" id="w-th-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>This is a statement about the limiting behaviour of a function; the system itself is never at $T=0$. The
 variables need not be the standard coordinates: using the forces instead, one finds for instance that the
-isobaric expansion coefficient $(\ln V)_T$ must vanish as $T\to0$.</p>
+isobaric expansion coefficient must vanish as $T\to0$.</p>
 
-<h2>"Exceptions"</h2>
+<div class="box def" id="def-isobaric-expansion-coefficient" data-term="isobaric expansion coefficient" data-aliases="expansion coefficient|thermal expansion coefficient|coefficient of thermal expansion">
+  <div class="box-title">Isobaric expansion coefficient</div>
+  <p>$\alpha=(\partial\ln V/\partial T)_P=\frac1V(\partial V/\partial T)_P$, the fractional change of volume per unit
+  rise of temperature at constant pressure. By the Maxwell relation from $G$, $(\partial V/\partial T)_P=-(\partial S/\partial P)_T$,
+  so the third law forces $\alpha\to0$ as $T\to0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>With $T$ and $P$ as variables, the third law says $S(T,P)$ becomes independent of $P$ at $T=0$, so
+    $(\partial S/\partial P)_T\to0$, and the Maxwell relation turns that into a statement about something one can
+    measure with a dilatometer. Any material model whose $\alpha$ stays finite at low $T$ is ruled out.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For an ideal gas $\alpha=1/T$: $3.3\times10^{-3}$ K$^{-1}$ at 300 K, but 1 K$^{-1}$ at 1 K and divergent below,
+    so the ideal-gas law cannot hold down to $T=0$. For a solid in the Debye region, $\alpha$ is
+    proportional to $C$ (Grüneisen's rule) and so falls like $T^3$: if it is $5\times10^{-5}$ K$^{-1}$ at 300 K and
+    $C$ has dropped to a thousandth at 20 K, $\alpha$ there is about $5\times10^{-8}$ K$^{-1}$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-alpha">
+      <svg id="w-al-svg" viewBox="0 0 420 200" role="img" aria-label="Expansion coefficient against temperature for an ideal gas and a model solid"></svg>
+      <div class="controls"><label>Temperature $T/\theta$ <input type="range" id="w-al-t" min="0.02" max="2" step="0.01" value="0.5"><span class="val"></span></label></div>
+      <div class="readout" id="w-al-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-exceptions">"Exceptions"</h2>
 <p>There are none, Buchdahl insists: the law, like the others, is about states, so it presupposes
 equilibrium, and at very low temperatures equilibrium may take practically forever to arrive. A substance
 may freeze into an amorphous form instead of the true equilibrium crystal. The third law still applies
 if it is amorphous at the end of the experiment, but its zero-point entropy $S_0$ need not be the
 crystal's; trouble comes only from ignoring the measurable difference $\Delta S_0$. In effect a
 history-dependent substance is present, so the system is not quite standard.</p>
+
+<div class="box def" id="def-zero-point-entropy" data-term="zero-point entropy" data-aliases="zero-point entropies|residual entropy">
+  <div class="box-title">Zero-point entropy</div>
+  <p>The limiting value $S_0$ of the entropy as $T\to0$. For a substance trapped in a non-equilibrium form
+  (a glass, or a crystal with frozen-in orientational disorder) it may exceed the value for the equilibrium
+  crystal by a definite amount $\Delta S_0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Calorimetry measures only differences, $\int C\,dT/T$ from near zero upward. If the low-temperature form is
+    disordered, that integral misses the entropy the disorder carries all the way down. The apparent
+    "exception" vanishes once $\Delta S_0$ is included: the law is about equilibrium states, and a frozen
+    form is a different, history-dependent substance.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>In solid carbon monoxide each molecule can sit as CO or OC almost equally well, and the orientation
+    freezes in at random. Two choices per molecule give $\Delta S_0=R\ln2=5.76$ J/(K mol); the measured shortfall
+    is a little smaller (roughly 4 to 5 J/(K mol)), suggesting partial ordering. For ice, Pauling's counting of
+    hydrogen arrangements gives $R\ln\tfrac32=3.37$ J/(K mol), close to what calorimetry leaves unaccounted.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-s0">
+      <svg id="w-s0-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy against temperature for an ordered and a disordered solid"></svg>
+      <div class="controls"><label>Fraction of molecules frozen at random <input type="range" id="w-s0-f" min="0" max="1" step="0.01" value="1"><span class="val"></span></label></div>
+      <div class="readout" id="w-s0-out"></div>
+    </div>
+  </details>
+</div>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>Show that no substance can have exactly the equation of state $PV=RT$ with $R$ constant.</p>
@@ -134,7 +356,7 @@ all states with $T=0$, independent of external and internal coordinates.</div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Figure 1: convergence of S = int C/T dT ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-cint");
     const read = document.getElementById("ci-readout");
     let k = "pow", n = 1;
@@ -166,10 +388,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
     BK.slider("ci-n", (v) => { n = v; draw(); }, (v) => v.toFixed(2));
     draw();
-  })();
+  });
 
   /* ---------- Figure 2: demagnetisation staircase ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-stairs");
     const read = document.getElementById("st-readout");
     const b1 = 0.25, DELTA = 0.12;
@@ -223,7 +445,246 @@ document.addEventListener("DOMContentLoaded", () => {
       reset();
     });
     draw();
-  })();
+  });
+
+  /* ================= definition-box widgets (helpers are hoisted declarations) ================= */
+  function $(id) { return document.getElementById(id); }
+  function guard(name, f) { try { f(); } catch (e) { console.error(name, e); } }
+  function setR(el, html) { el.innerHTML = html; BK.renderMath(el); }
+  function pickBtn(id, cb) {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.classList.toggle("primary", x === b)); cb(b.dataset.k); }));
+  }
+  function knob(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 7, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 10, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  function placeK(h, F, p) { h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`); }
+  const M = { l: 44, r: 12, t: 14, b: 28 };
+
+  /* ---------- Figure: free expansion ---------- */
+  guard("fig-joule", function () {
+    const svg = $("svg-joule"), read = $("jl-readout");
+    const X0 = 20, L1 = 120, Y0 = 30, Y1 = 230, N = 48;
+    let r = 2, removed = false, tSince = 0, P = [];
+    function seed() {
+      P = [];
+      for (let i = 0; i < N; i++) {
+        const a = Math.random() * 2 * Math.PI;
+        P.push({ x: X0 + 6 + Math.random() * (L1 - 12), y: Y0 + 6 + Math.random() * (Y1 - Y0 - 12), vx: 130 * Math.cos(a), vy: 130 * Math.sin(a) });
+      }
+    }
+    function draw() {
+      BK.clear(svg);
+      const xr = X0 + L1 * r;
+      BK.el("rect", { x: X0, y: Y0, width: L1 * r, height: Y1 - Y0, class: "curve c-muted", fill: "none", "stroke-width": 3 }, svg);
+      if (!removed) BK.el("line", { x1: X0 + L1, x2: X0 + L1, y1: Y0, y2: Y1, class: "curve c-orange", "stroke-width": 4 }, svg);
+      else BK.el("line", { x1: X0 + L1, x2: X0 + L1, y1: Y0, y2: Y1, class: "curve c-muted dashed", "stroke-width": 1 }, svg);
+      BK.el("text", { x: X0 + L1 / 2, y: Y1 + 18, "text-anchor": "middle", "font-size": 12, class: "muted", text: "V₁" }, svg);
+      if (!removed) BK.el("text", { x: (X0 + L1 + xr) / 2, y: (Y0 + Y1) / 2, "text-anchor": "middle", "font-size": 12, class: "muted", text: "vacuum" }, svg);
+      BK.el("text", { x: (X0 + xr) / 2, y: Y0 - 10, "text-anchor": "middle", "font-size": 12, class: "muted", text: "rigid adiabatic walls, V₂ = " + r.toFixed(2) + " V₁" }, svg);
+      P.forEach((p) => BK.el("circle", { cx: p.x, cy: p.y, r: 3.5, class: "f-blue" }, svg));
+      // bars
+      const bx = 530, z = 190, k = 70, settled = removed && tSince > 3;
+      BK.el("line", { x1: bx - 6, x2: 632, y1: z, y2: z, class: "axis" }, svg);
+      ["ΔU", "Δt", "bΔS"].forEach((lab, i) => BK.el("text", { x: bx + 16 + i * 36, y: z + 18, "text-anchor": "middle", "font-size": 12, text: lab }, svg));
+      if (settled) {
+        const h = k * Math.log(r);
+        BK.el("rect", { x: bx + 74 + 2, y: z - h, width: 24, height: h, class: "f-green" }, svg);
+        BK.el("text", { x: bx + 88, y: z - h - 6, "text-anchor": "middle", "font-size": 11, text: Math.log(r).toFixed(3) }, svg);
+      } else if (removed) {
+        BK.el("text", { x: bx + 88, y: z - 10, "text-anchor": "middle", "font-size": 18, class: "muted", text: "?" }, svg);
+      }
+      BK.el("text", { x: bx + 16, y: z - 6, "text-anchor": "middle", "font-size": 11, text: "0" }, svg);
+      BK.el("text", { x: bx + 52, y: z - 6, "text-anchor": "middle", "font-size": 11, text: "0" }, svg);
+      const inRight = P.filter((p) => p.x > X0 + L1).length;
+      const msg = !removed ? "Partition in place: an equilibrium state with volume $V_1$."
+        : !settled ? `Expanding: ${inRight} of ${N} molecules are in the new space. These intermediate conditions are not equilibrium states, so no entropy is assigned to them.`
+          : `Equilibrium again. $Q=0$ and $W=0$, so $\\Delta U=0$; for an ideal gas $t=PV$ is unchanged. $b\\,\\Delta S=\\ln(V_2/V_1)=${Math.log(r).toFixed(3)}&gt;0$, and since the process is adiabatic and irreversible $\\Delta S&gt;0$, so $b&gt;0$.`;
+      setR(read, msg);
+    }
+    function step(dt) {
+      dt = Math.min(dt, 0.05);
+      const xr = X0 + L1 * r;
+      if (removed) tSince += dt;
+      P.forEach((p) => {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const right = removed ? xr : X0 + L1;
+        if (p.x < X0 + 4) { p.x = X0 + 4; p.vx = Math.abs(p.vx); }
+        if (p.x > right - 4) { p.x = right - 4; p.vx = -Math.abs(p.vx); }
+        if (p.y < Y0 + 4) { p.y = Y0 + 4; p.vy = Math.abs(p.vy); }
+        if (p.y > Y1 - 4) { p.y = Y1 - 4; p.vy = -Math.abs(p.vy); }
+        if (Math.random() < 0.02) { const a = Math.random() * 2 * Math.PI; p.vx = 130 * Math.cos(a); p.vy = 130 * Math.sin(a); }
+      });
+      draw();
+    }
+    const anim = BK.animator(step);
+    BK.slider("jl-r", (v) => { r = v; removed = false; tSince = 0; seed(); draw(); });
+    $("jl-go").addEventListener("click", () => { removed = true; tSince = 0; anim.start(); });
+    $("jl-reset").addEventListener("click", () => { anim.stop(); removed = false; tSince = 0; seed(); draw(); });
+    seed(); draw();
+  });
+
+  /* ---------- Widget: sign of b from a free expansion ---------- */
+  guard("w-sign", function () {
+    const svg = $("w-sg-svg"), read = $("w-sg-out");
+    let sgn = 1, r = 2;
+    function draw() {
+      BK.clear(svg);
+      const w = 50;
+      BK.el("rect", { x: 20, y: 30, width: w * 4, height: 50, class: "curve c-muted", fill: "none" }, svg);
+      BK.el("rect", { x: 20, y: 30, width: w, height: 50, class: "f-blue", opacity: 0.5 }, svg);
+      BK.el("text", { x: 20, y: 22, "font-size": 12, text: "before: V₁" }, svg);
+      BK.el("rect", { x: 20, y: 120, width: w * 4, height: 50, class: "curve c-muted", fill: "none" }, svg);
+      BK.el("rect", { x: 20, y: 120, width: w * r, height: 50, class: "f-blue", opacity: 0.5 / r + 0.1 }, svg);
+      BK.el("text", { x: 20, y: 112, "font-size": 12, text: "after: V₂ = " + r.toFixed(2) + " V₁" }, svg);
+      const dS = sgn * Math.log(r), z = 100, k = 55;
+      BK.el("line", { x1: 270, x2: 400, y1: z, y2: z, class: "axis" }, svg);
+      const h = k * dS;
+      BK.el("rect", { x: 315, y: Math.min(z, z - h), width: 40, height: Math.abs(h), class: dS >= 0 ? "f-green" : "f-red" }, svg);
+      BK.el("text", { x: 335, y: 190, "text-anchor": "middle", "font-size": 12, text: "ΔS (units of 1/|b|)" }, svg);
+      BK.el("text", { x: 335, y: dS >= 0 ? z - h - 6 : z - h + 14, "text-anchor": "middle", "font-size": 11, text: dS.toFixed(3) }, svg);
+      const ok = dS > 1e-9 || r < 1.0001;
+      setR(read, `$b\\,\\Delta S=\\ln(V_2/V_1)=${Math.log(r).toFixed(3)}$, so with $b${sgn > 0 ? "&gt;" : "&lt;"}0$, $\\Delta S=${dS.toFixed(3)}/|b|$. ` +
+        (r < 1.0001 ? "No expansion, no change." : ok ? `<span class="ok">Consistent:</span> an adiabatic irreversible process raises the entropy.` :
+          `<span class="bad">Contradiction:</span> an adiabatic irreversible process would lower the entropy. So $b&lt;0$ is ruled out.`));
+    }
+    pickBtn("w-sg-b", (k) => { sgn = k === "pos" ? 1 : -1; draw(); });
+    BK.slider("w-sg-r", (v) => { r = v; draw(); });
+  });
+
+  /* ---------- Widget: heat capacity along polytropes ---------- */
+  guard("w-cpath", function () {
+    const svg = $("w-cp-svg"), read = $("w-cp-out");
+    const c = (k) => 1.5 - 1 / (k - 1);
+    let k = 0;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-1, 4], y: [-6, 6], xlabel: "k", ylabel: "C / R", axisAtZero: true, margin: M });
+      F.plot(c, "c-blue", [-1, 0.84], 200);
+      F.plot(c, "c-blue", [1.08, 4], 300);
+      BK.el("line", { x1: F.sx(1), x2: F.sx(1), y1: F.sy(6), y2: F.sy(-6), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
+      F.plot(() => 1.5, "c-muted dashed", [-1, 4], 2);
+      BK.el("text", { x: F.sx(5 / 3) + 4, y: F.sy(0) + 14, "font-size": 11, class: "muted", text: "γ = 5/3" }, F.layer);
+      BK.el("text", { x: F.sx(3.2), y: F.sy(1.5) - 5, "font-size": 11, class: "muted", text: "C = C_V" }, F.layer);
+      if (Math.abs(k - 1) > 0.005) {
+        const v = c(k);
+        if (Math.abs(v) < 6) BK.el("circle", { cx: F.sx(k), cy: F.sy(v), r: 6, class: "f-orange dot" }, F.layer);
+      }
+      let name = "";
+      if (Math.abs(k) < 0.005) name = "isobaric: $C=C_P=\\tfrac52R$.";
+      else if (Math.abs(k - 1) <= 0.005) name = "isothermal: $dT=0$ while heat flows, so $C$ is infinite.";
+      else if (Math.abs(k - 5 / 3) < 0.01) name = "reversible adiabatic: no heat, $C=0$.";
+      else if (k > 1 && k < 5 / 3) name = `<span class="bad">negative</span>: on expansion the gas does more work than the heat it takes in, so $T$ falls while heat flows in.`;
+      else name = "positive: heat in raises the temperature.";
+      const v = Math.abs(k - 1) > 0.005 ? c(k) : NaN;
+      setR(read, (isNaN(v) ? "" : `$C=R\\big(\\tfrac32-\\tfrac1{k-1}\\big)=${v.toFixed(3)}R=${(8.314 * v).toFixed(2)}$ J/(K mol). `) + "Path " + name);
+    }
+    BK.slider("w-cp-k", (v) => { k = v; draw(); });
+  });
+
+  /* ---------- Widget: one step of adiabatic demagnetisation ---------- */
+  guard("w-demag", function () {
+    const svg = $("w-dm-svg"), read = $("w-dm-out");
+    const x2 = 1, a = 0.05;
+    const Ss = (T, x) => { if (T <= 0) return 0; const y = x / T; return y > 30 ? 0 : Math.log(2 * Math.cosh(y)) - y * Math.tanh(y); };
+    let Ti = 1, x1 = 0.2, lat = false;
+    const S = (T, x) => Ss(T, x) + (lat ? a * T * T * T : 0);
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 2.2], y: [0, 1.15], xlabel: "T", ylabel: "S", margin: M });
+      F.plot((T) => S(T, x1), "c-blue", [0.001, 2.2], 300);
+      F.plot((T) => S(T, x2), "c-red", [0.001, 2.2], 300);
+      BK.el("text", { x: F.sx(2.15), y: F.sy(S(2.15, x1)) - 6, "text-anchor": "end", "font-size": 11, text: "x₁" }, F.layer);
+      BK.el("text", { x: F.sx(2.15), y: F.sy(S(2.15, x2)) + 14, "text-anchor": "end", "font-size": 11, text: "x₂ = 1" }, F.layer);
+      const target = S(Ti, x2);
+      let lo = 1e-9, hi = Ti;
+      for (let i = 0; i < 80; i++) { const m = 0.5 * (lo + hi); if (S(m, x1) < target) lo = m; else hi = m; }
+      const Tf = 0.5 * (lo + hi);
+      F.path([[Ti, S(Ti, x1)], [Ti, target]], "curve c-orange");
+      F.path([[Ti, target], [Tf, target]], "curve c-green");
+      BK.el("circle", { cx: F.sx(Ti), cy: F.sy(S(Ti, x1)), r: 5, class: "f-orange dot" }, F.layer);
+      BK.el("circle", { cx: F.sx(Tf), cy: F.sy(target), r: 5, class: "f-green dot" }, F.layer);
+      setR(read, `Magnetise at $T_i=${Ti.toFixed(2)}$ (orange, field $x_1\\to x_2$), then lower the field adiabatically (green): $T_f=${Tf.toFixed(4)}$. ` +
+        (lat ? `With lattice entropy the spins must also absorb the lattice's, so $T_f$ is above the spin-only value $T_i x_1/x_2=${(Ti * x1 / x2).toFixed(4)}$.`
+          : `Spin entropy depends only on $x/T$, so $T_f=T_i x_1/x_2=${(Ti * x1 / x2).toFixed(4)}$ exactly. Both curves meet at $S=0$ as $T\\to0$, so no step reaches $T=0$.`) + " (Schematic two-level spins.)");
+    }
+    BK.slider("w-dm-t", (v) => { Ti = v; draw(); });
+    BK.slider("w-dm-x", (v) => { x1 = v; draw(); });
+    pickBtn("w-dm-pick", (k) => { lat = k === "on"; draw(); });
+  });
+
+  /* ---------- Widget: third law, S(T, xi) ---------- */
+  guard("w-third", function () {
+    const svg = $("w-th-svg"), read = $("w-th-out");
+    let T = 0.6, viol = false;
+    const S = (t, xi) => (1 + xi) * t * t * t + (viol ? 0.3 * xi : 0);
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1], y: [0, 2.4], xlabel: "T", ylabel: "S", margin: M });
+      [[0, "c-blue", "ξ = 0 (Fe + S)"], [0.5, "c-purple", "ξ = 0.5"], [1, "c-green", "ξ = 1 (FeS)"]].forEach(([xi, cl, lab]) => {
+        F.plot((t) => S(t, xi), cl, [0, 1], 120);
+        BK.el("text", { x: F.sx(0.98), y: F.sy(S(0.98, xi)) - 4, "text-anchor": "end", "font-size": 11, text: lab }, F.layer);
+      });
+      BK.el("line", { x1: F.sx(T), x2: F.sx(T), y1: F.sy(0), y2: F.sy(2.4), class: "grid" }, F.layer);
+      [0, 0.5, 1].forEach((xi) => BK.el("circle", { cx: F.sx(T), cy: F.sy(S(T, xi)), r: 4, class: "f-orange dot" }, F.layer));
+      const d = T * T * T + (viol ? 0.3 : 0);
+      setR(read, `At $T=${T.toFixed(2)}$: $(\\partial S/\\partial\\xi)_T=${d.toFixed(4)}$. ` + (viol
+        ? `<span class="bad">The curves stay apart at $T=0$</span>: the slope tends to $0.3$, not zero, which the third law forbids.`
+        : `<span class="ok">As $T\\to0$ the slope tends to zero</span> and all three curves end at one common value. (Schematic, with $S$ growing like $T^3$.)`));
+    }
+    BK.slider("w-th-t", (v) => { T = v; draw(); });
+    pickBtn("w-th-pick", (k) => { viol = k === "viol"; draw(); });
+  });
+
+  /* ---------- Widget: expansion coefficient ---------- */
+  guard("w-alpha", function () {
+    const svg = $("w-al-svg"), read = $("w-al-out");
+    const gas = (t) => 1 / t, sol = (t) => 0.01 * t * t * t / (t * t * t + 0.02);
+    let t = 0.5;
+    function draw() {
+      BK.clear(svg);
+      const lg = (v) => Math.log10(v);
+      const F = BK.frame(svg, { x: [0, 2], y: [-7, 2], xlabel: "T / θ", ylabel: "log₁₀(α θ)", margin: M, fmt: (v) => String(+v.toFixed(2)) });
+      F.plot((x) => lg(gas(x)), "c-red", [0.01, 2], 200);
+      F.plot((x) => lg(sol(x)), "c-blue", [0.004, 2], 300);
+      BK.el("text", { x: F.sx(1.4), y: F.sy(lg(gas(1.4))) - 6, "font-size": 11, text: "ideal gas, α = 1/T" }, F.layer);
+      BK.el("text", { x: F.sx(1.2), y: F.sy(lg(sol(1.2))) + 16, "font-size": 11, text: "model solid" }, F.layer);
+      BK.el("line", { x1: F.sx(t), x2: F.sx(t), y1: F.sy(-7), y2: F.sy(2), class: "grid" }, F.layer);
+      BK.el("circle", { cx: F.sx(t), cy: F.sy(lg(gas(t))), r: 5, class: "f-red dot" }, F.layer);
+      BK.el("circle", { cx: F.sx(t), cy: F.sy(lg(sol(t))), r: 5, class: "f-blue dot" }, F.layer);
+      setR(read, `At $T=${t.toFixed(2)}\\,\\theta$: gas $\\alpha\\theta=${gas(t).toPrecision(3)}$ (grows without bound as $T\\to0$: <span class="bad">ruled out</span>), ` +
+        `solid $\\alpha\\theta=${sol(t).toExponential(2)}$ (falls like $T^3$: <span class="ok">allowed</span>). Since $(\\partial V/\\partial T)_P=-(\\partial S/\\partial P)_T$, a nonzero limit would mean $S$ still depends on $P$ at $T=0$. (Schematic.)`);
+    }
+    BK.slider("w-al-t", (v) => { t = v; draw(); });
+  });
+
+  /* ---------- Widget: zero-point entropy ---------- */
+  guard("w-s0", function () {
+    const svg = $("w-s0-svg"), read = $("w-s0-out");
+    const L2 = Math.log(2);
+    const lat = (T) => 2 * T * T * T;
+    const sig = (T) => 1 / (1 + Math.exp(-(T - 0.45) / 0.06));
+    let f = 1;
+    const Seq = (T) => lat(T) + L2 * sig(T), Sfz = (T) => lat(T) + L2 * (f + (1 - f) * sig(T));
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1], y: [0, 2.9], xlabel: "T (arbitrary units)", ylabel: "S / R", margin: M });
+      F.plot(Seq, "c-blue", [0, 1], 200);
+      F.plot(Sfz, "c-orange dashed", [0, 1], 200);
+      F.path([[0, 0], [0, f * L2]], "curve c-red");
+      BK.el("text", { x: F.sx(0.02), y: F.sy(f * L2 / 2) + 4, "font-size": 11, text: "ΔS₀" }, F.layer);
+      BK.el("text", { x: F.sx(0.5), y: F.sy(Seq(0.5)) + 18, "font-size": 11, text: "ordered crystal" }, F.layer);
+      BK.el("text", { x: F.sx(0.05), y: F.sy(Sfz(0.05)) - 8, "font-size": 11, text: "orientations frozen in" }, F.layer);
+      const d = f * L2;
+      setR(read, `$\\Delta S_0=f\\,R\\ln2=${d.toFixed(3)}R=${(8.314 * d).toFixed(2)}$ J/(K mol). Calorimetry on the frozen sample, $\\int_0 C\\,dT/T$, ` +
+        `reaches the high-temperature value short by exactly this amount. Count $\\Delta S_0$ and the third law holds. (Schematic curves; two orientations per molecule.)`);
+    }
+    BK.slider("w-s0-f", (v) => { f = v; draw(); });
+  });
 });
 </script>
 </body>

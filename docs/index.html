@@ -3,83 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study notes on Buchdahl's Twenty Lectures on Thermodynamics</title>
-<meta name="description" content="Interactive study notes, lecture by lecture, on H. A. Buchdahl's Twenty Lectures on Thermodynamics.">
+<title>Twenty Lectures on Thermodynamics · Interactive study notes</title>
+<meta name="description" content="Interactive study notes on H. A. Buchdahl's Twenty Lectures on Thermodynamics: phenomenological thermodynamics built from adiabatic accessibility, then statistical thermodynamics, with live diagrams, linked definitions and a full PDF.">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/manifest.js"></script>
 <script src="assets/common.js"></script>
+<style>
+  body.cover main.wrap { max-width: none; padding: 0; }
+  .cover-text .kicker { margin-bottom: 4px; }
+  .cover-text .byline { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: -4px 0 16px; }
+  .book svg path { fill: none; stroke: currentColor; }
+  #book-art { -webkit-mask-image: linear-gradient(transparent 30%, #000 62%); mask-image: linear-gradient(transparent 30%, #000 62%); }
+  .book svg .b-adiabat { stroke-width: 1.2; opacity: .22; }
+  .book svg .b-hi { stroke-width: 2; opacity: .75; }
+  .book svg .b-dot { fill: currentColor; stroke: none; opacity: .9; }
+
+  .cover-play { max-width: 1180px; margin: 0 auto; padding: 8px 32px 24px; display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+  .cover-play figure.interactive { margin: 0; }
+  .cover-play .fig-label { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 8px; display: flex; gap: 10px; }
+  .cover-play .fig-label .tap { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .cover-play h2 { margin-top: 0; }
+  .cover-play p { color: var(--muted); }
+  .cover-play p strong { color: var(--text); }
+  svg .pt { stroke: var(--surface); stroke-width: 2.5; }
+  svg .pt-label { font-weight: 600; font-size: 14px; }
+  svg .route { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 2 4; opacity: .7; }
+
+  .how { max-width: 1180px; margin: 0 auto; padding: 8px 32px 0; }
+  .how h2 { margin-top: 1.2em; }
+  .features { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px 22px; }
+  .features div { padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .contents .part-intro { color: var(--muted); max-width: var(--measure); margin-top: -.2em; }
+  .card .d { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+  @media (max-width: 980px) {
+    .cover-play { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 640px) {
+    .cover-play, .how { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
 </head>
 <body data-lecture="0">
 <main class="wrap">
-<header class="hero">
-  <div class="kicker">Interactive study notes</div>
-  <h1>Twenty Lectures on Thermodynamics</h1>
-  <p class="lede">A lecture-by-lecture companion to H. A. Buchdahl's book (Pergamon, 1975).
-  Each page explains the lecture in plain words and lets you play with its ideas:
-  drag states around the plane, shade what is adiabatically accessible, watch phase space
-  flow, cool a spin system past infinite temperature.</p>
-  <p class="lede"><a href="buchdahl-notes.pdf">Download the full notes as a PDF</a>
-  (about 170 pages, with derivations, diagrams and worked solutions to every problem).</p>
-</header>
 
-<h2>How the course is built</h2>
-<p>Buchdahl develops the phenomenological theory first, and in an unusual order:
-the <strong>Second Law</strong> and entropy come straight from irreversibility (Lecture 4),
-before energy (Lecture 5) and temperature (Lecture 6). Absolute temperature then appears as
-the universal integrating denominator for heat (Lecture 7). From Lecture 13 on, the
-statistical theory is built so that it must reproduce those results.</p>
+<section class="cover-hero">
+  <div class="book" aria-hidden="true">
+    <svg id="book-art" viewBox="0 0 300 410" preserveAspectRatio="none"></svg>
+    <div class="b-title"><div class="t1">Study notes</div><div class="t2">Twenty Lectures on Thermo&shy;dynamics</div></div>
+    <div class="b-foot">After H. A. Buchdahl · Pergamon, 1975</div>
+  </div>
+  <div class="cover-text">
+    <div class="kicker">An interactive study book</div>
+    <h1>Twenty Lectures on Thermodynamics</h1>
+    <p class="byline">Notes on the lectures of H. A. Buchdahl (Pergamon, 1975)</p>
+    <p class="lede">These are my study notes on Buchdahl's course, lecture by lecture. Part I builds
+    phenomenological thermodynamics from one question: which states of a system can be reached
+    from a given one while it is adiabatically enclosed? Entropy, energy, temperature and the
+    laws all come out of the answer, in that unusual order. Part II builds the statistical
+    theory and checks that it reproduces everything Part I found. Every definition opens up,
+    every diagram can be played with, and the full derivations are in the PDF.</p>
+    <div class="cta">
+      <a class="go" href="lectures/lec01.html">Start reading</a>
+      <a href="glossary.html">Definitions and laws</a>
+      <a href="buchdahl-notes.pdf">Download the PDF</a>
+    </div>
+  </div>
+</section>
 
-<h2>Lectures</h2>
-<div class="grid-cards">
-  <a class="card" href="lectures/lec01.html"><div class="num">LECTURE 1</div>
-    <div class="t">Preliminary Remarks</div><div class="d">Equilibrium, entropy first, and how the two theories relate.</div></a>
-  <a class="card" href="lectures/lec02.html"><div class="num">LECTURE 2</div>
-    <div class="t">Thermodynamic Systems</div><div class="d">Deformation and thermal coordinates; what a standard system is.</div></a>
-  <a class="card" href="lectures/lec03.html"><div class="num">LECTURE 3</div>
-    <div class="t">States and Transitions. Adiabatic Isolation. Irreversibility</div><div class="d">States, kinds of transition, adiabatic walls, irreversibility.</div></a>
-  <a class="card" href="lectures/lec04.html"><div class="num">LECTURE 4</div>
-    <div class="t">The Second Law. Entropy and the Entropy Principle</div><div class="d">Carathéodory's principle, empirical entropy, the Entropy Principle.</div></a>
-  <a class="card" href="lectures/lec05.html"><div class="num">LECTURE 5</div>
-    <div class="t">The First Law. Energy and Heat</div><div class="d">Adiabatic work, internal energy, and heat as a derived quantity.</div></a>
-  <a class="card" href="lectures/lec06.html"><div class="num">LECTURE 6</div>
-    <div class="t">The Zeroth Law</div><div class="d">Mutual equilibrium, empirical temperature and its scales.</div></a>
-  <a class="card" href="lectures/lec07.html"><div class="num">LECTURE 7</div>
-    <div class="t">Entropy Revisited: Metrical Entropy and Absolute Temperature</div><div class="d">Integrating denominators, absolute temperature, metrical entropy.</div></a>
-  <a class="card" href="lectures/lec08.html"><div class="num">LECTURE 8</div>
-    <div class="t">Constitutive Coordinates. Characteristic Functions</div><div class="d">Chemical potentials and the potentials U, H, F, G and X.</div></a>
-  <a class="card" href="lectures/lec09.html"><div class="num">LECTURE 9</div>
-    <div class="t">The Sign of T. The Third Law</div><div class="d">Why T keeps one sign, and the unattainability of absolute zero.</div></a>
-  <a class="card" href="lectures/lec10.html"><div class="num">LECTURE 10</div>
-    <div class="t">Pseudo-States. Equilibrium Conditions. The Phase Rule</div><div class="d">Pseudo-states, maximum entropy, phase equilibrium, the phase rule.</div></a>
-  <a class="card" href="lectures/lec11.html"><div class="num">LECTURE 11</div>
-    <div class="t">The Idea of ‘Applications of Thermodynamics’</div><div class="d">Maxwell relations, Clapeyron, ideal mixtures, van der Waals, mass action.</div></a>
-  <a class="card" href="lectures/lec12.html"><div class="num">LECTURE 12</div>
-    <div class="t">Pseudo-States Revisited: Phenomenological Theory of Fluctuations. Ensembles</div><div class="d">Why equilibrium values fluctuate, and the Gaussian law.</div></a>
-  <a class="card" href="lectures/lec13.html"><div class="num">LECTURE 13</div>
-    <div class="t">Microscopic Structure and Statistical Thermodynamics</div><div class="d">Phase space, ensembles and Liouville's theorem.</div></a>
-  <a class="card" href="lectures/lec14.html"><div class="num">LECTURE 14</div>
-    <div class="t">The Canonical Ensemble</div><div class="d">The canonical distribution, equipartition, Maxwell's law.</div></a>
-  <a class="card" href="lectures/lec15.html"><div class="num">LECTURE 15</div>
-    <div class="t">The Grand Canonical Ensemble. The Constant a. The Constant-Pressure Ensemble</div><div class="d">Open systems, the 1/N! factor, constant-pressure ensemble.</div></a>
-  <a class="card" href="lectures/lec16.html"><div class="num">LECTURE 16</div>
-    <div class="t">The Entropy Principle. Implications of the Third Law</div><div class="d">The statistical Entropy Principle and quantum hints from the Third Law.</div></a>
-  <a class="card" href="lectures/lec17.html"><div class="num">LECTURE 17</div>
-    <div class="t">The Quantum-Statistical Canonical and Grand Canonical Ensembles</div><div class="d">Probabilities of quantum states, Z and the classical limit.</div></a>
-  <a class="card" href="lectures/lec18.html"><div class="num">LECTURE 18</div>
-    <div class="t">Semi-Classical Gaseous Systems</div><div class="d">Virial coefficients and rotational, vibrational, electronic heat capacities.</div></a>
-  <a class="card" href="lectures/lec19.html"><div class="num">LECTURE 19</div>
-    <div class="t">Ideal Fermion and Boson Gases</div><div class="d">Fermi and Bose gases, condensation, black-body radiation.</div></a>
-  <a class="card" href="lectures/lec20.html"><div class="num">LECTURE 20</div>
-    <div class="t">Historical Remarks. Negative Absolute Temperatures</div><div class="d">Radiation, white dwarfs, and spin systems below ‘infinite temperature’.</div></a>
-</div>
+<section class="cover-play">
+  <figure class="interactive" id="cover-fig">
+    <div class="fig-label"><b>Try it</b> · Which states can you reach?<span class="tap" id="cover-tap">drag A and B</span></div>
+    <svg id="cover-svg" viewBox="0 0 640 380" role="img" aria-label="Adiabats of an ideal monatomic gas in the volume-temperature plane, with two draggable states A and B"></svg>
+    <div class="readout" id="cover-readout" aria-live="polite"></div>
+  </figure>
+  <div>
+    <h2>The Second Law in one picture</h2>
+    <p>A mole of ideal monatomic gas sits in a cylinder with perfectly insulating walls.
+    Moving the piston slowly keeps the gas on one curve, $TV^{2/3} = \text{const}$, an
+    <strong>adiabat</strong>. Stirring it, or letting it rush into a vacuum, only ever pushes
+    it onto a <strong>higher</strong> adiabat.</p>
+    <p>So the curves never cross, and a single number labels them: the entropy. From state A you
+    can reach exactly the shaded states, on or above A's adiabat. Drag A and B to see which way
+    is open. Lectures 3 to 7 turn this picture into a theory.</p>
+  </div>
+</section>
 
-<div class="box note"><div class="box-title">About these notes</div>
-These are personal study notes based on H. A. Buchdahl, <em>Twenty Lectures on
-Thermodynamics</em> (Pergamon Press, 1975). They are not a copy of the book: explanations,
-derivations and diagrams are written afresh, and only short formal statements (definitions,
-laws, principles) are quoted, always marked as Buchdahl's. Read the book itself for his full
-argument.</div>
+<section class="how">
+  <h2>How to read this book</h2>
+  <div class="features">
+    <div><strong>Hover a linked term</strong>Terms with a dotted underline show their definition in a
+      small preview; on a phone, tap once to preview and again to follow.</div>
+    <div><strong>Open a definition</strong>Every definition, law and principle unfolds into an
+      explanation in plain words, a worked example and a small widget.</div>
+    <div><strong>Play with the figures</strong>Every numbered figure can be dragged, slid or
+      animated, and its readout updates as you go.</div>
+    <div><strong>Search and turn pages</strong>Press <kbd>/</kbd> to search lectures, sections,
+      definitions and figures; <kbd>[</kbd> and <kbd>]</kbd> go to the previous and next lecture.</div>
+    <div><strong>Light or dark</strong>The theme button in the top bar switches between light,
+      dark and your system setting.</div>
+    <div><strong>Everything in one PDF</strong>Derivations step by step, all the diagrams and a
+      worked solution to every problem, for reading offline.</div>
+  </div>
+</section>
+
+<section class="contents" id="contents">
+  <h2>Contents</h2>
+  <div id="contents-parts"></div>
+</section>
+
 </main>
-<footer class="site"><div class="wrap">Study notes on Buchdahl's <em>Twenty Lectures on
-Thermodynamics</em>. Diagrams are interactive SVG; math by KaTeX.</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  // Short descriptions, used only where the manifest has no lede for a lecture.
+  const FALLBACK = {
+    1: "Equilibrium, entropy first, and how the two theories relate.",
+    2: "Deformation and thermal coordinates; what a standard system is.",
+    3: "States, kinds of transition, adiabatic walls, irreversibility.",
+    4: "An ordering of states, empirical entropy, the Entropy Principle.",
+    5: "Adiabatic work, internal energy, and heat as a derived quantity.",
+    6: "Mutual equilibrium, empirical temperature and its scales.",
+    7: "Integrating denominators, absolute temperature, metrical entropy.",
+    8: "Chemical potentials and the characteristic functions.",
+    9: "Why T keeps one sign, and the unattainability of absolute zero.",
+    10: "Pseudo-states, maximum entropy, phase equilibrium, the phase rule.",
+    11: "Maxwell relations, Clapeyron, ideal mixtures, van der Waals, mass action.",
+    12: "Fluctuations from the phenomenological theory, and ensembles.",
+    13: "Phase space, Liouville's theorem and the microcanonical ensemble.",
+    14: "The canonical distribution, equipartition, Maxwell's law.",
+    15: "Open systems, the 1/N! factor, the constant-pressure ensemble.",
+    16: "The statistical Entropy Principle and what the Third Law implies.",
+    17: "Probabilities of quantum states, the partition function, the classical limit.",
+    18: "Virial coefficients; rotational, vibrational and electronic heat capacities.",
+    19: "Fermi and Bose gases, condensation, black-body radiation.",
+    20: "History, and spin systems hotter than infinite temperature.",
+  };
+  const PARTS = [
+    [1, 12, "Part I · Phenomenological theory", "Thermodynamics from bulk observation alone: accessibility, entropy, energy, temperature, the laws, and their applications."],
+    [13, 20, "Part II · Statistical theory", "A mechanical model of Part I: ensembles, classical and quantum, ideal gases, and negative temperatures."],
+  ];
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (k, w) => k + " " + w + (k === 1 ? "" : "s");
+
+  function contents() {
+    const host = document.getElementById("contents-parts");
+    if (!host || !window.BK) return;
+    const B = window.BOOK || { lectures: [], entries: [] };
+    const defs = {};
+    (B.entries || []).forEach((e) => { defs[e.lec] = (defs[e.lec] || 0) + 1; });
+    host.innerHTML = PARTS.map(([a, b, label, intro]) => {
+      let h = `<h3>${esc(label)}</h3><p class="part-intro">${esc(intro)}</p><div class="grid-cards">`;
+      BK.LECTURES.filter(([k]) => k >= a && k <= b).forEach(([k, title]) => {
+        const L = (B.lectures || []).find((x) => x.n === k);
+        const meta = L ? [plural((L.sections || []).length, "section"), plural(defs[k] || 0, "definition"), plural((L.figures || []).length, "figure")].join(" · ") : "";
+        h += `<a class="card" href="${BK.lecHref(k)}"><div class="num">LECTURE ${k}</div>` +
+          `<div class="t">${esc(title)}</div><div class="d">${esc((L && L.lede) || FALLBACK[k] || "")}</div>` +
+          (meta ? `<div class="m">${meta}</div>` : "") + `</a>`;
+      });
+      return h + "</div>";
+    }).join("");
+    BK.renderMath(host);
+  }
+
+  // ---- one mole of ideal monatomic gas: adiabats T V^(2/3) = const
+  const R = 8.314, CV = 1.5 * R;
+  const K = (s) => s[1] * Math.pow(s[0], 2 / 3);                                // labels the adiabat; grows with entropy
+  const dS = (a, b) => CV * Math.log(b[1] / a[1]) + R * Math.log(b[0] / a[0]);  // J/K, S(b) - S(a)
+
+  function bookArt() {
+    const svg = document.getElementById("book-art");
+    if (!svg || !window.BK) return;
+    const X = (v) => 30 + (v - 0.4) * 75, Y = (t) => 410 - t * 0.62;
+    const curve = (k) => {
+      let d = "";
+      for (let i = 0; i <= 80; i++) {
+        const v = 0.4 + (3.6 * i) / 80, y = Y(k * Math.pow(v, -2 / 3));
+        d += (d ? "L" : "M") + X(v).toFixed(1) + "," + y.toFixed(1);
+      }
+      return d;
+    };
+    for (let j = 0; j < 12; j++) BK.el("path", { d: curve(90 * Math.pow(1.22, j)), class: "b-adiabat" }, svg);
+    const k0 = 90 * Math.pow(1.22, 6), v0 = 2.4;
+    BK.el("path", { d: curve(k0), class: "b-hi" }, svg);
+    BK.el("circle", { cx: X(v0), cy: Y(k0 * Math.pow(v0, -2 / 3)), r: 4.5, class: "b-dot" }, svg);
+  }
+
+  function play() {
+    const svg = document.getElementById("cover-svg");
+    const read = document.getElementById("cover-readout");
+    if (!svg || !read || !window.BK) return;
+    const VX = [0.5, 4], TY = [100, 600];
+    const F = BK.frame(svg, { x: VX, y: TY, margin: { l: 56, r: 20, t: 18, b: 42 },
+      xlabel: "volume V (litres)", ylabel: "temperature T (K)", yticks: [100, 200, 300, 400, 500, 600] });
+    const shade = BK.el("path", { class: "region-ok" }, F.layer);
+    for (let j = -6; j <= 14; j++) {
+      const k = 300 * Math.pow(1.15, j);
+      F.plot((v) => k * Math.pow(v, -2 / 3), "c-muted", VX, 120).setAttribute("style", "stroke-width:1;opacity:.6");
+    }
+    const hiA = BK.el("path", { class: "curve c-green" }, F.layer);
+    const hiB = BK.el("path", { class: "curve c-blue dashed" }, F.layer);
+    const route = BK.el("path", { class: "route" }, F.layer);
+    const mk = (cls, label) => {
+      const g = BK.el("g", {}, svg);
+      const c = BK.el("circle", { r: 9, class: "pt " + cls }, g);
+      const t = BK.el("text", { class: "pt-label", text: label }, g);
+      return { g, c, t };
+    };
+    const A = mk("f-green", "A"), Bp = mk("f-blue", "B");
+    let a = [1.4, 300], b = [3.0, 330];
+
+    const xy = (v, t) => F.sx(v).toFixed(2) + "," + Math.max(-1e4, Math.min(1e4, F.sy(t))).toFixed(2);
+    const adiabat = (k, v0, v1, n) => {
+      let d = "";
+      for (let i = 0; i <= n; i++) { const v = v0 + ((v1 - v0) * i) / n; d += (i ? "L" : "M") + xy(v, k * Math.pow(v, -2 / 3)); }
+      return d;
+    };
+    const fmtS = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(2);
+    const st = (s) => `V = ${s[0].toFixed(2)} L, T = ${s[1].toFixed(0)} K`;
+
+    function draw() {
+      const pa = adiabat(K(a), VX[0], VX[1], 160);
+      hiA.setAttribute("d", pa);
+      hiB.setAttribute("d", adiabat(K(b), VX[0], VX[1], 160));
+      shade.setAttribute("d", pa + "L" + xy(VX[1], TY[1] + 50) + "L" + xy(VX[0], TY[1] + 50) + "Z");
+      [[A, a], [Bp, b]].forEach(([p, s]) => {
+        p.c.setAttribute("cx", F.sx(s[0]).toFixed(2)); p.c.setAttribute("cy", F.sy(s[1]).toFixed(2));
+        p.t.setAttribute("x", (F.sx(s[0]) + 12).toFixed(2)); p.t.setAttribute("y", (F.sy(s[1]) - 10).toFixed(2));
+      });
+      const d = dS(a, b), same = Math.abs(d) < 0.01, up = !same && d > 0;
+      // the route A -> B when there is one: slowly along A's adiabat to B's volume, then stir at fixed volume
+      route.setAttribute("d", up ? adiabat(K(a), a[0], b[0], 60) + "L" + xy(b[0], b[1]) : "");
+      let msg = `<b>A</b>: ${st(a)}. <b>B</b>: ${st(b)}. Entropy change from A to B: ${fmtS(d)} J/K. `;
+      if (same) msg += `<span class="ok">Same adiabat:</span> each can be reached from the other by moving the piston slowly.`;
+      else if (up) msg += `<span class="ok">B is accessible from A</span> (dotted route): move the piston slowly along A's adiabat to B's volume, then stir until the gas reaches B. There is no adiabatic way back.`;
+      else msg += `<span class="bad">B is not accessible from A</span>: it lies below A's adiabat, and no adiabatic process lowers the entropy. A can, however, be reached from B.`;
+      read.innerHTML = msg;
+    }
+    const clamp = (x, y) => [BK.num.clamp(x, VX[0] + 0.05, VX[1] - 0.05), BK.num.clamp(y, TY[0] + 5, TY[1] - 5)];
+    BK.draggable(A.g, svg, F, (x, y) => { a = clamp(x, y); draw(); });
+    BK.draggable(Bp.g, svg, F, (x, y) => { b = clamp(x, y); draw(); });
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches) document.getElementById("cover-tap").textContent = "touch and drag A and B";
+    draw();
+  }
+
+  function init() { contents(); bookArt(); play(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

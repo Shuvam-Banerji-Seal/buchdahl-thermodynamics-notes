@@ -5,30 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 1 · Preliminary Remarks · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
+<style>
+  svg .wall { fill: none; stroke: var(--text); stroke-width: 1.5; }
+  svg .wallfill { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
+  svg .part { fill: var(--blue-soft); }
+  svg .partition { stroke: var(--orange); stroke-width: 3; }
+  svg .node { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+  svg .node.on { stroke: var(--accent); stroke-width: 3; }
+  svg .arrowline { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+  svg .arrowline.on { stroke: var(--accent); stroke-width: 2.4; }
+  svg .bar-a { fill: var(--blue-soft); }
+  svg .bar-b { fill: var(--orange); }
+  svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .hint { fill: var(--muted); font-size: 11px; }
+</style>
 </head>
 <body data-lecture="1">
 <main class="wrap">
 <header class="lecture-head">
   <div class="kicker">Lecture 1</div>
   <h1>Preliminary Remarks</h1>
-  <p class="lede">What thermodynamics is about, why entropy comes first, and how the
-  phenomenological and statistical theories are related.</p>
+  <p class="lede">What thermodynamics is about, why entropy comes first, what "equilibrium"
+  can sensibly mean, and how the phenomenological and statistical theories are related.</p>
 </header>
 
-<h2>Entropy first</h2>
-<p>The central concept of the whole course is <strong>entropy</strong>, and it exists because
-nature has <em>irreversible processes</em>. Buchdahl introduces it before temperature,
-energy or heat, so that its meaning is not hidden behind heat-engine arguments.</p>
+<h2 id="sec-aim-and-method-of-the-course">Aim and method of the course</h2>
+<p>The lectures offer a compact overview of two subjects, phenomenological and statistical
+thermodynamics, taken strictly in that order. The aim is a working familiarity with the
+subject rather than a complete axiomatic treatment. Buchdahl is explicit about his method:
+when a question of logical foundations or mathematical rigour threatens to stall progress,
+he settles it by physical insight and common sense ("cutting the Gordian knot") instead of by
+axiomatics that would add little understanding. Finer points that should not be ignored but
+would interrupt the argument are moved to a series of <em>Notes</em> at the end of the book; on
+these pages they are folded into the explanations, with the note number given.</p>
 
-<h2>Equilibrium, in practice</h2>
-<p>Every quantitative statement in thermodynamics is about systems in
-<strong>equilibrium</strong>: systems in which large-scale observation shows no change in
-time. Taken literally nothing qualifies, since everything changes eventually. Buchdahl's
-rule is pragmatic: a system that looks to be in equilibrium is <em>assumed</em> to be, and
-that assumption is one of the first things to question if theory and experiment disagree.</p>
+<h2 id="sec-entropy-comes-first">Entropy comes first</h2>
+<p>Entropy has a reputation for being elusive, largely because many courses introduce it as an
+obscure by-product of idealised manipulations with heat engines. Buchdahl reverses the order.
+Entropy exists because nature has <em>irreversible processes</em>, and that is where it should be met:
+at once, before temperature, energy or heat have been mentioned. Its meaning then is not buried
+under ideas that, for this purpose, are beside the point.</p>
 
-<figure class="interactive" id="fig-equilibrium">
+<div class="box def" id="def-irreversible-process" data-term="irreversible process"
+     data-aliases="irreversible processes|irreversibility">
+  <div class="box-title">Irreversible process</div>
+  <p>A process that leaves a system in a condition from which its original condition cannot be
+  recovered without leaving some lasting change behind. The existence of such processes in
+  nature is the reason entropy exists. (The precise version, for adiabatically enclosed systems,
+  comes in <a href="lec03.html#def-irreversible-transition">Lecture 3</a>.)</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Everyday examples are everywhere: a drop of ink spreads through water, a gas rushes into
+    an empty vessel, a stirred liquid warms up. None of these runs backwards by itself. Putting
+    entropy first means treating it as a bookkeeping device for exactly this one-way character.
+    A common misunderstanding is that irreversibility needs friction or heat; it does not. Free
+    expansion of a gas into vacuum involves neither, and it is irreversible.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A box is divided in two; 40 gas molecules start in the left half and the partition is
+    removed. If each molecule independently spends half its time in each half, the chance that a
+    snapshot finds all 40 back on the left is $2^{-40}\approx 9\times10^{-13}$. Taking one
+    snapshot per microsecond, we would wait on average $2^{40}\,\mu\text{s}\approx 1.1\times10^{6}\,\text{s}$,
+    about 13 days. For a mere 100 molecules the wait is about $4\times10^{16}$ years, millions of
+    times the age of the universe. For a real gas ($10^{20}$ molecules or more) "irreversible"
+    is the only sensible word.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-irr">
+      <svg viewBox="0 0 420 170" role="img" aria-label="Chance that all molecules return to the left half, on a logarithmic scale"></svg>
+      <div class="controls"><label>Molecules $N$ <input type="range" id="w-irr-n" min="1" max="120" step="1" value="10"><span class="val"></span></label></div>
+      <div class="readout" id="w-irr-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-irreversible" data-title="A gas fills its box">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Particles in a box, initially confined to the left half, and the fraction found on the left as time goes on"></svg>
+  <div class="controls">
+    <label>Particles $N$ <input type="range" id="ir-n" min="2" max="300" step="1" value="60"><span class="val"></span></label>
+    <button id="ir-go" class="primary">Remove partition</button>
+    <button id="ir-reset">Reset</button>
+  </div>
+  <div class="readout" id="ir-readout"></div>
+  <figcaption>Particles move freely and bounce off the walls. Press "Remove partition" and watch
+  the fraction on the left (right-hand plot) fall to about one half and stay there. With $N=2$ or
+  $3$ all particles return to the left again and again (the counter records it); with $N=60$ it
+  essentially never happens. This is a mechanical picture of the kind Buchdahl builds only in
+  Part II; here it simply makes "irreversible" concrete.</figcaption>
+</figure>
+
+<h2 id="sec-what-thermodynamics-is-about">What thermodynamics is about</h2>
+<p>Thermodynamics deals with certain <em>general limitations</em> on what large-scale physical
+systems can do. Depending on which features of a system interest us and what we want to
+predict, we call it a mechanical system, a physico-chemical system and so on, and build a theory
+to match. Thermodynamics is the body of theories appropriate to <em>thermodynamic</em> systems,
+and what characterises these is the subject of
+<a href="lec02.html#def-thermodynamic-system">Lecture 2</a>.</p>
+
+<div class="box def" id="def-large-scale-system" data-term="large-scale system"
+     data-aliases="large-scale systems|large-scale physical system|large-scale physical systems">
+  <div class="box-title">Large-scale system</div>
+  <p>A body, or "thing", that can be directly seen and handled: a liquid in a container, an
+  electric motor, a piece of glass. Thermodynamics speaks only about such systems and only about
+  what large-scale observation can reveal of them.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Large-scale" is not a matter of a definite size but of how we observe: with instruments that
+    respond to the system in bulk (a manometer, a balance, a thermometer). Such instruments
+    average over an enormous number of molecules, which is why their readings are steady. The
+    statistical theory later explains this steadiness; the phenomenological theory simply takes
+    it as given.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Air at 0 °C and 1 atm contains about $n=2.69\times10^{25}$ molecules per cubic metre. In
+    a cube of side 1 mm there are $N=n(10^{-3}\,\text{m})^3\approx2.7\times10^{16}$ molecules. For an
+    ideal gas the number in a fixed sub-volume fluctuates by about $\sqrt N$, a relative amount
+    $1/\sqrt N\approx 6\times10^{-9}$: six parts in a thousand million, far below what a pressure
+    gauge can detect. In a cube of side 10 nm, $N\approx27$ and the relative fluctuation is about
+    20 %: no longer a large-scale system.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ls">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Relative fluctuation of the number of molecules against the size of the sample"></svg>
+      <div class="controls"><label>Cube side (log<sub>10</sub> m) <input type="range" id="w-ls-l" min="-9" max="0" step="0.05" value="-3"><span class="val"></span></label></div>
+      <div class="readout" id="w-ls-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-equilibrium">Equilibrium</h2>
+<p>Before saying what is special about thermodynamic systems, Buchdahl restricts the scope.
+Every <em>quantitative</em> statement of the theory concerns systems in equilibrium.</p>
+
+<div class="box quote" id="def-equilibrium" data-term="equilibrium"
+     data-aliases="in equilibrium|equilibria">
+  <div class="box-title">Equilibrium</div>
+  <p class="q">systems in equilibrium, i.e. systems which are such that large-scale observations on
+  them do not reveal the occurrence of any changes taking place in the course of time</p>
+  <span class="cite">Buchdahl, Lecture 1</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The definition is operational: equilibrium is judged by large-scale observation, not by
+    what the molecules are doing (they never stop moving). Taken literally it is empty, since
+    everything changes eventually: tides affect every laboratory, and the sun will not last for
+    ever. Buchdahl's Note 1 accepts this and adopts the pragmatic rule stated in the next box.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A sealed bottle of soda water stands on a shelf; over a week its pressure gauge, its
+    weight and its appearance do not change: it is in equilibrium. Open the cap and gas bubbles
+    out for an hour; during that hour it is not. After the fizzing stops the liquid is in a new
+    equilibrium with the room air above it. Only bulk properties were checked.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-pragmatic-equilibrium" data-kind="Rule"
+     data-term="pragmatic rule for equilibrium" data-aliases="apparent equilibrium">
+  <div class="box-title">Pragmatic rule for equilibrium</div>
+  <p>A system that has every appearance of being in equilibrium is assumed to be in equilibrium.
+  If theory and experiment later disagree, one of the first things to question is whether that
+  initial assumption was justified (Note 1).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>There is no test that proves equilibrium, because a change may simply be too slow or too
+    small to notice yet. Ordinary glass shows no measurable change for years, but it can
+    crystallise spontaneously, so it never was in strict equilibrium. It can still be treated as
+    if it were, in experiments that do not touch its amorphous structure. The rule makes the
+    theory usable and says where to look first when something goes wrong.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Diamond at room temperature and pressure is, strictly, less stable than graphite, but the
+    conversion is so slow that it is never observed. For measuring the specific heat or the
+    compressibility of a diamond we treat it as in equilibrium, and the measurements are
+    reproducible. If we were studying the diamond-to-graphite conversion itself, that assumption
+    would be exactly the one to drop.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-equilibrium" data-title="Is it in equilibrium?">
   <svg viewBox="0 0 640 300" role="img" aria-label="A property relaxing in time, with a fast and a very slow stage"></svg>
   <div class="controls">
     <label>Observation window (log<sub>10</sub> of time)
@@ -37,59 +188,527 @@ that assumption is one of the first things to question if theory and experiment 
       <input type="range" id="res" min="0.002" max="0.1" step="0.002" value="0.01"><span class="val"></span></label>
   </div>
   <div class="readout" id="eq-readout"></div>
-  <figcaption>A made-up property of a glass-like sample. A fast stage settles in seconds; a
-  very slow stage (think spontaneous crystallisation) takes years. Slide the observation
-  window: whether the sample "is in equilibrium" depends on how long and how finely you look.
-  This is the point of Buchdahl's Note 1.</figcaption>
+  <figcaption>A made-up property of a glass-like sample (schematic). A fast stage settles in
+  seconds; a very slow stage (think spontaneous crystallisation) takes years. Slide the
+  observation window, which covers one decade of time, and change the instrument resolution:
+  green means the change seen in the window is below the resolution, so the sample "looks like"
+  equilibrium. The verdict depends on how long and how finely you look, which is the point of
+  Note 1.</figcaption>
 </figure>
 
-<h2>Two theories</h2>
-<div class="grid-cards" style="grid-template-columns:1fr 1fr">
-  <div class="card"><div class="num">PHENOMENOLOGICAL</div>
-    <div class="d">Uses only bulk, large-scale observation. Little goes in, so little comes out:
-    general relations between parameters such as specific heats and compressibilities, but
-    not their values.</div></div>
-  <div class="card"><div class="num">STATISTICAL</div>
-    <div class="d">Treats the system as a huge number of particles and computes averages.
-    Much more goes in (structure, forces), so it can predict actual values of parameters.</div></div>
+<h2 id="sec-two-thermodynamic-theories">Two thermodynamic theories</h2>
+<p>Within this scope there are two distinct theories. They differ in what they assume about the
+system, and so in what they can deliver.</p>
+
+<div class="box def" id="def-phenomenological-thermodynamics" data-term="phenomenological thermodynamics"
+     data-aliases="phenomenological theory|phenomenological thermodynamic theory">
+  <div class="box-title">Phenomenological thermodynamics</div>
+  <p>The theory of systems in bulk: it uses only properties revealed by large-scale observation
+  and ignores microscopic structure, treating it as irrelevant whether matter is ultimately atomic
+  or continuous. Little detailed information goes in, so its output is general relations between
+  parameters (specific heats, compressibilities and the like), not the values of those
+  parameters.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The strength of the phenomenological theory is its generality: its relations hold for gases,
+    liquids, solids and magnets alike. The price is that it cannot say why water is more
+    compressible than copper; those numbers must be measured. Its laws are few, well established
+    and impose overriding limitations on every thermodynamic system. Lectures 2 to 12 develop it.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A relation derived later in the course says that for any substance the molar heat
+    capacities at constant pressure and at constant volume differ by
+    $C_P-C_V=TV\alpha^2/\kappa_T$, with $\alpha$ the volume expansivity and $\kappa_T$ the
+    isothermal compressibility. For copper at 300 K, with measured $\alpha=5.0\times10^{-5}\,\text{K}^{-1}$,
+    $\kappa_T=7.3\times10^{-12}\,\text{Pa}^{-1}$ and molar volume $V=7.11\times10^{-6}\,\text{m}^3$, this
+    gives $300\times7.11\times10^{-6}\times(5.0\times10^{-5})^2/(7.3\times10^{-12})\approx0.73\,\text{J K}^{-1}\text{mol}^{-1}$.
+    The relation is general; the inputs came from experiment.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ph">
+      <svg viewBox="0 0 420 150" role="img" aria-label="Bar chart of the predicted and measured heat capacity difference"></svg>
+      <div class="controls" id="w-ph-sub">
+        <button data-s="0" class="primary">Ideal gas</button>
+        <button data-s="1">Copper</button>
+        <button data-s="2">Water</button>
+      </div>
+      <div class="controls"><label>Input $\alpha$ (× measured value) <input type="range" id="w-ph-a" min="0.5" max="1.5" step="0.01" value="1"><span class="val"></span></label></div>
+      <div class="readout" id="w-ph-out"></div>
+    </div>
+  </details>
 </div>
-<p>The statistical theory is a <em>mechanical model</em> of the phenomenological one, and is
-built so that it must reproduce the phenomenological relations. Agreement with them is
-necessary but not sufficient: only experiment can show the model is right.</p>
+
+<div class="box def" id="def-statistical-thermodynamics" data-term="statistical thermodynamics"
+     data-aliases="statistical theory|statistical thermodynamic theory">
+  <div class="box-title">Statistical thermodynamics</div>
+  <p>The theory that regards a system from the outset as made of a very large number of atomic
+  constituents ("particles") and takes its large-scale behaviour to be the outward sign of the
+  laws governing their motions. Since those motions cannot be followed in detail, it works with
+  suitable averages over them, hence "statistical".</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Far more goes in: one must say how the particles are built and what forces act between them.
+    In return far more comes out, in particular the actual values of the parameters that the
+    phenomenological theory has to take from experiment. Some of its averages obey relations of
+    exactly the same form as the basic quantities of the phenomenological theory. Part II
+    (Lectures 13 to 20) builds it.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Model a monatomic gas as point particles with no forces between them. Averaging the kinetic
+    energy over the motions gives an energy of $\tfrac32 RT$ per mole, so the statistical theory
+    predicts $C_V=\tfrac32R\approx12.5\,\text{J K}^{-1}\text{mol}^{-1}$. Measured values for helium
+    and argon agree closely. The phenomenological theory could only have told us that
+    $C_P-C_V=R$ for an ideal gas, not the value of $C_V$ itself.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-st">
+      <svg viewBox="0 0 420 150" role="img" aria-label="Number of microscopic coordinates compared with thermodynamic coordinates"></svg>
+      <div class="controls"><label>Mass of air (log<sub>10</sub> g) <input type="range" id="w-st-m" min="-9" max="3" step="0.1" value="0"><span class="val"></span></label></div>
+      <div class="readout" id="w-st-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-pressure" data-title="A pressure from particles">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Particles moving in a one-dimensional box and the force they exert on the right wall"></svg>
+  <div class="controls">
+    <label>Particles $N$ (log<sub>10</sub>) <input type="range" id="pr-n" min="0" max="3" step="0.05" value="1"><span class="val"></span></label>
+    <label>Averaging window (steps) <input type="range" id="pr-w" min="1" max="60" step="1" value="10"><span class="val"></span></label>
+    <button id="pr-play" class="primary">Pause</button>
+  </div>
+  <div class="readout" id="pr-readout"></div>
+  <figcaption>A statistical picture of a manometer reading. $N$ particles of unit mass move back and
+  forth in a box of unit length with random velocities ($\langle v^2\rangle=1$), bouncing off the
+  walls. Each hit on the right wall delivers an impulse $2|v|$. The grey trace is the force per
+  particle in each short time step, the blue trace its running average, and the dashed line the
+  kinetic-theory value $\langle v^2\rangle/L=1$. Increase $N$ or the averaging window: the force
+  settles down to a steady "pressure", which is all a large-scale instrument can see.</figcaption>
+</figure>
+
+<div class="box def" id="def-mechanical-model" data-term="mechanical model"
+     data-aliases="mechanical realization|mechanical realisation">
+  <div class="box-title">Mechanical model (realisation)</div>
+  <p>The statistical theory supplies, for basic quantities of the phenomenological theory,
+  corresponding averages that obey formally the same relations. So there are strictly two sets of
+  quantities, one phenomenological and one statistical, and the second is a mechanical model, or
+  realisation, of the first.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>It is tempting to say that the statistical "entropy" or "pressure" simply <em>is</em> the
+    phenomenological one. Buchdahl warns against this. A physical quantity is fixed by the
+    procedure that produces its numbers, and the two theories use different procedures. That the
+    numbers agree is a finding to be checked, not a definition (this is Problem 1.1).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Distance can be measured by laying rigid rods end to end or by timing a radar echo. These are
+    two procedures and hence, strictly, two quantities; that they agree across a room is a fact
+    about nature. In the same way the pressure read from a manometer and the average rate of
+    momentum transfer to the wall computed from a particle model (figure above) are two
+    quantities. With $10^{20}$ particles their agreement is excellent, but it had to be
+    established.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-two-theories" data-title="Two theories, one system">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Diagram of inputs and outputs of the phenomenological and statistical theories"></svg>
+  <div class="controls" id="tt-sys">
+    <span>System:</span>
+    <button data-k="0" class="primary">monatomic gas</button>
+    <button data-k="1">diatomic gas</button>
+    <button data-k="2">copper block</button>
+  </div>
+  <div class="readout" id="tt-readout"></div>
+  <figcaption>Click either theory to highlight what goes in and what comes out, and choose a system.
+  The phenomenological output (a general relation) is the same kind of statement for every system;
+  the statistical output (an actual value) changes with the microscopic model. The dashed link is
+  Buchdahl's requirement that the statistical theory reproduce the phenomenological relations.
+  Values are classical estimates near room temperature.</figcaption>
+</figure>
+
+<h2 id="sec-plan-of-the-course">Plan of the course</h2>
+<p>The lectures develop the phenomenological theory first and by itself. Its laws are few, very
+well established and easy to grasp, and they set general limits on what any thermodynamic system
+can do. The statistical theory is then built so that it necessarily reproduces those general
+relations.</p>
+
+<div class="box law" id="def-consistency-requirement" data-kind="Principle"
+     data-term="consistency requirement">
+  <div class="box-title">Consistency requirement for the statistical theory</div>
+  <p>A statistical theory must reproduce the general relations of the phenomenological theory;
+  one that fails to do so is doomed from the outset. Consistency, however, does not prove a
+  statistical theory correct: only experiment can do that.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The phenomenological laws are taken as more secure than any particular microscopic model,
+    so they act as a filter: a model that violates them is rejected before any comparison with
+    measured numbers. A model that passes the filter may still be wrong (it may predict the wrong
+    specific heat), so passing is necessary, not sufficient.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One general relation, derived later, links the energy $U$ and the pressure $P$ of any fluid:
+    $(\partial U/\partial V)_T=T(\partial P/\partial T)_V-P$. Take a model with
+    $P=NkT/(V-b)-a/V^2$. The right side is $NkT/(V-b)-P=a/V^2$. If the model's energy is
+    $U=\tfrac32NkT-a/V$, the left side is $a/V^2$ as well: consistent. If someone keeps the same
+    pressure but uses $U=\tfrac32NkT$, the left side is $0$: that model is rejected without any
+    experiment.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cons">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Both sides of a general thermodynamic relation plotted for a chosen model"></svg>
+      <div class="controls" id="w-cons-m">
+        <button data-m="0" class="primary">Model A</button>
+        <button data-m="1">Model B</button>
+        <button data-m="2">Model C</button>
+      </div>
+      <div class="controls"><label>$T$ <input type="range" id="w-cons-t" min="0.5" max="3" step="0.01" value="1"><span class="val"></span></label></div>
+      <div class="readout" id="w-cons-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box try"><div class="box-title">Try this</div>
+<p>1. Both theories speak of "entropy", as if the two were one quantity. Why is that unsatisfactory
+in principle?</p>
+<details><summary>Answer</summary>Each theory defines its entropy by its own procedure (a routine of
+measurements and calculations), and different procedures define different quantities, however
+closely their numbers turn out to agree. Their equality is a result to be established, not an
+identity.</details>
+<p>2. An axiomatic text calls a system in equilibrium if any change affecting it alone can only be
+undone at the price of some permanent change in its surroundings. Is that a better definition?</p>
+<details><summary>Answer</summary>No. Whether a system meets that condition is no easier to test
+directly than "no observable change in time", so nothing is gained in operational content.</details>
+</div>
 
 <div class="box result"><div class="box-title">In short</div>
-Entropy, rooted in irreversibility, comes first. Quantitative statements refer to
-equilibrium only. The statistical theory must reproduce the phenomenological one.</div>
+Entropy, rooted in the existence of irreversible processes, is the heart of thermodynamics and comes
+first. Quantitative statements refer to equilibrium only, judged pragmatically by large-scale
+observation. The phenomenological theory puts little in and gets general relations out; the
+statistical theory puts in a microscopic model and gets values out. The second is a mechanical model
+of the first and must reproduce it, which is necessary but not sufficient for its correctness.</div>
 </main>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const svg = document.querySelector("#fig-equilibrium svg");
-  const read = document.getElementById("eq-readout");
-  // property: fast stage tau1 = 3 s, slow stage tau2 = 3e7 s (about a year)
-  const tau1 = 3, tau2 = 3e7;
-  const prop = (t) => 1 - 0.7 * Math.exp(-t / tau1) - 0.3 * Math.exp(-t / tau2) ;
-  let win = 2, res = 0.01;
-  function draw() {
-    BK.clear(svg);
-    const F = BK.frame(svg, { x: [-1, 9.5], y: [0, 1.05], xlabel: "log₁₀ t (seconds)", ylabel: "property", yticks: [0, 0.5, 1] });
-    F.plot((u) => prop(Math.pow(10, u)), "c-blue");
-    // observation window: from now (t0 = 10^win / 10) to 10^win
-    const a = win - 1, b = win;
-    const r = BK.el("rect", { x: F.sx(a), y: F.sy(1.05), width: F.sx(b) - F.sx(a), height: F.sy(0) - F.sy(1.05), class: "region-ok" }, F.layer);
-    const change = Math.abs(prop(Math.pow(10, b)) - prop(Math.pow(10, a)));
-    const looks = change < res;
-    r.setAttribute("class", looks ? "region-ok" : "region-bad");
-    [["1 minute", Math.log10(60)], ["1 day", Math.log10(86400)], ["1 year", Math.log10(3.15e7)]].forEach(([s, u]) => {
-      BK.el("line", { x1: F.sx(u), x2: F.sx(u), y1: F.sy(0), y2: F.sy(1.05), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
-      BK.el("text", { x: F.sx(u) + 4, y: F.sy(0.08), class: "muted", "font-size": 11, text: s }, F.layer);
-    });
-    read.innerHTML = `Change seen over the window: ${change.toExponential(1)}. ` +
-      (looks ? `<span class="ok">Looks like equilibrium</span> at this resolution.`
-             : `<span class="bad">Visibly changing</span>, so not in equilibrium.`);
-  }
-  BK.slider("win", (v) => { win = v; draw(); }, (v) => v.toFixed(1));
-  BK.slider("res", (v) => { res = v; draw(); }, (v) => v.toFixed(3));
+  const WG = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+  const group = (sel, f) => {
+    const bs = document.querySelectorAll(sel + " button");
+    bs.forEach((b) => b.addEventListener("click", () => {
+      bs.forEach((x) => x.classList.toggle("primary", x === b));
+      f(b);
+    }));
+  };
+  // number formatting: plain text with superscript exponent (never inside $...$)
+  const sciT = (x, d) => {
+    d = d || 2;
+    if (x === 0) return "0";
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= -2 && e <= 3) return x.toPrecision(d);
+    let m = x / Math.pow(10, e);
+    if (+m.toFixed(d - 1) >= 10) { m /= 10; return `${m.toFixed(d - 1)}×10<sup>${e + 1}</sup>`; }
+    return `${m.toFixed(d - 1)}×10<sup>${e}</sup>`;
+  };
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const gauss = () => { const u = Math.max(1e-12, rnd()), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+  /* ---------- widget: chance of all N on the left ---------- */
+  WG("w-irr", () => {
+    const svg = document.querySelector("#w-irr svg"), out = document.getElementById("w-irr-out");
+    BK.slider("w-irr-n", (v) => {
+      const N = Math.round(v);
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 120], y: [-40, 0], xlabel: "N", ylabel: "log₁₀ chance", margin: { l: 44, r: 14, t: 14, b: 32 }, yticks: [-40, -30, -20, -10, 0], xticks: [0, 20, 40, 60, 80, 100, 120] });
+      F.plot((n) => -n * Math.log10(2), "c-blue", [0, 120]);
+      const y = -N * Math.log10(2);
+      BK.el("circle", { cx: F.sx(N), cy: F.sy(Math.max(-40, y)), r: 6, class: "f-orange dot" }, F.layer);
+      const waitS = Math.pow(2, N) * 1e-6, yr = waitS / 3.156e7;
+      const wait = waitS < 60 ? waitS.toPrecision(2) + " s" : waitS < 86400 ? (waitS / 3600).toPrecision(2) + " h" : yr < 1 ? (waitS / 86400).toPrecision(2) + " days" : sciT(yr, 2) + " years";
+      out.innerHTML = `Chance that a snapshot finds all ${N} molecules on the left: $2^{-${N}}$ = ${sciT(Math.pow(2, -N), 2)}. ` +
+        `At one snapshot per microsecond the average wait is about ${wait}` +
+        (yr > 1.4e10 ? `, <span class="bad">longer than the age of the universe</span>.` : N <= 20 ? `: <span class="ok">you would see it happen</span>.` : `.`);
+      BK.renderMath(out);
+    }, (v) => String(Math.round(v)));
+  });
+
+  /* ---------- figure: gas fills its box ---------- */
+  WG("fig-irreversible", () => {
+    const svg = document.querySelector("#fig-irreversible svg"), read = document.getElementById("ir-readout");
+    const bx = { x: 20, y: 40, w: 300, h: 220 };
+    let N = 60, P = [], open = false, t = 0, hist = [], returns = 0, wasAll = true;
+    function init() {
+      P = [];
+      for (let i = 0; i < N; i++) {
+        const a = 2 * Math.PI * rnd(), sp = 60 + 60 * rnd();
+        P.push({ x: bx.x + 4 + (bx.w / 2 - 8) * rnd(), y: bx.y + 4 + (bx.h - 8) * rnd(), vx: sp * Math.cos(a), vy: sp * Math.sin(a) });
+      }
+      open = false; t = 0; hist = [[0, 1]]; returns = 0; wasAll = true;
+    }
+    function step(dt) {
+      const xmax = open ? bx.x + bx.w - 3 : bx.x + bx.w / 2 - 3;
+      P.forEach((p) => {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < bx.x + 3) { p.x = 2 * (bx.x + 3) - p.x; p.vx = -p.vx; }
+        if (p.x > xmax) { p.x = 2 * xmax - p.x; p.vx = -p.vx; }
+        if (p.y < bx.y + 3) { p.y = 2 * (bx.y + 3) - p.y; p.vy = -p.vy; }
+        if (p.y > bx.y + bx.h - 3) { p.y = 2 * (bx.y + bx.h - 3) - p.y; p.vy = -p.vy; }
+      });
+      if (open) {
+        t += dt;
+        const f = P.filter((p) => p.x < bx.x + bx.w / 2).length / N;
+        hist.push([t, f]); if (hist.length > 1200) hist.shift();
+        const all = f === 1;
+        if (all && !wasAll) returns++;
+        wasAll = all;
+      }
+    }
+    function draw() {
+      BK.clear(svg);
+      BK.el("rect", { x: bx.x, y: bx.y, width: bx.w, height: bx.h, class: "wall" }, svg);
+      BK.el("line", { x1: bx.x + bx.w / 2, x2: bx.x + bx.w / 2, y1: bx.y, y2: bx.y + bx.h, class: open ? "curve c-muted dashed" : "partition", "stroke-width": open ? 1 : 3 }, svg);
+      P.forEach((p) => BK.el("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: N > 150 ? 2.2 : 3.2, class: "part" }, svg));
+      BK.el("text", { x: bx.x, y: 28, text: open ? "partition removed" : "all particles held in the left half", class: "muted" }, svg);
+      const t0 = Math.max(0, t - 12);
+      const F = BK.frame(svg, { x: [t0, t0 + 12], y: [0, 1.05], margin: { l: 380, r: 14, t: 30, b: 40 }, xlabel: "time", ylabel: "fraction on left", yticks: [0, 0.5, 1], xticks: false });
+      BK.el("line", { x1: F.sx(t0), x2: F.sx(t0 + 12), y1: F.sy(0.5), y2: F.sy(0.5), class: "curve c-green dashed", "stroke-width": 1.2 }, F.layer);
+      const shown = hist.filter((h) => h[0] >= t0);
+      if (shown.length > 1) F.path(shown, "curve c-blue");
+      const f = P.filter((p) => p.x < bx.x + bx.w / 2).length / N;
+      read.innerHTML = open
+        ? `Fraction on the left now ${(f * 100).toFixed(0)} %. Times all ${N} particles have come back to the left: <b>${returns}</b>. ` +
+          `Chance per snapshot $2^{-${N}}$ = ${sciT(Math.pow(2, -N), 2)}. ` +
+          (N <= 4 ? `<span class="ok">With so few particles the spreading undoes itself again and again.</span>` : N >= 20 ? `<span class="bad">For practical purposes the spreading is irreversible.</span>` : ``)
+        : `All ${N} particles are on the left. Remove the partition.`;
+      BK.renderMath(read);
+    }
+    const anim = BK.animator((dt) => { const h = Math.min(dt, 0.05); for (let k = 0; k < 4; k++) step(h / 4); draw(); });
+    BK.slider("ir-n", (v) => { N = Math.round(v); init(); draw(); }, (v) => String(Math.round(v)));
+    document.getElementById("ir-go").addEventListener("click", () => { open = true; hist = [[0, 1]]; t = 0; returns = 0; wasAll = true; });
+    document.getElementById("ir-reset").addEventListener("click", () => { init(); draw(); });
+    init(); draw(); anim.start();
+  });
+
+  /* ---------- widget: large-scale system, fluctuations ---------- */
+  WG("w-ls", () => {
+    const svg = document.querySelector("#w-ls svg"), out = document.getElementById("w-ls-out");
+    const n = 2.687e25, ln = Math.log10(n);
+    BK.slider("w-ls-l", (u) => {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-9, 0], y: [-14, 1], xlabel: "log₁₀ side (m)", ylabel: "log₁₀ (δN/N)", margin: { l: 44, r: 14, t: 14, b: 32 }, xticks: [-9, -6, -3, 0], yticks: [-12, -8, -4, 0] });
+      BK.el("rect", { x: F.sx(-4), y: F.sy(1), width: F.sx(0) - F.sx(-4), height: F.sy(-14) - F.sy(1), class: "region-ok" }, F.layer);
+      BK.el("text", { x: F.sx(-3.9), y: F.sy(-0.5), class: "hint", text: "visible, can be handled" }, F.layer);
+      F.plot((x) => -0.5 * (ln + 3 * x), "c-blue");
+      const N = n * Math.pow(10, 3 * u), y = -0.5 * Math.log10(N);
+      BK.el("circle", { cx: F.sx(u), cy: F.sy(Math.min(1, y)), r: 6, class: "f-orange dot" }, F.layer);
+      const side = Math.pow(10, u);
+      const sideTxt = side >= 1e-3 ? (side * 1000).toPrecision(2) + " mm" : side >= 1e-6 ? (side * 1e6).toPrecision(2) + " µm" : (side * 1e9).toPrecision(2) + " nm";
+      out.innerHTML = `Cube of air of side ${sideTxt}: about ${sciT(N, 2)} molecules, relative fluctuation $1/\\sqrt N$ ≈ ${sciT(1 / Math.sqrt(N), 2)}. ` +
+        (N > 1e12 ? `<span class="ok">Far too small to see: large-scale observation gives steady readings.</span>` : N > 1e4 ? `Small but possibly measurable fluctuations.` : `<span class="bad">Fluctuations are large: not a large-scale system.</span>`);
+      BK.renderMath(out);
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- figure: equilibrium is a matter of observation ---------- */
+  WG("fig-equilibrium", () => {
+    const svg = document.querySelector("#fig-equilibrium svg");
+    const read = document.getElementById("eq-readout");
+    const tau1 = 3, tau2 = 3e7;
+    const prop = (t) => 1 - 0.7 * Math.exp(-t / tau1) - 0.3 * Math.exp(-t / tau2);
+    let win = 2, res = 0.01;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-1, 9.5], y: [0, 1.05], xlabel: "log₁₀ t (seconds)", ylabel: "property", yticks: [0, 0.5, 1] });
+      F.plot((u) => prop(Math.pow(10, u)), "c-blue");
+      const a = win - 1, b = win;
+      const change = Math.abs(prop(Math.pow(10, b)) - prop(Math.pow(10, a)));
+      const looks = change < res;
+      BK.el("rect", { x: F.sx(a), y: F.sy(1.05), width: F.sx(b) - F.sx(a), height: F.sy(0) - F.sy(1.05), class: looks ? "region-ok" : "region-bad" }, F.layer);
+      [["1 minute", Math.log10(60)], ["1 day", Math.log10(86400)], ["1 year", Math.log10(3.15e7)]].forEach(([s, u]) => {
+        BK.el("line", { x1: F.sx(u), x2: F.sx(u), y1: F.sy(0), y2: F.sy(1.05), class: "curve c-muted dashed", "stroke-width": 1 }, F.layer);
+        BK.el("text", { x: F.sx(u) + 4, y: F.sy(0.08), class: "muted", "font-size": 11, text: s }, F.layer);
+      });
+      read.innerHTML = `Change seen over the window: ${sciT(change, 2)}; resolution ${res.toFixed(3)}. ` +
+        (looks ? `<span class="ok">Looks like equilibrium</span> at this resolution.`
+               : `<span class="bad">Visibly changing</span>, so not in equilibrium.`);
+    }
+    BK.slider("win", (v) => { win = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("res", (v) => { res = v; draw(); }, (v) => v.toFixed(3));
+  });
+
+  /* ---------- widget: phenomenological relation C_P - C_V ---------- */
+  WG("w-ph", () => {
+    const svg = document.querySelector("#w-ph svg"), out = document.getElementById("w-ph-out");
+    // T (K), molar V (m^3), alpha (1/K), kappa_T (1/Pa), measured Cp - Cv (J/K mol)
+    const S = [
+      { name: "an ideal gas at 300 K and 1 bar", T: 300, V: 8.314 * 300 / 1e5, a: 1 / 300, k: 1e-5, meas: 8.314, note: "exactly R = 8.31" },
+      { name: "copper at 300 K", T: 300, V: 7.11e-6, a: 5.0e-5, k: 7.3e-12, meas: 0.73, note: "about 0.7" },
+      { name: "water at 25 °C", T: 298, V: 1.807e-5, a: 2.57e-4, k: 4.52e-10, meas: 0.80, note: "about 0.8" },
+    ];
+    let s = 0, f = 1;
+    function draw() {
+      const d = S[s], al = d.a * f, val = d.T * d.V * al * al / d.k;
+      BK.clear(svg);
+      const top = Math.max(val, d.meas) * 1.3;
+      const F = BK.frame(svg, { x: [0, 2], y: [0, top], xticks: false, ylabel: "J K⁻¹ mol⁻¹", margin: { l: 50, r: 14, t: 14, b: 26 } });
+      const bar = (i, v, cls, lab) => {
+        BK.el("rect", { x: F.sx(i + 0.25), y: F.sy(v), width: F.sx(0.5) - F.sx(0), height: F.sy(0) - F.sy(v), class: cls }, F.layer);
+        BK.el("text", { x: F.sx(i + 0.5), y: F.sy(0) + 18, "text-anchor": "middle", class: "hint", text: lab }, F.g);
+      };
+      bar(0, val, "bar-a", "relation, with your input");
+      bar(1, d.meas, "bar-b", "measured C_P − C_V");
+      out.innerHTML = `For ${d.name}: T = ${d.T} K, V = ${sciT(d.V, 3)} m³, α = ${sciT(al, 3)} K⁻¹, κ<sub>T</sub> = ${sciT(d.k, 2)} Pa⁻¹. ` +
+        `The general relation gives $C_P-C_V=TV\\alpha^2/\\kappa_T$ = ${val.toPrecision(3)} J K⁻¹ mol⁻¹ (measured: ${d.note}). ` +
+        (Math.abs(f - 1) < 0.005 ? `<span class="ok">With the measured inputs the relation works.</span>` : `Change an input and the output changes with it: the relation cannot supply $\\alpha$ itself.`);
+      BK.renderMath(out);
+    }
+    group("#w-ph-sub", (b) => { s = +b.dataset.s; draw(); });
+    BK.slider("w-ph-a", (v) => { f = v; draw(); }, (v) => "×" + v.toFixed(2));
+  });
+
+  /* ---------- widget: how many microscopic coordinates ---------- */
+  WG("w-st", () => {
+    const svg = document.querySelector("#w-st svg"), out = document.getElementById("w-st-out");
+    BK.slider("w-st-m", (u) => {
+      const N = Math.pow(10, u) / 28.97 * 6.022e23, nc = 6 * N, secs = nc / 1e9, yr = secs / 3.156e7;
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 30], y: [0, 2], yticks: false, xlabel: "log₁₀ (how many numbers)", margin: { l: 14, r: 14, t: 14, b: 34 }, xticks: [0, 5, 10, 15, 20, 25, 30] });
+      const bar = (y, v, cls, lab) => {
+        BK.el("rect", { x: F.sx(0), y: F.sy(y + 0.45), width: Math.max(3, F.sx(Math.log10(v)) - F.sx(0)), height: F.sy(0) - F.sy(0.45), class: cls }, F.layer);
+        BK.el("text", { x: F.sx(0) + 6, y: F.sy(y + 0.62), class: "hint", text: lab }, F.layer);
+      };
+      bar(1.1, 2, "bar-a", "thermodynamic description: 2 numbers (V, P)");
+      bar(0.1, nc, "bar-b", "positions and velocities of every molecule");
+      out.innerHTML = `${sciT(Math.pow(10, u), 2)} g of air holds about ${sciT(N, 2)} molecules, so a full mechanical description needs ` +
+        `$6N$ ≈ ${sciT(nc, 2)} numbers at every instant. Written down at a thousand million per second that takes ` +
+        (yr > 1 ? `${sciT(yr, 2)} years.` : secs > 60 ? `${(secs / 3600).toPrecision(2)} hours.` : `${secs.toPrecision(2)} s.`) +
+        ` Hence averages, hence "statistical".`;
+      BK.renderMath(out);
+    }, (v) => v.toFixed(1));
+  });
+
+  /* ---------- figure: pressure from particle impacts ---------- */
+  WG("fig-pressure", () => {
+    const svg = document.querySelector("#fig-pressure svg"), read = document.getElementById("pr-readout");
+    const dtBin = 0.05, L = 1;
+    let N = 10, win = 10, parts = [], t = 0, raw = [], playing = true;
+    function init() {
+      parts = [];
+      for (let i = 0; i < N; i++) parts.push({ y0: 2 * L * rnd(), v: gauss(), row: rnd() });
+      t = 0; raw = [];
+    }
+    const fold = (y) => { const m = ((y % (2 * L)) + 2 * L) % (2 * L); return m <= L ? m : 2 * L - m; };
+    function stepBin() {
+      let imp = 0;
+      const t1 = t, t2 = t + dtBin;
+      parts.forEach((p) => {
+        const a = p.y0 + p.v * t1, b = p.y0 + p.v * t2, lo = Math.min(a, b), hi = Math.max(a, b);
+        // right-wall hits: the unfolded coordinate passes L + 2kL
+        const hits = Math.floor((hi - L) / (2 * L)) - Math.floor((lo - L) / (2 * L));
+        imp += hits * 2 * Math.abs(p.v);
+      });
+      t = t2;
+      raw.push(imp / dtBin / N);
+      if (raw.length > 400) raw.shift();
+    }
+    function draw() {
+      BK.clear(svg);
+      const bx0 = 20, bw = 600, by = 14, bh = 56;
+      BK.el("rect", { x: bx0, y: by, width: bw, height: bh, class: "wallfill" }, svg);
+      parts.slice(0, 200).forEach((p) => BK.el("circle", { cx: (bx0 + 4 + fold(p.y0 + p.v * t) * (bw - 8)).toFixed(1), cy: (by + 6 + p.row * (bh - 12)).toFixed(1), r: 3, class: "part" }, svg));
+      BK.el("line", { x1: bx0 + bw, x2: bx0 + bw, y1: by, y2: by + bh, class: "partition" }, svg);
+      const nShow = 160, data = raw.slice(-nShow);
+      const top = Math.max(3, Math.min(30, Math.max(1, ...data) * 1.1));
+      const F = BK.frame(svg, { x: [0, nShow], y: [0, top], margin: { l: 46, r: 16, t: 90, b: 34 }, xticks: false, xlabel: "time →", ylabel: "force per particle" });
+      if (data.length > 1) F.path(data.map((v, i) => [i, v]), "curve c-muted").setAttribute("stroke-width", 1);
+      const avg = data.map((v, i) => { const a = Math.max(0, i - win + 1); let s = 0; for (let k = a; k <= i; k++) s += data[k]; return [i, s / (i - a + 1)]; });
+      if (avg.length > 1) F.path(avg, "curve c-blue");
+      BK.el("line", { x1: F.sx(0), x2: F.sx(nShow), y1: F.sy(1), y2: F.sy(1), class: "curve c-green dashed", "stroke-width": 1.4 }, F.layer);
+      const all = raw.slice(-200), m = all.reduce((s, v) => s + v, 0) / Math.max(1, all.length);
+      const sm = avg.slice(-100).map((p) => p[1]), mm = sm.reduce((s, v) => s + v, 0) / Math.max(1, sm.length);
+      const sd = Math.sqrt(sm.reduce((s, v) => s + (v - mm) * (v - mm), 0) / Math.max(1, sm.length));
+      const rel = sd / Math.max(mm, 1e-9);
+      read.innerHTML = `$N=${N}$. Mean force per particle over the recent past: ${m.toFixed(3)} (kinetic theory: 1). ` +
+        `Scatter of the averaged trace: ${(100 * rel).toFixed(1)} %. ` +
+        (rel < 0.05 ? `<span class="ok">A steady pressure.</span>` : `Too jumpy to call it a pressure: more particles or a longer average.`);
+      BK.renderMath(read);
+    }
+    const anim = BK.animator(() => { if (!playing) return; stepBin(); draw(); });
+    BK.slider("pr-n", (v) => { N = Math.max(1, Math.round(Math.pow(10, v))); init(); for (let k = 0; k < 60; k++) stepBin(); draw(); }, (v) => String(Math.max(1, Math.round(Math.pow(10, v)))));
+    BK.slider("pr-w", (v) => { win = Math.round(v); draw(); }, (v) => String(Math.round(v)));
+    const pb = document.getElementById("pr-play");
+    pb.addEventListener("click", () => { playing = !playing; pb.textContent = playing ? "Pause" : "Play"; });
+    anim.start();
+  });
+
+  /* ---------- figure: two theories ---------- */
+  WG("fig-two-theories", () => {
+    const svg = document.querySelector("#fig-two-theories svg"), read = document.getElementById("tt-readout");
+    const SYS = [
+      { n: "monatomic ideal gas", in1: "point particles,", in2: "no forces between them", rel: "C_P − C_V = R", val: "C_V = 3R/2 ≈ 12.5 J/(K mol)", relT: "$C_P-C_V=R$", valT: "$C_V=\\tfrac32R\\approx12.5$ J K⁻¹ mol⁻¹" },
+      { n: "diatomic ideal gas", in1: "rigid dumbbells:", in2: "3 translations, 2 rotations", rel: "C_P − C_V = R", val: "C_V = 5R/2 ≈ 20.8 J/(K mol)", relT: "$C_P-C_V=R$", valT: "$C_V=\\tfrac52R\\approx20.8$ J K⁻¹ mol⁻¹" },
+      { n: "copper block", in1: "atoms vibrating", in2: "about lattice sites", rel: "C_P − C_V = TVα²/κ_T", val: "C_V ≈ 3R ≈ 24.9 J/(K mol)", relT: "$C_P-C_V=TV\\alpha^2/\\kappa_T$", valT: "$C_V\\approx3R\\approx24.9$ J K⁻¹ mol⁻¹" },
+    ];
+    let k = 0, sel = "ph";
+    function draw() {
+      BK.clear(svg);
+      const d = SYS[k];
+      const node = (x, y, w, h, on, lines, key) => {
+        const g = BK.el("g", { class: key ? "hot" : "" }, svg);
+        BK.el("rect", { x, y, width: w, height: h, rx: 8, class: "node" + (on ? " on" : "") }, g);
+        lines.forEach((s, i) => BK.el("text", { x: x + w / 2, y: y + h / 2 + (i - (lines.length - 1) / 2) * 16 + 4, "text-anchor": "middle", text: s, "font-weight": key ? 600 : 400, "font-size": key ? 14 : 12 }, g));
+        if (key) g.addEventListener("click", () => { sel = key; draw(); });
+        return g;
+      };
+      const arrow = (x1, y1, x2, y2, on) => {
+        BK.el("line", { x1, y1, x2, y2, class: "arrowline" + (on ? " on" : "") }, svg);
+        const a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+        BK.el("path", { d: `M${x2},${y2}L${(x2 - s * Math.cos(a - 0.4)).toFixed(1)},${(y2 - s * Math.sin(a - 0.4)).toFixed(1)}L${(x2 - s * Math.cos(a + 0.4)).toFixed(1)},${(y2 - s * Math.sin(a + 0.4)).toFixed(1)}Z`, class: on ? "f-blue" : "muted" }, svg);
+      };
+      const phOn = sel === "ph", stOn = sel === "st";
+      node(30, 14, 230, 50, phOn, ["In: a few general laws,", "bulk observation only"]);
+      node(380, 14, 230, 50, stOn, ["In: " + d.in1, d.in2]);
+      node(55, 112, 180, 64, phOn, ["Phenomenological", "theory"], "ph");
+      node(405, 112, 180, 64, stOn, ["Statistical", "theory"], "st");
+      node(30, 226, 230, 50, phOn, ["Out: a general relation", d.rel]);
+      node(380, 226, 230, 50, stOn, ["Out: an actual value", d.val]);
+      arrow(145, 64, 145, 110, phOn); arrow(145, 176, 145, 224, phOn);
+      arrow(495, 64, 495, 110, stOn); arrow(495, 176, 495, 224, stOn);
+      BK.el("line", { x1: 238, x2: 402, y1: 144, y2: 144, class: "curve c-orange dashed", "stroke-width": 2 }, svg);
+      BK.el("text", { x: 320, y: 136, "text-anchor": "middle", text: "must reproduce", "font-size": 12 }, svg);
+      BK.el("text", { x: 320, y: 162, "text-anchor": "middle", class: "hint", text: "(mechanical model)" }, svg);
+      read.innerHTML = phOn
+        ? `Phenomenological theory, ${d.n}: from the general laws alone it gives ${d.relT}; the quantities in it must be measured. Click the statistical theory.`
+        : `Statistical theory, ${d.n}: from the model (${d.in1} ${d.in2}) it gives ${d.valT}. It must also reproduce ${d.relT}, and it does.`;
+      BK.renderMath(read);
+    }
+    group("#tt-sys", (b) => { k = +b.dataset.k; draw(); });
+    draw();
+  });
+
+  /* ---------- widget: consistency test ---------- */
+  WG("w-cons", () => {
+    const svg = document.querySelector("#w-cons svg"), out = document.getElementById("w-cons-out");
+    const a = 1, b = 0.1;
+    const M = [
+      { n: "A (ideal gas): $P=T/V$, $U=\\tfrac32T$", P: (V, T) => T / V, U: (V, T) => 1.5 * T },
+      { n: "B (van der Waals): $P=T/(V-b)-a/V^2$, $U=\\tfrac32T-a/V$", P: (V, T) => T / (V - b) - a / (V * V), U: (V, T) => 1.5 * T - a / V },
+      { n: "C: the same $P$ as B, but $U=\\tfrac32T$", P: (V, T) => T / (V - b) - a / (V * V), U: (V, T) => 1.5 * T },
+    ];
+    let m = 0, T = 1;
+    const h = 1e-5;
+    const lhs = (V) => (M[m].U(V + h, T) - M[m].U(V - h, T)) / (2 * h);
+    const rhs = (V) => T * (M[m].P(V, T + h) - M[m].P(V, T - h)) / (2 * h) - M[m].P(V, T);
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.4, 3], y: [-0.5, 6.5], xlabel: "V", ylabel: "value", margin: { l: 40, r: 14, t: 14, b: 32 }, axisAtZero: true });
+      F.plot(rhs, "c-blue", [0.4, 3]);
+      F.plot(lhs, "c-orange dashed", [0.4, 3]);
+      BK.el("text", { x: F.sx(1.05), y: F.sy(5.8), class: "hint", text: "blue: T(∂P/∂T) − P      orange, dashed: ∂U/∂V" }, F.layer);
+      let worst = 0; BK.num.linspace(0.5, 3, 30).forEach((V) => { worst = Math.max(worst, Math.abs(lhs(V) - rhs(V))); });
+      const ok = worst < 1e-4;
+      out.innerHTML = `Model ${M[m].n} (units with $Nk=1$, $a=1$, $b=0.1$). Largest mismatch of the two sides: ${worst < 1e-9 ? "0" : worst.toPrecision(2)}. ` +
+        (ok ? `<span class="ok">Consistent with the phenomenological relation</span>, which still does not prove the model right.`
+            : `<span class="bad">Inconsistent: rejected before any experiment.</span>`);
+      BK.renderMath(out);
+    }
+    group("#w-cons-m", (bt) => { m = +bt.dataset.m; draw(); });
+    BK.slider("w-cons-t", (v) => { T = v; draw(); }, (v) => v.toFixed(2));
+  });
 });
 </script>
 </body>

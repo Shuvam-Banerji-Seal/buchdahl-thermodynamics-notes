@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 8 · Constitutive Coordinates. Characteristic Functions · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .hit { fill: transparent; }
@@ -25,47 +26,240 @@
   everything there is to know about a system.</p>
 </header>
 
-<h2>Phases, constituents, internal coordinates</h2>
-<p>A system $K$ generally consists of $\varphi$ <strong>phases</strong> (physically homogeneous parts,
-each with a visible boundary) and contains $z$ chemically distinct substances, its
-<strong>constituents</strong>. To the $n$ external coordinates $x_k$ one adds the $\varphi z$
-<strong>constitutive</strong> (internal) coordinates $n_{\alpha j}$, the number of moles of constituent
-$C_j$ in phase $\alpha$. The $x_k$ make up the external state, the $n_{\alpha j}$ the internal state.</p>
-<div class="box quote"><div class="box-title">Definition</div>
-Each such part, called a phase, has visibly a definite boundary.
-<span class="cite">Buchdahl, Lecture 8</span></div>
+<h2 id="sec-phases-constituents-internal-coordinates">Phases, constituents, internal coordinates</h2>
+<p>A system $K$ generally consists of several physically homogeneous parts and contains several
+chemically distinct substances.</p>
 
-<h2>Open systems and chemical potentials</h2>
-<p>To make mole numbers variable, let a single inert phase be <strong>open</strong>: constituent $C_j$
-can be fed in reversibly through a tube closed by a membrane permeable to $C_j$ alone. Adding $dn_j$,
-other d-coordinates fixed, takes work $\mu_j\,dn_j$ done on the phase; $\mu_j$ is the
-<strong>chemical potential</strong>, a function of all the coordinates. The work done by the phase
-in a general reversible step is then</p>
+<div class="box quote" id="def-phase" data-term="phase" data-aliases="phases">
+  <div class="box-title">Phase</div>
+  <p class="q">Each such part, called a phase, has visibly a definite boundary.</p>
+  <span class="cite">Buchdahl, Lecture 8</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Such part" refers to the distinct, physically homogeneous parts of which a system consists.
+    Homogeneous means that the local properties (density, composition, structure) are the same
+    throughout the part; a visible boundary separates it from the rest. A phase is not the same as a
+    substance: one substance can form several phases (ice and water), and one phase can contain
+    several substances (air, or salt water).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A sealed flask with a block of ice floating in water and air above: three phases, the solid,
+    the liquid and the gas. A litre of brine is a single phase however much salt is dissolved, until
+    the solution is saturated and crystals appear: then there are two.</p>
+  </details>
+</div>
+
+<p>Each chemically distinct substance in $K$ is a <strong>constituent</strong> $C_j$. To the $n$
+external coordinates $x_k$ one adds coordinates that describe how the constituents are distributed.</p>
+
+<div class="box def" id="def-constitutive-coordinates" data-term="constitutive coordinates" data-aliases="constitutive coordinate|internal coordinates|internal coordinate">
+  <div class="box-title">Constitutive coordinates</div>
+  <p>For a system of $\varphi$ phases and $z$ constituents, the $\varphi z$ numbers
+  $n_{\alpha j}$, the number of moles of constituent $C_j$ in phase $\alpha$. Values of the external
+  coordinates $x_k$ make up the external state, values of the $n_{\alpha j}$ the internal state; the
+  two together make up a state of $K$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Up to now a "state" said nothing about chemistry: which substances are where, and how far any
+    reaction has gone. The constitutive coordinates add exactly this. They are not all independent in
+    equilibrium: just as two systems in diathermic contact must have equal temperatures, the phases
+    of a system must satisfy relations among their mole numbers. Counting what is left free is the
+    business of Lecture 10.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The flask above, treating air as nitrogen and oxygen: $\varphi=3$ phases, $z=3$ constituents
+    (water, $\mathrm N_2$, $\mathrm O_2$), so $3\times3=9$ constitutive coordinates, such as
+    $n_{\text{liquid},\mathrm{O_2}}$, the dissolved oxygen. Some of them are tiny (oxygen in the ice),
+    but they are coordinates all the same. With the external coordinates $V$ and $T$ ($n=2$), that is
+    $2+9=11$ numbers in all.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-const">
+      <svg id="w-cst-svg" viewBox="0 0 420 200" role="img" aria-label="Grid of mole numbers, one cell per phase and constituent"></svg>
+      <div class="controls">
+        <label>phases $\varphi$ <input type="range" id="w-cst-p" min="1" max="4" step="1" value="3"><span class="val"></span></label>
+        <label>constituents $z$ <input type="range" id="w-cst-z" min="1" max="5" step="1" value="3"><span class="val"></span></label>
+        <label>external $n$ <input type="range" id="w-cst-n" min="1" max="4" step="1" value="2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-cst-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-open-systems-and-chemical-potentials">Open systems and chemical potentials</h2>
+<p>To make mole numbers variable, let a single inert phase exchange matter with its surroundings in a
+controlled way.</p>
+
+<div class="box def" id="def-open-system" data-term="open system" data-aliases="open systems|open phase|semi-permeable membrane|semi-permeable membranes">
+  <div class="box-title">Open system</div>
+  <p>A system that can exchange matter with its surroundings. In Buchdahl's controlled version,
+  constituent $C_j$ is fed reversibly into a phase through a tube closed by a semi-permeable membrane
+  that lets $C_j$ alone pass.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A closed system has its mole numbers fixed by its enclosure; treating them as variables needs a
+    way to change them one at a time without disturbing anything else. The membrane does that, and
+    doing it reversibly means the amount added can be described by the coordinates of the phase alone.
+    Whether such membranes exist for every constituent does not matter; they are a thought device that
+    defines the quantities, as frictionless pistons define work.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Hot palladium is permeable to hydrogen and to almost nothing else. A vessel of nitrogen with a
+    palladium window, backed by a reservoir of hydrogen, is an open system for $\mathrm H_2$ and a closed
+    one for $\mathrm N_2$: pushing the reservoir piston slowly feeds hydrogen in, while the nitrogen
+    stays put.</p>
+  </details>
+</div>
+
+<p>Adding $dn_j$, other d-coordinates fixed, takes work $\mu_j\,dn_j$ done on the phase. The work done
+by the phase in a general reversible step is then</p>
 $$dW=\sum_k P_k\,dx_k-\sum_j\mu_j\,dn_j .$$
+
+<div class="box def" id="def-chemical-potential" data-term="chemical potential" data-aliases="chemical potentials">
+  <div class="box-title">Chemical potential</div>
+  <p>The work $\mu_j\,dn_j$ that must be done on a phase to add reversibly $dn_j$ moles of
+  constituent $C_j$, all other d-coordinates being held fixed, defines the chemical potential
+  $\mu_j$, a function of all the coordinates. It is the force conjugate to the mole number $n_j$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$\mu_j$ plays for matter the role that $-P$ plays for volume: $-P\,dV$ is the work done on a gas
+    when its volume changes, $\mu_j\,dn_j$ the work done on a phase when its amount of $C_j$ changes.
+    Matter left to itself goes from where its chemical potential is higher to where it is lower, as
+    heat goes from higher to lower temperature (Lecture 10 makes this precise). Only differences of
+    $\mu$ between states matter; its zero depends on the zero of energy chosen.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For an ideal gas at fixed $T$, $\mu$ changes with pressure as $\mu(p_2)-\mu(p_1)=RT\ln(p_2/p_1)$.
+    Hydrogen at 1 bar on one side of a palladium window and 0.5 bar on the other, both at 300 K:
+    $\Delta\mu=RT\ln2=1729$ J/mol. Hydrogen drifts to the low-pressure side, and moving one mole back
+    reversibly costs at least 1.73 kJ of work.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-mu">
+      <svg id="w-mu-svg" viewBox="0 0 420 200" role="img" aria-label="Chemical potential of an ideal gas against pressure with two compartments marked"></svg>
+      <div class="controls">
+        <label>$p_A$ (bar) <input type="range" id="w-mu-a" min="0.05" max="5" step="0.01" value="1"><span class="val"></span></label>
+        <label>$p_B$ (bar) <input type="range" id="w-mu-b" min="0.05" max="5" step="0.01" value="0.5"><span class="val"></span></label>
+        <label>$T$ (K) <input type="range" id="w-mu-t" min="100" max="800" step="5" value="300"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-mu-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Reading $dn_j$ as the amount of $C_j$ that appears in the phase, the same expression is kept when
 reactions occur. The three laws carry over unchanged, so for a system of several phases</p>
 $$T\,dS=dU+\sum_{k=1}^{n-1}P_k\,dx_k-\sum_{\alpha=1}^{\varphi}\sum_{j=1}^{z}\mu_{\alpha j}\,dn_{\alpha j}.$$
 <p>For a <em>closed</em> system the last sum must vanish, because $T\,dS$ cannot refer to the internal
 make-up: the internal state is then fixed by the external one. For one phase with one reaction,
-$dn_j=\nu_j\,d\xi$ ($\nu_j$ the stoichiometric numbers, $\xi$ the degree of advancement), and the
-condition becomes $\sum_j\mu_j\nu_j=0$, an equation for $\xi$. Whether its solutions are physically
-realised is left open until Lecture 10.</p>
+$dn_j=\nu_j\,d\xi$, and the condition becomes $\sum_j\mu_j\nu_j=0$, an equation for $\xi$. Whether its
+solutions are physically realised is left open until Lecture 10.</p>
 
-<h2>Characteristic functions</h2>
-<div class="box quote"><div class="box-title">Characteristic functions</div>
-any one of them, taken as a function of variables appropriate to it, completely characterizes the
-behaviour of the system.
-<span class="cite">Buchdahl, Lecture 8</span></div>
+<div class="box def" id="def-degree-of-advancement" data-term="degree of advancement" data-aliases="stoichiometric coefficients|stoichiometric coefficient|stoichiometric numbers">
+  <div class="box-title">Degree of advancement</div>
+  <p>A reaction is written $\sum_j\nu_jC_j=0$, with stoichiometric coefficients $\nu_j$ positive for
+  constituents that appear and negative for those that disappear. In a single reaction the mole numbers
+  change in fixed ratios, $dn_j=\nu_j\,d\xi$; the single number $\xi$ is the degree of advancement, and
+  $n_j=n_{j0}+\nu_j\xi$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>With one reaction, $z$ mole numbers collapse to one variable, so the internal state of a closed
+    single phase is fixed by one equation, $\sum_j\nu_j\mu_j=0$. The range of $\xi$ is limited by
+    requiring every $n_j\ge0$. Buchdahl warns that this equation may have several roots, and nothing
+    yet says which, if any, is realised.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Formation of water, $2\mathrm H_2+\mathrm O_2=2\mathrm H_2\mathrm O$, written
+    $-2C_1-C_2+2C_3=0$: $\nu=(-2,-1,+2)$. Start with 3 mol $\mathrm H_2$, 1 mol $\mathrm O_2$ and no water.
+    At $\xi=0.4$: $n_1=3-0.8=2.2$, $n_2=1-0.4=0.6$, $n_3=0.8$. The largest possible $\xi$ is 1, when the
+    oxygen runs out, leaving 1 mol $\mathrm H_2$ and 2 mol water.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-xi">
+      <svg id="w-xi-svg" viewBox="0 0 420 200" role="img" aria-label="Mole numbers of hydrogen, oxygen and water as bars"></svg>
+      <div class="controls">
+        <label>initial H₂ <input type="range" id="w-xi-h" min="0" max="4" step="0.1" value="3"><span class="val"></span></label>
+        <label>initial O₂ <input type="range" id="w-xi-o" min="0" max="3" step="0.1" value="1"><span class="val"></span></label>
+        <label>initial H₂O <input type="range" id="w-xi-w" min="0" max="3" step="0.1" value="0"><span class="val"></span></label>
+      </div>
+      <div class="controls"><label>advancement (from least to greatest possible) <input type="range" id="w-xi-f" min="0" max="1" step="0.01" value="0.4"><span class="val"></span></label></div>
+      <div class="readout" id="w-xi-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-characteristic-functions">Characteristic functions</h2>
+<p>Next come auxiliary functions, also called thermodynamic potentials.</p>
+
+<div class="box quote" id="def-characteristic-function" data-term="characteristic function" data-aliases="characteristic functions|thermodynamic potential|thermodynamic potentials">
+  <div class="box-title">Characteristic function</div>
+  <p class="q">any one of them, taken as a function of variables appropriate to it, completely
+  characterizes the behaviour of the system.</p>
+  <span class="cite">Buchdahl, Lecture 8</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The phrase "variables appropriate to it" carries the weight. The same quantity expressed in other
+    variables loses information: $U$ as a function of $S$, $V$, $n_j$ generates everything by
+    differentiation, but $U$ as a function of $T$ and $V$ does not. For each potential there is a
+    natural set of variables, read off from its differential.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For a monatomic ideal gas, knowing $U(T,V)=\tfrac32nRT$ tells you nothing about the pressure: a
+    gas with $P=nRT/V$ and one with $P=nRT/(V-b)$ can both have this energy. Knowing
+    $F(T,V)=\tfrac32nRT-nRT\bigl(\tfrac32\ln T+\ln V\bigr)$ (up to terms linear in $T$) gives
+    $P=-\partial F/\partial V=nRT/V$, $S=-\partial F/\partial T$ and $U=F+TS$ at once.</p>
+  </details>
+</div>
+
 <p>With a single d-coordinate $V$, Buchdahl's main examples are the Helmholtz potential $F=U-TS$, the
 Gibbs potential $G=U-TS+PV$ and the grand potential $X=PV$ (note his sign: many books use
-$\Omega=-PV$). For one phase,</p>
-$$dF=-S\,dT-P\,dV+\sum_j\mu_j\,dn_j,$$
-<p>so if $F$ is known as a function of $T$, $V$, $n_j$, then $S=-\partial F/\partial T$,
-$P=-\partial F/\partial V$, $\mu_j=\partial F/\partial n_j$, and $U=F-T\,\partial F/\partial T$
-(Gibbs-Helmholtz). Passing from $U(S,\dots)$ to $F(T,\dots)$ trades the variable $S$ for its slope
-$T=\partial U/\partial S$: a <em>Legendre transformation</em>.</p>
+$\Omega=-PV$).</p>
 
-<figure class="interactive" id="fig-legendre">
+<div class="box def" id="def-helmholtz-potential" data-term="Helmholtz potential" data-aliases="Helmholtz function|Helmholtz free energy|free energy|Gibbs-Helmholtz equation">
+  <div class="box-title">Helmholtz potential</div>
+  <p>$F=U-TS$. For one phase $dF=-S\,dT-P\,dV+\sum_j\mu_j\,dn_j$, so with $F$ known as a function of
+  $T$, $V$, $n_j$: $S=-\partial F/\partial T$, $P=-\partial F/\partial V$, $\mu_j=\partial F/\partial n_j$,
+  and $U=F-T\,\partial F/\partial T$ (the Gibbs-Helmholtz equation).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$T$ and $V$ are the variables one controls most easily in the laboratory, so $F(T,V,n_j)$ is the
+    convenient generator. The name free energy comes from the inequality for isothermal transitions
+    below: $-\Delta F$ is the most work the system can deliver while its surroundings stay at one
+    temperature. Notice the formula for $P$: it is the equation of state, obtained by one
+    differentiation.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Monatomic ideal gas with $nR=1$ and additive constants set to zero:
+    $F=\tfrac32T-T(\tfrac32\ln T+\ln V)$. At $T=2$, $V=3$: $F=-1.2767$,
+    $S=-\partial F/\partial T=\tfrac32\ln2+\ln3=2.1383$, $P=-\partial F/\partial V=T/V=0.6667$, and
+    $U=F+TS=3.000=\tfrac32T$, as it should be.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-F">
+      <svg id="w-F-svg" viewBox="0 0 420 200" role="img" aria-label="Helmholtz potential of an ideal gas against temperature with its tangent"></svg>
+      <div class="controls">
+        <label>$T$ <input type="range" id="w-F-t" min="0.3" max="4" step="0.01" value="2"><span class="val"></span></label>
+        <label>$V$ <input type="range" id="w-F-v" min="0.5" max="5" step="0.01" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-F-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Passing from $U(S,\dots)$ to $F(T,\dots)$ trades the variable $S$ for its slope $T=\partial U/\partial S$.</p>
+
+<div class="box def" id="def-legendre-transformation" data-term="Legendre transformation" data-aliases="Legendre transformations|Legendre transform">
+  <div class="box-title">Legendre transformation</div>
+  <p>Passing from a function $f(x,\dots)$ to $g=f-x\,\partial f/\partial x$, regarded as a function of
+  the slope $p=\partial f/\partial x$ instead of $x$. Then $\partial g/\partial p=-x$: the roles of a
+  variable and its conjugate are exchanged without loss of information.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Simply substituting $x$ as a function of $p$ into $f$ would lose information (a curve shifted
+    sideways has the same $f$ against slope). Recording instead the intercept of each tangent line,
+    $f-px$, keeps it: a convex curve is the envelope of its tangents. Every potential on this page comes
+    from $U$ by such steps, which is why there is no need to memorise them (see the figures below).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Take the schematic energy $U(S)=e^{S}$ at fixed volume. Its slope is $T=e^{S}$, so $S=\ln T$, and
+    $F=U-TS=T-T\ln T$. Check: $dF/dT=1-\ln T-1=-\ln T=-S$. At $T=1$ the tangent to $U$ at $S=0$
+    meets the $U$ axis at $F=1$.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-legendre" data-title="Legendre transformation from U(S) to F(T)">
   <svg id="svg-legendre" viewBox="0 0 640 330" role="img" aria-label="Energy against entropy with a tangent line, and the Helmholtz potential against temperature"></svg>
   <div class="readout" id="lg-readout"></div>
   <figcaption>Monatomic ideal gas at fixed volume ($C_V=\tfrac32$, units with $T=1$ at $S=0$):
@@ -76,14 +270,29 @@ $T=\partial U/\partial S$: a <em>Legendre transformation</em>.</p>
 </figure>
 
 <h3>Isothermal transitions and free energy</h3>
-<p>The temperature of a system undergoing an irreversible transition is undefined, so Buchdahl calls
-such a transition <strong>isothermal</strong> if the <em>surroundings</em> stay at a fixed temperature
-$T$. From $\Delta S\ge\int dQ/T$ with $T$ constant, $T\,\Delta S\ge Q=\Delta U+W$, i.e.</p>
-$$W\le-\Delta F .$$
-<p>Hence the name free energy. Unlike $W=-\Delta U$ for every adiabatic transition, $W=-\Delta F$ holds
-only for reversible isothermal ones.</p>
+<p>The temperature of a system undergoing an irreversible transition is undefined, so the word
+"isothermal" needs care.</p>
 
-<figure class="interactive" id="fig-free">
+<div class="box def" id="def-isothermal-transition" data-term="isothermal transition" data-aliases="isothermal transitions">
+  <div class="box-title">Isothermal transition</div>
+  <p>A transition of $K$, reversible or not, during which its <em>surroundings</em> stay at a fixed
+  temperature $T$. For every such transition the work done by $K$ satisfies $W\le-\Delta F$, with
+  equality only if the transition is reversible.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>From $\Delta S\ge\int dQ/T$ with $T$ constant, $Q\le T\Delta S$; the first law $Q=\Delta U+W$ then gives
+    $W\le-\Delta(U-TS)$. Compare adiabatic transitions, where $W=-\Delta U$ holds always: here the analogous
+    equality holds only in the reversible limit. Read in reverse, to change $F$ by $\Delta F$ at constant
+    $T$ you must supply at least $\Delta F$ of work.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of ideal gas, surroundings at 300 K, expands from 10 to 20 litres in one jerk against a
+    constant external pressure equal to its final pressure. $W=p_2(V_2-V_1)=RT/2=1247$ J, while
+    $-\Delta F=RT\ln2=1729$ J. The 482 J not obtained is the cost of irreversibility; a slow expansion
+    would get all 1729 J.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-free" data-title="Work and free energy in steps">
   <svg id="svg-free" viewBox="0 0 640 320" role="img" aria-label="Isothermal expansion in steps against a stepped external pressure"></svg>
   <div class="controls">
     <label>Number of steps $N$
@@ -97,30 +306,100 @@ only for reversible isothermal ones.</p>
   $V_2$ in $N$ jerks: each time the external pressure (orange) is dropped (or raised) to the value the
   gas will have at the end of that step, and the gas, starting out of equilibrium, settles there. The
   work done by the gas is the shaded area under the staircase, $-\Delta F=nRT\ln(V_2/V_1)$ the area under
-  the isotherm. For every $N$, $W&lt;-\Delta F$; only as $N\to\infty$ (the reversible limit) do they meet.
-  In compression $W$ is negative and the same inequality says you must do at least $\Delta F$ of work.</figcaption>
+  the isotherm. Slide $N$: for every $N$, $W&lt;-\Delta F$; only as $N\to\infty$ (the reversible limit) do
+  they meet. In compression $W$ is negative and the same inequality says you must do at least $\Delta F$ of
+  work.</figcaption>
 </figure>
 
 <h3>Gibbs potential and the Gibbs-Duhem identity</h3>
+
+<div class="box def" id="def-gibbs-potential" data-term="Gibbs potential" data-aliases="Gibbs function|Gibbs free energy">
+  <div class="box-title">Gibbs potential</div>
+  <p>$G=F+PV=U-TS+PV$, with $dG=-S\,dT+V\,dP+\sum_j\mu_j\,dn_j$; its natural variables are $T$, $P$,
+  $n_j$. Because it is additive at fixed $T$ and $P$, it equals $G=\sum_j\mu_jn_j$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Split a phase notionally into two parts at the same $T$ and $P$. $U$, $S$, $V$ are additive, so
+    $G$ is too: a fraction $\varepsilon$ of the material has $\varepsilon G$. Comparing with $dG$ at fixed
+    $T$, $P$ and $dn_j=-\varepsilon n_j$ gives $G=\sum\mu_jn_j$. So $G$ is homogeneous of degree one in the
+    mole numbers, and the $\mu_j$, its derivatives, depend only on the proportions
+    $c_j=n_j/n$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>An ideal gas mixture of 1 mol $\mathrm N_2$ and 3 mol $\mathrm H_2$ at 300 K and 1 bar has
+    $\mu_j=\mu_j^\circ(T)+RT\ln x_j$. The mole fractions are 0.25 and 0.75, so the mixing terms are
+    $RT\ln0.25=-3458$ J/mol and $RT\ln0.75=-718$ J/mol. Doubling both amounts leaves the $x_j$, and so
+    the $\mu_j$, unchanged, and doubles $G=\sum\mu_jn_j$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-G">
+      <svg id="w-G-svg" viewBox="0 0 420 200" role="img" aria-label="Gibbs potential of a mixture against the amount of material at fixed composition"></svg>
+      <div class="controls">
+        <label>mole fraction of 1, $x_1$ <input type="range" id="w-G-x" min="0.02" max="0.98" step="0.01" value="0.25"><span class="val"></span></label>
+        <label>total moles $n$ <input type="range" id="w-G-n" min="0.2" max="5" step="0.05" value="4"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-G-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Since $G=F+PV$,</p>
 $$dG=-S\,dT+V\,dP+\sum_j\mu_j\,dn_j,\qquad S=-\frac{\partial G}{\partial T},\ V=\frac{\partial G}{\partial P},\ \mu_j=\frac{\partial G}{\partial n_j}.$$
-<p>Split a phase notionally into parts with fractions $1-\varepsilon$ and $\varepsilon$ of its volume and
-mole numbers, at the same $P$ and $T$. $U$, $S$, $V$ are additive, so $G$ is too, and the small part has
-$G_B=\varepsilon G$. But for small $\varepsilon$ the difference $G_A-G$ is just $dG$ with $dP=dT=0$ and
-$dn_j=-\varepsilon n_j$. Comparing gives</p>
-$$G=\sum_j\mu_j n_j,\qquad\text{and then}\qquad S\,dT-V\,dP+\sum_j n_j\,d\mu_j=0\quad\text{(Gibbs-Duhem)}.$$
-<p>$G$ is homogeneous of degree one in the $n_j$, so the $\mu_j$ depend only on the concentrations
-$c_j=n_j/n$.</p>
+<p>Differentiating $G=\sum_j\mu_jn_j$ and comparing with $dG$ gives a relation among the intensive
+variables alone.</p>
+
+<div class="box law" id="def-gibbs-duhem" data-kind="Theorem" data-term="Gibbs-Duhem identity" data-aliases="Gibbs-Duhem relation|Gibbs-Duhem">
+  <div class="box-title">Gibbs-Duhem identity</div>
+  <p>For any phase, $S\,dT-V\,dP+\sum_j n_j\,d\mu_j=0$. In particular, at fixed $T$ and $P$ the chemical
+  potentials cannot all change independently: $\sum_j n_j\,d\mu_j=0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$dG$ computed from $G=\sum\mu_jn_j$ is $\sum\mu_j\,dn_j+\sum n_j\,d\mu_j$; the differential of $G$
+    from its definition contains $-S\,dT+V\,dP+\sum\mu_j\,dn_j$. Subtracting leaves the identity. For a
+    binary mixture at fixed $T$, $P$ it says that if you know how $\mu_1$ varies with composition you
+    can work out $\mu_2$: the slopes are tied, $x\,d\mu_1+(1-x)\,d\mu_2=0$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A model binary solution (units with $RT=1$): $\mu_1=\mu_1^\circ+\ln x+w(1-x)^2$,
+    $\mu_2=\mu_2^\circ+\ln(1-x)+wx^2$. Then $x\,\mu_1'=1-2wx(1-x)$ and $(1-x)\,\mu_2'=-1+2wx(1-x)$, which
+    add to zero for every $x$ and every $w$. Had someone proposed $\mu_2=\mu_2^\circ+\ln(1-x)$ together with
+    the $\mu_1$ above with $w\neq0$, the identity would show at once that the pair is inconsistent.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-gd">
+      <svg id="w-gd-svg" viewBox="0 0 420 200" role="img" aria-label="Chemical potentials of two components against composition with tangents"></svg>
+      <div class="controls">
+        <label>$x$ <input type="range" id="w-gd-x" min="0.05" max="0.95" step="0.01" value="0.3"><span class="val"></span></label>
+        <label>interaction $w$ <input type="range" id="w-gd-w" min="-2" max="3" step="0.05" value="1.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-gd-out"></div>
+    </div>
+  </details>
+</div>
 
 <h3>The grand potential</h3>
-<p>With $X=\sum_j\mu_jn_j-F$ (which equals $PV$),</p>
-$$dX=S\,dT+P\,dV+\sum_j n_j\,d\mu_j,\qquad S=\frac{\partial X}{\partial T},\ P=\frac{\partial X}{\partial V},\ n_j=\frac{\partial X}{\partial \mu_j}.$$
-<p>Since $X=PV$, the middle relation shows that $P$, as a function of $T$, $V$, $\mu_j$, does not depend
-on $V$ at all (Problem 8.3: it depends on the $\mu_j$). Other potentials, like the enthalpy
-$H(S,P,n_j)=U+PV$, are built the same way; the list is endless, and memorising it is pointless. For a
-system of several phases each potential is the sum of those of its phases.</p>
 
-<figure class="interactive" id="fig-map">
+<div class="box def" id="def-grand-potential" data-term="grand potential" data-aliases="grand potentials">
+  <div class="box-title">Grand potential</div>
+  <p>$X=\sum_j\mu_jn_j-F$, which equals $PV$. Its differential is $dX=S\,dT+P\,dV+\sum_jn_j\,d\mu_j$, so its
+  natural variables are $T$, $V$ and the $\mu_j$, and $S=\partial X/\partial T$,
+  $P=\partial X/\partial V$, $n_j=\partial X/\partial\mu_j$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>It suits an open system whose temperature and chemical potentials are fixed by its surroundings.
+    Since $X=PV$ and $P=\partial X/\partial V$, the pressure as a function of $T$, $V$, $\mu_j$ cannot depend
+    on $V$ at all: $P$ is fixed by $T$ and the $\mu_j$ (Problem 8.3). Mind the sign: many books define
+    $\Omega=-PV$ instead.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A classical ideal gas has $n/V=c_0(T)\,e^{\mu/RT}$ for some function $c_0$. Then
+    $X=PV=nRT=RT\,V\,c_0(T)\,e^{\mu/RT}$. Check: $\partial X/\partial\mu=Vc_0e^{\mu/RT}=n$, and
+    $\partial X/\partial V=RTc_0e^{\mu/RT}=P$, which indeed does not involve $V$.</p>
+  </details>
+</div>
+
+<p>Other potentials, like the enthalpy $H(S,P,n_j)=U+PV$, are built the same way; the list is endless,
+and memorising it is pointless. For a system of several phases each potential is the sum of those of its
+phases.</p>
+
+<figure class="interactive" id="fig-map" data-title="Map of the characteristic functions">
   <svg id="svg-map" viewBox="0 0 640 250" role="img" aria-label="Map of the characteristic functions and the Legendre transformations between them"></svg>
   <div class="readout" id="mp-readout"></div>
   <figcaption>Click a potential to see its natural variables, its differential and what its derivatives
@@ -155,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- Figure 1: Legendre transform U(S) -> F(T) ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-legendre");
     const read = document.getElementById("lg-readout");
     const Cv = 1.5;
@@ -186,10 +465,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     BK.draggable(h, svg, L, (x) => { S0 = BK.num.clamp(x, -1.45, 2.45); draw(); });
     draw();
-  })();
+  });
 
   /* ---------- Figure 2: W <= -dF for isothermal transitions ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-free");
     const read = document.getElementById("fr-readout");
     let N = 2, V2 = 3, expand = true;
@@ -233,10 +512,10 @@ document.addEventListener("DOMContentLoaded", () => {
       draw();
     });
     draw();
-  })();
+  });
 
   /* ---------- Figure 3: map of potentials ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-map");
     const read = document.getElementById("mp-readout");
     const nodes = {
@@ -273,7 +552,168 @@ document.addEventListener("DOMContentLoaded", () => {
       BK.renderMath(read);
     }
     show("F");
-  })();
+  });
+
+  /* ================= definition-box widgets (helpers are hoisted declarations) ================= */
+  function $(id) { return document.getElementById(id); }
+  function guard(name, f) { try { f(); } catch (e) { console.error(name, e); } }
+  function setR(el, html) { el.innerHTML = html; BK.renderMath(el); }
+  function pickBtn(id, cb) {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.classList.toggle("primary", x === b)); cb(b.dataset.k); }));
+  }
+  function knob(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 7, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 10, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  function placeK(h, F, p) { h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`); }
+  const M = { l: 44, r: 12, t: 14, b: 28 };
+
+  /* ---------- Widget: counting constitutive coordinates ---------- */
+  guard("w-const", function () {
+    const svg = $("w-cst-svg"), read = $("w-cst-out");
+    let ph = 3, z = 3, n = 2;
+    const PH = ["solid", "liquid", "gas", "2nd solid"], CS = ["C₁", "C₂", "C₃", "C₄", "C₅"];
+    function draw() {
+      BK.clear(svg);
+      const cw = 52, ch = 30, x0 = 110, y0 = 30;
+      for (let j = 0; j < z; j++) BK.el("text", { x: x0 + j * cw + cw / 2, y: y0 - 8, "text-anchor": "middle", "font-size": 12, text: CS[j] }, svg);
+      for (let a = 0; a < ph; a++) {
+        BK.el("text", { x: x0 - 8, y: y0 + a * ch + ch / 2 + 4, "text-anchor": "end", "font-size": 12, text: "phase " + (a + 1) + " (" + PH[a] + ")" }, svg);
+        for (let j = 0; j < z; j++) {
+          BK.el("rect", { x: x0 + j * cw + 2, y: y0 + a * ch + 2, width: cw - 4, height: ch - 4, rx: 4, class: "f-purple", opacity: 0.22 }, svg);
+          BK.el("text", { x: x0 + j * cw + cw / 2, y: y0 + a * ch + ch / 2 + 4, "text-anchor": "middle", "font-size": 11, text: `n${a + 1}${j + 1}` }, svg);
+        }
+      }
+      for (let k = 0; k < n; k++) {
+        BK.el("rect", { x: 20 + k * 52, y: 165, width: 46, height: 24, rx: 4, class: "f-blue", opacity: 0.25 }, svg);
+        BK.el("text", { x: 43 + k * 52, y: 181, "text-anchor": "middle", "font-size": 11, text: "x" + (k + 1) }, svg);
+      }
+      BK.el("text", { x: 20 + n * 52 + 6, y: 181, class: "muted", "font-size": 11, text: "external coordinates" }, svg);
+      setR(read, `$\\varphi z=${ph}\\times${z}=${ph * z}$ constitutive coordinates $n_{\\alpha j}$ (purple) plus $n=${n}$ external ones (blue): a state is fixed by $${n + ph * z}$ numbers, not all of them free in equilibrium.`);
+    }
+    BK.slider("w-cst-p", (v) => { ph = Math.round(v); draw(); }, (v) => v.toFixed(0));
+    BK.slider("w-cst-z", (v) => { z = Math.round(v); draw(); }, (v) => v.toFixed(0));
+    BK.slider("w-cst-n", (v) => { n = Math.round(v); draw(); }, (v) => v.toFixed(0));
+  });
+
+  /* ---------- Widget: chemical potential of an ideal gas ---------- */
+  guard("w-mu", function () {
+    const svg = $("w-mu-svg"), read = $("w-mu-out");
+    const R = 8.314;
+    let pa = 1, pb = 0.5, T = 300;
+    function draw() {
+      BK.clear(svg);
+      const mu = (p) => R * T * Math.log(p) / 1000; // kJ/mol, relative to 1 bar
+      const F = BK.frame(svg, { x: [0, 5], y: [-20, 12], xlabel: "p (bar)", ylabel: "μ − μ°(T)  (kJ/mol)", axisAtZero: true, margin: M });
+      F.plot(mu, "c-blue", [0.02, 5]);
+      BK.el("circle", { cx: F.sx(pa), cy: F.sy(mu(pa)), r: 6, class: "f-orange dot" }, F.layer);
+      BK.el("circle", { cx: F.sx(pb), cy: F.sy(mu(pb)), r: 6, class: "f-green dot" }, F.layer);
+      BK.el("text", { x: F.sx(pa) + 8, y: F.sy(mu(pa)) - 8, text: "A", "font-weight": 600 }, F.layer);
+      BK.el("text", { x: F.sx(pb) + 8, y: F.sy(mu(pb)) + 16, text: "B", "font-weight": 600 }, F.layer);
+      const d = R * T * Math.log(pa / pb);
+      const dir = Math.abs(d) < 1 ? "No net drift: equal chemical potentials." : `The gas drifts from ${d > 0 ? "A to B" : "B to A"} through the membrane; moving one mole back reversibly costs at least ${Math.abs(d / 1000).toFixed(3)} kJ of work.`;
+      setR(read, `$\\mu_A-\\mu_B=RT\\ln(p_A/p_B)=${(d / 1000).toFixed(3)}$ kJ/mol at ${T} K. ${dir}`);
+    }
+    BK.slider("w-mu-a", (v) => { pa = v; draw(); });
+    BK.slider("w-mu-b", (v) => { pb = v; draw(); });
+    BK.slider("w-mu-t", (v) => { T = v; draw(); }, (v) => v.toFixed(0));
+  });
+
+  /* ---------- Widget: degree of advancement ---------- */
+  guard("w-xi", function () {
+    const svg = $("w-xi-svg"), read = $("w-xi-out");
+    const nu = [-2, -1, 2], names = ["H₂", "O₂", "H₂O"];
+    let n0 = [3, 1, 0], f = 0.4;
+    function draw() {
+      BK.clear(svg);
+      const xmin = -n0[2] / 2, xmax = Math.min(n0[0] / 2, n0[1]);
+      const xi = xmin + f * (xmax - xmin);
+      const n = n0.map((v, j) => Math.max(0, v + nu[j] * xi));
+      const F = BK.frame(svg, { x: [0, 3], y: [0, 7], xticks: false, ylabel: "moles", margin: { l: 40, r: 12, t: 14, b: 22 } });
+      n.forEach((v, j) => {
+        const x0 = F.sx(j + 0.25), x1 = F.sx(j + 0.75);
+        BK.el("rect", { x: x0, y: F.sy(v), width: x1 - x0, height: F.sy(0) - F.sy(v), class: ["f-blue", "f-red", "f-green"][j], opacity: 0.75 }, F.g);
+        BK.el("rect", { x: x0, y: F.sy(n0[j]), width: x1 - x0, height: F.sy(0) - F.sy(n0[j]), fill: "none", class: "curve c-muted dashed", "stroke-width": 1 }, F.g);
+        BK.el("text", { x: (x0 + x1) / 2, y: 196, "text-anchor": "middle", "font-size": 12, text: `${names[j]} (ν=${nu[j] > 0 ? "+" : ""}${nu[j]})` }, F.g);
+        BK.el("text", { x: (x0 + x1) / 2, y: F.sy(v) - 4, "text-anchor": "middle", "font-size": 11, text: v.toFixed(2) }, F.g);
+      });
+      const lim = f >= 0.995 ? ` At the upper limit ${n0[0] / 2 <= n0[1] ? "the hydrogen" : "the oxygen"} is used up.` : f <= 0.005 && n0[2] > 0 ? ` At the lower limit the water has all been decomposed.` : "";
+      setR(read, `$\\xi=${xi.toFixed(3)}$, allowed range $${xmin.toFixed(2)}\\le\\xi\\le${xmax.toFixed(2)}$. ` +
+        `$n_j=n_{j0}+\\nu_j\\xi$: ${n.map((v, j) => names[j] + " " + v.toFixed(2)).join(", ")} (dashed: initial amounts).${lim}`);
+    }
+    BK.slider("w-xi-h", (v) => { n0[0] = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("w-xi-o", (v) => { n0[1] = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("w-xi-w", (v) => { n0[2] = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("w-xi-f", (v) => { f = v; draw(); });
+  });
+
+  /* ---------- Widget: Helmholtz potential generates S, P, U ---------- */
+  guard("w-F", function () {
+    const svg = $("w-F-svg"), read = $("w-F-out");
+    const F0 = (T, V) => 1.5 * T - T * (1.5 * Math.log(T) + Math.log(V)); // nR = 1
+    let T = 2, V = 3;
+    function draw() {
+      BK.clear(svg);
+      const Fr = BK.frame(svg, { x: [0, 4.2], y: [-12, 2], xlabel: "T", ylabel: "F(T, V)", axisAtZero: true, margin: M });
+      Fr.plot((t) => F0(t, V), "c-blue", [0.02, 4.2]);
+      const h = 1e-4;
+      const S = -(F0(T + h, V) - F0(T - h, V)) / (2 * h), P = -(F0(T, V + h) - F0(T, V - h)) / (2 * h);
+      const f = F0(T, V);
+      Fr.plot((t) => f - S * (t - T), "c-orange dashed", [Math.max(0, T - 1.2), Math.min(4.2, T + 1.2)]);
+      BK.el("circle", { cx: Fr.sx(T), cy: Fr.sy(f), r: 6, class: "f-orange dot" }, Fr.layer);
+      setR(read, `$F=${f.toFixed(4)}$. By numerical differentiation: $S=-\\partial F/\\partial T=${S.toFixed(4)}$ (formula $\\tfrac32\\ln T+\\ln V=${(1.5 * Math.log(T) + Math.log(V)).toFixed(4)}$), ` +
+        `$P=-\\partial F/\\partial V=${P.toFixed(4)}$ ($T/V=${(T / V).toFixed(4)}$), $U=F+TS=${(f + T * S).toFixed(4)}$ ($\\tfrac32T=${(1.5 * T).toFixed(4)}$). The dashed tangent has slope $-S$.`);
+    }
+    BK.slider("w-F-t", (v) => { T = v; draw(); });
+    BK.slider("w-F-v", (v) => { V = v; draw(); });
+  });
+
+  /* ---------- Widget: G = sum mu_j n_j for an ideal mixture ---------- */
+  guard("w-G", function () {
+    const svg = $("w-G-svg"), read = $("w-G-out");
+    const RT = 2.494, m0 = [0, -1.5]; // kJ/mol at 300 K; mu°_j chosen for illustration
+    const G = (n1, n2) => { const n = n1 + n2; return n1 * (m0[0] + RT * Math.log(n1 / n)) + n2 * (m0[1] + RT * Math.log(n2 / n)); };
+    let x = 0.25, n = 4;
+    function draw() {
+      BK.clear(svg);
+      const g1 = G(x, 1 - x);
+      const F = BK.frame(svg, { x: [0, 5], y: [Math.min(0, 5.2 * g1), Math.max(0, 5.2 * g1) + 0.5], xlabel: "total moles n (fixed composition)", ylabel: "G (kJ)", axisAtZero: true, margin: { l: 48, r: 12, t: 14, b: 28 }, fmt: (v) => String(+v.toPrecision(3)) });
+      F.plot((m) => G(x * m, (1 - x) * m), "c-blue", [0.001, 5]);
+      const n1 = x * n, n2 = (1 - x) * n, h = 1e-5;
+      const mu1 = (G(n1 + h, n2) - G(n1 - h, n2)) / (2 * h), mu2 = (G(n1, n2 + h) - G(n1, n2 - h)) / (2 * h);
+      BK.el("circle", { cx: F.sx(n), cy: F.sy(G(n1, n2)), r: 6, class: "f-orange dot" }, F.layer);
+      setR(read, `$G=${G(n1, n2).toFixed(4)}$ kJ. Differentiating numerically: $\\mu_1=${mu1.toFixed(4)}$, $\\mu_2=${mu2.toFixed(4)}$ kJ/mol, and $\\mu_1n_1+\\mu_2n_2=${(mu1 * n1 + mu2 * n2).toFixed(4)}$ kJ. ` +
+        `Change $n$ at fixed $x_1$: $G$ grows in proportion (a straight line through the origin) and the $\\mu_j$ stay the same; change $x_1$ and they change. (Ideal mixture, $\\mu_1^\\circ=0$, $\\mu_2^\\circ=-1.5$ kJ/mol, 300 K.)`);
+    }
+    BK.slider("w-G-x", (v) => { x = v; draw(); });
+    BK.slider("w-G-n", (v) => { n = v; draw(); });
+  });
+
+  /* ---------- Widget: Gibbs-Duhem for a binary solution ---------- */
+  guard("w-gd", function () {
+    const svg = $("w-gd-svg"), read = $("w-gd-out");
+    let x = 0.3, w = 1.5;
+    function draw() {
+      BK.clear(svg);
+      const m1 = (y) => Math.log(y) + w * (1 - y) * (1 - y), m2 = (y) => Math.log(1 - y) + w * y * y;
+      const d1 = 1 / x - 2 * w * (1 - x), d2 = -1 / (1 - x) + 2 * w * x;
+      const F = BK.frame(svg, { x: [0, 1], y: [-4, 3], xlabel: "x (mole fraction of 1)", ylabel: "μ − μ° (units of RT)", axisAtZero: true, margin: M });
+      F.plot(m1, "c-blue", [0.005, 1]);
+      F.plot(m2, "c-orange", [0, 0.995]);
+      F.plot((y) => m1(x) + d1 * (y - x), "c-blue dashed", [Math.max(0, x - 0.15), Math.min(1, x + 0.15)]);
+      F.plot((y) => m2(x) + d2 * (y - x), "c-orange dashed", [Math.max(0, x - 0.15), Math.min(1, x + 0.15)]);
+      BK.el("line", { x1: F.sx(x), x2: F.sx(x), y1: F.sy(-4), y2: F.sy(3), class: "grid" }, F.layer);
+      setR(read, `Slopes at $x=${x.toFixed(2)}$: $\\mu_1'=${d1.toFixed(3)}$, $\\mu_2'=${d2.toFixed(3)}$. ` +
+        `$x\\,\\mu_1'+(1-x)\\,\\mu_2'=${(x * d1).toFixed(3)}+(${((1 - x) * d2).toFixed(3)})=${Math.abs(x * d1 + (1 - x) * d2) < 1e-9 ? "0" : (x * d1 + (1 - x) * d2).toExponential(1)}$: ` +
+        `<span class="ok">the Gibbs-Duhem identity holds</span> for every $x$ and $w$. Where one potential rises steeply the other must fall.`);
+    }
+    BK.slider("w-gd-x", (v) => { x = v; draw(); });
+    BK.slider("w-gd-w", (v) => { w = v; draw(); });
+  });
 });
 </script>
 </body>

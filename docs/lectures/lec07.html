@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 7 · Entropy Revisited: Metrical Entropy and Absolute Temperature · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .hit { fill: transparent; }
@@ -24,7 +25,7 @@
   absolute temperature $T$, makes entropy additive.</p>
 </header>
 
-<h2>A first, clumsy way to measure entropy</h2>
+<h2 id="sec-a-first-clumsy-way-to-measure-entropy">A first, clumsy way to measure entropy</h2>
 <p>The second law guarantees an empirical entropy, but how is one found in practice? Using the
 first law there is a simple if wasteful recipe. Pick a reference state $\mathfrak S_1$. From any
 state $\mathfrak S$, change the d-coordinates reversibly and adiabatically until they equal those
@@ -33,7 +34,7 @@ States with the same d-coordinates as $\mathfrak S_1$ differ only in energy, and
 raises both) shows that $U$ itself can serve as their entropy. So $s(\mathfrak S)=U^*$ is a valid
 empirical entropy.</p>
 
-<figure class="interactive" id="fig-construct">
+<figure class="interactive" id="fig-construct" data-title="Entropy read off from energy">
   <svg id="svg-construct" viewBox="0 0 640 340" role="img" aria-label="Empirical entropy from the energy at a reference volume, compared with metrical entropy"></svg>
   <div class="controls">
     <label>Reference volume $V^*$
@@ -44,28 +45,125 @@ empirical entropy.</p>
   reversibly and adiabatically (blue curve) to the reference volume $V^*$, arriving at S*, and its
   empirical entropy is defined as $s=U^*$. The right panel plots the metrical entropy
   $S=\tfrac32\ln T+\ln V$ (introduced below) against this $s$: every state lies on one increasing
-  curve, so the two are simply different labels of the same order. Changing $V^*$ changes the
-  labels, not the order. Faint curves: isentropes.</figcaption>
+  curve, so the two are simply different labels of the same order. Move the slider: changing $V^*$
+  changes the labels, not the order. Faint curves: isentropes.</figcaption>
 </figure>
 
 <p>The recipe ignores what we know about the forces $P_k$, because it uses only adiabatic, hence
 irreversible, transitions. Quantitative work needs reversible transitions, and those are in general
 not adiabatic. So adiabatic isolation is now abandoned.</p>
 
-<h2>The element of heat and its integrating denominator</h2>
+<h2 id="sec-the-element-of-heat-and-its-integrating-denominator">The element of heat and its integrating denominator</h2>
 <p>A finite reversible transition is a chain of transitions between neighbouring states. For each
 link, with $dQ$ the heat taken in and $dW=\sum_{k=1}^{n-1}P_k\,dx_k$ the work done,</p>
 $$dQ = dU+dW=\sum_{k=1}^{n}X_k\,dx_k,\qquad X_k=P_k+\frac{\partial U}{\partial x_k}\ (k&lt;n),\quad X_n=\frac{\partial U}{\partial x_n}.$$
-<p>Here $dU$ is a genuine differential, but $dQ$ and $dW$ are only notation for small quantities:
-in general no function $Q$ exists with $dQ$ as its differential (Note 19). Meanwhile the empirical
-entropy changes by $ds=\sum s_k\,dx_k$. A reversible adiabatic step has $dQ=0$, and by the second law
-also $ds=0$. Two linear forms that vanish together are proportional, so there are functions
-$\lambda(x)$ and $s(x)$ with</p>
-$$dQ=\lambda\,ds .$$
-<p>An arbitrary $dQ$ in three or more variables has no such form; the second law is what guarantees
-it here. $\lambda$ is called an <strong>integrating denominator</strong>.</p>
 
-<h2>Absolute temperature and metrical entropy</h2>
+<div class="box def" id="def-element-of-heat" data-term="element of heat" data-aliases="elements of heat">
+  <div class="box-title">Element of heat</div>
+  <p>For a step between neighbouring states in a reversible transition, the element of heat
+  $dQ=dU+\sum_{k&lt;n}P_k\,dx_k$ is the heat absorbed by the system in that step: a linear form
+  $\sum_k X_k\,dx_k$ in the coordinate changes, with coefficients fixed by the energy function and
+  the forces.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The symbol $dQ$ is to be read as one piece, "a small quantity of heat". Unlike $dU$, it is in
+    general not the change of any function $Q$ of state (Note 19): how much heat a system takes in on
+    the way from one state to another depends on the way. Only reversible steps are allowed here,
+    because only then are the forces $P_k$ those of the system's own states, so that $dW$, and hence
+    $dQ$, can be written in terms of its coordinates.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A monatomic ideal gas with $nR=1$, so $U=\tfrac32PV$, goes from $(V,P)=(1,2)$ to $(3,1)$.
+    $\Delta U=\tfrac32(3-2)=1.5$ whichever way. Route 1, first at constant $P=2$ out to $V=3$, then at
+    constant $V$ down to $P=1$: $W=2\times2=4$, so $Q=5.5$. Route 2, first down to $P=1$ at $V=1$, then
+    out at $P=1$: $W=1\times2=2$, so $Q=3.5$. Same end points, different heat: no function $Q$ of state
+    can describe this.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-heat">
+      <svg id="w-heat-svg" viewBox="0 0 420 200" role="img" aria-label="Two routes between the same two states of a gas"></svg>
+      <div class="readout" id="w-heat-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Here $dU$ is a genuine differential, but $dQ$ and $dW$ are only notation for small quantities.
+The distinction deserves a name.</p>
+
+<div class="box def" id="def-total-differential" data-term="total differential" data-aliases="total differentials|exact differential|inexact differential">
+  <div class="box-title">Total differential</div>
+  <p>A linear form $\sum_k Z_k\,dz_k$ is a total (exact) differential if there is a function
+  $L(z_1,\dots,z_n)$ with $Z_k=\partial L/\partial z_k$ for every $k$. Then necessarily
+  $\partial Z_j/\partial z_k=\partial Z_k/\partial z_j$ for all $j,k$; a form that fails this is not
+  the differential of anything.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>If the form is $dL$, its integral between two states is $L''-L'$, independent of the path, and
+    its integral round any closed loop is zero. The cross-derivative test is the quick way to see that
+    a form is not exact: mixed second derivatives of a smooth function are equal. Writing $dQ$ with a
+    plain "$d$" is a convenience, not a claim that $Q$ exists.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Buchdahl's example (Note 19): $y\,dx+z\,dy+x\,dz$. If it were $dR$, then $R_x=y$, $R_y=z$,
+    $R_z=x$; but then $R_{xy}=1$ from the first and $R_{yx}=0$ from the second. Contradiction, so no
+    such $R$. By contrast $2xy\,dx+x^2\,dy$ passes the test ($\partial(2xy)/\partial y=2x=\partial(x^2)/\partial x$)
+    and is $d(x^2y)$.</p>
+  </details>
+</div>
+
+<p>Meanwhile the empirical entropy changes by $ds=\sum s_k\,dx_k$. A reversible adiabatic step has
+$dQ=0$, and by the second law also $ds=0$.</p>
+
+<div class="box law" id="def-dq-lambda-ds" data-kind="Theorem" data-term="integrability of the element of heat" data-aliases="dQ = λ ds">
+  <div class="box-title">The second law makes $dQ$ integrable</div>
+  <p>For every standard system there are functions $\lambda(x)$ and $s(x)$, $s$ an empirical entropy,
+  such that identically $dQ=\lambda\,ds$. Hence the entropy difference of two states that can be joined
+  reversibly is $\Delta s=\int\sum_k (X_k/\lambda)\,dx_k$, independent of the path.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Whenever the coordinate changes make $dQ$ vanish (a reversible adiabatic step) they also make
+    $ds$ vanish, because such steps leave $s$ unchanged. Two linear forms that vanish for exactly the
+    same directions are proportional (Note 20), and the factor is $\lambda$. In two variables every form
+    has such a factor, so the statement is empty there; in three or more, a generic form has none (the
+    example above is one), and the second law is what rules this out for heat.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For a monatomic ideal gas with $nR=1$ in coordinates $V$, $T$: $dQ=\tfrac32\,dT+(T/V)\,dV$. Take
+    the empirical entropy $s=T^{3/2}V$; then $ds=\tfrac32T^{1/2}V\,dT+T^{3/2}\,dV$, and
+    $dQ=\lambda\,ds$ with $\lambda=1/(T^{1/2}V)$. Take instead $s=\ln(T^{3/2}V)$: now $\lambda=T$. The
+    pair $(\lambda,s)$ is not unique, but the second choice will turn out to be special.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-integrating-denominator" data-term="integrating denominator" data-aliases="integrating denominators|integrating factor">
+  <div class="box-title">Integrating denominator</div>
+  <p>A function $\lambda$ such that a given linear form divided by $\lambda$ is a total differential.
+  If $\lambda$ works with $s$, then for any good monotonic $f$ the function
+  $\lambda^*=\lambda/f'(s)$ works with $s^*=f(s)$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>An integrating denominator turns a path-dependent quantity into a path-independent one: $dQ$
+    integrated round a cycle is the net work, generally not zero, but $dQ/\lambda$ integrated round any
+    cycle vanishes. The freedom in $f$ is exactly the freedom of the empirical entropy scale, so
+    integrating denominators come in infinite families. The task of the next section is to single out
+    one member.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The form $y\,dx-x\,dy$ is not exact (its cross-derivatives are $1$ and $-1$). Yet
+    $y\,dx-x\,dy=y^2\,d(x/y)=x^2\,d(-y/x)=xy\,d\ln(x/y)=(x^2+y^2)\,d\arctan(x/y)$. Four integrating
+    denominators, four functions $s$; each $s$ has the rays $y/x=\text{const}$ as level curves, which
+    are the curves along which the form vanishes. The function $x+y$ is not an integrating
+    denominator.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-intden">
+      <svg id="w-id-svg" viewBox="0 0 420 200" role="img" aria-label="Level curves of a candidate entropy function and a loop for testing an integrating denominator"></svg>
+      <div class="controls" id="w-id-pick">
+        <span>Divide $y\,dx-x\,dy$ by</span>
+        <button data-k="one">$1$</button><button data-k="y2" class="primary">$y^2$</button><button data-k="xy">$xy$</button><button data-k="r2">$x^2+y^2$</button><button data-k="xpy">$x+y$</button>
+      </div>
+      <div class="readout" id="w-id-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-absolute-temperature-and-metrical-entropy">Absolute temperature and metrical entropy</h2>
 <p>Now use the zeroth law. Take two standard systems $K_A$, $K_B$ in diathermic contact, forming
 $K_C$, with the common empirical temperature $t$ as h-coordinate and with $s_A$, $s_B$ replacing one
 d-coordinate of each. Additivity of heat, $dQ_C=dQ_A+dQ_B$, gives</p>
@@ -74,15 +172,72 @@ $$ds_C=\frac{\lambda_A}{\lambda_C}\,ds_A+\frac{\lambda_B}{\lambda_C}\,ds_B .$$
 contain no other coordinates; and since the coordinates of $K_A$ do not occur in $\lambda_B$ and vice
 versa, $t$ can enter $\lambda_A,\lambda_B,\lambda_C$ only through a common factor $T(t)$. Hence</p>
 $$dQ_A=T(t)\,dS_A(s_A),\qquad dQ_B=T(t)\,dS_B(s_B),\qquad S_C=S_A+S_B .$$
-<p>One and the same function $T(t)$ is an integrating denominator for every system whose temperature
-is read on the scale $t$. This universal function is the <strong>absolute temperature</strong>, and
-$S$, with $dS=dQ/T$, is the <strong>metrical entropy</strong>.</p>
-<div class="box quote"><div class="box-title">Metrical entropy</div>
-S is called the metrical entropy (function) of K. It is characterized by its additivity in the
-sense expressed by the equation S<sub>C</sub> = S<sub>A</sub> + S<sub>B</sub>.
-<span class="cite">Buchdahl, Lecture 7</span></div>
 
-<figure class="interactive" id="fig-cycle">
+<div class="box def" id="def-absolute-temperature" data-term="absolute temperature" data-aliases="absolute temperatures|absolute temperature function|absolute scale">
+  <div class="box-title">Absolute temperature</div>
+  <p>The function $T(t)$ of the empirical temperature that is an integrating denominator of the
+  element of heat of <em>every</em> system whose temperature is read on the scale $t$:
+  $dQ=T\,dS$ for each such system. It is fixed up to a constant factor.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Each system separately has infinitely many integrating denominators. What is special about $T$
+    is that it depends on the state only through the temperature, and is the same function for all
+    systems. The proof uses three things only: heat is additive, systems in diathermic contact share
+    $t$, and each $\lambda$ depends only on its own system's coordinates. Since the second system could
+    be anything, one ideal-gas calculation fixes $T(t)$ for the whole world. Its sign is settled in
+    Lecture 9.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Problem 7.1 with numbers: a substance with isothermals $PV=t$ and energy
+    $U=(\alpha+\beta\ln V)\,t$. In coordinates $V,t$, $dQ=(1+\beta)(t/V)\,dV+(\alpha+\beta\ln V)\,dt$.
+    For $dQ/T(t)$ to be exact, the cross-derivatives must agree, which gives $(1+\beta)\,t\,T'=T$, so
+    $T=a\,t^{1/(1+\beta)}$. With $\beta=0.5$, $T\propto t^{2/3}$: doubling $t$ multiplies $T$ by
+    $2^{2/3}=1.587$. (With $\beta=0$ the substance is an ideal gas and $T\propto t$.)</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-abs">
+      <svg id="w-abs-svg" viewBox="0 0 420 200" role="img" aria-label="Loop integral of dQ divided by a power of t, against the power"></svg>
+      <div class="controls">
+        <label>$\beta$ <input type="range" id="w-abs-b" min="0" max="2" step="0.01" value="0.5"><span class="val"></span></label>
+        <label>trial $T=t^{\,p}$, $p$ <input type="range" id="w-abs-p" min="0.2" max="1.4" step="0.005" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-abs-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box quote" id="def-metrical-entropy" data-term="metrical entropy" data-aliases="metrical entropies|metrical entropy function">
+  <div class="box-title">Metrical entropy</div>
+  <p class="q">S is called the metrical entropy (function) of K. It is characterized by its additivity
+  in the sense expressed by the equation S<sub>C</sub> = S<sub>A</sub> + S<sub>B</sub>.</p>
+  <span class="cite">Buchdahl, Lecture 7</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>$S$ is the empirical entropy whose differential is $dQ/T$. Every increasing function of it is
+    still an empirical entropy, but only $S$ (up to an additive constant and a positive factor shared
+    by all systems) adds up over parts. That is why it, and not some other label of the same order of
+    states, appears in the physics. The sign of the factor is chosen so that $S$ increases with $s$;
+    the entropy principle then holds for $S$ word for word.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of a monatomic and one mole of a diatomic ideal gas in diathermic contact, volumes
+    fixed, heated together from 300 K to 600 K. $\Delta S_A=\tfrac32R\ln2=8.64$ J/K,
+    $\Delta S_B=\tfrac52R\ln2=14.41$ J/K. For the compound, $dQ_C/T=4R\,dT/T$, so
+    $\Delta S_C=4R\ln2=23.05$ J/K, the sum. The empirical entropies $e^{S/R}$ of the parts, though just
+    as good at ordering states, do not add.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-additive">
+      <svg id="w-add-svg" viewBox="0 0 420 200" role="img" aria-label="Entropies of two gases and of the compound system as bars"></svg>
+      <div class="controls">
+        <label>$T$ <input type="range" id="w-add-t" min="0.5" max="4" step="0.01" value="2"><span class="val"></span></label>
+        <label>$V_A$ <input type="range" id="w-add-va" min="0.5" max="4" step="0.01" value="1.5"><span class="val"></span></label>
+        <label>$V_B$ <input type="range" id="w-add-vb" min="0.5" max="4" step="0.01" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-add-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-cycle" data-title="Which divisor makes heat exact?">
   <svg id="svg-cycle" viewBox="0 0 640 360" role="img" aria-label="A cycle of an ideal gas in the V-P plane with heat taken in and given out marked"></svg>
   <div class="controls">
     <button id="cy-rect">Reset cycle</button>
@@ -100,19 +255,88 @@ sense expressed by the equation S<sub>C</sub> = S<sub>A</sub> + S<sub>B</sub>.
 that $S$ increases with the empirical entropy $s$; the entropy principle then holds unchanged for
 $S$. The sign of $T$ itself is settled in Lecture 9.</p>
 
-<h2>Systems that are not standard, and the surroundings</h2>
+<h2 id="sec-systems-that-are-not-standard-and-the-surroundings">Systems that are not standard, and the surroundings</h2>
 <p>Two standard systems kept adiabatically apart do not form a standard system. For such a compound,
 $S_C=S_A+S_B$ is taken as the <em>definition</em> of its entropy, and the entropy principle still
 holds (Note 23). Applying it to a system $K$ together with its surroundings $\bar K$, with the
-surroundings changed reversibly, gives for any transition of $K$</p>
-$$\Delta S\ \ge\ \int\frac{dQ}{\bar T},$$
-<p>where $\bar T$ is the temperature of the surroundings. Writing $T$ (the system's) in place of
-$\bar T$, as is common, obscures the meaning, since the system need not have a temperature during an
-irreversible transition.</p>
+surroundings changed reversibly, gives an inequality for any transition of $K$.</p>
+
+<div class="box law" id="def-clausius-inequality" data-kind="Theorem" data-term="Clausius inequality" data-aliases="inequality of Clausius">
+  <div class="box-title">Entropy change and heat from the surroundings</div>
+  <p>If a system $K$ undergoes any transition while its surroundings, at temperature $\bar T$, change
+  reversibly, then $\Delta S\ \ge\ \int dQ/\bar T$, where $dQ$ is the heat taken in by $K$. Equality
+  holds for a reversible transition of $K$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$K$ and its surroundings together are adiabatically isolated, so their total entropy cannot fall.
+    The surroundings, behaving reversibly, lose exactly $\int dQ/\bar T$. The temperature in the
+    integral is that of the surroundings: during an irreversible transition $K$ itself need not have a
+    temperature at all, which is why writing $T$ there, as is common, obscures the meaning.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One kilogram of water ($C=4186$ J/K, taken constant) at 293.15 K is dropped into a large bath at
+    353.15 K. It takes in $Q=4186\times60=251{,}160$ J. Its entropy rises by
+    $C\ln(353.15/293.15)=779.5$ J/K, while $\int dQ/\bar T=Q/353.15=711.2$ J/K. The excess, 68.3 J/K, is
+    the entropy generated by heating across a finite temperature difference.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-clausius">
+      <svg id="w-cl-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy change of a body and heat over bath temperature against the ratio of temperatures"></svg>
+      <div class="controls">
+        <label>body $T_0$ (K) <input type="range" id="w-cl-t0" min="200" max="400" step="1" value="293"><span class="val"></span></label>
+        <label>bath $\bar T$ (K) <input type="range" id="w-cl-tb" min="200" max="400" step="1" value="353"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-cl-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-reservoirs" data-title="Approaching reversibility with many baths">
+  <svg id="svg-res" viewBox="0 0 640 320" role="img" aria-label="One over temperature against temperature with a staircase of bath temperatures"></svg>
+  <div class="controls">
+    <label>Number of baths $N$ <input type="range" id="rs-n" min="1" max="60" step="1" value="3"><span class="val"></span></label>
+    <button id="rs-dir">Cool instead</button>
+  </div>
+  <div class="readout" id="rs-readout"></div>
+  <figcaption>A body of constant heat capacity $C=1$ is taken between $T=1$ and $T=2$ by putting it in
+  contact with $N$ baths in turn, each one step hotter (or colder) than the last. Since $dQ=C\,dT$,
+  the area under the curve $1/T$ is the body's $\Delta S$, and the area under the staircase of
+  $1/\bar T$ is $\int dQ/\bar T$, the entropy the baths give up (or, cooling, take in). Slide $N$:
+  the gap between the two areas is the entropy generated, always positive and shrinking roughly like
+  $1/N$. In the limit the transition is reversible and $\Delta S=\int dQ/\bar T$.</figcaption>
+</figure>
+
 <p>A <strong>perpetual motion machine of the second kind</strong> would be an adiabatically isolated
-device, cycling in its d-coordinates, doing work at the cost of its own energy. After each cycle $U$,
-and with it $S$, would be lower, contradicting the entropy principle. (Since $U$ is bounded below, "perpetual"
-is a misnomer anyway.)</p>
+device, cycling in its d-coordinates, doing work at the cost of its own energy.</p>
+
+<div class="box def" id="def-perpetual-motion-second-kind" data-term="perpetual motion machine of the second kind" data-aliases="perpetual motion of the second kind|perpetual motion machines of the second kind">
+  <div class="box-title">Perpetual motion machine of the second kind</div>
+  <p>An adiabatically isolated system whose d-coordinates vary cyclically and which keeps doing work on
+  its surroundings at the expense of its own energy. The entropy principle forbids it.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>After each cycle the d-coordinates are back where they were but $U$ is lower. Among states with
+    the same d-coordinates, $S$ increases with $U$, so $S$ would have fallen in an adiabatic process.
+    The universal failure to build such a machine is therefore evidence for the second law; Kelvin's
+    form of the law takes that failure as its starting point (Note 24). The argument uses that $U$ has
+    no upper bound, which is what fails for the unusual systems of Lecture 20. "Perpetual" is a misnomer
+    anyway: $U$ is bounded below, so even a working machine would run down.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A device holding one mole of monatomic gas at 300 K, so $U=\tfrac32RT=3741$ J, claims to deliver
+    500 J of work per cycle and return to the same volume. After one cycle $U=3241$ J at the old volume,
+    and $\Delta S=\tfrac32R\ln(3241/3741)=-1.79$ J/K. An adiabatic process with $\Delta S&lt;0$ is
+    impossible, so the claim is false.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-pmm">
+      <svg id="w-pmm-svg" viewBox="0 0 420 200" role="img" aria-label="Entropy against energy at fixed volume with the states after each cycle"></svg>
+      <div class="controls">
+        <label>work per cycle (J) <input type="range" id="w-pmm-w" min="0" max="600" step="10" value="300"><span class="val"></span></label>
+        <label>cycles <input type="range" id="w-pmm-n" min="1" max="10" step="1" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-pmm-out"></div>
+    </div>
+  </details>
+</div>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>A classical ideal gas has the equation of state $PV=RT$. Find its metrical entropy $S(V,T)$.</p>
@@ -125,7 +349,8 @@ $S=\int_{T_1}^{T}\frac{1}{T'}\frac{dU}{dT'}\,dT'+R\ln V+S_1$.</details>
 The second law guarantees that $dQ=dU+\sum P_k\,dx_k$ has integrating denominators. Applied to systems in
 thermal contact, it singles out a universal one, the absolute temperature $T(t)$, and with it the metrical
 entropy $S$, $dS=dQ/T$, which is additive. Both are fixed up to a constant factor. For any transition
-$\Delta S\ge\int dQ/\bar T$.</div>
+$\Delta S\ge\int dQ/\bar T$, and no adiabatically isolated machine can turn its own energy into work cycle
+after cycle.</div>
 </main>
 
 <script>
@@ -141,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const place = (h, F, p) => h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`);
 
   /* ---------- Figure 1: empirical entropy s = U* ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-construct");
     const read = document.getElementById("co-readout");
     let S = [2.4, 1.4], Vr = 1;
@@ -180,10 +405,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     BK.slider("co-v", (v) => { Vr = v; draw(); }, (v) => v.toFixed(2));
     draw();
-  })();
+  });
 
   /* ---------- Figure 2: integrating denominator around a cycle ---------- */
-  (function () {
+  guard("fig", function () {
     const svg = document.getElementById("svg-cycle");
     const read = document.getElementById("cy-readout");
     const init = [[1.0, 3.0], [3.0, 2.2], [3.2, 0.8], [1.2, 1.2]];
@@ -245,7 +470,213 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("cy-rect").addEventListener("click", () => { C = init.map((p) => p.slice()); draw(); });
     document.getElementById("cy-flip").addEventListener("click", () => { C.reverse(); draw(); });
     draw();
-  })();
+  });
+
+  /* ================= definition-box widgets (helpers are hoisted declarations) ================= */
+  function $(id) { return document.getElementById(id); }
+  function guard(name, f) { try { f(); } catch (e) { console.error(name, e); } }
+  function setR(el, html) { el.innerHTML = html; BK.renderMath(el); }
+  function pickBtn(id, cb) {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.classList.toggle("primary", x === b)); cb(b.dataset.k); }));
+  }
+  function knob(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 18, class: "hit" }, g);
+    BK.el("circle", { r: 7, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 10, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  function placeK(h, F, p) { h.setAttribute("transform", `translate(${F.sx(p[0])},${F.sy(p[1])})`); }
+  const M = { l: 44, r: 12, t: 14, b: 28 };
+
+  /* ---------- Widget: element of heat depends on the path ---------- */
+  guard("w-heat", function () {
+    const svg = $("w-heat-svg"), read = $("w-heat-out");
+    const F = BK.frame(svg, { x: [0, 4.2], y: [0, 3.6], xlabel: "V", ylabel: "P", margin: M });
+    const lay = BK.el("g", {}, F.layer);
+    const A = [1, 2]; let B = [3, 1];
+    BK.el("circle", { cx: F.sx(A[0]), cy: F.sy(A[1]), r: 6, class: "f-blue dot" }, F.g);
+    BK.el("text", { x: F.sx(A[0]) - 16, y: F.sy(A[1]) - 8, text: "A", "font-weight": 600 }, F.g);
+    const hB = knob(F.g, "f-orange", "B");
+    function draw() {
+      BK.clear(lay);
+      lay.appendChild(F.path([A, [B[0], A[1]], B], "curve c-red"));
+      lay.appendChild(F.path([A, [A[0], B[1]], B], "curve c-blue dashed"));
+      placeK(hB, F, B);
+      const dU = 1.5 * (B[0] * B[1] - A[0] * A[1]);
+      const W1 = A[1] * (B[0] - A[0]), W2 = B[1] * (B[0] - A[0]);
+      setR(read, `$\\Delta U=${dU.toFixed(3)}$ on both routes. Red (constant $P$ first): $W=${W1.toFixed(3)}$, $Q=${(dU + W1).toFixed(3)}$. ` +
+        `Blue dashed (constant $V$ first): $W=${W2.toFixed(3)}$, $Q=${(dU + W2).toFixed(3)}$. ` +
+        (Math.abs(W1 - W2) < 1e-9 ? `Here the routes coincide.` : `The heat differs by $${Math.abs(W1 - W2).toFixed(3)}$: there is no function $Q$ of state.`));
+    }
+    BK.draggable(hB, svg, F, (x, y) => { B = [BK.num.clamp(x, 0.4, 4), BK.num.clamp(y, 0.3, 3.4)]; draw(); });
+    draw();
+  });
+
+  /* ---------- Widget: integrating denominators of y dx - x dy ---------- */
+  guard("w-intden", function () {
+    const svg = $("w-id-svg"), read = $("w-id-out");
+    const F = BK.frame(svg, { x: [0, 4.4], y: [0, 2.2], xlabel: "x", ylabel: "y", margin: M });
+    const D = {
+      one: { f: () => 1, name: "$1$", s: null },
+      y2: { f: (x, y) => y * y, name: "$y^2$", s: "x/y" },
+      xy: { f: (x, y) => x * y, name: "$xy$", s: "\\ln(x/y)" },
+      r2: { f: (x, y) => x * x + y * y, name: "$x^2+y^2$", s: "\\arctan(x/y)" },
+      xpy: { f: (x, y) => x + y, name: "$x+y$", s: null },
+    };
+    // rays y = kx: the curves along which the form vanishes
+    [0.15, 0.3, 0.5, 0.8, 1.2, 2, 3.5].forEach((k) => F.plot((x) => k * x, "c-muted").setAttribute("stroke-width", 0.8));
+    const lay = BK.el("g", {}, F.layer);
+    const r = 0.42;
+    let c = [2.2, 1.1], key = "y2";
+    const h = knob(F.g, "f-orange", "");
+    function loop(f) {
+      return BK.num.integrate((th) => {
+        const x = c[0] + r * Math.cos(th), y = c[1] + r * Math.sin(th);
+        const dx = -r * Math.sin(th), dy = r * Math.cos(th);
+        return (y * dx - x * dy) / f(x, y);
+      }, 0, 2 * Math.PI, 600);
+    }
+    function draw() {
+      BK.clear(lay);
+      BK.el("circle", { cx: F.sx(c[0]), cy: F.sy(c[1]), r: F.sx(c[0] + r) - F.sx(c[0]), class: "curve c-blue" }, lay);
+      placeK(h, F, c);
+      const d = D[key];
+      const v = loop(d.f), z = Math.abs(v) < 1e-7;
+      const others = Object.keys(D).map((k) => `${D[k].name}: ${Math.abs(loop(D[k].f)) < 1e-7 ? "0" : loop(D[k].f).toFixed(3)}`).join(" · ");
+      setR(read, `Around the blue loop (anticlockwise), $\\oint (y\\,dx-x\\,dy)/\\lambda$ with $\\lambda=$ ${d.name}: ` +
+        (z ? `<span class="ok">0</span>. So $\\lambda$ is an integrating denominator, with $s=${d.s}$, constant along each grey ray.`
+           : `<span class="bad">${v.toFixed(4)}</span>, not zero, so no function $s$ exists for this divisor.`) +
+        ` Drag the loop. All divisors: ${others}.`);
+    }
+    BK.draggable(h, svg, F, (x, y) => { c = [BK.num.clamp(x, 0.55, 3.9), BK.num.clamp(y, 0.55, 1.7)]; draw(); });
+    pickBtn("w-id-pick", (k) => { key = D[k] ? k : "y2"; draw(); });
+    draw();
+  });
+
+  /* ---------- Widget: absolute temperature of Problem 7.1 ---------- */
+  guard("w-abs", function () {
+    const svg = $("w-abs-svg"), read = $("w-abs-out");
+    let b = 0.5, p = 1;
+    // loop V: 1 -> 3 at t = 1, t: 1 -> 2 at V = 3, back at t = 2, back at V = 1; alpha cancels
+    const I = (p) => Math.abs(1 - p) < 1e-7 ? Math.LN2 : (Math.pow(2, 1 - p) - 1) / (1 - p);
+    const loop = (b, p) => Math.log(3) * ((1 + b) * (1 - Math.pow(2, 1 - p)) + b * I(p));
+    function draw() {
+      BK.clear(svg);
+      const ys = BK.num.linspace(0.2, 1.4, 61).map((q) => loop(b, q));
+      const lo = Math.min(...ys, -0.1), hi = Math.max(...ys, 0.1);
+      const F = BK.frame(svg, { x: [0.2, 1.4], y: [lo, hi], xlabel: "p", ylabel: "∮ dQ / t^p", axisAtZero: true, margin: { l: 50, r: 12, t: 14, b: 28 }, fmt: (v) => String(+v.toPrecision(3)) });
+      F.plot((q) => loop(b, q), "c-blue", [0.2, 1.4]);
+      const ps = 1 / (1 + b);
+      BK.el("line", { x1: F.sx(ps), x2: F.sx(ps), y1: F.sy(lo), y2: F.sy(hi), class: "curve c-green dashed", "stroke-width": 1.2 }, F.layer);
+      BK.el("circle", { cx: F.sx(p), cy: F.sy(loop(b, p)), r: 6, class: "f-orange dot" }, F.layer);
+      const v = loop(b, p);
+      setR(read, `Round the loop $1\\le V\\le3$, $1\\le t\\le2$: $\\oint dQ/t^{${p.toFixed(3)}}=${v.toFixed(4)}$. ` +
+        (Math.abs(v) < 2e-3 ? `<span class="ok">Zero</span>: ` : `Not zero. `) +
+        `The integrating denominator that depends on $t$ alone is $T\\propto t^{1/(1+\\beta)}=t^{${ps.toFixed(3)}}$ (green line); only there does every loop give zero.`);
+    }
+    BK.slider("w-abs-b", (v) => { b = v; draw(); });
+    BK.slider("w-abs-p", (v) => { p = v; draw(); }, (v) => v.toFixed(3));
+  });
+
+  /* ---------- Widget: additivity of metrical entropy ---------- */
+  guard("w-additive", function () {
+    const svg = $("w-add-svg"), read = $("w-add-out");
+    const CA = 1.5, CB = 2.5; // nR = 1 for each gas
+    let T = 2, VA = 1.5, VB = 3;
+    function draw() {
+      BK.clear(svg);
+      const SA = CA * Math.log(T) + Math.log(VA), SB = CB * Math.log(T) + Math.log(VB);
+      // compound: integrate dQ_C/T = (CA+CB) dT/T + dVA/VA + dVB/VB from the reference state (1,1,1)
+      const SC = BK.num.integrate((x) => (CA + CB) / x, 1, T) + BK.num.integrate((v) => 1 / v, 1, VA) + BK.num.integrate((v) => 1 / v, 1, VB);
+      const F = BK.frame(svg, { x: [0, 4], y: [-5, 9], xticks: false, ylabel: "S", axisAtZero: true, margin: { l: 40, r: 12, t: 14, b: 22 } });
+      const bars = [["S(A)", SA, "f-blue"], ["S(B)", SB, "f-orange"], ["S(A)+S(B)", SA + SB, "f-purple"], ["S(C)", SC, "f-green"]];
+      bars.forEach(([lab, v, cls], i) => {
+        const x0 = F.sx(i + 0.2), x1 = F.sx(i + 0.8), y0 = F.sy(0), y1 = F.sy(v);
+        BK.el("rect", { x: x0, y: Math.min(y0, y1), width: x1 - x0, height: Math.abs(y1 - y0), class: cls, opacity: 0.8 }, F.g);
+        BK.el("text", { x: (x0 + x1) / 2, y: 196, "text-anchor": "middle", "font-size": 11, text: lab }, F.g);
+      });
+      const e = (x) => Math.exp(x);
+      setR(read, `$S_A=${SA.toFixed(3)}$, $S_B=${SB.toFixed(3)}$, and integrating $dQ_C/T$ for the compound gives $S_C=${SC.toFixed(3)}$: ` +
+        `<span class="ok">$S_C=S_A+S_B$</span>. The equally valid empirical entropies $e^{S}$ do not add: $e^{S_A}+e^{S_B}=${(e(SA) + e(SB)).toFixed(2)}$ but $e^{S_C}=${e(SC).toFixed(2)}$.`);
+    }
+    BK.slider("w-add-t", (v) => { T = v; draw(); });
+    BK.slider("w-add-va", (v) => { VA = v; draw(); });
+    BK.slider("w-add-vb", (v) => { VB = v; draw(); });
+  });
+
+  /* ---------- Widget: Delta S >= int dQ / T_bar for one bath ---------- */
+  guard("w-clausius", function () {
+    const svg = $("w-cl-svg"), read = $("w-cl-out");
+    const C = 4186; // J/K, 1 kg of water
+    let T0 = 293, Tb = 353;
+    const F = BK.frame(svg, { x: [0.5, 2], y: [-1.1, 0.75], xlabel: "T̄ / T₀", ylabel: "per unit C", margin: { l: 44, r: 12, t: 14, b: 28 } });
+    F.plot((x) => Math.log(x), "c-blue", [0.5, 2]);
+    F.plot((x) => 1 - 1 / x, "c-orange dashed", [0.5, 2]);
+    BK.el("text", { x: F.sx(1.62), y: F.sy(0.62), class: "muted", "font-size": 11, text: "ΔS/C = ln x" }, F.g);
+    BK.el("text", { x: F.sx(1.45), y: F.sy(0.12), class: "muted", "font-size": 11, text: "Q/(C T̄) = 1 − 1/x" }, F.g);
+    const lay = BK.el("g", {}, F.layer);
+    function draw() {
+      BK.clear(lay);
+      const x = Tb / T0, dS = C * Math.log(x), q = C * (Tb - T0) / Tb;
+      BK.el("line", { x1: F.sx(x), x2: F.sx(x), y1: F.sy(Math.log(x)), y2: F.sy(1 - 1 / x), class: "curve c-green", "stroke-width": 3 }, lay);
+      BK.el("circle", { cx: F.sx(x), cy: F.sy(Math.log(x)), r: 5, class: "f-blue" }, lay);
+      BK.el("circle", { cx: F.sx(x), cy: F.sy(1 - 1 / x), r: 5, class: "f-orange" }, lay);
+      setR(read, `1 kg of water from ${T0} K into a bath at ${Tb} K: $Q=${(C * (Tb - T0)).toFixed(0)}$ J, $\\Delta S=${dS.toFixed(1)}$ J/K, $\\int dQ/\\bar T=Q/\\bar T=${q.toFixed(1)}$ J/K. ` +
+        `Difference ${(dS - q).toFixed(1)} J/K ${Math.abs(dS - q) < 0.05 ? "(equal temperatures: no transition, equality)" : "&gt; 0 whichever way the heat flows"} (green bar).`);
+    }
+    BK.slider("w-cl-t0", (v) => { T0 = v; draw(); }, (v) => v.toFixed(0));
+    BK.slider("w-cl-tb", (v) => { Tb = v; draw(); }, (v) => v.toFixed(0));
+  });
+
+  /* ---------- Figure: many baths ---------- */
+  guard("reservoirs", function () {
+    const svg = $("svg-res"), read = $("rs-readout");
+    let N = 3, heat = true;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.9, 2.1], y: [0.4, 1.1], xlabel: "T", ylabel: "1/T", margin: { l: 52, r: 16, t: 18, b: 38 } });
+      let sum = 0;
+      for (let k = 1; k <= N; k++) {
+        const a = 1 + (k - 1) / N, b = 1 + k / N;
+        const Tbath = heat ? b : a; // heating: next bath is at the top of the step; cooling: at the bottom
+        sum += (1 / N) / Tbath;
+        BK.el("rect", { x: F.sx(a), y: F.sy(1 / Tbath), width: F.sx(b) - F.sx(a), height: F.sy(0.4) - F.sy(1 / Tbath), class: heat ? "f-orange" : "f-blue", opacity: 0.25 }, F.layer);
+        BK.el("path", { d: `M${F.sx(a)},${F.sy(1 / Tbath)}H${F.sx(b)}`, class: "curve " + (heat ? "c-orange" : "c-blue"), "stroke-width": 1.5 }, F.layer);
+      }
+      F.plot((T) => 1 / T, "c-text", [1, 2]);
+      const dS = heat ? Math.LN2 : -Math.LN2, q = heat ? sum : -sum, gen = dS - q;
+      setR(read, (heat ? "Heating" : "Cooling") + ` through ${N} bath${N > 1 ? "s" : ""}: body $\\Delta S=${dS.toFixed(4)}$, $\\int dQ/\\bar T=${q.toFixed(4)}$. ` +
+        `Entropy generated $\\Delta S-\\int dQ/\\bar T=${gen.toFixed(4)}$ (close to $1/(4N)=${(0.25 / N).toFixed(4)}$ for large $N$).`);
+    }
+    BK.slider("rs-n", (v) => { N = Math.round(v); draw(); }, (v) => v.toFixed(0));
+    $("rs-dir").addEventListener("click", (e) => { heat = !heat; e.currentTarget.textContent = heat ? "Cool instead" : "Heat instead"; draw(); });
+  });
+
+  /* ---------- Widget: perpetual motion of the second kind ---------- */
+  guard("w-pmm", function () {
+    const svg = $("w-pmm-svg"), read = $("w-pmm-out");
+    const R = 8.314, U0 = 1.5 * R * 300;
+    let Wc = 300, N = 3;
+    const S = (U) => 1.5 * R * Math.log(U / U0);
+    const F = BK.frame(svg, { x: [0, 4000], y: [-40, 5], xlabel: "U (J) at fixed volume", ylabel: "S − S₀ (J/K)", margin: { l: 50, r: 12, t: 14, b: 28 }, fmt: (v) => String(v) });
+    F.plot(S, "c-blue", [120, 4000]);
+    const lay = BK.el("g", {}, F.layer);
+    function draw() {
+      BK.clear(lay);
+      let U = U0, k = 0;
+      BK.el("circle", { cx: F.sx(U0), cy: F.sy(0), r: 6, class: "f-green dot" }, lay);
+      while (k < N && U - Wc > 120) { U -= Wc; k++; BK.el("circle", { cx: F.sx(U), cy: F.sy(S(U)), r: 5, class: "f-red dot" }, lay); }
+      const ran = k < N;
+      setR(read, (Wc === 0 ? `No work extracted: nothing changes.` :
+        `After ${k} cycle${k === 1 ? "" : "s"} the gas is back at its volume with $U=${U.toFixed(0)}$ J, so $\\Delta S=\\tfrac32R\\ln(U/U_0)=${S(U).toFixed(2)}$ J/K. ` +
+        `<span class="bad">An adiabatic process cannot lower $S$</span>: the machine is impossible.` +
+        (ran ? ` (It could not even run ${N} cycles: $U$ is bounded below.)` : "")));
+    }
+    BK.slider("w-pmm-w", (v) => { Wc = v; draw(); }, (v) => v.toFixed(0));
+    BK.slider("w-pmm-n", (v) => { N = Math.round(v); draw(); }, (v) => v.toFixed(0));
+  });
 });
 </script>
 </body>

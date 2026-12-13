@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 17 · The Quantum-Statistical Canonical and Grand Canonical Ensembles · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
-  .two-up { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; align-items: center; }
-  @media (max-width: 640px) { .two-up { grid-template-columns: 1fr; } }
+  .mini .controls label { flex-wrap: wrap; }
+  details.widget .caption { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+  .mini button.on { border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body data-lecture="17">
@@ -21,15 +23,48 @@
   still holds, and now the Third Law holds too, because the levels are discrete.</p>
 </header>
 
-<h2>The probability of state</h2>
+<h2 id="sec-the-probability-of-state">The probability of state</h2>
 <p>Classically $\varphi$ depended on the microstate only through the value of $H$. The natural
 quantum counterpart is that $\varphi_j$ depends only on the eigenvalue $E_j$. Guided by the
-classical form Buchdahl simply <em>prescribes</em></p>
-<div class="box law"><div class="box-title">Quantum canonical ensemble</div>
-$$\varphi_j = \gamma\,e^{(F-E_j)/kT},\qquad F = -kT\ln Z,\qquad Z = \gamma\sum_j e^{-E_j/kT},$$
-the sum running over all states (a level of weight $g_j$ contributes $g_j$ terms), and
-$S = -k\sum_j\varphi_j\ln(\varphi_j/\gamma)$.</div>
-<p>and then checks it. Varying the coordinates in $\sum_j\varphi_j = 1$ gives
+classical form Buchdahl simply <em>prescribes</em> it, and checks afterwards that it does its job.</p>
+
+<div class="box law" id="def-canonical-probability-of-state" data-kind="Postulate"
+     data-term="canonical probability of state" data-aliases="quantum canonical ensemble|quantum canonical distribution">
+  <div class="box-title">Quantum canonical ensemble</div>
+  <p>A closed system in diathermic equilibrium is represented by the ensemble whose probability
+  of state is
+  $$\varphi_j = \gamma\,e^{(F-E_j)/kT},\qquad F = -kT\ln Z,\qquad Z = \gamma\sum_j e^{-E_j/kT},$$
+  the sum running over all states (a level of weight $g_j$ contributes $g_j$ terms), and
+  $S = -k\sum_j\varphi_j\ln(\varphi_j/\gamma)$. The constant $\gamma$ is later set to 1.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The form is copied from the classical canonical ensemble with the integral over phase
+    replaced by a sum over stationary states. Nothing is derived: the justification is that
+    it embeds $T\,\delta S = \delta U + \delta W$ (checked below), the Entropy Principle and,
+    new, the Third Law. States of equal energy are equally probable; a state of energy $E$
+    is less probable than the ground state by the factor $e^{-(E-E_0)/kT}$. The entropy formula
+    follows by taking the logarithm: $-k\sum\varphi_j(F-E_j)/kT = (U-F)/T = S$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A two-state system, energies $0$ and $\epsilon$, at $kT = \epsilon$ ($\gamma = 1$):
+    $Z = 1 + e^{-1} = 1.368$, so $\varphi_0 = 0.731$, $\varphi_1 = 0.269$. Then
+    $F = -\epsilon\ln1.368 = -0.313\,\epsilon$, $U = 0.269\,\epsilon$ and
+    $S/k = (U-F)/kT = 0.582$; the other formula gives
+    $-(0.731\ln0.731 + 0.269\ln0.269) = 0.229 + 0.353 = 0.582$, the same.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-can">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Four energy levels and their canonical probabilities"></svg>
+      <div class="controls">
+        <label>$kT$ <input type="range" id="w-can-t" min="0.05" max="4" step="0.05" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-can-out"></div>
+    </div>
+    <p class="caption">Four non-degenerate states. Drag the orange handles to move the upper
+    three energies (the ground state stays at 0); the bars show $\varphi_j$.</p>
+  </details>
+</div>
+
+<p>Varying the coordinates in $\sum_j\varphi_j = 1$ gives
 $\delta(F/T) + T^{-2}\delta T\sum E_j\varphi_j - T^{-1}\sum(\delta E_j)\varphi_j = 0$. Here
 $\sum E_j\varphi_j = U$, and since $\delta E_j$ is the expectation value of $\delta H$ in the
 $j$th state, $\sum(\delta E_j)\varphi_j = -\delta W$. The result is exactly
@@ -37,19 +72,111 @@ $T\,\delta S = \delta U + \delta W$. The Entropy Principle carries over word for
 $\Delta F = kT\sum[(\eta_j - 1)e^{\eta_j}+1]\varphi_j > 0$ for any non-canonical
 $\varphi^*_j = \varphi_je^{\eta_j}$.</p>
 
-<h2>The Third Law is now satisfied</h2>
+<div class="box def" id="def-hellmann-feynman-theorem" data-term="Hellmann–Feynman theorem"
+     data-aliases="Hellmann-Feynman theorem|Hellmann–Feynman">
+  <div class="box-title">Shift of a level under a change of coordinates</div>
+  <p>If a deformation coordinate is changed, every energy eigenvalue shifts by the expectation
+  value of the change of the Hamiltonian in that state:
+  $\delta E_j = \langle j|\delta H|j\rangle$ (today called the Hellmann–Feynman theorem). Hence
+  $\sum_j(\delta E_j)\varphi_j = \overline{\delta H} = -\delta W$: the work done by the system
+  is the ensemble mean of the level shifts, with sign reversed.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Vary $(H - E_j)|j\rangle = 0$ and take the scalar product with $\langle j|$: the term
+    containing $\delta|j\rangle$ drops out because $H$ is hermitian, leaving
+    $\langle j|\delta H|j\rangle = \delta E_j$. Physically, a slow (quasi-static) change of a
+    coordinate leaves the populations alone and moves the levels; the energy change of the
+    ensemble is then pure work. Heat, by contrast, changes the populations at fixed levels.
+    This is the quantum version of the classical $\sum_kP_k\delta x_k = -\overline{\delta H}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A particle in a cube: $E_j\propto V^{-2/3}$, so $\delta E_j = -\tfrac23E_j\,\delta V/V$.
+    Then $\delta W = -\sum\varphi_j\delta E_j = \tfrac23(U/V)\,\delta V$, i.e. $P = 2U/3V$
+    exactly, at any temperature. For a classical monatomic gas $U = \tfrac32NkT$ and this is
+    $PV = NkT$; for the degenerate Fermi gas of Lecture 19 the same relation gives a pressure
+    at $T = 0$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-hf">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Energy levels of a particle in a cube against volume"></svg>
+      <div class="controls">
+        <label>$V/V_0$ <input type="range" id="w-hf-v" min="0.4" max="2" step="0.01" value="1"><span class="val"></span></label>
+        <label>$kT/\epsilon_0$ <input type="range" id="w-hf-t" min="1" max="30" step="0.5" value="8"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-hf-out"></div>
+    </div>
+    <p class="caption">The six lowest levels $E = (a^2+b^2+c^2)\,\epsilon_0(V_0/V)^{2/3}$ (thickness
+    shows the weight). The readout computes the pressure three ways from the full level sum.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-sum-over-states" data-term="sum over states"
+     data-aliases="sums over states|quantum partition function">
+  <div class="box-title">Sum over states</div>
+  <p>$Z = \gamma\sum_je^{-E_j/kT} = \gamma\sum_{\text{levels}}g_je^{-E_j/kT}$, the quantum
+  counterpart of the partition function. All thermodynamics follows from $F = -kT\ln Z$:
+  $S = -\partial F/\partial T$, $U = F + TS$, and the generalised forces from the derivatives
+  with respect to the deformation coordinates.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$Z$ is the normalising denominator of the probabilities, and it plays the role that the
+    integral $\int e^{-H/kT}d\Gamma$ played classically. Its logarithm is additive for
+    independent subsystems ($Z = Z_1Z_2$), which is why $F$ is extensive. Because the sum is
+    dominated by levels within a few $kT$ of the ground level, $Z$ is a convenient "effective
+    number of accessible states", up to the factor $e^{-E_0/kT}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A harmonic oscillator, $E_n = (n+\tfrac12)h\nu$: the geometric series gives
+    $Z = e^{-x/2}/(1-e^{-x})$ with $x = h\nu/kT$. At $kT = h\nu$, $Z = 0.6065/0.6321 = 0.9595$,
+    so $F = -kT\ln Z = +0.041\,h\nu$ (positive because of the zero-point energy), and
+    $U = h\nu[\tfrac12 + 1/(e-1)] = 1.082\,h\nu$.</p>
+  </details>
+</div>
+
+<h2 id="sec-the-third-law-is-now-satisfied">The Third Law is now satisfied</h2>
 <p>Order the levels $E'_0 &lt; E'_1 &lt; \dots$ with weights $g_0, g_1,\dots$. At low enough $T$
 the terms $e^{-E'_i/kT}$ fall off so steeply that only the first survives,
 $Z\approx\gamma g_0e^{-E'_0/kT}$, and</p>
 $$\lim_{T\to0}S = k\ln(\gamma g_0).$$
-<div class="box quote"><div class="box-title">Result</div>
-$S$ thus indeed tends to a finite limit as $T\to0$, a limit which is, moreover, independent of
-the other thermodynamic coordinates.
-<span class="cite">Buchdahl, Lecture 17</span></div>
+
+<div class="box quote" id="def-entropy-at-absolute-zero" data-term="entropy at absolute zero"
+     data-aliases="limit of the entropy as T → 0|entropy at T = 0">
+  <div class="box-title">The entropy as $T\to0$</div>
+  <p class="q">$S$ thus indeed tends to a finite limit as $T\to0$, a limit which is, moreover,
+  independent of the other thermodynamic coordinates.</p>
+  <span class="cite">Buchdahl, Lecture 17</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Only the ground level survives in $Z$ as $T\to0$, so the ensemble ends up spread evenly
+    over the $g_0$ ground states and $S\to k\ln(\gamma g_0)$, which is finite. It is independent
+    of volume, field and so on provided $g_0$ does not depend on them. Classically the
+    integration over phase gave $Z$ a factor such as $T^{3N/2}$, so $S$ contained $\ln T$ and ran
+    off to $-\infty$; the discreteness of the quantum spectrum is what removes that factor.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A mole of a crystal whose atoms each have a twofold degenerate ground level, with no
+    interaction that splits it ($\gamma = 1$): $S\to N_Ak\ln2 = R\ln2 = 5.76$ J/K. If a magnetic
+    field splits the doublet by $\Delta$, then for $kT\ll\Delta$ the ground level is single and
+    $S\to0$: the two limits differ, a reminder that the statement presumes $g_0$ independent of
+    the coordinates. In real materials weak interactions always split such a degeneracy at some
+    low enough temperature.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-s0">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Entropy of a spin-1 against log temperature for a given splitting"></svg>
+      <div class="controls">
+        <label>splitting $b/\epsilon$ (log) <input type="range" id="w-s0-b" min="-3" max="0" step="0.05" value="-2"><span class="val"></span></label>
+        <label>$kT/\epsilon$ (log) <input type="range" id="w-s0-t" min="-4" max="1" step="0.05" value="-1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-s0-out"></div>
+    </div>
+    <p class="caption">A spin-1 whose three states are split to $-b, 0, +b$ by a weak field.
+    Dashed: $\ln 3$, the zero-field ground-level entropy. Lower $T$ below $b$ and watch the
+    plateau end.</p>
+  </details>
+</div>
+
 <p>Formally this is due to discreteness: in the classical theory an integration produced a
 temperature-dependent factor in $Z$ that made $S$ diverge.</p>
 
-<figure class="interactive" id="fig-third">
+<figure class="interactive" id="fig-third" data-title="Entropy at low temperature">
   <div class="two-up">
     <svg viewBox="0 0 260 300" role="img" aria-label="Energy levels with their occupation probabilities"></svg>
     <svg viewBox="0 0 400 300" role="img" aria-label="Entropy against temperature for two values of a coordinate"></svg>
@@ -72,16 +199,134 @@ temperature-dependent factor in $Z$ that made $S$ diverge.</p>
   and stay separated, the classical conflict with the Third Law.</figcaption>
 </figure>
 
-<h2>Grand canonical ensemble and the ideal gas</h2>
+<h2 id="sec-grand-canonical-ensemble-and-the-ideal-gas">Grand canonical ensemble and the ideal gas</h2>
 <p>For an open system the probability that a member holds $N$ particles and is in its $j$th
 state is $\varphi_{Nj} = \gamma_N e^{(-X+\mu N - E_{Nj})/kT}$, with $X = kT\ln\mathcal Z$ and
 $\mathcal Z = \sum_N\sum_j\gamma_N\lambda^Ne^{-E_{Nj}/kT}$.</p>
+
+<div class="box def" id="def-grand-canonical-probability-of-state" data-term="grand canonical probability of state"
+     data-aliases="quantum grand canonical ensemble|grand canonical probabilities of state">
+  <div class="box-title">Grand canonical probability of state</div>
+  <p>For a system with fixed deformation coordinates, in diathermic equilibrium and open to
+  particle exchange, $\varphi_{Nj}$ is the probability that a randomly chosen member of the
+  ensemble contains $N$ particles and is in the $j$th eigenstate of its $N$-particle Hamiltonian:
+  $\varphi_{Nj} = \gamma_N e^{(-X+\mu N-E_{Nj})/kT}$, with the grand potential $X = kT\ln\mathcal Z$ and
+  the absolute activity $\lambda = e^{\mu/kT}$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>It is the canonical form with one more "coordinate" free to fluctuate: each extra
+    particle costs energy but brings the factor $\lambda$. Raising $\mu$ favours members with
+    more particles. Summing $\varphi_{Nj}$ over $j$ gives the probability of $N$ itself, and
+    $\bar N = \lambda\,\partial\ln\mathcal Z/\partial\lambda$. For an ideal gas the constants
+    $\gamma_N$ turn out to be independent of $N$ and may be set to 1.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A single adsorption site that is either empty ($N=0$, energy $0$) or holds one molecule
+    ($N=1$, energy $-\epsilon$). Then $\mathcal Z = 1 + \lambda e^{\epsilon/kT}$ and
+    $\bar N = \lambda e^{\epsilon/kT}/(1+\lambda e^{\epsilon/kT})$. With $\epsilon = 2kT$ and
+    $\mu = -3kT$, $\lambda e^{\epsilon/kT} = e^{-1} = 0.368$ and the site is occupied 27% of the time.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-gc">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Occupation of a single adsorption site against chemical potential"></svg>
+      <div class="controls">
+        <label>$\mu/kT$ <input type="range" id="w-gc-mu" min="-8" max="4" step="0.05" value="-3"><span class="val"></span></label>
+        <label>binding $\epsilon/kT$ <input type="range" id="w-gc-e" min="0" max="5" step="0.05" value="2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-gc-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>Take $N$ identical non-interacting structureless particles (spin allowed) at high
 temperature. A state of the whole system is fixed by the occupation numbers of the
-single-particle levels. At high $T$ the particles are spread over very many levels, so multiply
-occupied levels can be ignored. Then the expansion of $z^N$, with
-$z = \sum_i e^{-\varepsilon_i/kT}$, contains each relevant term exactly $N!$ times:</p>
+single-particle levels.</p>
+
+<div class="box def" id="def-occupation-number" data-term="occupation number"
+     data-aliases="occupation numbers">
+  <div class="box-title">Occupation numbers</div>
+  <p>For $N$ non-interacting identical particles, a stationary state of the whole system is
+  specified by the numbers $n_0, n_1, \dots$ of particles in the one-particle states of energies
+  $\varepsilon_0,\varepsilon_1,\dots$; then $E = \sum_in_i\varepsilon_i$ and $N = \sum_in_i$. For
+  fermions each $n_i$ is 0 or 1; for bosons it is unrestricted.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The allowed wave functions are symmetrised or antisymmetrised products, and such a
+    function is fixed (up to normalisation) by the occupation numbers alone. It is meaningless
+    to ask <em>which</em> particle is in state $i$, only <em>how many</em>. Distinguishable
+    particles would give $N!/\prod_in_i!$ different states for the same set of occupation
+    numbers; identical ones give exactly one.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Three particles, one-particle energies $0, \epsilon, 2\epsilon$. The occupation $(1,1,1)$
+    has $E = 3\epsilon$; for distinguishable particles it would be $3! = 6$ states. The occupation
+    $(2,0,1)$ has $E = 2\epsilon$; it is allowed for bosons only, and would be $3!/2! = 3$ states
+    for distinguishable particles.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-occ">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Single-particle levels; click to add particles"></svg>
+      <div class="controls">
+        <button id="w-occ-b" class="on">bosons</button><button id="w-occ-f">fermions</button><button id="w-occ-clear">empty all</button>
+      </div>
+      <div class="readout" id="w-occ-out"></div>
+    </div>
+    <p class="caption">Click (tap) a level to add a particle; for bosons the count cycles up to
+    4 and back to 0, for fermions each level is either empty or full.</p>
+  </details>
+</div>
+
+<p>At high $T$ the particles are spread over very many levels, so multiply occupied levels can
+be ignored. Then the expansion of $z^N$, with $z = \sum_i e^{-\varepsilon_i/kT}$, contains each
+relevant term exactly $N!$ times:</p>
 $$Z_N = \frac{z^N}{N!},\qquad z = \int g(\varepsilon)e^{-\varepsilon/kT}d\varepsilon = \omega\left(\frac{2\pi mkT}{h^2}\right)^{3/2}V .$$
+
+<div class="box def" id="def-one-particle-partition-function" data-term="one-particle partition function"
+     data-aliases="single-particle partition function|one-particle partition functions">
+  <div class="box-title">One-particle partition function</div>
+  <p>$z = \sum_ie^{-\varepsilon_i/kT}$, the sum over the states of a single particle. For a free
+  particle in a box the levels are so dense that the sum may be replaced by an integral over
+  the density of states, giving $z = \omega V/l^3$ with $l = h/(2\pi mkT)^{1/2}$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$z$ counts, roughly, how many one-particle states are thermally accessible. When $z$ is
+    huge compared with $N$, two particles rarely want the same state, double occupation can be
+    ignored, and $Z_N = z^N/N!$. The integral uses $\int_0^\infty\varepsilon^{1/2}e^{-\varepsilon/kT}d\varepsilon
+    = \tfrac12\sqrt\pi(kT)^{3/2}$. Its linearity in $V$ is what makes $\gamma_N$ independent of
+    $N$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Helium at 300 K: $l = 5.04\times10^{-11}$ m, so in one litre $z = 10^{-3}/(1.28\times10^{-31})
+    = 7.8\times10^{27}$. At atmospheric pressure the litre holds $2.4\times10^{22}$ atoms, about
+    $3\times10^5$ accessible states per atom: the high-temperature condition is amply met.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-z">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Ratio of the exact one-particle sum to the integral against temperature"></svg>
+      <div class="controls">
+        <label>$kT/\epsilon_1$ (log) <input type="range" id="w-z-t" min="-0.5" max="3" step="0.01" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-z-out"></div>
+    </div>
+    <p class="caption">Particle in a cube, $\epsilon_1 = h^2/8mV^{2/3}$. Blue: exact sum over
+    $(a,b,c)$ divided by the integral $(\pi kT/4\epsilon_1)^{3/2}$. Green dashed: the same with the
+    excluded coordinate planes allowed for. Both tend to 1.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-count" data-title="Why z^N/N! at high temperature">
+  <svg viewBox="0 0 640 340" role="img" aria-label="The terms of z squared as a grid of cells"></svg>
+  <div class="controls">
+    <label>$kT/\epsilon_1$ (log scale)
+      <input type="range" id="cn-t" min="0" max="2.5" step="0.01" value="0.6"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="cn-read"></div>
+  <figcaption>Two identical particles in a cube. Each cell $(i,k)$ of the grid is a term
+  $e^{-(\varepsilon_i+\varepsilon_k)/kT}$ of $z^2$ (shading: its size), for the eight lowest
+  one-particle states. A state of the pair is the <em>set</em> $\{i,k\}$, which appears in two
+  cells (blue and red); the diagonal cells (double occupation, marked) are counted once for
+  bosons and not at all for fermions. Raise the temperature and watch the diagonal's share of
+  the total shrink: then both the boson and the fermion sums approach $z^2/2!$. The readout
+  uses the complete sums, not only the cells shown.</figcaption>
+</figure>
+
 <p>Linearity of $\ln\mathcal Z$ in $V$ makes $\gamma^*$ independent of $N$; all the constants may
 be set to 1. With $\omega = 1$ this is <em>formally identical</em> to the classical result, and we
 learn that the classical constant $h$ is Planck's constant. Buchdahl stresses that the $1/N!$
@@ -89,7 +334,30 @@ was already forced in the classical theory (Lecture 15): indistinguishability wi
 is built into the grand ensemble, and is not purely quantum mechanical. For $N$ distinct
 particles of equal mass one simply omits the $1/N!$, consistently with quantum mechanics.</p>
 
-<figure class="interactive" id="fig-heat">
+<div class="box def" id="def-indistinguishability" data-term="indistinguishability"
+     data-aliases="indistinguishable particles|identical particles of one species">
+  <div class="box-title">Indistinguishability and the $1/N!$</div>
+  <p>Particles of one species are not told apart: a state of the system is fixed by how many
+  particles of each species are where, not by which. For $N$ like particles in the
+  high-temperature limit this gives $Z_N = z^N/N!$; for $N$ distinct particles of the same mass
+  the factor $1/N!$ is absent.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A common view holds that the $1/N!$ is a quantum effect patched into classical theory
+    "by hand". Buchdahl disagrees: in the classical grand canonical ensemble of Lecture 15 the
+    $1/N!$ was forced by the formalism itself, because labelling members by the numbers
+    $N_1, N_2,\dots$ of each species already treats particles of one species as interchangeable.
+    Quantum mechanics agrees, and explains it; it does not have to supply it.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two equal boxes of the same gas, $N$ molecules each, at the same $T$ and $P$, are joined.
+    With $Z_N = z^N/N!$ the entropy is extensive and nothing changes, as it should. Without the
+    $1/N!$ the formula would predict an entropy increase of $2Nk\ln2$, the Gibbs paradox. For two
+    <em>different</em> gases the increase $2Nk\ln2$ is real, and the formula for distinct species
+    gives it.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-heat" data-title="Heat capacity of quantised units">
   <svg viewBox="0 0 640 320" role="img" aria-label="Heat capacity of quantum and classical oscillators or of a two-level system"></svg>
   <div class="controls">
     <label>System
@@ -102,11 +370,12 @@ particles of equal mass one simply omits the $1/N!$, consistently with quantum m
   </div>
   <div class="readout" id="ht-read"></div>
   <figcaption>$N$ distinguishable, weakly coupled units, each with level spacing $\epsilon$
-  ($\epsilon = h\nu$ for the oscillator). Blue: quantum heat capacity per unit, computed from
-  $Z = z^N$; dashed: the classical oscillator value $C = Nk$. The oscillator's $C$ climbs to the
-  classical value only when $kT \gtrsim \epsilon$, and vanishes exponentially as $T\to0$. The
-  two-level system has a finite number of states, so its $C$ rises and falls again (Schottky
-  peak, about $0.44\,Nk$); keep this in mind for Lecture 20.</figcaption>
+  ($\epsilon = h\nu$ for the oscillator). Choose the system and move the temperature. Blue:
+  quantum heat capacity per unit, computed from $Z = z^N$; dashed: the classical oscillator value
+  $C = Nk$. The oscillator's $C$ climbs to the classical value only when $kT \gtrsim \epsilon$,
+  and vanishes exponentially as $T\to0$. The two-level system has a finite number of states, so
+  its $C$ rises and falls again (Schottky peak, about $0.44\,Nk$); keep this in mind for
+  Lecture 20.</figcaption>
 </figure>
 
 <div class="box try"><div class="box-title">Try this</div>
@@ -144,67 +413,257 @@ const QS = {
     const e = Math.exp(z);
     return { C: z * z * e / ((1 + e) * (1 + e)), S: Math.log(1 + Math.exp(-z)) + z / (1 + e), U: 1 / (1 + e) };
   },
+  /* canonical statistics of a list of state energies, gamma = 1 */
+  canon(E, kT) {
+    const e0 = Math.min(...E), w = E.map((e) => Math.exp(-(e - e0) / kT)), Zr = w.reduce((a, b) => a + b, 0);
+    const p = w.map((v) => v / Zr), lnZ = Math.log(Zr) - e0 / kT, F = -kT * lnZ;
+    const U = E.reduce((s, e, i) => s + e * p[i], 0);
+    const Sgibbs = -p.reduce((s, q) => s + (q > 0 ? q * Math.log(q) : 0), 0);
+    return { p, Z: Math.exp(lnZ), F, U, S: (U - F) / kT, Sgibbs };
+  },
+  /* cube levels n = a^2+b^2+c^2 with multiplicities, a,b,c <= M */
+  cubeLevels(M) { const m = new Map(); for (let a = 1; a <= M; a++) for (let b = 1; b <= M; b++) for (let c = 1; c <= M; c++) { const n = a * a + b * b + c * c; m.set(n, (m.get(n) || 0) + 1); } return [...m.entries()].sort((x, y) => x[0] - y[0]); },
+  /* sum_{a>=1} exp(-a^2 x) */
+  s1(x) { let t = 0; for (let a = 1; a < 100000; a++) { const v = Math.exp(-a * a * x); t += v; if (v < 1e-17 * t) break; } return t; },
 };
 /*NUM-END*/
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- figure 1 ---------- */
-  const [svgL, svgR] = document.querySelectorAll("#fig-third svg");
-  const read = document.getElementById("th-read");
-  let kT = 0.6, g0 = 2, r = 2;
-  function draw() {
-    BK.clear(svgL); BK.clear(svgR);
-    // level diagram
-    const nl = 8, ps = QS.probs(1 / kT, g0, nl);
-    const y0 = 270, dy = 30, x0 = 60, wmax = 180;
-    BK.el("text", { x: 10, y: 18, "font-size": 12, class: "muted", text: "levels (spacing Δ) and φ per level" }, svgL);
-    ps.forEach((p, j) => {
-      const y = y0 - j * dy;
-      BK.el("line", { x1: x0 - 30, x2: x0 - 6, y1: y, y2: y, class: "axis" }, svgL);
-      BK.el("text", { x: 6, y: y + 4, "font-size": 11, class: "muted", text: j === 0 ? `g=${g0}` : `${j}Δ` }, svgL);
-      BK.el("rect", { x: x0, y: y - 9, width: Math.max(0.5, wmax * p), height: 18, class: "f-blue", "fill-opacity": 0.75 }, svgL);
-      BK.el("text", { x: x0 + wmax * p + 4, y: y + 4, "font-size": 11, text: p.toFixed(3) }, svgL);
-    });
-    // entropy curves
-    const ymax = Math.max(2.2, Math.log(g0) + 1.2);
-    const F = BK.frame(svgR, { x: [0, 3], y: [-1.5, ymax], xlabel: "kT/Δ", ylabel: "S/k", axisAtZero: true, xticks: [0, 1, 2, 3], margin: { l: 40, r: 10, t: 16, b: 36 } });
-    F.plot((t) => QS.Sclass(t), "c-blue dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
-    F.plot((t) => QS.Sclass(t / r), "c-red dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
-    F.plot((t) => QS.model(1 / t, g0).S, "c-blue", [0.01, 3]);
-    F.plot((t) => QS.model(r / t, g0).S, "c-red", [0.01, 3]);
-    F.path([[0, Math.log(g0)], [3, Math.log(g0)]], "curve c-green dashed").setAttribute("stroke-width", 1);
-    BK.el("text", { x: F.sx(2.95), y: F.sy(Math.log(g0)) - 5, "text-anchor": "end", "font-size": 11, text: "ln g₀" }, F.layer);
-    F.path([[kT, -1.5], [kT, ymax]], "curve c-muted").setAttribute("stroke-width", 1);
-    const s1 = QS.model(1 / kT, g0).S, s2 = QS.model(r / kT, g0).S;
-    read.innerHTML = `kT = ${kT.toFixed(2)}Δ: S/k = ${s1.toFixed(4)} (spacing Δ) and ${s2.toFixed(4)} (spacing ${r.toFixed(2)}Δ). Limit as T → 0: ln g₀ = ${Math.log(g0).toFixed(4)} for both.
-      Classical oscillator: ${QS.Sclass(kT).toFixed(3)} and ${QS.Sclass(kT / r).toFixed(3)}, diverging as T → 0.`;
-  }
-  BK.slider("th-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
-  BK.slider("th-g", (v) => { g0 = v; draw(); }, (v) => v.toFixed(0));
-  BK.slider("th-r", (v) => { r = v; draw(); }, (v) => v.toFixed(2));
+  const safe = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
 
-  /* ---------- figure 2 ---------- */
-  const svg2 = document.querySelector("#fig-heat svg"), read2 = document.getElementById("ht-read"), sel = document.getElementById("ht-sys");
-  let t2 = 0.3;
-  function draw2() {
-    BK.clear(svg2);
-    const sys = sel.value, fn = sys === "osc" ? QS.osc : QS.two;
-    const F = BK.frame(svg2, { x: [0, 2.5], y: [0, 1.2], xlabel: "kT/ε", ylabel: "C/Nk", yticks: [0, 0.25, 0.5, 0.75, 1] });
-    F.path([[0, 1], [2.5, 1]], "curve c-muted dashed");
-    F.plot((t) => fn(1 / t).C, "c-blue", [0.005, 2.5], 500);
-    const v = fn(1 / t2);
-    F.path([[t2, 0], [t2, 1.2]], "curve c-muted").setAttribute("stroke-width", 1);
-    BK.el("circle", { cx: F.sx(t2), cy: F.sy(v.C), r: 5, class: "f-orange" }, F.layer);
-    if (sys === "osc") {
-      read2.innerHTML = `kT = ${t2.toFixed(2)}hν. Quantum: C = ${v.C.toFixed(4)} Nk, U = ${(v.U).toFixed(4)} Nhν (zero-point ½hν included), S = ${v.S.toFixed(4)} Nk.
-        Classical: C = Nk, U = ${t2.toFixed(4)} Nhν, S = ${(1 + Math.log(t2)).toFixed(4)} Nk.`;
-    } else {
-      read2.innerHTML = `kT = ${t2.toFixed(2)}ε. C = ${v.C.toFixed(4)} Nk, U = ${v.U.toFixed(4)} Nε, S = ${v.S.toFixed(4)} Nk (at most ln 2 = 0.6931).
-        Only two states per unit: U can never exceed ½Nε at positive T, and C → 0 at both ends.`;
+  /* ---------- figure: third law ---------- */
+  safe("fig-third", () => {
+    const [svgL, svgR] = document.querySelectorAll("#fig-third svg");
+    const read = document.getElementById("th-read");
+    let kT = 0.6, g0 = 2, r = 2;
+    function draw() {
+      BK.clear(svgL); BK.clear(svgR);
+      const nl = 8, ps = QS.probs(1 / kT, g0, nl);
+      const y0 = 270, dy = 30, x0 = 60, wmax = 180;
+      BK.el("text", { x: 10, y: 18, "font-size": 12, class: "muted", text: "levels (spacing Δ) and φ per level" }, svgL);
+      ps.forEach((p, j) => {
+        const y = y0 - j * dy;
+        BK.el("line", { x1: x0 - 30, x2: x0 - 6, y1: y, y2: y, class: "axis" }, svgL);
+        BK.el("text", { x: 6, y: y + 4, "font-size": 11, class: "muted", text: j === 0 ? `g=${g0}` : `${j}Δ` }, svgL);
+        BK.el("rect", { x: x0, y: y - 9, width: Math.max(0.5, wmax * p), height: 18, class: "f-blue", "fill-opacity": 0.75 }, svgL);
+        BK.el("text", { x: x0 + wmax * p + 4, y: y + 4, "font-size": 11, text: p.toFixed(3) }, svgL);
+      });
+      const ymax = Math.max(2.2, Math.log(g0) + 1.2);
+      const F = BK.frame(svgR, { x: [0, 3], y: [-1.5, ymax], xlabel: "kT/Δ", ylabel: "S/k", axisAtZero: true, xticks: [0, 1, 2, 3], margin: { l: 40, r: 10, t: 16, b: 36 } });
+      F.plot((t) => QS.Sclass(t), "c-blue dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
+      F.plot((t) => QS.Sclass(t / r), "c-red dashed", [0.005, 3]).setAttribute("stroke-width", 1.4);
+      F.plot((t) => QS.model(1 / t, g0).S, "c-blue", [0.01, 3]);
+      F.plot((t) => QS.model(r / t, g0).S, "c-red", [0.01, 3]);
+      F.path([[0, Math.log(g0)], [3, Math.log(g0)]], "curve c-green dashed").setAttribute("stroke-width", 1);
+      BK.el("text", { x: F.sx(2.95), y: F.sy(Math.log(g0)) - 5, "text-anchor": "end", "font-size": 11, text: "ln g₀" }, F.layer);
+      F.path([[kT, -1.5], [kT, ymax]], "curve c-muted").setAttribute("stroke-width", 1);
+      const s1 = QS.model(1 / kT, g0).S, s2 = QS.model(r / kT, g0).S;
+      read.innerHTML = `kT = ${kT.toFixed(2)}Δ: S/k = ${s1.toFixed(4)} (spacing Δ) and ${s2.toFixed(4)} (spacing ${r.toFixed(2)}Δ). Limit as T → 0: ln g₀ = ${Math.log(g0).toFixed(4)} for both.
+        Classical oscillator: ${QS.Sclass(kT).toFixed(3)} and ${QS.Sclass(kT / r).toFixed(3)}, diverging as T → 0.`;
     }
-  }
-  BK.slider("ht-t", (v) => { t2 = v; draw2(); }, (v) => v.toFixed(2));
-  sel.addEventListener("change", draw2);
+    BK.slider("th-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("th-g", (v) => { g0 = v; draw(); }, (v) => v.toFixed(0));
+    BK.slider("th-r", (v) => { r = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- figure: heat capacity ---------- */
+  safe("fig-heat", () => {
+    const svg2 = document.querySelector("#fig-heat svg"), read2 = document.getElementById("ht-read"), sel = document.getElementById("ht-sys");
+    let t2 = 0.3;
+    function draw2() {
+      BK.clear(svg2);
+      const sys = sel.value === "two" ? "two" : "osc", fn = sys === "osc" ? QS.osc : QS.two;
+      const F = BK.frame(svg2, { x: [0, 2.5], y: [0, 1.2], xlabel: "kT/ε", ylabel: "C/Nk", yticks: [0, 0.25, 0.5, 0.75, 1] });
+      F.path([[0, 1], [2.5, 1]], "curve c-muted dashed");
+      F.plot((t) => fn(1 / t).C, "c-blue", [0.005, 2.5], 500);
+      const v = fn(1 / t2);
+      F.path([[t2, 0], [t2, 1.2]], "curve c-muted").setAttribute("stroke-width", 1);
+      BK.el("circle", { cx: F.sx(t2), cy: F.sy(v.C), r: 5, class: "f-orange" }, F.layer);
+      if (sys === "osc") {
+        read2.innerHTML = `kT = ${t2.toFixed(2)}hν. Quantum: C = ${v.C.toFixed(4)} Nk, U = ${(v.U).toFixed(4)} Nhν (zero-point ½hν included), S = ${v.S.toFixed(4)} Nk.
+          Classical: C = Nk, U = ${t2.toFixed(4)} Nhν, S = ${(1 + Math.log(t2)).toFixed(4)} Nk.`;
+      } else {
+        read2.innerHTML = `kT = ${t2.toFixed(2)}ε. C = ${v.C.toFixed(4)} Nk, U = ${v.U.toFixed(4)} Nε, S = ${v.S.toFixed(4)} Nk (at most ln 2 = 0.6931).
+          Only two states per unit: U can never exceed ½Nε at positive T, and C → 0 at both ends.`;
+      }
+    }
+    BK.slider("ht-t", (v) => { t2 = v; draw2(); }, (v) => v.toFixed(2));
+    sel.addEventListener("change", draw2);
+  });
+
+  /* ---------- figure: z^N / N! counting ---------- */
+  safe("fig-count", () => {
+    const svg = document.querySelector("#fig-count svg"), read = document.getElementById("cn-read");
+    const lev = QS.cubeLevels(6), states = [];
+    lev.forEach(([n, g]) => { for (let i = 0; i < g; i++) states.push(n); });
+    const M = 8, st = states.slice(0, M), cell = 34, gx = 70, gy = 34;
+    function draw(u) {
+      const kT = Math.pow(10, u), x = 1 / kT; // energies in units eps1, n = a^2+b^2+c^2
+      BK.clear(svg);
+      const wmax = Math.exp(-2 * st[0] * x);
+      BK.el("text", { x: gx + M * cell / 2, y: 18, "text-anchor": "middle", "font-size": 12, class: "muted", text: "state k of the second particle (energy in ε₁)" }, svg);
+      BK.el("text", { x: 16, y: gy + M * cell / 2, "font-size": 12, class: "muted", transform: `rotate(-90 16 ${gy + M * cell / 2})`, "text-anchor": "middle", text: "state i of the first" }, svg);
+      for (let i = 0; i < M; i++) {
+        BK.el("text", { x: gx - 6, y: gy + i * cell + cell / 2 + 4, "text-anchor": "end", "font-size": 11, class: "muted", text: String(st[i]) }, svg);
+        BK.el("text", { x: gx + i * cell + cell / 2, y: gy + M * cell + 14, "text-anchor": "middle", "font-size": 11, class: "muted", text: String(st[i]) }, svg);
+        for (let k = 0; k < M; k++) {
+          const w = Math.exp(-(st[i] + st[k]) * x) / wmax;
+          const cls = i === k ? "f-orange" : i < k ? "f-blue" : "f-red";
+          BK.el("rect", { x: gx + k * cell, y: gy + i * cell, width: cell - 2, height: cell - 2, class: cls, "fill-opacity": (0.08 + 0.85 * w).toFixed(3) }, svg);
+          if (i === k) BK.el("text", { x: gx + k * cell + cell / 2 - 1, y: gy + i * cell + cell / 2 + 4, "text-anchor": "middle", "font-size": 12, text: "×" }, svg);
+        }
+      }
+      const z1 = Math.pow(QS.s1(x), 3), z2 = Math.pow(QS.s1(2 * x), 3);
+      const cl = z1 * z1 / 2, ZB = (z1 * z1 + z2) / 2, ZF = (z1 * z1 - z2) / 2, diag = z2 / (z1 * z1);
+      const X = 380, lines = [
+        ["Complete sums at this T", 600], [`z = Σ e^(−ε/kT) = ${z1 < 1e4 ? z1.toFixed(2) : z1.toExponential(3)}`, 400],
+        [`diagonal share of z²: ${(100 * diag).toPrecision(3)}%`, 400], ["", 400],
+        [`bosons   Z₂ = (z² + z₂)/2`, 400], [`   ratio to z²/2!: ${(ZB / cl).toFixed(5)}`, 400],
+        [`fermions Z₂ = (z² − z₂)/2`, 400], [`   ratio to z²/2!: ${(ZF / cl).toFixed(5)}`, 400],
+        ["", 400], ["z₂ = Σ e^(−2ε/kT): pairs in one state", 400]];
+      lines.forEach(([s, wgt], i) => BK.el("text", { x: X, y: 46 + 24 * i, "font-size": 13, "font-weight": wgt, text: s }, svg));
+      read.innerHTML = `kT = ${kT.toFixed(kT < 10 ? 2 : 0)} ε₁. The diagonal terms make up ${(100 * diag).toPrecision(3)}% of z², so the boson and fermion sums differ from z²/2! by ±${(100 * diag).toPrecision(3)}%.
+        ${diag < 1e-3 ? "<span class='ok'>Double occupation is negligible: Z₂ = z²/2! is an excellent approximation.</span>" : "At this low temperature only a few states are accessible and the statistics matter."}`;
+    }
+    BK.slider("cn-t", draw, (u) => Math.pow(10, u).toPrecision(3));
+  });
+
+  /* ================= definition-box widgets ================= */
+
+  /* ---------- canonical probabilities with draggable levels ---------- */
+  safe("w-can", () => {
+    const svg = document.querySelector("#w-can svg"), out = document.getElementById("w-can-out");
+    const F = BK.frame(svg, { x: [0, 10], y: [-0.2, 4.2], ylabel: "energy", xticks: false, yticks: [0, 1, 2, 3, 4], margin: { l: 40, r: 10, t: 14, b: 12 }, grid: false });
+    const layer = BK.el("g", {}, F.layer);
+    let E = [0, 0.8, 1.6, 3], kT = 1;
+    const handles = [1, 2, 3].map(() => BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F.g));
+    function draw() {
+      const r = QS.canon(E, kT);
+      BK.clear(layer);
+      E.forEach((e, j) => {
+        BK.el("line", { x1: F.sx(0.4), x2: F.sx(3), y1: F.sy(e), y2: F.sy(e), class: "axis", "stroke-width": 2.5 }, layer);
+        BK.el("rect", { x: F.sx(3.6), y: F.sy(e) - 7, width: Math.max(0.5, F.sx(3.6 + 5.4 * r.p[j]) - F.sx(3.6)), height: 14, class: "f-blue", "fill-opacity": 0.75 }, layer);
+        BK.el("text", { x: F.sx(3.6 + 5.4 * r.p[j]) + 4, y: F.sy(e) + 4, "font-size": 11, text: `φ${"₀₁₂₃"[j]} = ${r.p[j].toFixed(3)}` }, layer);
+      });
+      [1, 2, 3].forEach((j, k) => { handles[k].setAttribute("cx", F.sx(3)); handles[k].setAttribute("cy", F.sy(E[j])); });
+      out.innerHTML = `kT = ${kT.toFixed(2)}: Z = ${r.Z.toFixed(4)}, F = −kT ln Z = ${r.F.toFixed(4)}, U = Σ E<sub>j</sub>φ<sub>j</sub> = ${r.U.toFixed(4)}.
+        S/k = (U − F)/kT = <b>${r.S.toFixed(4)}</b>; −Σ φ<sub>j</sub> ln φ<sub>j</sub> = <b>${r.Sgibbs.toFixed(4)}</b> (at most ln 4 = 1.3863).`;
+    }
+    handles.forEach((h, k) => BK.draggable(h, svg, F, (x, y) => { E[k + 1] = BK.num.clamp(y, 0, 4); draw(); }));
+    BK.slider("w-can-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- Hellmann-Feynman: pressure of a particle in a box ---------- */
+  safe("w-hf", () => {
+    const svg = document.querySelector("#w-hf svg"), out = document.getElementById("w-hf-out");
+    const levels = QS.cubeLevels(32).filter(([n]) => n <= 2000);
+    let V = 1, kT = 8;
+    const stats = (V) => {
+      const s = Math.pow(V, -2 / 3); let Z = 0, U = 0, Pm = 0;
+      levels.forEach(([n, g]) => { const e = n * s, w = g * Math.exp(-(e - 3 * s) / kT); Z += w; U += e * w; Pm += (2 / 3) * e / V * w; });
+      return { lnZ: Math.log(Z) - 3 * s / kT, U: U / Z, P: Pm / Z };
+    };
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.4, 2], y: [0, 30], xlabel: "V/V₀", ylabel: "E/ε₀", xticks: [0.5, 1, 1.5, 2], yticks: [0, 10, 20, 30], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      levels.slice(0, 6).forEach(([n, g]) => { const p = F.plot((v) => n * Math.pow(v, -2 / 3), "c-blue", [0.4, 2], 80); p.setAttribute("stroke-width", 1 + 0.8 * g); p.setAttribute("opacity", 0.8); });
+      F.path([[V, 0], [V, 30]], "curve c-orange").setAttribute("stroke-width", 1.5);
+      const r = stats(V), h = 1e-4, Fp = -kT * stats(V + h).lnZ, Fm = -kT * stats(V - h).lnZ, Pnum = -(Fp - Fm) / (2 * h);
+      out.innerHTML = `V = ${V.toFixed(2)} V₀, kT = ${kT.toFixed(1)} ε₀. Pressure from the level shifts, −Σ φ<sub>j</sub> ∂E<sub>j</sub>/∂V = <b>${r.P.toFixed(4)}</b>;
+        from −∂F/∂V = ${Pnum.toFixed(4)}; from 2U/3V = ${(2 * r.U / (3 * V)).toFixed(4)} (units ε₀/V₀). Classical kT/V = ${(kT / V).toFixed(4)}: the ${(100 * (r.P * V / kT - 1)).toFixed(1)}% excess comes from the discreteness of the levels and fades as kT/ε₀ grows.`;
+    }
+    BK.slider("w-hf-v", (v) => { V = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-hf-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(1));
+  });
+
+  /* ---------- entropy at T -> 0 for a weakly split spin-1 ---------- */
+  safe("w-s0", () => {
+    const svg = document.querySelector("#w-s0 svg"), out = document.getElementById("w-s0-out");
+    let lb = -2, lt = -1;
+    const S = (b, kT) => QS.canon([-b, 0, b], kT).S;
+    function draw() {
+      BK.clear(svg);
+      const b = Math.pow(10, lb), kT = Math.pow(10, lt);
+      const F = BK.frame(svg, { x: [-4, 1], y: [0, 1.25], xlabel: "log₁₀(kT/ε)", ylabel: "S/k", xticks: [-4, -3, -2, -1, 0, 1], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      F.path([[-4, Math.log(3)], [1, Math.log(3)]], "curve c-green dashed").setAttribute("stroke-width", 1.2);
+      BK.el("text", { x: F.sx(0.95), y: F.sy(Math.log(3)) - 5, "text-anchor": "end", "font-size": 11, text: "ln 3" }, F.g);
+      F.plot((u) => S(b, Math.pow(10, u)), "c-blue");
+      F.path([[lb, 0], [lb, 1.25]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      const s = S(b, kT);
+      BK.el("circle", { cx: F.sx(lt), cy: F.sy(s), r: 6, class: "f-orange" }, F.layer);
+      out.innerHTML = `Splitting b = ${b.toPrecision(2)} ε, kT = ${kT.toPrecision(2)} ε: S/k = <b>${s.toFixed(4)}</b>.
+        ${kT < 0.2 * b ? "kT ≪ b: only the lowest state is occupied, S → k ln 1 = 0." : kT > 5 * b ? "kT ≫ b: the three states look degenerate, S ≈ k ln 3." : "kT ≈ b: crossing over between the two limits."}`;
+    }
+    BK.slider("w-s0-b", (v) => { lb = v; draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+    BK.slider("w-s0-t", (v) => { lt = v; draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+  });
+
+  /* ---------- grand canonical: adsorption site ---------- */
+  safe("w-gc", () => {
+    const svg = document.querySelector("#w-gc svg"), out = document.getElementById("w-gc-out");
+    let mu = -3, eb = 2;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-8, 4], y: [0, 1.05], xlabel: "μ/kT", ylabel: "N̄", xticks: [-8, -6, -4, -2, 0, 2, 4], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      const nbar = (m) => { const a = Math.exp(m + eb); return a / (1 + a); };
+      F.plot(nbar, "c-blue");
+      const n = nbar(mu), a = Math.exp(mu + eb);
+      BK.el("circle", { cx: F.sx(mu), cy: F.sy(n), r: 6, class: "f-orange" }, F.layer);
+      out.innerHTML = `λ = e<sup>μ/kT</sup> = ${Math.exp(mu).toPrecision(3)}; 𝒵 = 1 + λe<sup>ε/kT</sup> = ${(1 + a).toPrecision(4)}.
+        φ(N = 0) = ${(1 / (1 + a)).toFixed(3)}, φ(N = 1) = ${(a / (1 + a)).toFixed(3)}: N̄ = <b>${n.toFixed(3)}</b>, ΔN = ${Math.sqrt(n * (1 - n)).toFixed(3)}. Half filling at μ = −ε.`;
+    }
+    BK.slider("w-gc-mu", (v) => { mu = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-gc-e", (v) => { eb = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- occupation numbers ---------- */
+  safe("w-occ", () => {
+    const svg = document.querySelector("#w-occ svg"), out = document.getElementById("w-occ-out");
+    const L = 5, n = [2, 1, 0, 1, 0];
+    let fermi = false;
+    const bB = document.getElementById("w-occ-b"), bF = document.getElementById("w-occ-f");
+    const fact = (k) => (k < 2 ? 1 : k * fact(k - 1));
+    function draw() {
+      BK.clear(svg);
+      BK.el("text", { x: 10, y: 16, "font-size": 12, class: "muted", text: "one-particle levels εᵢ = i·ε (click a level)" }, svg);
+      for (let i = 0; i < L; i++) {
+        const y = 180 - i * 34;
+        const row = BK.el("rect", { x: 40, y: y - 16, width: 300, height: 30, class: "f-surface hot", "fill-opacity": 0.01 }, svg);
+        row.addEventListener("pointerdown", (e) => { e.preventDefault(); n[i] = fermi ? 1 - Math.min(1, n[i]) : (n[i] + 1) % 5; draw(); });
+        BK.el("line", { x1: 50, x2: 330, y1: y, y2: y, class: "axis", "stroke-width": 2 }, svg);
+        BK.el("text", { x: 12, y: y + 4, "font-size": 11, class: "muted", text: `${i}ε` }, svg);
+        for (let k = 0; k < n[i]; k++) BK.el("circle", { cx: 80 + 26 * k, cy: y - 8, r: 8, class: "f-blue", style: "pointer-events:none" }, svg);
+        BK.el("text", { x: 350, y: y + 4, "font-size": 12, text: `n${"₀₁₂₃₄"[i]} = ${n[i]}` }, svg);
+      }
+      const N = n.reduce((a, b) => a + b, 0), E = n.reduce((s, k, i) => s + k * i, 0);
+      const ways = fact(N) / n.reduce((p, k) => p * fact(k), 1);
+      out.innerHTML = `Occupation numbers (${n.join(", ")}): N = ${N}, E = ${E}ε. For identical particles this is <b>one</b> state;
+        distinguishable particles would realise it in N!/Πn<sub>i</sub>! = ${ways} ways.
+        ${n.some((k) => k > 1) ? "Some level holds more than one particle: allowed for bosons only." : "No level is doubly occupied: allowed for bosons and fermions."}`;
+    }
+    const setMode = (f) => { fermi = f; bB.classList.toggle("on", !f); bF.classList.toggle("on", f); if (f) for (let i = 0; i < L; i++) n[i] = Math.min(1, n[i]); draw(); };
+    bB.addEventListener("click", () => setMode(false));
+    bF.addEventListener("click", () => setMode(true));
+    document.getElementById("w-occ-clear").addEventListener("click", () => { for (let i = 0; i < L; i++) n[i] = 0; draw(); });
+    draw();
+  });
+
+  /* ---------- one-particle partition function: sum vs integral ---------- */
+  safe("w-z", () => {
+    const svg = document.querySelector("#w-z svg"), out = document.getElementById("w-z-out");
+    const ratio = (u) => { const x = Math.pow(10, -u), s = QS.s1(x), I = 0.5 * Math.sqrt(Math.PI / x); return [Math.pow(s / I, 3), Math.pow(s / (I - 0.5), 3)]; };
+    const F = BK.frame(svg, { x: [-0.5, 3], y: [0, 1.2], xlabel: "log₁₀(kT/ε₁)", ylabel: "sum / integral", xticks: [0, 1, 2, 3], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.path([[-0.5, 1], [3, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    F.plot((u) => ratio(u)[0], "c-blue", [-0.5, 3], 200);
+    F.plot((u) => (u > 0.05 ? ratio(u)[1] : NaN), "c-green dashed", [-0.5, 3], 200);
+    const dot = BK.el("circle", { r: 6, class: "f-orange" }, F.layer);
+    BK.slider("w-z-t", (u) => {
+      const [r, rc] = ratio(u), x = Math.pow(10, -u);
+      dot.setAttribute("cx", F.sx(u)); dot.setAttribute("cy", F.sy(r));
+      out.innerHTML = `kT = ${Math.pow(10, u).toPrecision(3)} ε₁: exact z = ${Math.pow(QS.s1(x), 3).toPrecision(4)}, integral (πkT/4ε₁)<sup>3/2</sup> = ${Math.pow(0.5 * Math.sqrt(Math.PI / x), 3).toPrecision(4)}.
+        Ratio <b>${r.toFixed(4)}</b>${u > 0.05 ? `; with the surface correction ${rc.toFixed(4)}` : ""}. For a real gas kT/ε₁ is of order 10¹⁵, so the integral is exact for all purposes.`;
+    }, (u) => Math.pow(10, u).toPrecision(3));
+  });
 });
 </script>
 </body>

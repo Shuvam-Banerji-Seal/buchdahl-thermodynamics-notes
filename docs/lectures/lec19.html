@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 19 · Ideal Fermion and Boson Gases · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
+<style>
+  .mini .controls label { flex-wrap: wrap; }
+  details.widget .caption { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+  .mini button.on { border-color: var(--accent); color: var(--accent); }
+</style>
 </head>
 <body data-lecture="19">
 <main class="wrap">
@@ -17,40 +23,192 @@
   bosons condense into the ground state; photons give Planck's law.</p>
 </header>
 
-<h2>The grand partition function of an ideal quantum gas</h2>
+<h2 id="sec-the-grand-partition-function-of-an-ideal-quantum-gas">The grand partition function of an ideal quantum gas</h2>
 <p>Take non-interacting, non-relativistic, structureless particles (spin allowed) in a box.
 Write $\eta_i = \lambda e^{-\beta\varepsilon_i}$ for each single-particle level. Because the
 grand ensemble sums over all $N$ anyway, the occupation numbers $n_i$ can be summed
 independently: $n_i\in\{0,1\}$ for fermions, unrestricted for bosons. So</p>
-<div class="box law"><div class="box-title">Ideal quantum gases</div>
-$$\mathcal Z = \prod_i(1\pm\eta_i)^{\pm1},\qquad X = \pm kT\sum_i\ln(1\pm\eta_i),\qquad \bar n_k = \frac{\eta_k}{1\pm\eta_k} = \frac{1}{\lambda^{-1}e^{\beta\varepsilon_k}\pm1},$$
-upper signs for fermions, lower for bosons.</div>
-<p>The relative fluctuation of an occupation number is $(\delta n_k/\bar n_k)^2 = 1/\bar n_k \mp 1$:
-for a highly occupied boson level it is of order one. Comparing with the classical limit
-$\mathcal Z = e^{\lambda z}$ shows that classical behaviour requires all $\eta_i\ll1$, i.e.
-$\lambda\ll1$.</p>
-<div class="box quote"><div class="box-title">Definition</div>
-… the condition that quantum effects can be disregarded is that $\zeta = Nl^3/\omega V \ll 1$.
-When this is the case we call the gas non-degenerate.
-<span class="cite">Buchdahl, Lecture 19</span></div>
 
-<h2>Fermions</h2>
+<div class="box law" id="def-ideal-quantum-gas" data-term="ideal quantum gas"
+     data-aliases="ideal quantum gases|ideal Fermi gas|ideal Bose gas">
+  <div class="box-title">Ideal quantum gases</div>
+  $$\mathcal Z = \prod_i(1\pm\eta_i)^{\pm1},\qquad X = \pm kT\sum_i\ln(1\pm\eta_i),\qquad \bar n_k = \frac{\eta_k}{1\pm\eta_k} = \frac{1}{\lambda^{-1}e^{\beta\varepsilon_k}\pm1},$$
+  <p>upper signs for fermions, lower for bosons. The grand partition function of
+  non-interacting identical particles factorises over the single-particle levels, because in
+  the grand ensemble each level's occupation can be summed on its own.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>For one level, fermions give $1+\eta$ (empty or singly occupied), bosons give
+    $1+\eta+\eta^2+\dots = (1-\eta)^{-1}$. Everything else follows from $X = kT\ln\mathcal Z$
+    (which is $PV$). The relative fluctuation of an occupation number is
+    $(\delta n_k/\bar n_k)^2 = 1/\bar n_k\mp1$: fermion levels that are nearly full hardly
+    fluctuate, while a highly occupied boson level fluctuates by about its own mean. Comparing
+    with the classical $\mathcal Z = e^{\lambda z}$ shows that classical behaviour needs all
+    $\eta_i\ll1$, i.e. $\lambda\ll1$: then $\bar n_k\approx\eta_k$ for either kind.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A level with $\eta = 0.5$ has $\bar n = 0.5/1.5 = 1/3$ for fermions and
+    $0.5/0.5 = 1$ for bosons, against $0.5$ classically. Its relative fluctuations squared are
+    $3-1 = 2$ (fermions) and $1+1 = 2$ (bosons) against $2$ classically: the same here only by
+    coincidence, since $1/\bar n$ differs.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-fluct">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Relative fluctuation of an occupation number against its mean"></svg>
+      <div class="controls">
+        <label>mean occupation $\bar n$ <input type="range" id="w-fl-n" min="0.05" max="3" step="0.01" value="0.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-fl-out"></div>
+    </div>
+    <p class="caption">$(\delta n/\bar n)^2$ against $\bar n$. Red: fermions $1/\bar n-1$ (only up
+    to $\bar n = 1$); blue: bosons $1/\bar n+1$; dashed: classical $1/\bar n$.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-mean-occupation-number" data-term="mean occupation number"
+     data-aliases="mean occupation numbers|Fermi–Dirac distribution|Bose–Einstein distribution|Fermi-Dirac distribution|Bose-Einstein distribution">
+  <div class="box-title">Mean occupation number</div>
+  <p>The average number of particles in a single-particle state of energy $\varepsilon$ in an
+  ideal gas in equilibrium: $\bar n = 1/(e^{(\varepsilon-\mu)/kT}+1)$ for fermions (the
+  Fermi–Dirac distribution) and $1/(e^{(\varepsilon-\mu)/kT}-1)$ for bosons (the Bose–Einstein
+  distribution), with $\lambda = e^{\mu/kT}$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Both depend only on $(\varepsilon-\mu)/kT$. For $\varepsilon-\mu\gg kT$ both reduce to the
+    Boltzmann factor $e^{-(\varepsilon-\mu)/kT}$. Fermions can never exceed 1 per state and have
+    $\bar n = \tfrac12$ exactly at $\varepsilon = \mu$. Bosons need $\mu$ below every level
+    (otherwise $\bar n$ would be negative or infinite), and as $\mu$ approaches the lowest level
+    that level's occupation grows without bound, which is the origin of Einstein condensation.
+    The chemical potential is fixed by requiring the occupations to add up to $N$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One $kT$ above $\mu$: fermions $1/(e+1) = 0.269$, bosons $1/(e-1) = 0.582$, Boltzmann
+    $e^{-1} = 0.368$. Three $kT$ above: $0.0474$, $0.0524$, $0.0498$, already within 5% of each
+    other. One $kT$ below $\mu$, a fermion state is occupied with probability $0.731$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dist">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Fermi-Dirac, Bose-Einstein and Boltzmann occupation numbers"></svg>
+      <div class="controls">
+        <label>$(\varepsilon-\mu)/kT$ <input type="range" id="w-di-x" min="-4" max="5" step="0.01" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-di-out"></div>
+    </div>
+    <p class="caption">Red: Fermi–Dirac. Blue: Bose–Einstein (defined only for
+    $\varepsilon>\mu$). Dashed: Boltzmann.</p>
+  </details>
+</div>
+
+<p>Comparing with the classical limit shows that classical behaviour requires $\lambda\ll1$,
+which in terms of the thermal wavelength $l$ of Lecture 18 means</p>
+$$\zeta = \frac{Nl^3}{\omega V}\ll1,$$
+<p>i.e. the mean distance between particles is large compared with $l$.</p>
+
+<div class="box quote" id="def-non-degenerate-gas" data-term="non-degenerate gas"
+     data-aliases="non-degenerate|degeneracy parameter">
+  <div class="box-title">Non-degenerate gas</div>
+  <p class="q">When this is the case we call the gas non-degenerate.</p>
+  <span class="cite">Buchdahl, Lecture 19</span>
+  <p>"This case" is $\zeta = Nl^3/\omega V\ll1$: fewer than one particle (per spin state) in a
+  cube of side one thermal wavelength. When $\zeta$ is of order one or larger the gas is
+  degenerate and its quantum statistics show.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$\zeta$ is the number of particles per spin state in a volume $l^3$. When it is small,
+    almost every single-particle state is empty, $\bar n\ll1$ everywhere, and it no longer matters
+    whether two particles may share a state: fermions and bosons both behave like the classical gas
+    with $Z = z^N/N!$. The first corrections are a virial series in $\zeta$, positive for fermions
+    and negative for bosons. Degeneracy is favoured by high density, low temperature and small
+    mass.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Helium gas at 300 K and 1 atm: $\zeta = 3\times10^{-6}$, utterly classical. Conduction
+    electrons in copper at 300 K ($\omega = 2$, $N/V = 8.5\times10^{28}$ m$^{-3}$): $\zeta\approx3400$,
+    completely degenerate. Liquid helium at 4 K treated as an ideal gas: $\zeta\approx1.8$, which
+    is why quantum effects are expected there.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-zeta">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Degeneracy parameter against temperature"></svg>
+      <div class="controls">
+        <button data-p="he" class="on">He gas, 1 atm</button><button data-p="cu">electrons in Cu</button><button data-p="lhe">liquid He</button><button data-p="wd">white dwarf electrons</button>
+        <label>$T$ (K, log) <input type="range" id="w-ze-t" min="-1" max="8" step="0.01" value="2.48"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ze-out"></div>
+    </div>
+    <p class="caption">$\log_{10}\zeta$ against $\log_{10}T$ at fixed density (for the helium gas, the
+    density at 1 atm and 300 K). The band near $\zeta = 1$ separates classical from degenerate.
+    Non-relativistic formula throughout, so the white dwarf numbers are rough.</p>
+  </details>
+</div>
+
+<h2 id="sec-fermions">Fermions</h2>
 <p>Replacing the sum by an integral with $g(\varepsilon)\propto\varepsilon^{1/2}$ gives
 $X = \omega l^{-3}kTV\,\xi(\lambda)$ with
 $\xi(\lambda) = \frac4{3\sqrt\pi}\int_0^\infty t^{3/2}\,dt/(\lambda^{-1}e^t+1)$. For small $\lambda$,
 $\xi\approx\lambda - 2^{-5/2}\lambda^2 + \dots$, and the equation of state is a virial series,
 $PV/NkT = 1 + \zeta/4\sqrt2 + \dots$: fermions push harder than classical particles.</p>
 <p>In the highly degenerate case ($\lambda\gg1$) the occupation is nearly a step falling from 1
-to 0 at $\varepsilon = \mu$. At $T = 0$ all levels up to the <strong>Fermi energy</strong>
-$\varepsilon_F$ are filled, with $N = (4\pi\omega V/3)(2m\varepsilon_F/h^2)^{3/2}$. Buchdahl
-defines the Fermi temperature as $T_F = 2\varepsilon_F/5k$ (note the factor $\tfrac25$), so that</p>
+to 0 at $\varepsilon = \mu$.</p>
+
+<div class="box def" id="def-fermi-energy" data-term="Fermi energy"
+     data-aliases="Fermi energies|Fermi level|Fermi sea">
+  <div class="box-title">Fermi energy</div>
+  <p>The energy $\varepsilon_F$ of the highest occupied single-particle level of an ideal fermion
+  gas at $T = 0$, when the $N$ particles fill the lowest available states one per state:
+  $N = (4\pi\omega V/3)(2m\varepsilon_F/h^2)^{3/2}$, i.e.
+  $\varepsilon_F = (h^2/2m)(3N/4\pi\omega V)^{2/3}$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The filled states form a sphere in momentum space, the Fermi sea, of radius
+    $p_F = (2m\varepsilon_F)^{1/2}$. $\varepsilon_F$ depends only on the density and the mass, not
+    on temperature. It is the zero-temperature chemical potential, and the mean energy per
+    particle at $T = 0$ is $\tfrac35\varepsilon_F$, so even the ground state has a large kinetic
+    energy and a finite pressure (degeneracy pressure). The gas counts as highly degenerate as
+    long as $kT\ll\varepsilon_F$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Copper has one conduction electron per atom, $N/V = 8.47\times10^{28}$ m$^{-3}$, $\omega = 2$:
+    $\varepsilon_F = (h^2/2m_e)(3\times8.47\times10^{28}/8\pi)^{2/3} = 1.13\times10^{-18}$ J $= 7.0$ eV, which
+    is about 270 times $kT$ at room temperature ($0.026$ eV).</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ef">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Fermi energy of an electron gas against density"></svg>
+      <div class="controls">
+        <label>electron density (m⁻³, log) <input type="range" id="w-ef-n" min="26" max="37" step="0.01" value="28.93"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ef-out"></div>
+    </div>
+    <p class="caption">Electrons ($\omega = 2$), non-relativistic formula: $\varepsilon_F\propto n^{2/3}$.
+    Markers: sodium, copper, aluminium, a white-dwarf density.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-fermi-temperature" data-term="Fermi temperature"
+     data-aliases="Fermi temperatures">
+  <div class="box-title">Fermi temperature (Buchdahl's convention)</div>
+  <p>Buchdahl defines $T_F = 2\varepsilon_F/5k$, so that the zero-point equation of state reads
+  simply $PV = NkT_F$. Most books use $\varepsilon_F/k$ instead; the two differ by the factor
+  $\tfrac25$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The zero-point pressure follows from $PV = \tfrac23U$ with $U = \tfrac35N\varepsilon_F$, giving
+    $PV = \tfrac25N\varepsilon_F = NkT_F$; the choice of $T_F$ just absorbs the $\tfrac25$. Physically
+    $T_F$ marks the temperature below which the gas is degenerate: for $T\ll T_F$ the corrections
+    to the zero-point behaviour are small, of relative order $(T/T_F)^2$ in the pressure.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For copper $\varepsilon_F/k = 8.2\times10^4$ K, so Buchdahl's $T_F = 3.3\times10^4$ K. At 300 K the
+    electrons contribute $C = (\pi^2/5)(300/32\,600)Nk = 0.018\,Nk$, about 1% of the $\tfrac32Nk$ a
+    classical electron gas would give: that is why conduction electrons hardly show in the specific
+    heat of metals at ordinary temperatures.</p>
+  </details>
+</div>
+
+<p>With this convention the low-temperature expansions read</p>
 $$PV = NkT_F\left[1 + \frac{\pi^2}{15}\left(\frac{T}{T_F}\right)^2 + \dots\right],\qquad C = \frac{\pi^2Nk}{5}\frac{T}{T_F} + \dots$$
 <p>Both $C$ and $S$ vanish linearly as $T\to0$: the Third Law is fully met. At $T=0$ the
 pressure is finite and contains no $k$ at all, since thermal motion plays no part. Conduction
-electrons in metals have $T_F$ of order $10^5$ K, so their contribution to the specific heat of a
+electrons in metals have $\varepsilon_F/k$ of order $10^5$ K, so their contribution to the specific heat of a
 metal at ordinary temperatures is negligible, as observed.</p>
 
-<figure class="interactive" id="fig-fermi">
+<figure class="interactive" id="fig-fermi" data-title="The Fermi–Dirac distribution warming up">
   <svg viewBox="0 0 640 320" role="img" aria-label="Fermi-Dirac occupation number against energy"></svg>
   <div class="controls">
     <label>$kT/\varepsilon_F$
@@ -61,48 +219,198 @@ metal at ordinary temperatures is negligible, as observed.</p>
   particles, with $\mu$ found numerically from $N = \int g\bar n\,d\varepsilon$. Shaded: the
   occupied states $g(\varepsilon)\bar n(\varepsilon)$ (arbitrary scale). Orange dashed: the
   classical (Boltzmann) occupation for the same $N$, which absurdly exceeds 1 when the gas is
-  degenerate. Warm the gas: only a layer of width about $kT$ near $\varepsilon_F$ is disturbed,
+  degenerate. Warm the gas with the slider: only a layer of width about $kT$ near $\varepsilon_F$ is disturbed,
   which is why $C\propto T$. At $kT\gtrsim\varepsilon_F$ the two curves merge (non-degenerate gas).
   The readout compares numerical values with the low-temperature formulas above.</figcaption>
 </figure>
 
-<h2>Bosons and the Einstein condensation</h2>
+<h2 id="sec-bosons-and-the-einstein-condensation">Bosons and the Einstein condensation</h2>
 <p>For bosons the ground level cannot be left to the smooth density of states, since as
 $T\to0$ every particle ends up in it. Keeping its term explicitly,
 $X = -\omega kT\ln(1-\eta_0) + \omega l^{-3}kTV\,\xi(\lambda)$, with now
-$\xi(\lambda) = \sum_s s^{-5/2}\lambda^s$, convergent only for $\lambda\le1$. Define $T_B$ by
-$N/\omega = (2\pi mkT_B/h^2)^{3/2}V\,a$ with $a = \sum_s s^{-3/2} = 2.612$. In the thermodynamic
-limit, with $\tau = T/T_B$:</p>
+$\xi(\lambda) = \sum_s s^{-5/2}\lambda^s$, convergent only for $\lambda\le1$.</p>
+
+<div class="box def" id="def-condensation-temperature" data-term="condensation temperature"
+     data-aliases="Bose temperature|Einstein condensation temperature|Bose–Einstein condensation temperature">
+  <div class="box-title">Condensation temperature</div>
+  <p>The temperature $T_B$ at which an ideal Bose gas of given density can no longer
+  accommodate all its particles in the excited states: $N/\omega = (2\pi mkT_B/h^2)^{3/2}V\,a$,
+  with $a = \sum_s s^{-3/2} = 2.612$. Equivalently, $\zeta = Nl^3/\omega V$ reaches $2.612$ at $T_B$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The number of particles the excited levels can hold is largest when $\lambda = 1$ (it
+    cannot go higher), and that maximum, $\omega Va/l^3$, falls as $T^{3/2}$. Above $T_B$ it
+    exceeds $N$ and $\lambda&lt;1$ adjusts to fit; below $T_B$ the excited levels are saturated and
+    the remaining $N[1-(T/T_B)^{3/2}]$ particles must sit in the ground level. $T_B$ grows as
+    $(N/V)^{2/3}/m$: dense, light bosons condense at the highest temperatures.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Liquid helium-4 has density 145 kg/m³, so $N/V = 2.18\times10^{28}$ m$^{-3}$ and
+    $T_B = (h^2/2\pi mk)(N/2.612V)^{2/3} = 3.13$ K. A trapped rubidium-87 gas at $10^{20}$ m$^{-3}$
+    would condense at about $0.4\,\mu$K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-tb">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Condensation temperature against number density"></svg>
+      <div class="controls">
+        <button data-p="he" class="on">liquid ⁴He</button><button data-p="rb">⁸⁷Rb trap</button><button data-p="na">²³Na trap</button>
+        <label>mass (u, log) <input type="range" id="w-tb-m" min="0" max="2.3" step="0.0001" value="0.6024"><span class="val"></span></label>
+        <label>$N/V$ (m⁻³, log) <input type="range" id="w-tb-n" min="17" max="30" step="0.01" value="28.34"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-tb-out"></div>
+    </div>
+    <p class="caption">$\log_{10}T_B$ against $\log_{10}(N/V)$ for the chosen mass ($\omega = 1$):
+    a straight line of slope $\tfrac23$.</p>
+  </details>
+</div>
+
+<p>In the thermodynamic limit, with $\tau = T/T_B$:</p>
 $$\frac{n_0}{N} = 1 - \tau^{3/2}\ (\tau &lt; 1),\qquad PV = \kappa NkT\,\tau^{3/2},\ \ \kappa = \xi(1)/a\approx0.5134,\qquad C = \tfrac{15}{4}\kappa\,\tau^{3/2}\,Nk .$$
 <p>Below $T_B$ the pressure is independent of $V/N$, and the condensed particles carry no energy,
-pressure or entropy: effectively two phases. At $T_B$, $C$ exceeds its classical value by about
-$0.425\,Nk$; above $T_B$ it falls back to $\tfrac32Nk$. All quantities are continuous at $T_B$ but
-$dC/dT$ jumps: a third order transition. Helium-4 (a boson liquid, far from ideal) would have
-$T_B\approx3.1$ K and in fact has a transition at about 2.2 K, which appears to be of second
-order.</p>
+pressure or entropy.</p>
 
-<figure class="interactive" id="fig-bose">
+<div class="box quote" id="def-einstein-condensation" data-term="Einstein condensation"
+     data-aliases="Bose–Einstein condensation|Bose-Einstein condensation|condensate">
+  <div class="box-title">Einstein condensation</div>
+  <p class="q">This process of accumulation is known as the Einstein condensation, for below
+  $T_B$ one effectively has a mixture of two phases.</p>
+  <span class="cite">Buchdahl, Lecture 19</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The "accumulation" is the macroscopic occupation of the single ground level below $T_B$.
+    The condensed particles have zero momentum and contribute nothing to $U$, $P$ or $S$, so they
+    behave like a separate phase of zero specific volume coexisting with the saturated "vapour" of
+    excited particles. Hence the isotherms in the $P$–$v$ plane are flat below the critical specific
+    volume, exactly as for liquid–vapour coexistence, although here the condensation happens in
+    momentum space, not in ordinary space.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At half the condensation temperature, $1 - 0.5^{3/2} = 65\%$ of the particles are in the
+    condensate. Compressing the gas at fixed $T$ beyond $v_c = l^3/2.612\,\omega$ does not raise the
+    pressure, which stays at $1.3415\,\omega kT/l^3$; it only moves more particles into the
+    condensate.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-pv">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Isotherms of the ideal Bose gas"></svg>
+      <div class="controls">
+        <label>$T/T_0$ <input type="range" id="w-pv-t" min="0.7" max="1.4" step="0.01" value="1"><span class="val"></span></label>
+        <label>$v/v_0$ <input type="range" id="w-pv-v" min="0.2" max="4" step="0.01" value="0.6"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-pv-out"></div>
+    </div>
+    <p class="caption">Isotherms in units of the critical volume $v_0$ and pressure $P_0$ at a
+    reference temperature $T_0$. Blue: the selected isotherm; grey: others; orange dashed: the
+    boundary $P_c\propto v_c^{-5/3}$ of the two-phase region; green dashed: the classical isotherm
+    at $T_0$.</p>
+  </details>
+</div>
+
+<p>At $T_B$, $C$ exceeds its classical value by about $0.425\,Nk$; above $T_B$ it falls back to
+$\tfrac32Nk$.</p>
+
+<div class="box def" id="def-third-order-transition" data-term="third order transition"
+     data-aliases="third-order transition|transition of the third order">
+  <div class="box-title">Third order transition</div>
+  <p>A phase transition in which the Gibbs function and its first and second derivatives
+  (entropy, volume, specific heat, compressibility) are continuous, but some third derivative,
+  such as $dC/dT$, jumps. The ideal Bose gas condenses in this way.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>This is Ehrenfest's classification of Lecture 11 carried one step further. A first order
+    transition has latent heat; a second order one has a jump in $C$; at a third order transition
+    the curve of $C$ against $T$ has only a kink. All quantities are continuous at $T_B$; only
+    the slope of $C$ changes abruptly.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At $T_B$ the ideal Bose gas has $C = \tfrac{15}{4}\kappa Nk = 1.926\,Nk$ from both sides. The
+    slope just below is $dC/dT = \tfrac32 C/T_B = 2.89\,Nk/T_B$, just above about $-0.78\,Nk/T_B$:
+    a jump of about $3.67\,Nk/T_B$ in the third derivative of $G$. Figure 19.2 shows the cusp.</p>
+  </details>
+</div>
+
+<p>Helium-4 (a boson liquid, far from ideal) would have $T_B\approx3.1$ K and in fact has a
+transition at about 2.2 K, which appears to be of second order.</p>
+
+<figure class="interactive" id="fig-bose" data-title="Condensate and heat capacity of the ideal Bose gas">
   <svg viewBox="0 0 640 320" role="img" aria-label="Condensate fraction and heat capacity of the ideal Bose gas"></svg>
   <div class="controls">
     <label>$T/T_B$
       <input type="range" id="be-t" min="0.02" max="3" step="0.01" value="0.7"><span class="val"></span></label>
   </div>
   <div class="readout" id="be-read"></div>
-  <figcaption>Ideal Bose gas in the thermodynamic limit. Green: condensate fraction
+  <figcaption>Ideal Bose gas in the thermodynamic limit; move the temperature through $T_B$ and
+  watch the cusp. Green: condensate fraction
   $n_0/N = 1-(T/T_B)^{3/2}$. Blue: $C/Nk$, which rises as $T^{3/2}$ to a cusp of about 1.925 at
   $T_B$ and then decays to the classical $\tfrac32$ (dashed). Above $T_B$ the activity $\lambda$ is
   found numerically from $\sum_s s^{-3/2}\lambda^s = a\,\tau^{-3/2}$; below it is pinned at 1.</figcaption>
 </figure>
 
-<h2>Black-body radiation</h2>
-<p>Photons are bosons of zero rest mass with two polarisations ($\omega = 2$) and
-$\varepsilon = c|\mathbf p| = h\nu$, giving $g(\nu)\,d\nu = 8\pi c^{-3}V\nu^2d\nu$. The Gibbs
-function of black-body radiation vanishes, so $\mu = 0$, and with no fixed particle number there
-is no condensation problem. The mean occupation $1/(e^{h\nu/kT}-1)$ then gives</p>
-<div class="box law"><div class="box-title">Planck's radiation law</div>
-$$u(\nu) = \frac{8\pi h\nu^3}{c^3}\,\frac{1}{e^{h\nu/kT}-1},\qquad \int_0^\infty u\,d\nu = aT^4,\ \ a = \frac{8\pi^5k^4}{15c^3h^3}.$$</div>
+<h2 id="sec-black-body-radiation">Black-body radiation</h2>
 
-<figure class="interactive" id="fig-planck">
+<div class="box quote" id="def-black-body-radiation" data-term="black body radiation"
+     data-aliases="black-body radiation|blackbody radiation|photon gas|cavity radiation">
+  <div class="box-title">Black body radiation</div>
+  <p class="q">[Black body radiation] is, by definition, a radiation field in diathermic
+  equilibrium with its surroundings.</p>
+  <span class="cite">Buchdahl, Lecture 19</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Think of it as a photon gas: bosons of zero rest mass, two polarisations ($\omega = 2$),
+    $\varepsilon = c|\mathbf p| = h\nu$, so $g(\nu)\,d\nu = 8\pi c^{-3}V\nu^2d\nu$. The walls emit and
+    absorb photons freely, so the photon number is not conserved; equilibrium then requires
+    $G = 0$, i.e. $\mu = 0$, and there is no condensation. Its state depends on $T$ alone:
+    $u = U/V = aT^4$, $P = u/3$, $S = \tfrac43aT^3V$, and the photon density is
+    $2.03\times10^7\,T^3$ m$^{-3}$ (with $T$ in kelvin).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At 300 K: $u = 7.566\times10^{-16}\times300^4 = 6.1\times10^{-6}$ J/m³, $P = 2.0\times10^{-6}$ Pa
+    (ten orders of magnitude below atmospheric), $5.5\times10^{14}$ photons per m³, mean photon energy
+    $2.70\,kT$. Check: $U - TS + PV = (1 - \tfrac43 + \tfrac13)aT^4V = 0$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-bb">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Energy density of black-body radiation and the balance U minus TS plus PV"></svg>
+      <div class="controls">
+        <label>$T$ (K, log) <input type="range" id="w-bb-t" min="0" max="5" step="0.01" value="2.48"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-bb-out"></div>
+    </div>
+    <p class="caption">Left: $\log_{10}u$ against $\log_{10}T$, slope 4. Right: the three terms of
+    $G = U - TS + PV$ for unit volume, which always cancel.</p>
+  </details>
+</div>
+
+<p>The mean occupation $1/(e^{h\nu/kT}-1)$ of each mode then gives</p>
+
+<div class="box law" id="def-planck-radiation-law" data-term="Planck's radiation law"
+     data-aliases="Planck's law|Planck distribution|Planck spectrum">
+  <div class="box-title">Planck's radiation law</div>
+  $$u(\nu) = \frac{8\pi h\nu^3}{c^3}\,\frac{1}{e^{h\nu/kT}-1},\qquad \int_0^\infty u\,d\nu = aT^4,\ \ a = \frac{8\pi^5k^4}{15c^3h^3}.$$
+  <p>The energy density of black-body radiation per unit frequency: the number of modes per
+  unit volume, $8\pi\nu^2/c^3$, times the mean energy of a mode, $h\nu/(e^{h\nu/kT}-1)$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A mode (standing wave) of frequency $\nu$ is a quantum oscillator; its mean energy
+    above the zero point is $h\nu\bar n$ with $\bar n$ the Bose–Einstein occupation at $\mu = 0$.
+    For $h\nu\ll kT$ this is $kT$ (equipartition, giving the Rayleigh–Jeans law); for
+    $h\nu\gg kT$ it is exponentially small, which cuts off the spectrum and makes the total energy
+    finite. The peak lies at $h\nu = 2.821\,kT$ (Wien's displacement law).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The Sun's surface, $T\approx5800$ K: the peak of $u(\nu)$ is at
+    $\nu = 2.821kT/h = 3.4\times10^{14}$ Hz (near infrared), and $u = aT^4 = 0.86$ J/m³. A mode at
+    $h\nu = kT$ carries $0.58\,kT$ on average, at $h\nu = 5kT$ only $0.034\,kT$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-mode">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Mean energy of one radiation mode against frequency"></svg>
+      <div class="controls">
+        <label>$h\nu/kT$ <input type="range" id="w-mo-x" min="0.05" max="10" step="0.01" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-mo-out"></div>
+    </div>
+    <p class="caption">Mean energy per mode in units of $kT$: blue, quantum $x/(e^x-1)$; dashed,
+    the classical $1$. Orange: the spectral shape $x^3/(e^x-1)$, scaled to peak at 1.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-planck" data-title="Planck spectrum against Rayleigh–Jeans">
   <svg viewBox="0 0 640 320" role="img" aria-label="Planck spectrum with the Rayleigh-Jeans curve"></svg>
   <div class="controls">
     <label>Temperature (K)
@@ -112,9 +420,9 @@ $$u(\nu) = \frac{8\pi h\nu^3}{c^3}\,\frac{1}{e^{h\nu/kT}-1},\qquad \int_0^\infty
   <div class="readout" id="pl-read"></div>
   <figcaption>Energy density per unit frequency (blue) and the classical Rayleigh–Jeans law
   $8\pi\nu^2kT/c^3$ (dashed), which is what equipartition gives for each standing wave. They agree
-  at low frequency, but the classical curve grows without limit (Lecture 20 returns to this). The
-  peak moves in proportion to $T$ (Wien), the area grows like $T^4$; tick “fixed vertical scale”
-  to see the growth.</figcaption>
+  at low frequency, but the classical curve grows without limit (Lecture 20 returns to this). Move
+  the temperature: the peak moves in proportion to $T$ (Wien), the area grows like $T^4$; tick
+  “fixed vertical scale” to see the growth.</figcaption>
 </figure>
 
 <div class="box try"><div class="box-title">Try this</div>
@@ -175,69 +483,265 @@ const QG = {
 /*NUM-END*/
 
 document.addEventListener("DOMContentLoaded", () => {
+  const safe = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+
   /* ---------- Fermi ---------- */
-  const svg1 = document.querySelector("#fig-fermi svg"), read1 = document.getElementById("fd-read");
-  function draw1(t) {
-    BK.clear(svg1);
-    const F = BK.frame(svg1, { x: [0, 3], y: [0, 1.6], xlabel: "ε / εF", ylabel: "occupation n̄", yticks: [0, 0.5, 1, 1.5] });
-    const mu = QG.mu(t);
-    const dens = []; let mx = 0;
-    for (let i = 0; i <= 400; i++) { const e = 3 * i / 400, v = Math.sqrt(e) * QG.occ(e, mu, t); dens.push([e, v]); mx = Math.max(mx, v); }
-    const sh = F.path([[0, 0]].concat(dens.map(([e, v]) => [e, 0.8 * v / mx]), [[3, 0]]), "f-green", true); sh.setAttribute("fill-opacity", 0.22);
-    const lam = 1 / (1.5 * QG.gamma(1.5) * Math.pow(t, 1.5));
-    F.plot((e) => lam * Math.exp(-e / t), "c-orange dashed", [0, 3]);
-    F.plot((e) => QG.occ(e, mu, t), "c-blue", [0, 3], 500);
-    F.path([[1, 0], [1, 1.6]], "curve c-muted dashed").setAttribute("stroke-width", 1);
-    if (mu > 0 && mu < 3) BK.el("text", { x: F.sx(mu) + 4, y: F.sy(0.55), "font-size": 12, text: "μ" }, F.layer);
-    const TT = t / 0.4, h = Math.min(0.004, t / 4);
-    const C = (QG.energy(t + h) - QG.energy(t - h)) / (2 * h);
-    const pv = (5 / 3) * QG.energy(t);
-    read1.innerHTML = `kT = ${t.toFixed(2)} ε<sub>F</sub>, so T/T<sub>F</sub> = ${TT.toFixed(3)} (Buchdahl's T<sub>F</sub> = 2ε<sub>F</sub>/5k). μ = ${mu.toFixed(4)} ε<sub>F</sub>.
-      C/Nk = ${C.toFixed(4)}${TT < 0.5 ? ` (low-T formula π²T/5T<sub>F</sub> = ${(Math.PI ** 2 * TT / 5).toFixed(4)})` : ""};
-      PV/NkT<sub>F</sub> = ${pv.toFixed(4)}${TT < 0.5 ? ` (formula ${(1 + Math.PI ** 2 / 15 * TT * TT).toFixed(4)})` : ""}.
-      ${lam > 1 ? "Degenerate: the classical occupation would exceed 1." : "Nearly classical: λ < 1."}`;
-  }
-  BK.slider("fd-t", draw1, (v) => v.toFixed(2));
+  safe("fig-fermi", () => {
+    const svg1 = document.querySelector("#fig-fermi svg"), read1 = document.getElementById("fd-read");
+    function draw1(t) {
+      BK.clear(svg1);
+      const F = BK.frame(svg1, { x: [0, 3], y: [0, 1.6], xlabel: "ε / εF", ylabel: "occupation n̄", yticks: [0, 0.5, 1, 1.5] });
+      const mu = QG.mu(t);
+      const dens = []; let mx = 0;
+      for (let i = 0; i <= 400; i++) { const e = 3 * i / 400, v = Math.sqrt(e) * QG.occ(e, mu, t); dens.push([e, v]); mx = Math.max(mx, v); }
+      const sh = F.path([[0, 0]].concat(dens.map(([e, v]) => [e, 0.8 * v / mx]), [[3, 0]]), "f-green", true); sh.setAttribute("fill-opacity", 0.22);
+      const lam = 1 / (1.5 * QG.gamma(1.5) * Math.pow(t, 1.5));
+      F.plot((e) => lam * Math.exp(-e / t), "c-orange dashed", [0, 3]);
+      F.plot((e) => QG.occ(e, mu, t), "c-blue", [0, 3], 500);
+      F.path([[1, 0], [1, 1.6]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      if (mu > 0 && mu < 3) BK.el("text", { x: F.sx(mu) + 4, y: F.sy(0.55), "font-size": 12, text: "μ" }, F.layer);
+      const TT = t / 0.4, h = Math.min(0.004, t / 4);
+      const C = (QG.energy(t + h) - QG.energy(t - h)) / (2 * h);
+      const pv = (5 / 3) * QG.energy(t);
+      read1.innerHTML = `kT = ${t.toFixed(2)} ε<sub>F</sub>, so T/T<sub>F</sub> = ${TT.toFixed(3)} (Buchdahl's T<sub>F</sub> = 2ε<sub>F</sub>/5k). μ = ${mu.toFixed(4)} ε<sub>F</sub>.
+        C/Nk = ${C.toFixed(4)}${TT < 0.5 ? ` (low-T formula π²T/5T<sub>F</sub> = ${(Math.PI ** 2 * TT / 5).toFixed(4)})` : ""};
+        PV/NkT<sub>F</sub> = ${pv.toFixed(4)}${TT < 0.5 ? ` (formula ${(1 + Math.PI ** 2 / 15 * TT * TT).toFixed(4)})` : ""}.
+        ${lam > 1 ? "Degenerate: the classical occupation would exceed 1." : "Nearly classical: λ < 1."}`;
+    }
+    BK.slider("fd-t", draw1, (v) => v.toFixed(2));
+  });
 
   /* ---------- Bose ---------- */
-  const svg2 = document.querySelector("#fig-bose svg"), read2 = document.getElementById("be-read");
-  const tab = []; for (let i = 0; i <= 300; i++) { const tau = Math.max(0.001, 3 * i / 300); tab.push([tau, QG.bose(tau)]); }
-  tab.push([1, QG.bose(1)]); tab.sort((p, q) => p[0] - q[0]);
-  function draw2(tau) {
-    BK.clear(svg2);
-    const F = BK.frame(svg2, { x: [0, 3], y: [0, 2.1], xlabel: "T / TB", ylabel: "C/Nk  ,  n₀/N", yticks: [0, 0.5, 1, 1.5, 2] });
-    F.path([[0, 1.5], [3, 1.5]], "curve c-muted dashed").setAttribute("stroke-width", 1);
-    F.path(tab.map(([t, b]) => [t, b.n0]), "curve c-green");
-    F.path(tab.map(([t, b]) => [t, b.C]), "curve c-blue");
-    const b = QG.bose(tau);
-    F.path([[tau, 0], [tau, 2.1]], "curve c-muted").setAttribute("stroke-width", 1);
-    BK.el("circle", { cx: F.sx(tau), cy: F.sy(b.C), r: 5, class: "f-blue" }, F.layer);
-    BK.el("circle", { cx: F.sx(tau), cy: F.sy(b.n0), r: 5, class: "f-green" }, F.layer);
-    read2.innerHTML = `T = ${tau.toFixed(2)} T<sub>B</sub>: activity λ = ${b.lambda.toFixed(4)}, condensate fraction n₀/N = ${b.n0.toFixed(3)},
-      C/Nk = ${b.C.toFixed(3)}, PV/NkT = ${b.PV.toFixed(3)} (classical: 1).
-      ${tau < 1 ? "Below T<sub>B</sub>: P depends on T only, not on V/N." : "Above T<sub>B</sub>: no condensate; C falls towards 1.5."}`;
-  }
-  BK.slider("be-t", draw2, (v) => v.toFixed(2));
+  safe("fig-bose", () => {
+    const svg2 = document.querySelector("#fig-bose svg"), read2 = document.getElementById("be-read");
+    const tab = []; for (let i = 0; i <= 300; i++) { const tau = Math.max(0.001, 3 * i / 300); tab.push([tau, QG.bose(tau)]); }
+    tab.push([1, QG.bose(1)]); tab.sort((p, q) => p[0] - q[0]);
+    function draw2(tau) {
+      BK.clear(svg2);
+      const F = BK.frame(svg2, { x: [0, 3], y: [0, 2.1], xlabel: "T / TB", ylabel: "C/Nk  ,  n₀/N", yticks: [0, 0.5, 1, 1.5, 2] });
+      F.path([[0, 1.5], [3, 1.5]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      F.path(tab.map(([t, b]) => [t, b.n0]), "curve c-green");
+      F.path(tab.map(([t, b]) => [t, b.C]), "curve c-blue");
+      const b = QG.bose(tau);
+      F.path([[tau, 0], [tau, 2.1]], "curve c-muted").setAttribute("stroke-width", 1);
+      BK.el("circle", { cx: F.sx(tau), cy: F.sy(b.C), r: 5, class: "f-blue" }, F.layer);
+      BK.el("circle", { cx: F.sx(tau), cy: F.sy(b.n0), r: 5, class: "f-green" }, F.layer);
+      read2.innerHTML = `T = ${tau.toFixed(2)} T<sub>B</sub>: activity λ = ${b.lambda.toFixed(4)}, condensate fraction n₀/N = ${b.n0.toFixed(3)},
+        C/Nk = ${b.C.toFixed(3)}, PV/NkT = ${b.PV.toFixed(3)} (classical: 1).
+        ${tau < 1 ? "Below T<sub>B</sub>: P depends on T only, not on V/N." : "Above T<sub>B</sub>: no condensate; C falls towards 1.5."}`;
+    }
+    BK.slider("be-t", draw2, (v) => v.toFixed(2));
+  });
 
   /* ---------- Planck ---------- */
-  const svg3 = document.querySelector("#fig-planck svg"), read3 = document.getElementById("pl-read"), fix = document.getElementById("pl-fix");
-  let T = 5800;
-  function draw3() {
-    BK.clear(svg3);
-    const numax = 1.2e15, unit = 1e-17;
-    const top = fix.checked ? QG.planck(2.821 * QG.k * 10000 / QG.h, 10000) : QG.planck(2.821 * QG.k * T / QG.h, T);
-    const F = BK.frame(svg3, { x: [0, numax / 1e14], y: [0, 1.25 * top / unit], xlabel: "ν (10¹⁴ Hz)", ylabel: "u(ν)  (10⁻¹⁷ J s m⁻³)", xticks: [0, 2, 4, 6, 8, 10, 12] });
-    F.plot((x) => QG.rj(x * 1e14, T) / unit, "c-muted dashed", [0.001, 12]);
-    F.plot((x) => QG.planck(x * 1e14, T) / unit, "c-blue", [0.001, 12], 400);
-    // numerical peak and total
-    let best = 0, nb = 0; for (let i = 1; i <= 4000; i++) { const nu = numax * 2 * i / 4000, v = QG.planck(nu, T); if (v > best) { best = v; nb = nu; } }
-    const tot = QG.simpson((nu) => (nu === 0 ? 0 : QG.planck(nu, T)), 0, 40 * QG.k * T / QG.h, 4000);
-    F.path([[nb / 1e14, 0], [nb / 1e14, best / unit]], "curve c-orange").setAttribute("stroke-width", 1.5);
-    read3.innerHTML = `T = ${T} K. Peak at ν = ${(nb / 1e14).toFixed(3)} × 10¹⁴ Hz; hν<sub>max</sub>/kT = ${(QG.h * nb / (QG.k * T)).toFixed(3)} (Wien: 2.821, at every T).
-      Total energy density: ${tot.toExponential(4)} J/m³ by integration, aT⁴ = ${(QG.aRad() * T ** 4).toExponential(4)} J/m³.`;
-  }
-  BK.slider("pl-t", (v) => { T = v; draw3(); }, (v) => v.toFixed(0));
-  fix.addEventListener("change", draw3);
+  safe("fig-planck", () => {
+    const svg3 = document.querySelector("#fig-planck svg"), read3 = document.getElementById("pl-read"), fix = document.getElementById("pl-fix");
+    let T = 5800;
+    function draw3() {
+      BK.clear(svg3);
+      const numax = 1.2e15, unit = 1e-17;
+      const top = fix.checked ? QG.planck(2.821 * QG.k * 10000 / QG.h, 10000) : QG.planck(2.821 * QG.k * T / QG.h, T);
+      const F = BK.frame(svg3, { x: [0, numax / 1e14], y: [0, 1.25 * top / unit], xlabel: "ν (10¹⁴ Hz)", ylabel: "u(ν)  (10⁻¹⁷ J s m⁻³)", xticks: [0, 2, 4, 6, 8, 10, 12] });
+      F.plot((x) => QG.rj(x * 1e14, T) / unit, "c-muted dashed", [0.001, 12]);
+      F.plot((x) => QG.planck(x * 1e14, T) / unit, "c-blue", [0.001, 12], 400);
+      // numerical peak and total
+      let best = 0, nb = 0; for (let i = 1; i <= 4000; i++) { const nu = numax * 2 * i / 4000, v = QG.planck(nu, T); if (v > best) { best = v; nb = nu; } }
+      const tot = QG.simpson((nu) => (nu === 0 ? 0 : QG.planck(nu, T)), 0, 40 * QG.k * T / QG.h, 4000);
+      F.path([[nb / 1e14, 0], [nb / 1e14, best / unit]], "curve c-orange").setAttribute("stroke-width", 1.5);
+      read3.innerHTML = `T = ${T} K. Peak at ν = ${(nb / 1e14).toFixed(3)} × 10¹⁴ Hz; hν<sub>max</sub>/kT = ${(QG.h * nb / (QG.k * T)).toFixed(3)} (Wien: 2.821, at every T).
+        Total energy density: ${tot.toExponential(4)} J/m³ by integration, aT⁴ = ${(QG.aRad() * T ** 4).toExponential(4)} J/m³.`;
+    }
+    BK.slider("pl-t", (v) => { T = v; draw3(); }, (v) => v.toFixed(0));
+    fix.addEventListener("change", draw3);
+  });
+
+
+  /* ================= definition-box widgets ================= */
+  const C19 = { h: 6.62607015e-34, k: 1.380649e-23, me: 9.1093837e-31, u: 1.66053907e-27, eV: 1.602176634e-19, c: 2.99792458e8 };
+  const lth = (m, T) => C19.h / Math.sqrt(2 * Math.PI * m * C19.k * T);
+  const fmtT = (T) => (T >= 1e4 || T < 0.01 ? T.toExponential(2) : T < 10 ? T.toFixed(2) : T.toFixed(0));
+
+  /* ---------- fluctuations ---------- */
+  safe("w-fluct", () => {
+    const svg = document.querySelector("#w-fluct svg"), out = document.getElementById("w-fl-out");
+    const F = BK.frame(svg, { x: [0, 3], y: [0, 5], xlabel: "n̄", ylabel: "(δn/n̄)²", xticks: [0, 1, 2, 3], yticks: [0, 1, 2, 3, 4, 5], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.plot((n) => 1 / n, "c-muted dashed", [0.2, 3]);
+    F.plot((n) => 1 / n + 1, "c-blue", [0.25, 3]);
+    F.plot((n) => 1 / n - 1, "c-red", [0.17, 1]);
+    const dB = BK.el("circle", { r: 5, class: "f-blue" }, F.layer), dF = BK.el("circle", { r: 5, class: "f-red" }, F.layer);
+    BK.slider("w-fl-n", (n) => {
+      dB.setAttribute("cx", F.sx(n)); dB.setAttribute("cy", F.sy(1 / n + 1));
+      const ok = n <= 1; dF.setAttribute("visibility", ok ? "visible" : "hidden");
+      if (ok) { dF.setAttribute("cx", F.sx(n)); dF.setAttribute("cy", F.sy(1 / n - 1)); }
+      out.innerHTML = `n̄ = ${n.toFixed(2)}: (δn/n̄)² = ${(1 / n).toFixed(3)} classically, <b>${(1 / n + 1).toFixed(3)}</b> for bosons,
+        ${ok ? `<b>${(1 / n - 1).toFixed(3)}</b> for fermions` : "and impossible for fermions (n̄ ≤ 1)"}.
+        ${n > 1 ? "A crowded boson level fluctuates by roughly its own mean: δn ≈ n̄." : ""}`;
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- occupation distributions ---------- */
+  safe("w-dist", () => {
+    const svg = document.querySelector("#w-dist svg"), out = document.getElementById("w-di-out");
+    const fd = (x) => 1 / (Math.exp(x) + 1), be = (x) => 1 / Math.expm1(x), mb = (x) => Math.exp(-x);
+    const F = BK.frame(svg, { x: [-4, 5], y: [0, 2], xlabel: "(ε − μ)/kT", ylabel: "n̄", xticks: [-4, -2, 0, 2, 4], yticks: [0, 0.5, 1, 1.5, 2], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.path([[0, 0], [0, 2]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    F.plot(mb, "c-muted dashed", [-0.7, 5]);
+    F.plot(be, "c-blue", [0.4, 5]);
+    F.plot(fd, "c-red", [-4, 5]);
+    const line = F.path([[1, 0], [1, 2]], "curve c-orange"); line.setAttribute("stroke-width", 1);
+    BK.slider("w-di-x", (x) => {
+      line.setAttribute("d", `M${F.sx(x)},${F.sy(0)}L${F.sx(x)},${F.sy(2)}`);
+      out.innerHTML = `(ε − μ)/kT = ${x.toFixed(2)}: Fermi–Dirac <b>${fd(x).toFixed(4)}</b>, Bose–Einstein ${x > 0 ? `<b>${be(x).toFixed(4)}</b>` : "not allowed (bosons need ε &gt; μ)"}, Boltzmann ${mb(x).toFixed(4)}.`;
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- degeneracy parameter ---------- */
+  safe("w-zeta", () => {
+    const svg = document.querySelector("#w-zeta svg"), out = document.getElementById("w-ze-out");
+    const P = {
+      he: { n: 101325 / (C19.k * 300), m: 4.0026 * C19.u, w: 1, name: "helium gas at the density of 1 atm, 300 K" },
+      cu: { n: 8.47e28, m: C19.me, w: 2, name: "conduction electrons in copper" },
+      lhe: { n: 2.18e28, m: 4.0026 * C19.u, w: 1, name: "liquid helium-4 treated as an ideal gas" },
+      wd: { n: 1e36, m: C19.me, w: 2, name: "electrons in a white dwarf" },
+    };
+    let key = "he", lt = 2.48;
+    const btns = document.querySelectorAll("#w-zeta [data-p]");
+    function draw() {
+      BK.clear(svg);
+      const p = P[key], T = Math.pow(10, lt), z = (TT) => p.n * Math.pow(lth(p.m, TT), 3) / p.w;
+      const F = BK.frame(svg, { x: [-1, 8], y: [-8, 8], xlabel: "log₁₀(T / K)", ylabel: "log₁₀ ζ", xticks: [0, 2, 4, 6, 8], yticks: [-8, -4, 0, 4, 8], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      const band = F.path([[-1, -1], [8, -1], [8, 1], [-1, 1]], "f-orange", true); band.setAttribute("fill-opacity", 0.15);
+      F.plot((u) => Math.log10(z(Math.pow(10, u))), "c-blue", [-1, 8]);
+      const zz = z(T);
+      BK.el("circle", { cx: F.sx(lt), cy: F.sy(Math.max(-8, Math.min(8, Math.log10(zz)))), r: 6, class: "f-orange" }, F.layer);
+      out.innerHTML = `${p.name}, T = ${fmtT(T)} K: thermal wavelength ${lth(p.m, T).toExponential(2)} m, ζ = Nl³/ωV = <b>${zz.toPrecision(3)}</b>:
+        ${zz < 0.01 ? "<span class='ok'>non-degenerate</span>" : zz < 1 ? "nearly classical, quantum corrections of order ζ" : "<span class='bad'>degenerate</span>"}.
+        The degeneracy temperature (ζ = 1) is ${fmtT(Math.pow(p.n / p.w, 2 / 3) * C19.h * C19.h / (2 * Math.PI * p.m * C19.k))} K.`;
+      btns.forEach((b) => b.classList.toggle("on", b.dataset.p === key));
+    }
+    btns.forEach((b) => b.addEventListener("click", () => { key = b.dataset.p in P ? b.dataset.p : "he"; draw(); }));
+    BK.slider("w-ze-t", (v) => { lt = v; draw(); }, (v) => fmtT(Math.pow(10, v)));
+  });
+
+  /* ---------- Fermi energy ---------- */
+  safe("w-ef", () => {
+    const svg = document.querySelector("#w-ef svg"), out = document.getElementById("w-ef-out");
+    const eF = (n) => C19.h * C19.h / (2 * C19.me) * Math.pow(3 * n / (8 * Math.PI), 2 / 3);
+    const marks = [["Na", 2.65e28], ["Cu", 8.47e28], ["Al", 1.81e29], ["WD", 1e36]];
+    const F = BK.frame(svg, { x: [26, 37], y: [-2, 7], xlabel: "log₁₀(n / m⁻³)", ylabel: "log₁₀(ε_F / eV)", xticks: [26, 28, 30, 32, 34, 36], yticks: [-2, 0, 2, 4, 6], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.plot((u) => Math.log10(eF(Math.pow(10, u)) / C19.eV), "c-blue", [26, 37]);
+    const rel = Math.log10(C19.me * C19.c * C19.c / C19.eV);
+    F.path([[26, rel], [37, rel]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    marks.forEach(([lab, n]) => {
+      const x = Math.log10(n), y = Math.log10(eF(n) / C19.eV);
+      BK.el("circle", { cx: F.sx(x), cy: F.sy(y), r: 3.5, class: "f-green" }, F.layer);
+      BK.el("text", { x: F.sx(x) - 6, y: F.sy(y) - 8, "font-size": 11, class: "muted", text: lab }, F.layer);
+    });
+    const dot = BK.el("circle", { r: 6, class: "f-orange" }, F.layer);
+    BK.slider("w-ef-n", (u) => {
+      const n = Math.pow(10, u), e = eF(n), pF = C19.h * Math.pow(3 * n / (8 * Math.PI), 1 / 3), r = pF / (C19.me * C19.c);
+      dot.setAttribute("cx", F.sx(u)); dot.setAttribute("cy", F.sy(Math.log10(e / C19.eV)));
+      out.innerHTML = `n = ${n.toExponential(2)} m⁻³: ε<sub>F</sub> = <b>${(e / C19.eV).toPrecision(3)} eV</b>, ε<sub>F</sub>/k = ${(e / C19.k).toExponential(2)} K,
+        Buchdahl's T<sub>F</sub> = 2ε<sub>F</sub>/5k = ${(0.4 * e / C19.k).toExponential(2)} K. p<sub>F</sub>/m<sub>e</sub>c = ${r.toPrecision(3)}
+        ${r > 0.3 ? "<span class='bad'>: relativistic, the formula overestimates ε<sub>F</sub></span> (dashed line: m<sub>e</sub>c²)" : ""}.`;
+    }, (v) => "10^" + v.toFixed(2));
+  });
+
+  /* ---------- condensation temperature ---------- */
+  safe("w-tb", () => {
+    const svg = document.querySelector("#w-tb svg"), out = document.getElementById("w-tb-out");
+    const P = { he: [Math.log10(4.0026), Math.log10(2.18e28)], rb: [Math.log10(86.909), 20], na: [Math.log10(22.99), 20] };
+    const TB = (n, m) => C19.h * C19.h / (2 * Math.PI * m * C19.k) * Math.pow(n / 2.6123753, 2 / 3);
+    let lm = 0.6, ln = 28.34;
+    const sM = document.getElementById("w-tb-m"), sN = document.getElementById("w-tb-n");
+    const btns = document.querySelectorAll("#w-tb [data-p]");
+    function draw() {
+      BK.clear(svg);
+      const m = Math.pow(10, lm) * C19.u, n = Math.pow(10, ln), T = TB(n, m);
+      const F = BK.frame(svg, { x: [17, 30], y: [-9, 2], xlabel: "log₁₀(N/V / m⁻³)", ylabel: "log₁₀(T_B / K)", xticks: [18, 20, 22, 24, 26, 28, 30], yticks: [-8, -6, -4, -2, 0, 2], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      F.plot((u) => Math.log10(TB(Math.pow(10, u), m)), "c-blue", [17, 30]);
+      BK.el("circle", { cx: F.sx(ln), cy: F.sy(Math.log10(T)), r: 6, class: "f-orange" }, F.layer);
+      out.innerHTML = `Mass ${Math.pow(10, lm).toFixed(2)} u, N/V = ${n.toExponential(2)} m⁻³ (mass density ${(n * m).toPrecision(3)} kg/m³):
+        T<sub>B</sub> = <b>${T >= 0.01 ? T.toPrecision(3) + " K" : (T * 1e6).toPrecision(3) + " µK"}</b>. Below it a fraction 1 − (T/T<sub>B</sub>)<sup>3/2</sup> of the particles is in the ground level.`;
+    }
+    BK.slider("w-tb-m", (v) => { lm = v; draw(); }, (v) => Math.pow(10, v).toFixed(2));
+    BK.slider("w-tb-n", (v) => { ln = v; draw(); }, (v) => "10^" + v.toFixed(2));
+    const setS = (inp, v) => { inp.value = v; inp.dispatchEvent(new Event("input")); };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const p = P[b.dataset.p] || P.he; setS(sM, p[0]); setS(sN, p[1]);
+      btns.forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  });
+
+  /* ---------- Bose isotherms ---------- */
+  safe("w-pv", () => {
+    const svg = document.querySelector("#w-pv svg"), out = document.getElementById("w-pv-out");
+    const z52 = QG.zeta(2.5), a = QG.a;
+    /* G(r) = g_{5/2}(lambda) at r = v / v_c(T) >= 1, where g_{3/2}(lambda) = a / r */
+    const tab = []; for (let i = 0; i <= 120; i++) { const r = Math.pow(10, 1.3 * i / 120); tab.push([r, QG.g(2.5, QG.boseAlpha(Math.pow(r, 2 / 3)))]); }
+    const G = (r) => { if (r <= 1) return z52; if (r >= tab[tab.length - 1][0]) return a / r; const x = Math.log10(r) / 1.3 * 120, i = Math.floor(x), f = x - i; return tab[i][1] * (1 - f) + tab[i + 1][1] * f; };
+    const Piso = (v, t) => Math.pow(t, 2.5) * G(v * Math.pow(t, 1.5)) / z52; /* P/P0 with v in units of v0 = v_c(T0) */
+    let t = 1, v = 0.6;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 4], y: [0, 3], xlabel: "v / v₀", ylabel: "P / P₀", xticks: [0, 1, 2, 3, 4], yticks: [0, 1, 2, 3], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      F.plot((x) => Math.pow(x, -5 / 3), "c-orange dashed", [0.45, 4]);
+      F.plot((x) => (a / z52) / x, "c-green dashed", [0.6, 4]);
+      [0.7, 0.85, 1, 1.15, 1.3].forEach((tt) => F.plot((x) => Piso(x, tt), "c-muted", [0.05, 4], 200));
+      F.plot((x) => Piso(x, t), "c-blue", [0.05, 4], 240);
+      const p = Piso(v, t), vc = Math.pow(t, -1.5);
+      BK.el("circle", { cx: F.sx(v), cy: F.sy(p), r: 6, class: "f-blue" }, F.layer);
+      const frac = v < vc ? 1 - v / vc : 0;
+      out.innerHTML = `T = ${t.toFixed(2)} T₀, v = ${v.toFixed(2)} v₀: P = <b>${p.toFixed(3)}</b> P₀; critical volume v<sub>c</sub> = ${vc.toFixed(3)} v₀.
+        ${v < vc ? `Two-phase region: the pressure is flat and a fraction ${(frac * 100).toFixed(1)}% of the particles is condensed.` : "One phase: no condensate."}`;
+    }
+    BK.slider("w-pv-t", (x) => { t = x; draw(); }, (x) => x.toFixed(2));
+    BK.slider("w-pv-v", (x) => { v = x; draw(); }, (x) => x.toFixed(2));
+  });
+
+  /* ---------- black body ---------- */
+  safe("w-bb", () => {
+    const svg = document.querySelector("#w-bb svg"), out = document.getElementById("w-bb-out");
+    const aR = QG.aRad(), nC = 16 * Math.PI * 1.2020569 * Math.pow(C19.k / (C19.h * C19.c), 3);
+    function draw(lt) {
+      BK.clear(svg);
+      const T = Math.pow(10, lt), u = aR * T ** 4;
+      const F = BK.frame(svg, { x: [0, 5], y: [-16, 6], xlabel: "log₁₀(T/K)", ylabel: "log₁₀(u / J m⁻³)", xticks: [0, 1, 2, 3, 4, 5], yticks: [-15, -10, -5, 0, 5], margin: { l: 40, r: 170, t: 14, b: 34 } });
+      F.plot((x) => Math.log10(aR) + 4 * x, "c-blue", [0, 5]);
+      BK.el("circle", { cx: F.sx(lt), cy: F.sy(Math.log10(u)), r: 6, class: "f-orange" }, F.layer);
+      /* bars for U, -TS, PV per unit volume in units of u */
+      const x0 = 290, y0 = 95, sc = 45, w = 30;
+      BK.el("line", { x1: x0 - 10, x2: x0 + 3 * (w + 12), y1: y0, y2: y0, class: "axis" }, svg);
+      [["U", 1, "f-blue"], ["−TS", -4 / 3, "f-red"], ["PV", 1 / 3, "f-green"]].forEach(([lab, val, cls], i) => {
+        const x = x0 + i * (w + 12), hgt = Math.abs(val) * sc;
+        BK.el("rect", { x, width: w, y: val > 0 ? y0 - hgt : y0, height: hgt, class: cls, "fill-opacity": 0.8 }, svg);
+        BK.el("text", { x: x + w / 2, y: 180, "text-anchor": "middle", "font-size": 12, class: "muted", text: lab }, svg);
+      });
+      BK.el("text", { x: x0 + 1.5 * (w + 12) - 6, y: 24, "text-anchor": "middle", "font-size": 12, class: "muted", text: "sum = 0" }, svg);
+      out.innerHTML = `T = ${fmtT(T)} K: u = aT⁴ = <b>${u.toExponential(3)} J/m³</b>, P = u/3 = ${(u / 3).toExponential(3)} Pa,
+        S/V = 4aT³/3 = ${(4 * aR * T ** 3 / 3).toExponential(3)} J K⁻¹ m⁻³, photon density ${(nC * T ** 3).toExponential(3)} m⁻³ (mean energy ${(u / (nC * T ** 3) / (C19.k * T)).toFixed(3)} kT).
+        G/V = u − Ts + P = ${(u - 4 * u / 3 + u / 3).toExponential(1)}.`;
+    }
+    BK.slider("w-bb-t", draw, (v) => fmtT(Math.pow(10, v)));
+  });
+
+  /* ---------- energy per mode ---------- */
+  safe("w-mode", () => {
+    const svg = document.querySelector("#w-mode svg"), out = document.getElementById("w-mo-out");
+    const e = (x) => x / Math.expm1(x), shape = (x) => x ** 3 / Math.expm1(x) / 1.4214;
+    const F = BK.frame(svg, { x: [0, 10], y: [0, 1.15], xlabel: "hν/kT", ylabel: "energy / kT", xticks: [0, 2, 4, 6, 8, 10], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.path([[0, 1], [10, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1.2);
+    F.plot(shape, "c-orange", [0.01, 10]);
+    F.plot(e, "c-blue", [0.001, 10]);
+    const dot = BK.el("circle", { r: 6, class: "f-blue" }, F.layer);
+    BK.slider("w-mo-x", (x) => {
+      dot.setAttribute("cx", F.sx(x)); dot.setAttribute("cy", F.sy(e(x)));
+      const nu = x * C19.k * 300 / C19.h;
+      out.innerHTML = `hν = ${x.toFixed(2)} kT: mean occupation ${(1 / Math.expm1(x)).toFixed(4)}, mean energy per mode <b>${e(x).toFixed(4)} kT</b> (classical: 1 kT).
+        At 300 K this is ν = ${nu.toExponential(2)} Hz, wavelength ${(C19.c / nu * 1e6).toFixed(1)} µm.`;
+    }, (v) => v.toFixed(2));
+  });
+
 });
 </script>
 </body>

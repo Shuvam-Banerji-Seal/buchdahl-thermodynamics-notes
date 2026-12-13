@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 5 · The First Law. Energy and Heat · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .hit { fill: transparent; }
   svg .dot { stroke: var(--surface); stroke-width: 2; }
   svg .area { fill: var(--blue-soft); opacity: .16; }
   svg .area-neg { fill: var(--red-soft); opacity: .16; }
+  svg .frame-line { fill: none; stroke: var(--text); stroke-width: 1.2; }
 </style>
 </head>
 <body data-lecture="5">
@@ -23,26 +25,106 @@
   work falls short of adiabatic work.</p>
 </header>
 
-<h2>Energy of a mechanical system</h2>
-<p>When a mechanical system is deformed slowly, the work done against its internal forces
-depends only on the initial and final configurations (for perfectly elastic parts, Note 12).
-So there is a function $E$ of the d-coordinates whose increase equals the work done on the
-system, defined up to an additive constant. "Conservation of energy" means here just that
-$E$ is unchanged when no net work is done.</p>
+<h2 id="sec-energy-of-a-mechanical-system">Energy of a mechanical system</h2>
+<p>Deform a mechanical system slowly, from rest to rest, and the work you do against its internal
+forces turns out to depend only on the initial and final configurations, provided its elastic parts
+are perfectly elastic (Note 12). That is what lets one speak of its energy.</p>
 
-<h2>The difficulty with thermodynamic systems</h2>
+<div class="box def" id="def-mechanical-energy" data-term="mechanical energy"
+     data-aliases="energy of a mechanical system|energy of the mechanical system">
+  <div class="box-title">Energy of a mechanical system</div>
+  <p>A function $E$ of the d-coordinates whose increase in any slow deformation equals the work done
+  <em>on</em> the system: $W_\text{on}=E(\text{final})-E(\text{initial})$. It is fixed only up to an
+  additive constant.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Because the work depends on the end configurations only, fix a reference configuration and
+    let $E$ be the work needed to get from it to the configuration of interest; any other choice of
+    reference adds a constant. Note 12 warns about circularity: "perfectly elastic" is
+    <em>defined</em> as "work depends only on the deformation", and whether a real material is
+    perfectly elastic is then a question for experiment. The change must also be slow, from rest to
+    rest; otherwise vibrations arise that only friction stops, and the statement fails.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A 1 kg mass on a spring of stiffness 40 N/m and natural length 0.5 m, hung from a fixed point,
+    in gravity $g=9.8$ m/s². With $y$ the height and $r$ the spring length,
+    $E=mgy+\tfrac12k(r-0.5)^2$. Raising the mass 0.3 m while shortening the spring from 1.2 m to
+    0.9 m takes $9.8\times0.3+20\,(0.4^2-0.7^2)=2.94-6.6=-3.66$ J: the spring does more work than
+    you do, whatever route you take between the two positions.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-me">
+      <svg viewBox="0 0 420 220" role="img" aria-label="A mass on a spring moved from A to B through a draggable waypoint"></svg>
+      <div class="readout" id="w-me-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-conservation-law" data-term="conservation law"
+     data-aliases="conservation of energy|conserved|law of conservation of energy">
+  <div class="box-title">Conservation law</div>
+  <p>A statement that some quantity keeps its value as a system evolves, or at least that its value
+  in the remote future equals that in the remote past (Note 13).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Its use: knowing the initial value, one knows the final value without knowing the details of
+    the evolution, which may be unavailable in practice or even in principle. For mechanical systems
+    "the energy is conserved" means $E$ is unchanged when no net work is done on the system.
+    "Dissipative" mechanical systems are no counterexample: they are really thermodynamic systems.
+    For thermodynamic systems, Note 15 adds, conservation of energy says no more than: if no net work
+    is done in an adiabatic transition, then $\Delta U=0$. It amounts to the possibility of defining
+    $U$ at all.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A sealed, rigid, adiabatic flask of gas is shaken about and left to settle. Nobody does net
+    work on it (the flask returns to rest where it started and its walls do not move). Whatever went
+    on inside, its final energy equals its initial energy, though its other properties need not
+    tell you so directly.</p>
+  </details>
+</div>
+
+<h2 id="sec-the-difficulty-with-thermodynamic-systems">The difficulty with thermodynamic systems</h2>
 <p>For a thermodynamic system the work done is <em>not</em> fixed by the change of the
-d-coordinates. Stirring a gas does work on it while the volume stays put, and nothing obliges
-the h-coordinate to end anywhere in particular. The work seems to vanish. The way out is to
-remember that there are two kinds of interaction and to exclude the thermal one again: look at
-adiabatic transitions only. Experiment then says:</p>
-<div class="box law"><div class="box-title">First Law (Buchdahl, Lecture 5)</div>
-the amount of work done by a system in an adiabatic transition depends on the terminal states alone.
-<span class="cite">Buchdahl, Lecture 5</span></div>
-<p>It does not matter whether the transition is reversible, nor which intermediate states (if
-any) it passes through.</p>
+d-coordinates. Stirring a gas does work on it while the volume stays put, and nothing obliges the
+h-coordinate to end anywhere in particular. As far as the system is concerned, the work seems to
+have disappeared, and it looks as if no energy function can be ascribed. The way out is the familiar
+one: exclude the thermal interaction and look at adiabatic transitions only. Innumerable
+experiments then show something simple.</p>
 
-<figure class="interactive" id="fig-paths">
+<div class="box law" id="def-first-law" data-term="first law" data-aliases="first law of thermodynamics">
+  <div class="box-title">The First Law</div>
+  <p class="q">The amount of work done by a system in an adiabatic transition depends on the terminal
+  states alone.</p>
+  <span class="cite">Buchdahl, Lecture 5</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Between two given states, every adiabatic transition (slow or violent, reversible or not,
+    through any intermediate states, or none at all if it is non-static) yields the same net work.
+    The pieces can differ enormously: more work on the piston can be compensated by more stirring.
+    Only the total is fixed. Comparing two routes for the gas, the extra stirring work needed on one
+    of them is exactly the area between the two adiabats in the $V$-$P$ plane.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Diatomic gas, $\gamma=1.4$, from $(V,P)=(1,\,2.6)$ to $(3,\,1)$, in units where $PV$ is in
+    joules. Route (a): slow expansion along the adiabat to $V=3$, where $P=2.6\cdot3^{-1.4}=0.559$;
+    the gas does $(2.6-1.676)/0.4=2.31$ J on the piston; then stirring at $V=3$ up to $P=1$ costs
+    $(1-0.559)\times3/0.4=3.31$ J. Net work done by the gas: $2.31-3.31=-1.00$ J. Route (c): let the
+    gas rush into an evacuated space up to $V=3$ (no work, $PV$ unchanged, so $P=0.867$), then stir
+    up to $P=1$: $(1-0.867)\times3/0.4=1.00$ J of stirring. Net: $-1.00$ J again.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-fl">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Three adiabatic routes between two states and bars for their work"></svg>
+      <div class="controls" id="w-fl-r">
+        <button data-r="0" class="primary">(a) slow, then stir</button>
+        <button data-r="1">(b) stir, then slow</button>
+        <button data-r="2">(c) sudden, then stir</button>
+      </div>
+      <div class="readout" id="w-fl-out"></div>
+    </div>
+  </details>
+</div>
+<p>It does not matter whether the transition is reversible, nor which intermediate states (if any)
+it passes through.</p>
+
+<figure class="interactive" id="fig-paths" data-title="Adiabatic work along different routes">
   <svg id="svg-paths" viewBox="0 0 640 360" role="img" aria-label="Adiabatic paths between two states and a bar chart of the work done along them"></svg>
   <div class="controls">
     <label>Stir at volume $V_\mathrm{s}$
@@ -58,29 +140,102 @@ any) it passes through.</p>
   reverses the sign (Buchdahl's Note 14).</figcaption>
 </figure>
 
-<h2>The energy function</h2>
+<h2 id="sec-the-energy-function">The energy function</h2>
 <p>Write $x$ for the whole set of coordinates. By the first law the work done by $K_0$ in an
 adiabatic transition from $\mathfrak S^*[x^*]$ to $\mathfrak S^{**}[x^{**}]$ is some function
-$\Phi(x^*,x^{**})$. Going $x'\to x''\to x'''$ in two steps must give the same work as going
-directly, so</p>
+$\Phi(x^*,x^{**})$ fixed by the structure of the system. Going $x'\to x''\to x'''$ in two steps is
+itself an adiabatic transition from $x'$ to $x'''$, so it must give the same work as going there
+directly:</p>
 $$\Phi(x',x'')+\Phi(x'',x''')=\Phi(x',x''')\quad\text{for every } x''.$$
-<p>The intermediate $x''$ can only cancel if $\Phi(x',x'')=U(x')-U(x'')$ for some function $U$.
-This $U$ is the <strong>internal energy</strong> of $K$, defined up to an additive constant. In
-any adiabatic transition the work done by the system equals the decrease of its energy:</p>
+<p>The intermediate $x''$ must drop out. Setting all three equal gives $\Phi(x,x)=0$; setting
+$x'''=x'$ shows $\Phi$ is antisymmetric (which is also how $\Phi$ is assigned when only one direction
+is possible: measure in the possible direction and change sign, Note 14); fixing a reference
+state $x_0$ as the middle one then gives $\Phi(x',x'')=U(x')-U(x'')$ with
+$U(x)=\Phi(x,x_0)+\text{const}$.</p>
+
+<div class="box quote" id="def-internal-energy" data-term="internal energy"
+     data-aliases="internal energy function|energy function">
+  <div class="box-title">Internal energy</div>
+  <p class="q">[U] is called the internal energy function of K or, more briefly, its energy. It is
+  defined, i.e. can be measured, only to within an arbitrary additive constant.</p>
+  <span class="cite">Buchdahl, Lecture 5</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>$U$ is the thermodynamic counterpart of the mechanical $E$: in any adiabatic transition the
+    work $W_0$ done by the system equals the decrease of its energy,
+    $W_0+\Delta U=0$. The additive constant reflects the free choice of reference state; only
+    differences of $U$ are measured. By the second law, of any two states at least one can be
+    reached from the other adiabatically, so $U$ is defined for every pair.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the ideal gas $U=PV/(\gamma-1)+\text{const}$. Taking the state $(1,\,2.6)$ as reference
+    with $U=0$ gives $U(3,\,1)=(3-2.6)/0.4=1.0$ J; taking instead $(3,\,1)$ as reference gives
+    $U(1,\,2.6)=-1.0$ J. Either way $\Delta U=+1.0$ J from the first state to the second, so
+    $W_0=-1.0$ J, as found route by route above.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ie">
+      <svg viewBox="0 0 420 180" role="img" aria-label="Energy values of three states on a scale with a movable zero"></svg>
+      <div class="controls"><label>Additive constant <input type="range" id="w-ie-c" min="-4" max="4" step="0.1" value="0"><span class="val"></span></label></div>
+      <div class="readout" id="w-ie-out"></div>
+    </div>
+  </details>
+</div>
 $$W_0+\Delta U=0 .$$
 
-<h2>Heat</h2>
-<p>Without adiabatic isolation the work $W$ actually done by $K$ between the same two states
-need not equal $W_0$. One abbreviates</p>
-$$Q = W+\Delta U$$
-<p>and, for historical reasons, calls $Q$ the heat absorbed by $K$. Buchdahl stresses what this
-means: $Q$ is the difference between two amounts of work, the work actually done and the work
-that an adiabatic transition between the same states would have done. In particular a
-transition is adiabatic exactly when $Q=0$; that is a consequence, not a definition, since
-"adiabatic" was needed to state the law. (Note the sign convention: $W$ is work done
-<em>by</em> the system, $Q$ heat taken <em>in</em> by it.)</p>
+<figure class="interactive" id="fig-functional" data-title="Why the work must be a difference of energies">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Three states in the V-P plane and bars for the adiabatic work between pairs"></svg>
+  <div class="controls" id="fn-mode">
+    <button data-m="0" class="primary">$\Phi=U(x')-U(x'')$</button>
+    <button data-m="1">a $\Phi$ that is not a difference</button>
+  </div>
+  <div class="readout" id="fn-readout"></div>
+  <figcaption>Drag the three states 1, 2, 3 of the gas ($\gamma=1.4$). The bars show the adiabatic
+  work done by the gas from 1 to 2, from 2 to 3, their sum, and the work from 1 to 3 directly.
+  With $\Phi=U(x')-U(x'')$ the sum always equals the direct value, wherever state 2 is. Switch to
+  a work function with an extra term depending on both states, and the two-step total changes as you
+  move state 2: such a $\Phi$ would contradict the first law.</figcaption>
+</figure>
 
-<figure class="interactive" id="fig-heat">
+<h2 id="sec-heat">Heat</h2>
+<p>Without adiabatic isolation the work $W$ actually done by $K$ between the same two states need not
+equal $W_0$. The difference has a familiar name.</p>
+
+<div class="box def" id="def-heat" data-term="heat" data-aliases="heat absorbed|heat absorbed by">
+  <div class="box-title">Heat</div>
+  <p>The heat absorbed by $K$ in a transition is $Q=W+\Delta U$, equivalently $Q=W-W_0$: the work
+  actually done by $K$ minus the work an adiabatic transition between the same states would do.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Heat is not a new primitive. It is the difference of two mechanical quantities, and it depends
+    on the path, as $W$ does, while $\Delta U$ does not. Signs: $W$ is work done <em>by</em> the
+    system, $Q$ heat taken <em>in</em> by it, so $\Delta U=Q-W$ (texts counting work done on the
+    system write $\Delta U=Q+W$; same physics). A transition is adiabatic exactly when $Q=0$, a
+    consequence of the first law and not a definition, since "adiabatic" was needed to state the
+    law. If the adiabatic transition between the two states is impossible in the needed direction,
+    use the reverse one and change the sign (Note 14). For a small quasi-static step,
+    $\delta Q=dU+\sum_k P_k\,dx_k$, where $\delta Q$ is only a notation for a small amount of heat,
+    not the differential of a function.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Gas with $\gamma=1.4$ from $(1,\,2.6)$ to $(3,\,1.2)$: $\Delta U=(3.6-2.6)/0.4=2.5$ J. Along
+    the straight line in the $V$-$P$ plane the gas does $W=\tfrac12(2.6+1.2)\times2=3.8$ J, so
+    $Q=3.8+2.5=6.3$ J. Expanding at constant pressure first and then cooling at constant volume
+    gives $W=5.2$ J and $Q=7.7$ J. Same $\Delta U$, different heat.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ht">
+      <svg viewBox="0 0 420 200" role="img" aria-label="A quasi-static path and bars for work, energy change and heat"></svg>
+      <div class="controls" id="w-ht-p">
+        <button data-p="0" class="primary">straight line</button>
+        <button data-p="1">$P$ fixed, then $V$ fixed</button>
+        <button data-p="2">$V$ fixed, then $P$ fixed</button>
+        <button data-p="3">adiabat, then $V$ fixed</button>
+      </div>
+      <div class="readout" id="w-ht-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-heat" data-title="Heat depends on the path">
   <svg id="svg-heat" viewBox="0 0 640 360" role="img" aria-label="A quasi-static path between two states with the work shaded"></svg>
   <div class="controls">
     <button id="ht-straight">Straight path</button>
@@ -96,17 +251,89 @@ transition is adiabatic exactly when $Q=0$; that is a consequence, not a definit
   the control point away from it brings heat back in.</figcaption>
 </figure>
 
-<h2>Further properties</h2>
-<p>Experiment shows that the energy of a system has a lower bound; for most systems it has no
-upper bound, and Buchdahl assumes throughout (unless stated otherwise) that $U$ can be raised
-indefinitely, even by isometric means such as stirring.</p>
-<p>A <strong>perpetual motion machine of the first kind</strong> would be a cyclic device,
-interacting only mechanically, that keeps doing work. After each cycle it is back in its initial
-state, so $\Delta U=0$; with $Q=0$ this gives $W=0$. The failure of every attempt is evidence for
-the first law.</p>
-<p>For two standard systems $K_A$, $K_B$ taken together as $K_C$ the work done is the sum of the
-separate amounts (no surface forces, no long-range interactions), hence $U_C=U_A+U_B$ and
-$Q_C=Q_A+Q_B$: energy and heat are additive, for standard systems.</p>
+<h2 id="sec-further-properties">Further properties</h2>
+<p>$U$ has been assumed good (Note 11). Experiment tells us more.</p>
+
+<div class="box law" id="def-energy-bounded-below" data-kind="Property" data-term="lower bound"
+     data-aliases="bounded below|energy has a lower bound">
+  <div class="box-title">Energy is bounded below, not above</div>
+  <p>The energy of any system has a least value. For the vast majority of systems it has no upper
+  bound, and unless stated otherwise it is assumed that $U$ can be increased without limit, by
+  isometric processes alone.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Stirring, at fixed d-coordinates, raises $U$ by exactly the work done on the system, and there
+    is no limit to how much stirring one can do. Lowering $U$ is another matter: there is a floor.
+    (Systems with an upper bound do exist, such as idealised assemblies of spins, but they are the
+    exception and are set aside.)</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For an ideal gas with the constant chosen so that $U=PV/(\gamma-1)$, $U$ is never negative.
+    Along an adiabat $PV^\gamma=c$ it equals $cV^{1-\gamma}/(\gamma-1)$, which falls towards zero as
+    the gas expands but never reaches it. Stirring at $V=1$ until $c$ doubles doubles $U$ there, and
+    can be repeated indefinitely. (The ideal gas is a model; for a real substance the floor is set
+    by its lowest-energy state.)</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-lb">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Energy of a gas along an adiabat as it expands, with a stirring button"></svg>
+      <div class="controls">
+        <label>Volume $V$ <input type="range" id="w-lb-v" min="0.5" max="12" step="0.05" value="1"><span class="val"></span></label>
+        <button id="w-lb-stir">Stir</button>
+        <button id="w-lb-reset">Reset</button>
+      </div>
+      <div class="readout" id="w-lb-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-perpetual-motion" data-term="perpetual motion machine of the first kind"
+     data-aliases="perpetual motion of the first kind|perpetual motion machine">
+  <div class="box-title">Perpetual motion machine of the first kind</div>
+  <p>A cyclic mechanism, however complex, interacting with its surroundings only mechanically, that
+  goes on doing work on them indefinitely.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>After any whole number of cycles the machine is back in its initial state, so $\Delta U=0$.
+    It interacts only mechanically, so $Q=0$. Then $Q=W+\Delta U$ forces $W=0$: no net work over a
+    cycle. No such machine exists, and the failure of every attempt to build one is simply evidence
+    for the first law, or, as one also says, for the conservation of energy (Note 15).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A proposed machine expands an enclosed gas slowly and adiabatically, delivering 2.31 J, then
+    compresses it slowly back along the same adiabat, which costs 2.31 J: net zero. Adding some
+    stirring on the way does not help: the stirring work is itself work done on the gas, and if the
+    gas is to end the cycle in its initial state the total work over the cycle must still come to
+    $W=-\Delta U=0$.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-additivity" data-kind="Property" data-term="additivity of energy"
+     data-aliases="additivity|energy and heat are additive">
+  <div class="box-title">Energy and heat are additive (standard systems)</div>
+  <p>If $K_A$ and $K_B$ are standard systems regarded together as $K_C$, then $U_C=U_A+U_B$ and
+  $Q_C=Q_A+Q_B$ (up to the additive constants).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>For standard systems the work done by $K_C$ is the sum of the works done by its parts: there
+    are no surface forces to account for where they touch, and with no long-range forces between
+    them their relative position does not matter. Energy and heat are defined through work, so they
+    add too. Whether the parts touch is immaterial. With long-range forces (gravitating or charged
+    bodies) an interaction energy appears that belongs to neither part, and additivity fails.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two gas cylinders: in some process $K_A$ does 3 J of work and its energy falls by 1 J
+    ($Q_A=3-1=2$ J); $K_B$ does $-1$ J and its energy rises by 4 J ($Q_B=-1+4=3$ J). Taken together,
+    $W_C=2$ J, $\Delta U_C=3$ J and $Q_C=5$ J $=Q_A+Q_B$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-add">
+      <svg viewBox="0 0 420 190" role="img" aria-label="Two systems at a variable separation and the energy of the pair"></svg>
+      <div class="controls">
+        <label>Separation $d$ <input type="range" id="w-add-d" min="0.5" max="5" step="0.05" value="2"><span class="val"></span></label>
+        <label><input type="checkbox" id="w-add-q"> charge both (long-range force)</label>
+      </div>
+      <div class="readout" id="w-add-out"></div>
+    </div>
+  </details>
+</div>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>A rigid adiabatic box is divided by a partition, gas on one side, vacuum on the other. The
@@ -254,5 +481,253 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WG = (name, fn) => { try { fn(); } catch (e) { console.error("widget " + name, e); } };
+  const g = 1.4, U = (V, P) => P * V / (g - 1);
+  const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
+  const group = (id, attr, cb) => {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => {
+      bs.forEach((x) => x.classList.toggle("primary", x === b));
+      cb(+b.dataset[attr]);
+    }));
+  };
+  /* horizontal bars: items [{label, v, cls}] */
+  function bars(svg, x0, y0, w, items, vmax) {
+    const mid = x0 + w / 2, sc = (w / 2 - 6) / vmax;
+    BK.el("line", { x1: mid, x2: mid, y1: y0 - 6, y2: y0 + 26 * items.length - 6, class: "axis" }, svg);
+    items.forEach((it, i) => {
+      const y = y0 + 26 * i, len = it.v * sc;
+      BK.el("rect", { x: Math.min(mid, mid + len), y: y, width: Math.abs(len), height: 14, class: it.cls }, svg);
+      BK.el("text", { x: x0 - 4, y: y + 11, "text-anchor": "end", "font-size": 12, text: it.label }, svg);
+      BK.el("text", { x: x0 + w + 44, y: y + 11, "text-anchor": "end", class: "muted", "font-size": 11, text: f2(it.v) }, svg);
+    });
+  }
+
+  /* mechanical energy: path independence */
+  WG("w-me", () => {
+    const svg = document.querySelector("#w-me svg"), out = document.getElementById("w-me-out");
+    const m = 1, k = 40, r0 = 0.5, gr = 9.8, O = [0, 2];
+    const F = BK.frame(svg, { x: [-1.6, 1.6], y: [0, 2.1], xlabel: "x / m", ylabel: "y / m", margin: { l: 40, r: 14, t: 10, b: 30 } });
+    const dyn = BK.el("g", {}, F.layer);
+    const A = [-0.6, 1.0], B = [0.5, 1.2];
+    let C = [0.9, 0.4];
+    const E = (p) => m * gr * p[1] + 0.5 * k * Math.pow(Math.hypot(p[0] - O[0], p[1] - O[1]) - r0, 2);
+    /* force exerted by spring and gravity on the mass; work done ON the system = -∫ F·dr */
+    const force = (p) => {
+      const dx = p[0] - O[0], dy = p[1] - O[1], r = Math.hypot(dx, dy), t = -k * (r - r0);
+      return [t * dx / r, t * dy / r - m * gr];
+    };
+    const work = (a, b) => {
+      let W = 0; const n = 400;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], f = force(p);
+        W -= (f[0] * (b[0] - a[0]) + f[1] * (b[1] - a[1])) / n;
+      }
+      return W;
+    };
+    BK.el("rect", { x: F.sx(-0.15), y: F.sy(2.1), width: F.sx(0.15) - F.sx(-0.15), height: F.sy(2) - F.sy(2.1), class: "f-surface2" }, F.g);
+    [A, B].forEach((p, i) => {
+      BK.el("circle", { cx: F.sx(p[0]), cy: F.sy(p[1]), r: 5, class: i ? "f-green" : "f-blue" }, F.g);
+      BK.el("text", { x: F.sx(p[0]) - 6, y: F.sy(p[1]) - 9, "text-anchor": "end", text: i ? "B" : "A" }, F.g);
+    });
+    const hC = BK.el("g", {}, F.g);
+    BK.el("circle", { r: 16, class: "hit" }, hC);
+    BK.el("circle", { r: 7, class: "f-orange handle" }, hC);
+    BK.el("text", { x: 10, y: -8, text: "waypoint" }, hC);
+    function draw() {
+      BK.clear(dyn);
+      const sp = (p) => BK.el("line", { x1: F.sx(O[0]), y1: F.sy(O[1]), x2: F.sx(p[0]), y2: F.sy(p[1]), class: "curve c-muted dashed" }, dyn);
+      sp(A); sp(B);
+      dyn.appendChild(F.path([A, C, B], "curve c-orange"));
+      hC.setAttribute("transform", `translate(${F.sx(C[0])},${F.sy(C[1])})`);
+      const W1 = work(A, C), W2 = work(C, B);
+      out.innerHTML = `Work done on the mass: A to waypoint ${W1.toFixed(2)} J, waypoint to B ${W2.toFixed(2)} J, total <strong>${(W1 + W2).toFixed(2)} J</strong>. ` +
+        `$E(B)-E(A)=${(E(B) - E(A)).toFixed(2)}$ J, wherever you put the waypoint (spring: 40 N/m, natural length 0.5 m, hung from the top; mass 1 kg).`;
+      BK.renderMath(out);
+    }
+    BK.draggable(hC, svg, F, (x, y) => { C = [BK.num.clamp(x, -1.5, 1.5), BK.num.clamp(y, 0.05, 1.85)]; draw(); });
+    draw();
+  });
+
+  /* first law: three routes */
+  WG("w-fl", () => {
+    const svg = document.querySelector("#w-fl svg"), out = document.getElementById("w-fl-out");
+    const S1 = [1, 2.6], S2 = [3, 1], c1 = 2.6, c2 = 1 * Math.pow(3, g);
+    function draw(r) {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.5, 3.5], y: [0, 5], xlabel: "V", ylabel: "P", margin: { l: 34, r: 214, t: 10, b: 28 } });
+      F.layer.appendChild(F.path(BK.num.linspace(0.6, 3.5, 80).map((V) => [V, c1 * Math.pow(V, -g)]), "curve c-muted dashed"));
+      F.layer.appendChild(F.path(BK.num.linspace(0.6, 3.5, 80).map((V) => [V, c2 * Math.pow(V, -g)]), "curve c-muted dashed"));
+      let piston, stir, pts = [], cls = "curve c-blue";
+      if (r === 0) {
+        const Pm = c1 * Math.pow(3, -g); piston = (U(1, 2.6) - U(3, Pm)); stir = U(3, 1) - U(3, Pm);
+        pts = [...BK.num.linspace(1, 3, 40).map((V) => [V, c1 * Math.pow(V, -g)]), [3, 1]];
+      } else if (r === 1) {
+        const Pm = c2; stir = U(1, Pm) - U(1, 2.6); piston = U(1, Pm) - U(3, 1);
+        pts = [[1, 2.6], ...BK.num.linspace(1, 3, 40).map((V) => [V, c2 * Math.pow(V, -g)])];
+      } else {
+        piston = 0; stir = U(3, 1) - U(3, 2.6 / 3);
+        pts = [[1, 2.6], [3, 2.6 / 3], [3, 1]]; cls = "curve c-red dashed";
+      }
+      F.layer.appendChild(F.path(pts, cls));
+      [S1, S2].forEach((p, i) => { BK.el("circle", { cx: F.sx(p[0]), cy: F.sy(p[1]), r: 5, class: "f-text" }, F.g); BK.el("text", { x: F.sx(p[0]) + 7, y: F.sy(p[1]) - 7, text: i ? "S″" : "S′" }, F.g); });
+      bars(svg, 300, 40, 74, [
+        { label: "on piston", v: piston, cls: "f-blue" },
+        { label: "by stirrer", v: -stir, cls: "f-orange" },
+        { label: "net, by gas", v: piston - stir, cls: "f-green" }], 5);
+      BK.el("text", { x: 337, y: 22, "text-anchor": "middle", class: "muted", "font-size": 11, text: "work done by the gas (J)" }, svg);
+      const lab = ["Slow adiabatic expansion, then stirring at V = 3.", "Stirring at V = 1 up to the adiabat of S″, then slow adiabatic expansion.", "Sudden expansion into vacuum (no work, PV unchanged), then stirring. Dashed: no intermediate states."][r];
+      out.innerHTML = `${lab} The gas does ${f2(piston)} J on the piston and the stirrer does ${f2(stir)} J on the gas: net work done by the gas $W_0=${f2(piston - stir)}$ J, the same for every route.`;
+      BK.renderMath(out);
+    }
+    group("w-fl-r", "r", draw);
+    draw(0);
+  });
+
+  /* internal energy: additive constant */
+  WG("w-ie", () => {
+    const svg = document.querySelector("#w-ie svg"), out = document.getElementById("w-ie-out");
+    const st = [{ n: "S′ (1, 2.6)", u: U(1, 2.6) }, { n: "S″ (3, 1)", u: U(3, 1) }, { n: "(2, 0.5)", u: U(2, 0.5) }];
+    BK.slider("w-ie-c", (c) => {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-5, 11], y: [0, 1], xlabel: "U / J", yticks: false, margin: { l: 16, r: 16, t: 20, b: 44 } });
+      BK.el("line", { x1: F.sx(0), x2: F.sx(0), y1: F.sy(0), y2: F.sy(1), class: "axis dashed" }, F.g);
+      const cl = ["f-blue", "f-green", "f-orange"];
+      st.forEach((s, i) => {
+        const u = s.u - 2.5 + c;
+        BK.el("circle", { cx: F.sx(u), cy: F.sy(0.25 + 0.25 * i), r: 6, class: cl[i] }, F.layer);
+        BK.el("text", { x: F.sx(u) + 9, y: F.sy(0.25 + 0.25 * i) + 4, "font-size": 12, text: s.n }, F.layer);
+      });
+      const u1 = st[0].u - 2.5 + c, u2 = st[1].u - 2.5 + c;
+      out.innerHTML = `$U(\\mathrm S')=${f2(u1)}$ J, $U(\\mathrm S'')=${f2(u2)}$ J. The constant shifts every value, but $\\Delta U=${f2(u2 - u1)}$ J and $W_0=-\\Delta U=${f2(u1 - u2)}$ J stay put: only differences are measurable.`;
+      BK.renderMath(out);
+    }, (v) => v.toFixed(1));
+  });
+
+  /* heat on four paths */
+  WG("w-ht", () => {
+    const svg = document.querySelector("#w-ht svg"), out = document.getElementById("w-ht-out");
+    const A = [1, 2.6], B = [3, 1.2], dU = U(3, 1.2) - U(1, 2.6), c = 2.6;
+    const Pm = c * Math.pow(3, -g);
+    const paths = [
+      { pts: [A, B], W: 0.5 * (2.6 + 1.2) * 2, d: "straight line" },
+      { pts: [A, [3, 2.6], B], W: 2.6 * 2, d: "expand at constant pressure, then cool at constant volume" },
+      { pts: [A, [1, 1.2], B], W: 1.2 * 2, d: "cool at constant volume, then expand at constant pressure" },
+      { pts: [...BK.num.linspace(1, 3, 40).map((V) => [V, c * Math.pow(V, -g)]), B], W: U(1, 2.6) - U(3, Pm), d: "slow adiabatic expansion, then heat at constant volume" }];
+    function draw(k) {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.5, 3.5], y: [0, 3], xlabel: "V", ylabel: "P", margin: { l: 34, r: 214, t: 10, b: 28 } });
+      const p = paths[k];
+      const area = [[p.pts[0][0], 0], ...p.pts, [p.pts[p.pts.length - 1][0], 0]];
+      BK.el("polygon", { points: area.map((q) => `${F.sx(q[0])},${F.sy(q[1])}`).join(" "), class: "area" }, F.layer);
+      F.layer.appendChild(F.path(p.pts, "curve c-blue"));
+      [A, B].forEach((q, i) => { BK.el("circle", { cx: F.sx(q[0]), cy: F.sy(q[1]), r: 5, class: "f-text" }, F.g); BK.el("text", { x: F.sx(q[0]) + 7, y: F.sy(q[1]) - 7, text: i ? "S″" : "S′" }, F.g); });
+      bars(svg, 300, 40, 74, [
+        { label: "W", v: p.W, cls: "f-blue" },
+        { label: "ΔU", v: dU, cls: "f-purple" },
+        { label: "Q", v: p.W + dU, cls: "f-red" }], 8);
+      BK.el("text", { x: 337, y: 22, "text-anchor": "middle", class: "muted", "font-size": 11, text: "joules" }, svg);
+      out.innerHTML = `Path: ${p.d}. $W=\\int P\\,dV=${f2(p.W)}$ J (shaded), $\\Delta U=${f2(dU)}$ J on every path, so $Q=W+\\Delta U=${f2(p.W + dU)}$ J. Compare $W_0=-\\Delta U=${f2(-dU)}$ J.`;
+      BK.renderMath(out);
+    }
+    group("w-ht-p", "p", draw);
+    draw(0);
+  });
+
+  /* energy bounded below */
+  WG("w-lb", () => {
+    const svg = document.querySelector("#w-lb svg"), out = document.getElementById("w-lb-out");
+    let c = 1, V = 1, nst = 0;
+    function draw() {
+      BK.clear(svg);
+      const Umax = Math.max(3, 1.1 * c * Math.pow(0.5, 1 - g) / (g - 1));
+      const F = BK.frame(svg, { x: [0, 12], y: [0, Umax], xlabel: "V", ylabel: "U", margin: { l: 40, r: 14, t: 10, b: 28 } });
+      F.layer.appendChild(F.path(BK.num.linspace(0.5, 12, 160).map((v) => [v, c * Math.pow(v, 1 - g) / (g - 1)]), "curve c-blue"));
+      if (nst) F.layer.appendChild(F.path(BK.num.linspace(0.5, 12, 160).map((v) => [v, Math.pow(v, 1 - g) / (g - 1)]), "curve c-muted dashed"));
+      const u = c * Math.pow(V, 1 - g) / (g - 1);
+      BK.el("circle", { cx: F.sx(V), cy: F.sy(u), r: 6, class: "f-orange" }, F.layer);
+      BK.el("line", { x1: F.sx(0), x2: F.sx(12), y1: F.sy(0), y2: F.sy(0), class: "axis" }, F.g);
+      out.innerHTML = `$U=${u.toFixed(3)}$ J at $V=${V.toFixed(2)}$ on the adiabat $PV^{1.4}=${c.toFixed(2)}$. ` +
+        `Expanding lowers $U$ towards 0 but never below. ` + (nst ? `Each stir (at fixed $V$) has raised the whole curve by 30%: ${nst} so far, and there is no ceiling.` : `Press Stir as often as you like: there is no ceiling.`);
+      BK.renderMath(out);
+    }
+    BK.slider("w-lb-v", (v) => { V = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("w-lb-stir").addEventListener("click", () => { c *= 1.3; nst++; draw(); });
+    document.getElementById("w-lb-reset").addEventListener("click", () => { c = 1; nst = 0; draw(); });
+  });
+
+  /* additivity */
+  WG("w-add", () => {
+    const svg = document.querySelector("#w-add svg"), out = document.getElementById("w-add-out");
+    const box = document.getElementById("w-add-q");
+    let d = 2;
+    const UA = 3, UB = 2;
+    function draw() {
+      BK.clear(svg);
+      const q = box.checked, x0 = 210 - 38 - d * 28, x1 = 210 + 38 + d * 28;
+      [[x0, "system A", UA], [x1, "system B", UB]].forEach(([x, n, u]) => {
+        BK.el("rect", { x: x - 36, y: 30, width: 72, height: 46, rx: 6, class: "f-surface2" }, svg);
+        BK.el("rect", { x: x - 36, y: 30, width: 72, height: 46, rx: 6, class: "frame-line" }, svg);
+        BK.el("text", { x: x, y: 52, "text-anchor": "middle", text: n }, svg);
+        BK.el("text", { x: x, y: 68, "text-anchor": "middle", class: "muted", "font-size": 11, text: q ? "+ charge" : "" }, svg);
+      });
+      const Ui = q ? 2 / d : 0;
+      bars(svg, 150, 100, 220, [
+        { label: "U(A) + U(B)", v: UA + UB, cls: "f-blue" },
+        { label: "U(pair)", v: UA + UB + Ui, cls: q ? "f-red" : "f-green" }], 10);
+      out.innerHTML = q
+        ? `With a long-range (electrostatic) force the pair's energy is $U_A+U_B+${f2(Ui)}$ J: the interaction term depends on the separation and belongs to neither part, so energy is <span class="bad">not additive</span>. Schematic numbers.`
+        : `Uncharged standard systems: $U_C=U_A+U_B=${UA + UB}$ J at any separation, touching or not. <span class="ok">Additive.</span> Schematic numbers.`;
+      BK.renderMath(out);
+    }
+    BK.slider("w-add-d", (v) => { d = v; draw(); }, (v) => v.toFixed(2));
+    box.addEventListener("change", draw);
+  });
+
+  /* figure: the functional equation */
+  WG("fig-functional", () => {
+    const svg = document.querySelector("#fig-functional svg"), out = document.getElementById("fn-readout");
+    let S = [[1, 2.4], [2.4, 1.6], [3.2, 0.7]], mode = 0;
+    const F = BK.frame(svg, { x: [0.4, 4], y: [0, 3.2], xlabel: "V", ylabel: "P", margin: { l: 44, r: 290, t: 14, b: 34 } });
+    const dyn = BK.el("g", {}, F.layer), bg = BK.el("g", {}, svg);
+    const cls = ["f-blue", "f-orange", "f-green"];
+    const hs = S.map((p, i) => {
+      const h = BK.el("g", {}, F.g);
+      BK.el("circle", { r: 16, class: "hit" }, h);
+      BK.el("circle", { r: 7, class: cls[i] + " handle" }, h);
+      BK.el("text", { x: 10, y: -9, text: String(i + 1), "font-weight": 600 }, h);
+      return h;
+    });
+    const Phi = (a, b) => U(a[0], a[1]) - U(b[0], b[1]) + (mode ? 0.8 * Math.pow(a[0] - b[0], 2) : 0);
+    function draw() {
+      BK.clear(dyn); BK.clear(bg);
+      S.forEach((p) => dyn.appendChild(F.path(BK.num.linspace(0.45, 4, 80).map((V) => [V, p[1] * Math.pow(p[0] / V, g)]), "curve c-muted dashed")));
+      hs.forEach((h, i) => h.setAttribute("transform", `translate(${F.sx(S[i][0])},${F.sy(S[i][1])})`));
+      const p12 = Phi(S[0], S[1]), p23 = Phi(S[1], S[2]), p13 = Phi(S[0], S[2]);
+      const vmax = Math.max(4, ...[p12, p23, p12 + p23, p13].map(Math.abs)) * 1.1;
+      const x0 = 400, w = 186, mid = x0 + w / 2, sc = (w / 2 - 8) / vmax;
+      BK.el("line", { x1: mid, x2: mid, y1: 40, y2: 250, class: "axis" }, bg);
+      BK.el("text", { x: mid, y: 28, "text-anchor": "middle", class: "muted", "font-size": 12, text: "adiabatic work done by the gas (J)" }, bg);
+      [["1 → 2", p12, "f-blue"], ["2 → 3", p23, "f-orange"], ["sum", p12 + p23, "f-purple"], ["1 → 3", p13, "f-green"]].forEach(([n, v, c], i) => {
+        const y = 52 + 50 * i, len = v * sc;
+        BK.el("rect", { x: Math.min(mid, mid + len), y: y, width: Math.abs(len), height: 22, class: c }, bg);
+        BK.el("text", { x: x0 - 6, y: y + 15, "text-anchor": "end", text: n }, bg);
+        BK.el("text", { x: 636, y: y + 15, "text-anchor": "end", class: "muted", "font-size": 12, text: f2(v) }, bg);
+      });
+      const ok = Math.abs(p12 + p23 - p13) < 0.005;
+      out.innerHTML = `$\\Phi(1,2)+\\Phi(2,3)=${f2(p12 + p23)}$ J, $\\Phi(1,3)=${f2(p13)}$ J. ` + (ok
+        ? `<span class="ok">Equal</span>: state 2 cancels, as the first law requires. Taking state 1 as reference, $U_2-U_1=${f2(-p12)}$ J and $U_3-U_1=${f2(-p13)}$ J.`
+        : `<span class="bad">Not equal</span>: with the extra term $0.8\\,(V'-V'')^2$ the two-step work depends on where state 2 is, so this $\\Phi$ cannot be the adiabatic work of any system obeying the first law.`);
+      BK.renderMath(out);
+    }
+    hs.forEach((h, i) => BK.draggable(h, svg, F, (x, y) => { S[i] = [BK.num.clamp(x, 0.45, 3.95), BK.num.clamp(y, 0.1, 3.1)]; draw(); }));
+    group("fn-mode", "m", (m) => { mode = m; draw(); });
+    draw();
+  });
+});
+</script>
+
 </body>
 </html>

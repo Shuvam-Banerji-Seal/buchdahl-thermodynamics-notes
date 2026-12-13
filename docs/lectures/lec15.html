@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 15 · The Grand Canonical Ensemble. The Constant a. The Constant-Pressure Ensemble · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
@@ -21,62 +22,266 @@
   the thermodynamic limit fixes the mysterious constant: $a_N = 1/N!$.</p>
 </header>
 
-<h2>Open systems</h2>
-<div class="box quote"><div class="box-title">Definition</div>
-… the grand canonical ensemble, which represents a system $K$ capable of exchanging not only
-energy with its surroundings but particles as well.
-<span class="cite">Buchdahl, Lecture 15</span></div>
-<p>A randomly chosen member now has some phase <em>and</em> some particle number $N$. The mole
-number is identified with $\bar N/L$ ($L$ is Avogadro's number), and from here on $\mu$ is the
-chemical potential per particle. The probability that a member holds $N$ particles and lies in
-$d\Gamma_N$ is $\varphi_N\,d\Gamma_N$. Repeating the argument of Lecture 14 with
-$T\,\delta S = \delta U + \sum P_k\,\delta x_k - \mu\,\delta N$ as the relation to be embedded
-gives</p>
-<div class="box law"><div class="box-title">Grand canonical probability in phase</div>
-$$\varphi_N = a_N^*\,e^{(-X+\mu N - H_N)/kT},\qquad X = kT\ln\mathcal Z,$$
-$$\mathcal Z = \sum_N a_N^*\int e^{(\mu N - H_N)/kT}\,d\Gamma_N = \sum_N a_N Z_N\,\lambda^N,\qquad \lambda = e^{\mu/kT}.$$</div>
-<p>Here $X$ is the grand potential (for a fluid $X = PV$), $\lambda$ is the absolute
-<strong>activity</strong>, $Z_N$ the canonical partition function for exactly $N$ particles,
-and $a_N = a_N^*/a$. Derivatives give the rest:
-$\bar N = kT\,\partial\ln\mathcal Z/\partial\mu$, $P_k = kT\,\partial\ln\mathcal Z/\partial x_k$,
-$S = k\,\partial(T\ln\mathcal Z)/\partial T$. The term $a_NZ_N\lambda^N$ is the probability
-that a member belongs to the canonical sub-ensemble with exactly $N$ particles.</p>
+<h2 id="sec-open-systems">Open systems</h2>
+<p>Just as the phenomenological theory was extended from closed to open systems, the statistical
+theory must now be enlarged.</p>
 
-<h2>Equivalence of the ensembles</h2>
-<p>For an ideal gas the relative fluctuation of particle number is exactly $\bar N^{-1/2}$, and
-for non-pathological systems it is of this order. So for large $\bar N$ the grand canonical
-ensemble effectively describes a system with $\bar N$ particles, and $F$ may be computed from
-either $Z_{\bar N}$ or $\mathcal Z$. That requires $a_NZ_N\lambda^N$ to have a steep maximum at
-$N = \bar N$, with only about $\bar N^{1/2}$ terms of comparable size, which in turn demands
-$d\ln a_N/dN \approx 0$ at large $N$.</p>
+<div class="box quote" id="def-grand-canonical-ensemble" data-term="grand canonical ensemble"
+     data-aliases="grand canonical ensembles|grand ensemble">
+  <div class="box-title">Grand canonical ensemble</div>
+  <p class="q">… the grand canonical ensemble, which represents a system $K$ capable of exchanging
+  not only energy with its surroundings but particles as well.</p>
+  <span class="cite">Buchdahl, Lecture 15</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>A randomly chosen member now has some phase <em>and</em> some numbers $N_1, N_2, \dots$ of
+    particles of each constituent. The phenomenological mole number is identified with the mean
+    $\bar N/L$, $L$ being Avogadro's number, and from here on $\mu$ denotes the chemical potential
+    per particle. The probability that a member holds $N$ particles and has its phase in
+    $d\Gamma_N$ is written $\varphi_N\,d\Gamma_N$, and means become
+    $\bar D = \sum_N\int D\,\varphi_N\,d\Gamma_N$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The air inside an imaginary cube of side 1 µm in a room is an open system: molecules cross
+    its faces freely. At 1 bar and 273 K it holds on average $2.65\times10^{7}$ molecules, and the
+    actual number fluctuates by about 5000 (see the number-fluctuation box below).</p>
+  </details>
+</div>
 
-<figure class="interactive" id="fig-poisson">
+<p>Repeating the argument of Lecture 14 with
+$T\,\delta S = \delta U + \sum P_k\,\delta x_k - \mu\,\delta\bar N$ as the relation to be embedded,
+the term $\mu N$ simply joins $H_N$ everywhere. The role of $F$ is taken by:</p>
+
+<div class="box def" id="def-grand-potential" data-term="grand potential">
+  <div class="box-title">Grand potential</div>
+  <p>$X = TS - U + \mu\bar N$, with $\delta X = S\,\delta T + \sum P_k\,\delta x_k + \bar N\,\delta\mu$.
+  When the volume is the only deformation coordinate, $X = PV$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$X$ is the thermodynamic potential whose natural variables, $T$, the $x_k$ and $\mu$, are
+    exactly what is given for an open system in contact with a bath. (Many books use
+    $\Omega = -X$.) It plays for the grand ensemble the part that $F$ played for the canonical one.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For a fluid, Euler's relation $U = TS - PV + \mu\bar N$ gives $X = PV$ at once. One litre of
+    air at 1 bar therefore has $X = 10^5\,\text{Pa}\times10^{-3}\,\text{m}^3 = 100\,$J; for an ideal
+    gas that equals $\bar NkT$.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-grand-canonical-distribution" data-term="grand canonical distribution"
+     data-aliases="grand canonical partition function|grand canonical probability in phase">
+  <div class="box-title">Grand canonical probability in phase</div>
+  $$\varphi_N = a_N^*\,e^{(-X+\mu N - H_N)/kT},\qquad
+  \mathcal Z \equiv \sum_N a_N^*\int e^{(\mu N - H_N)/kT}\,d\Gamma_N = e^{X/kT},\qquad X = kT\ln\mathcal Z,$$
+  $$S = k\frac{\partial(T\ln\mathcal Z)}{\partial T},\qquad P_k = kT\frac{\partial\ln\mathcal Z}{\partial x_k},\qquad \bar N = kT\frac{\partial\ln\mathcal Z}{\partial\mu}.$$
+  <details class="explain"><summary>What this means</summary>
+    <p>The argument goes through almost word for word: the bracket in the variational condition is
+    taken independent of the phase and of $N$, $\varphi_N'/\varphi_N$ is taken constant, and the
+    remaining condition identifies the constant with $-X/T$. The $a_N^*$ are constants, one for
+    each $N$, still to be found. Given the Hamiltonians $H_N$, the grand canonical partition
+    function $\mathcal Z$ gives everything by differentiation; also
+    $U = kT(\mu\,\partial\ln\mathcal Z/\partial\mu + T\,\partial\ln\mathcal Z/\partial T)$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas, taking $a_N^* = 1/N!$ (justified below): with $\tau = (2\pi mkT/h^2)^{3/2}$ the
+    canonical integral for $N$ atoms is $(\tau V)^N$, so
+    $\mathcal Z = \sum_N(\lambda\tau V)^N/N! = e^{\lambda\tau V}$ with $\lambda = e^{\mu/kT}$. Then
+    $\bar N = \lambda\tau V$ and $X = kT\lambda\tau V = \bar NkT$, i.e. $PV = \bar NkT$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-gcz">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Terms of the grand canonical sum for an ideal gas"></svg>
+      <div class="controls">
+        <label>$\mu/kT$ (with $\tau V = 1$) <input type="range" id="w-gz-mu" min="-2" max="3.5" step="0.05" value="1.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-gz-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-absolute-activity" data-term="absolute activity">
+  <div class="box-title">Absolute activity</div>
+  <p>$\lambda = e^{\mu/kT}$. In terms of it the grand partition function is a power series,
+  $\mathcal Z = \sum_N\alpha_NZ_N\lambda^N$, with $Z_N = a_N\int e^{-H_N/kT}d\Gamma_N$ the canonical
+  partition function for exactly $N$ particles and $\alpha_N = a_N^*/a_N$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Each power $\lambda^N$ tags the canonical sub-ensemble of members holding exactly $N$
+    particles; the probability of belonging to it is $\alpha_NZ_N\lambda^N/\mathcal Z$. So the grand
+    ensemble is a weighted collection of canonical ensembles, and raising $\lambda$ (the chemical
+    potential of the reservoir) shifts the weight to larger $N$. (The book uses one symbol for both
+    $a_N$ and $\alpha_N$; they are kept apart here.)</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Sites on a surface that each hold at most one gas molecule, bound with energy $\epsilon$: each
+    site contributes a factor $1 + \lambda e^{\epsilon/kT}$ to $\mathcal Z$, so the fraction of
+    occupied sites is $\theta = \lambda e^{\epsilon/kT}/(1 + \lambda e^{\epsilon/kT})$ (Langmuir's
+    isotherm). With $\epsilon = 5kT$, half the sites are filled when $\lambda = e^{-5} = 0.0067$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-langmuir">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Adsorption sites and the fraction occupied against the logarithm of the activity"></svg>
+      <div class="controls">
+        <label>$\ln\lambda$ <input type="range" id="w-la-l" min="-10" max="2" step="0.1" value="-5"><span class="val"></span></label>
+        <label>Binding $\epsilon/kT$ <input type="range" id="w-la-e" min="0" max="8" step="0.1" value="5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-la-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-equivalence-of-the-ensembles">Equivalence of the ensembles</h2>
+
+<div class="box law" id="def-number-fluctuation" data-kind="Result" data-term="particle-number fluctuation"
+     data-aliases="number fluctuation|number fluctuations">
+  <div class="box-title">Particle-number fluctuations</div>
+  $$(\delta N)^2 = (kT)^2\frac{\partial^2\ln\mathcal Z}{\partial\mu^2} = kT\frac{\partial\bar N}{\partial\mu},\qquad
+  \left(\frac{\delta N}{\bar N}\right)^2 = \frac{kT\kappa}{V},$$
+  <p>$\kappa$ being the isothermal compressibility. For an ideal gas $\delta N/\bar N = \bar N^{-1/2}$
+  exactly.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Differentiating $\mathcal Z$ with respect to $\mu$ brings down factors of $N$, as $\beta$
+    brought down $H$ before. The Gibbs–Duhem relation converts $\partial\bar N/\partial\mu$ into the
+    compressibility. For ordinary systems the relative fluctuation is of order $\bar N^{-1/2}$.
+    Where $\kappa$ diverges, as at the critical point of a fluid, the fluctuations become huge:
+    such “pathological” situations are excluded from the equivalence arguments.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The 1 µm cube of air above: $\bar N = PV/kT = 2.65\times10^7$, so
+    $\delta N/\bar N = 1.9\times10^{-4}$ and $\delta N \approx 5100$. For a van der Waals fluid at
+    $T = 1.01\,T_c$ and the critical volume, the same ratio is about seven times larger.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-nfl">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Particle-number fluctuation of a van der Waals fluid relative to an ideal gas, against volume"></svg>
+      <div class="controls">
+        <label>$T/T_c$ <input type="range" id="w-nf-t" min="1.005" max="3" step="0.005" value="1.2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-nf-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-thermodynamic-limit" data-term="thermodynamic limit">
+  <div class="box-title">Thermodynamic limit</div>
+  <p>The limit $N\to\infty$, $V\to\infty$ with $V/N$ (and the other intensive quantities) held
+  finite. Extensivity, and the equivalence of different ensembles, hold strictly only there.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Quantities of order $\ln N$ are negligible against quantities of order $N$ in this limit.
+    So two descriptions whose thermodynamic potentials differ only by terms like $\tfrac12kT\ln N$
+    describe the same thermodynamics. Real samples with $N \sim 10^{20}$ are, for this purpose,
+    deep in the limit.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For $N = 10^{20}$, $\tfrac12\ln(2\pi N) = 24$, while $N = 10^{20}$: a correction of
+    $2.4\times10^{-19}$ per particle. For $N = 1000$ the same correction is 4.37, i.e. 0.0044 per
+    particle, still small.</p>
+  </details>
+</div>
+
+<p>For large $\bar N$ the grand ensemble therefore effectively describes a system with $\bar N$
+particles, and its Helmholtz function $F = \mu\bar N - X$ may be computed from either $Z_{\bar N}$
+or $\mathcal Z$.</p>
+
+<div class="box law" id="def-equivalence-of-ensembles" data-kind="Result" data-term="equivalence of the ensembles"
+     data-aliases="equivalence of ensembles">
+  <div class="box-title">Equivalence of canonical and grand canonical ensembles</div>
+  $$-kT\ln Z_{\bar N} \sim \bar N\mu - kT\ln\mathcal Z\qquad(\bar N\to\infty).$$
+  <p>This requires the weights $\alpha_NZ_N\lambda^N$ to have a steep maximum at $N = \bar N$, and
+  then $d\ln\alpha_N/dN \sim 0$ and $\ln\alpha_N \sim -\tfrac12\ln N$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>At the maximum, $d\ln\alpha_N/dN + d\ln Z_N/dN + \ln\lambda = 0$; since $\mu = -kT\,d\ln Z_N/dN$
+    in the canonical description, the first term must vanish asymptotically. About $\bar N^{1/2}$
+    terms of the sum are comparable with the largest, so $\ln\mathcal Z$ exceeds the log of the
+    largest term by about $\tfrac12\ln N$, which $\alpha_N$ must absorb. Both conditions are
+    satisfied by $\alpha_N \sim N^{-1/2}$, negligible in the thermodynamic limit.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas with $a_N = a_N^* = 1/N!$: the canonical result is
+    $F = -kT[N\ln(\tau V) - \ln N!]$, the grand one $\mu N - X = kT[N\ln(N/\tau V) - N]$. They differ
+    by $kT[\ln N! - N\ln N + N] \approx \tfrac12kT\ln(2\pi N)$: $4.37\,kT$ for $N = 1000$, out of a
+    total of order $NkT$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-equiv">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Difference between canonical and grand canonical Helmholtz functions per particle against particle number"></svg>
+      <div class="controls">
+        <label>$N = 10^{x}$ <input type="range" id="w-eq-n" min="0" max="8" step="0.1" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-eq-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-poisson" data-title="Particle-number distribution in the grand ensemble">
   <svg viewBox="0 0 640 300" role="img" aria-label="Distribution of the particle number in the grand canonical ensemble of an ideal gas"></svg>
   <div class="controls">
     <label>Mean number $\bar N = 10^{x}$
       <input type="range" id="po-n" min="0" max="4" step="0.05" value="1"><span class="val"></span></label>
   </div>
   <div class="readout" id="po-read"></div>
-  <figcaption>For an ideal gas the weights $a_NZ_N\lambda^N$ are proportional to
-  $\bar N^N/N!$ with $\bar N = \lambda V/l^3$: a Poisson distribution. The slider therefore
-  sets the activity. Plotted against $N/\bar N$ (bars for small $\bar N$, a curve for large),
-  with the Gaussian of width $\bar N^{-1/2}$ dashed. Increase $\bar N$: the distribution narrows
-  like $\bar N^{-1/2}$, which is why the open and closed descriptions agree for macroscopic
+  <figcaption>For an ideal gas the weights $\alpha_NZ_N\lambda^N$ are proportional to
+  $\bar N^N/N!$ with $\bar N = \lambda\tau V$: a Poisson distribution. The slider therefore sets the
+  activity. Plotted against $N/\bar N$ (bars for small $\bar N$, a curve for large), with the
+  Gaussian of width $\bar N^{-1/2}$ dashed. Increase $\bar N$: the distribution narrows like
+  $\bar N^{-1/2}$, which is why the open and closed descriptions agree for macroscopic
   systems.</figcaption>
 </figure>
 
-<h2>The constant a</h2>
-<p>Since $P(V,T,\mu)$ cannot depend on $V$ for a fluid, $\ln\mathcal Z$ must be linear in $V$. For
-an ideal gas $Z_N = a_N(\tau V)^N$ with $\tau$ a function of $T$ only, so
-$\mathcal Z = \sum a_N^*(\lambda\tau V)^N$ must be an exponential in $V$. That forces
-$a_N^* \propto b^N/N!$; the constants can be absorbed (into $h$), leaving the exact result</p>
-$$a_N^* = \frac1{N!}.$$
-<p>The factor $1/N!$ is thus not smuggled in from quantum mechanics: it follows from the very
-meaning of the numbers $N$ in the grand ensemble, where particles of one species are not
-distinguished from each other. For several constituents the factor is $1/(N_1!N_2!\cdots)$.
-The classic test is mixing.</p>
+<h2 id="sec-the-constant-a">The constant a</h2>
+<p>Since $P$ is intensive, $P(V,T,\mu)$ cannot depend on $V$, so $\ln\mathcal Z$ must be linear in
+$V$. It suffices to look at an ideal gas: the constants $a_N^*$ depend neither on $V$ nor on $T$,
+and any substance behaves ideally at large enough $V$ and $T$.</p>
 
-<figure class="interactive" id="fig-gibbs">
+<div class="box law" id="def-factor-n-factorial" data-kind="Result" data-term="factor 1/n!"
+     data-aliases="constant a|constants a">
+  <div class="box-title">The factor $1/N!$</div>
+  $$a_N^* = \frac1{N!},\qquad a_N = \frac1{N!},\qquad Z_N = \frac1{N!}\int e^{-H_N/kT}\,d\Gamma_N ,$$
+  <p>and for several constituents a factor $1/N_j!$ for each.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>For an ideal gas $\mathcal Z = \sum_N a_N^*(\lambda\tau V)^N$, and a power series in $V$ is an
+    exponential in $V$ only if $a_N^* = a^*b^N/N!$; $a^*$ only shifts $X$ by a constant and $b$ can be
+    absorbed into $h$. Equivalence then gives $\ln a_N \sim -\ln N!$, so $a_N = 1/N!$ and
+    $\alpha_N = 1$. This agrees with the extensivity estimate of Lecture 14, $\ln a = -N\ln N + N$. The
+    factor has been obtained without any appeal to the indistinguishability of particles.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>With $Z_N = (\tau V)^N/N!$ and Stirling's formula, $S = Nk[\ln(\tau V/N) + \tfrac52]$, which is
+    extensive because $V$ appears only as $V/N$. For argon at 298 K and 1 bar this gives a molar
+    entropy of $154.8\,$J/(mol K), the value found calorimetrically. Without the $1/N!$, $S$ would
+    contain $N\ln V$ and doubling the system would not double $S$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-aN">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Logarithm of the grand partition function against volume for trial constants"></svg>
+      <div class="controls">
+        <label>Trial $a_N^* = (N!)^{-s}$, $s$ <input type="range" id="w-an-s" min="0.6" max="1.6" step="0.05" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-an-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-gibbs-paradox" data-term="gibbs' paradox"
+     data-aliases="gibbs paradox|entropy of mixing">
+  <div class="box-title">Gibbs' paradox</div>
+  <p>Two different ideal gases at the same $P$ and $T$, allowed to diffuse into each other, gain
+  entropy $\Delta S = -Nk[x\ln x + (1-x)\ln(1-x)]$ with $x = N_1/N$, however slight the difference
+  between them. For identical gases nothing happens, and $\Delta S$ must be 0. The jump looks
+  paradoxical.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The formula for different gases uses separate factors $1/N_1!$ and $1/N_2!$. For identical
+    gases $N_1$ and $N_2$ have no separate meaning; the correct partition function has the single
+    factor $1/(N_1+N_2)!$, and then $\Delta S = 0$ (to order $\ln N$). Particles either are of the
+    same kind or not; there is no continuous “degree of difference”, so a discontinuous answer is
+    no paradox.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of hydrogen and one of deuterium at the same $P$ and $T$: $x = \tfrac12$ and
+    $\Delta S = 2R\ln2 = 11.5\,$J/K. One mole of hydrogen and another of hydrogen: $\Delta S = 0$.
+    Figure 15.3 below lets you switch between the two cases.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-gibbs" data-title="Mixing and Gibbs' paradox">
   <div class="two-up">
     <svg viewBox="0 0 320 240" role="img" aria-label="Two gases in a box separated by a partition"></svg>
     <svg viewBox="0 0 320 240" role="img" aria-label="Entropy of mixing per particle against composition"></svg>
@@ -90,39 +295,80 @@ The classic test is mixing.</p>
   </div>
   <div class="readout" id="gb-read"></div>
   <figcaption>Two ideal gases at the same $P$ and $T$, so the volumes are proportional to the
-  particle numbers. Removing the partition lets them diffuse. Right: the entropy increase per
-  particle, $\Delta S/Nk = -x\ln x - (1-x)\ln(1-x)$ for different species. Tick “same species”:
-  with the $1/N!$ factor the increase is zero, as it must be, since nothing observable has
-  happened. Untick “include $1/N!$” and identical gases would gain the same entropy as different
-  ones (Gibbs' paradox), and the entropy would not be extensive. Values use Stirling's
-  approximation, i.e. drop terms of order $\ln N$.</figcaption>
+  particle numbers. Press the button to remove the partition and let them diffuse. Right: the
+  entropy increase per particle, $\Delta S/Nk = -x\ln x - (1-x)\ln(1-x)$ for different species. Tick
+  “same species”: with the $1/N!$ factor the increase is zero, as it must be, since nothing
+  observable has happened. Untick “include $1/N!$” and identical gases would gain the same entropy
+  as different ones, and the entropy would not be extensive. Values use Stirling's approximation,
+  i.e. drop terms of order $\ln N$.</figcaption>
 </figure>
 
-<h2>The constant-pressure ensemble</h2>
-<p>If instead $P$, $T$ and $N$ are given and the volume fluctuates, we need yet another
-ensemble. Its probability density is
-$\varphi = (1/N!)\,e^{(G - PV - H)/kT}$, with</p>
-$$G = -kT\ln Z,\qquad Z = \frac1{N!\,V_0}\int e^{-(PV+H)/kT}\,d\Gamma\,dV,$$
-<p>$V_0$ being an immaterial fixed volume. Integrating out the phase, the probability of a
-volume in $(V, V+dV)$ is proportional to $e^{[G(P,T) - G(V,T)]/kT}$, where $G(V,T)$ is
-the Gibbs function formally evaluated at the fluctuated volume. This is precisely
-$\psi = \kappa e^{-\sigma/k}$ with $\sigma = \Delta G/T$ from Lecture 12, provided $k$ is
-Boltzmann's constant: the statistical theory hands back the phenomenological theory of
-fluctuations.</p>
+<h2 id="sec-the-constant-pressure-ensemble">The constant-pressure ensemble</h2>
+<p>The canonical ensemble had to be replaced as soon as we asked about fluctuations of $N$. The
+same happens if we ask about fluctuations of the volume of a system whose $P$, $T$ and $N$ are
+given.</p>
+
+<div class="box def" id="def-constant-pressure-ensemble" data-term="constant-pressure ensemble"
+     data-aliases="constant pressure ensemble|isobaric ensemble">
+  <div class="box-title">Constant-pressure ensemble</div>
+  <p>The ensemble for given $P$, $T$, $N$, in which $V_0^{-1}\varphi\,d\Gamma\,dV$ is the probability
+  of a member having its volume in $dV$ and its phase in $d\Gamma$ ($V_0$ an immaterial fixed
+  volume). The usual argument gives</p>
+  $$\varphi = \frac1{N!}\,e^{(G - PV - H)/kT},\qquad G = -kT\ln\tilde Z,\qquad
+  \tilde Z = \frac1{N!\,V_0}\int e^{-(PV+H)/kT}\,d\Gamma\,dV .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>The Gibbs function now appears in place of $F$, because $P$ and $T$ are given. Integrating out
+    the phase, the probability density of the volume is
+    $\psi(V) = V_0^{-1}\exp\{[G(P,T) - \mathcal G(V,T)]/kT\}$, with $\mathcal G(V,T) = F(V,T) + PV$ the
+    Gibbs function formally evaluated at the fluctuated volume. Since $\mathcal G \ge G$, this is
+    exactly the phenomenological law $\psi = \kappa e^{-\sigma/k}$ with $\sigma = \Delta G/T$ of
+    Lecture 12, provided $k$ there is Boltzmann's constant.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas: $F(V,T) = -NkT\ln V + \dots$, so $\psi(V) \propto V^Ne^{-PV/kT}$, peaked at
+    $V = NkT/P$. Expanding $\mathcal G$ to second order gives a Gaussian with
+    $(\delta V)^2 = -kT\,\partial V/\partial P = V^2/N$, so $\delta V/V = N^{-1/2}$: 0.1 for
+    100 molecules.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cpe">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Probability density of the volume in the constant-pressure ensemble"></svg>
+      <div class="controls">
+        <label>Molecules $N = 10^{x}$ <input type="range" id="w-cp-n" min="0" max="4" step="0.05" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-cp-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-ensembles" data-title="Three ensembles, three fluctuating quantities">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Canonical, grand canonical and constant-pressure systems with traces of their fluctuating energy, particle number and volume"></svg>
+  <div class="controls">
+    <button id="es-play" class="primary">Play</button>
+    <button id="es-reset">Reset traces</button>
+  </div>
+  <div class="readout" id="es-read"></div>
+  <figcaption>Left: a closed system in a heat bath (canonical; $V,T,N$ given, energy fluctuates).
+  Middle: a wall that also lets particles through (grand canonical; $V,T,\mu$ given, energy and $N$
+  fluctuate). Right: a piston at given pressure (constant-pressure; $P,T,N$ given, energy and $V$
+  fluctuate). Press Play and watch the traces below each box: in each case the quantity left free
+  wanders, and $F$, $X$ or $G$ is the matching potential. Schematic: a random walk with restoring
+  force, not a molecular simulation.</figcaption>
+</figure>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>Use the constant-pressure ensemble to find the r.m.s. volume fluctuation. What is it for an
 ideal gas?</p>
-<details><summary>Answer</summary>$(\delta V)^2 = (kT)^2\,\partial^2\ln Z/\partial P^2 = -kT\,\partial\bar V/\partial P$.
+<details><summary>Answer</summary>$(\delta V)^2 = (kT)^2\,\partial^2\ln\tilde Z/\partial P^2 = -kT\,\partial\bar V/\partial P$.
 For an ideal gas $\partial V/\partial P = -NkT/P^2$, so $\delta V/V = N^{-1/2}$ exactly.</details>
 </div>
 
 <div class="box result"><div class="box-title">In short</div>
 The grand canonical ensemble, $\varphi_N \propto e^{(\mu N - H_N)/kT}$ with $X = kT\ln\mathcal Z$,
-is a mixture of canonical ensembles weighted by $a_NZ_N\lambda^N$. Its number distribution is
+is a mixture of canonical ensembles weighted by $\alpha_NZ_N\lambda^N$. Its number distribution is
 sharp ($\delta N/N \sim N^{-1/2}$), so it agrees with the canonical one; requiring this, and
 linearity of $\ln\mathcal Z$ in $V$, gives $a_N = 1/N!$, which also resolves Gibbs' paradox.
-The constant-pressure ensemble gives $G = -kT\ln Z$ and reproduces $\psi\propto e^{-\Delta G/kT}$.</div>
+The constant-pressure ensemble gives $G = -kT\ln\tilde Z$ and reproduces $\psi\propto e^{-\Delta G/kT}$.</div>
 </main>
 
 <script>
@@ -138,81 +384,268 @@ const GC = {
   /* mixing entropy per particle (units k) */
   mix(x) { return -(x * Math.log(x) + (1 - x) * Math.log(1 - x)); },
   dS(x, same, fact) { return same && fact ? 0 : GC.mix(x); },
+  /* ln of sum_N exp(t_N), stable */
+  lse(ts) { const m = Math.max(...ts); return m + Math.log(ts.reduce((a, t) => a + Math.exp(t - m), 0)); },
+  /* ln Zgrand for ideal gas with trial a*_N = (N!)^-s, y = lambda tau V */
+  lnZtrial(y, s) {
+    const ts = []; const nmax = Math.ceil(Math.max(40, 4 * Math.pow(y, 1 / s) + 40));
+    for (let N = 0; N <= nmax; N++) ts.push(N * Math.log(y) - s * GC.lgamma(N + 1));
+    return GC.lse(ts);
+  },
+  /* Langmuir coverage */
+  theta(lnl, e) { const z = Math.exp(lnl + e); return z / (1 + z); },
+  /* reduced van der Waals: p(v,t), dp/dv, and (deltaN/N)^2 * N relative to ideal gas */
+  vdw: { p: (v, t) => 8 * t / (3 * v - 1) - 3 / (v * v), dp: (v, t) => -24 * t / ((3 * v - 1) ** 2) + 6 / (v * v * v) },
+  nflRatio(v, t) { return (8 * t / (3 * v)) * (-1 / (v * GC.vdw.dp(v, t))); },
+  /* F_canonical - F_grand (units kT) for ideal gas */
+  dF(N) { return GC.lgamma(N + 1) - N * Math.log(N) + N; },
 };
 /*NUM-END*/
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- Poisson ---------- */
-  const svg = document.querySelector("#fig-poisson svg");
-  const read = document.getElementById("po-read");
-  function draw(lg) {
-    const m = Math.pow(10, lg);
-    BK.clear(svg);
-    const s = 1 / Math.sqrt(m);
-    const ytop = 1.2 * Math.max(1 / (s * Math.sqrt(2 * Math.PI)), m * Math.exp(GC.logPoisson(Math.floor(m), m)));
-    const F = BK.frame(svg, { x: [0, 2.5], y: [0, ytop], xlabel: "N / N̄", ylabel: "N̄ · probability" });
-    const Nmax = Math.ceil(2.5 * m) + 2;
-    let mean = 0, sq = 0, tot = 0;
-    for (let N = 0; N <= Nmax + 10 * Math.sqrt(m) + 10; N++) { const p = Math.exp(GC.logPoisson(N, m)); tot += p; mean += N * p; sq += N * N * p; }
-    mean /= tot; sq /= tot;
-    const sd = Math.sqrt(sq - mean * mean);
-    if (m < 60) {
-      for (let N = 0; N <= Nmax; N++) {
-        const p = Math.exp(GC.logPoisson(N, m)), x = N / m, w = 0.8 / m, h = m * p;
-        BK.el("rect", { x: F.sx(x - w / 2), y: F.sy(h), width: F.sx(w) - F.sx(0), height: F.sy(0) - F.sy(h), class: "f-blue", "fill-opacity": 0.6 }, F.layer);
-      }
-    } else {
-      const pts = [], step = Math.max(1, Math.floor(m / 500));
-      for (let N = 0; N <= Nmax; N += step) pts.push([N / m, m * Math.exp(GC.logPoisson(N, m))]);
-      F.path(pts, "curve c-blue");
-    }
-    F.plot((x) => Math.exp(-0.5 * ((x - 1) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)), "c-orange dashed", [0, 2.5], 600);
-    read.innerHTML = `N̄ = ${m < 100 ? m.toFixed(1) : m.toFixed(0)}. Relative fluctuation δN/N̄ from the distribution: ${(sd / mean).toFixed(4)};
-      N̄<sup>−½</sup> = ${s.toFixed(4)}. Roughly ${Math.max(1, Math.round(2 * sd))} values of N carry most of the weight.`;
-  }
-  BK.slider("po-n", draw, (v) => { const m = Math.pow(10, v); return m < 100 ? m.toFixed(1) : m.toFixed(0); });
+const byId = (id) => document.getElementById(id);
+function widget(name, fn) { try { fn(); } catch (e) { console.error("widget " + name, e); } }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return (s + 0.5) / 4294967296; }; }
+function gaussFrom(r) { return () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); }
 
-  /* ---------- Gibbs paradox ---------- */
-  const [svgBox, svgPlot] = document.querySelectorAll("#fig-gibbs svg");
-  const read2 = document.getElementById("gb-read");
-  const same = document.getElementById("gb-same"), fact = document.getElementById("gb-fact"), partBtn = document.getElementById("gb-part");
-  let x = 0.5, partition = true;
-  const NTOT = 120, seeds = [];
-  for (let i = 0; i < NTOT; i++) seeds.push([Math.random(), Math.random()]);
-  function drawBox() {
-    BK.clear(svgBox);
-    const X0 = 20, Y0 = 20, W = 280, H = 190, n1 = Math.round(x * NTOT), xp = X0 + W * x;
-    BK.el("rect", { x: X0, y: Y0, width: W, height: H, fill: "none", class: "axis", "stroke-width": 2 }, svgBox);
-    seeds.forEach(([u, v], i) => {
-      const g1 = i < n1;
-      let cx = partition ? (g1 ? X0 + 6 + u * (xp - X0 - 12) : xp + 6 + u * (X0 + W - xp - 12)) : X0 + 6 + u * (W - 12);
-      if (!partition) cx = X0 + 6 + ((u + 0.37 * i) % 1) * (W - 12);
-      const cy = Y0 + 6 + v * (H - 12);
-      BK.el("circle", { cx, cy, r: 3.6, class: same.checked ? "f-blue" : (g1 ? "f-blue" : "f-red") }, svgBox);
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- grand partition sum for an ideal gas ---------- */
+  widget("gcz", () => {
+    const svg = document.querySelector("#w-gcz svg"), out = byId("w-gz-out");
+    let mu = 1.5;
+    function draw() {
+      BK.clear(svg);
+      const y = Math.exp(mu), nmax = Math.max(12, Math.ceil(y + 6 * Math.sqrt(y) + 4));
+      const ts = []; for (let N = 0; N <= nmax; N++) ts.push(N * Math.log(y) - GC.lgamma(N + 1));
+      const lnZ = GC.lse(ts), probs = ts.map((t) => Math.exp(t - lnZ));
+      const e = 1e-4, lnZm = (m) => { const yy = Math.exp(m); const tt = []; for (let N = 0; N <= nmax + 10; N++) tt.push(N * Math.log(yy) - GC.lgamma(N + 1)); return GC.lse(tt); };
+      const Nbar = (lnZm(mu + e) - lnZm(mu - e)) / (2 * e);
+      const F = BK.frame(svg, { x: [-0.5, nmax + 0.5], y: [0, 1.1 * Math.max(...probs)], xlabel: "N", ylabel: "probability of N", yticks: false, margin: { l: 30, b: 28, t: 10 } });
+      probs.forEach((p, N) => BK.el("rect", { x: F.sx(N - 0.4), y: F.sy(p), width: F.sx(0.8) - F.sx(0), height: F.sy(0) - F.sy(p), class: "f-blue", "fill-opacity": 0.6 }, F.layer));
+      out.innerHTML = `λ = e<sup>μ/kT</sup> = ${y.toFixed(3)}. Summing the series numerically: ln 𝒵 = <b>${lnZ.toFixed(4)}</b> (exact λτV = ${y.toFixed(4)});
+        N̄ = kT ∂ln𝒵/∂μ = ${Nbar.toFixed(4)} (exact λτV); X/kT = ln 𝒵 = N̄, i.e. PV = N̄kT. Bars: the canonical sub-ensemble weights λ<sup>N</sup>Z<sub>N</sub>/𝒵.`;
+    }
+    BK.slider("w-gz-mu", (v) => { mu = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- Langmuir adsorption ---------- */
+  widget("langmuir", () => {
+    const svg = document.querySelector("#w-langmuir svg"), out = byId("w-la-out");
+    let lnl = -5, e = 5;
+    const r = rng(8), u = Array.from({ length: 64 }, () => r());
+    function draw() {
+      BK.clear(svg);
+      const th = GC.theta(lnl, e);
+      for (let i = 0; i < 64; i++) {
+        const cx = 24 + (i % 8) * 20, cy = 30 + Math.floor(i / 8) * 20, occ = u[i] < th;
+        BK.el("circle", { cx, cy, r: 7, class: occ ? "f-blue" : "f-surface", style: "stroke:var(--border)" }, svg);
+      }
+      const F = BK.frame(svg, { x: [-10, 2], y: [0, 1.05], xlabel: "ln λ", ylabel: "θ", xticks: [-10, -8, -6, -4, -2, 0, 2], yticks: [0, 0.5, 1], margin: { l: 210, r: 12, t: 10, b: 28 } });
+      F.plot((x) => GC.theta(x, e), "c-blue", [-10, 2]);
+      BK.el("circle", { cx: F.sx(lnl), cy: F.sy(th), r: 5, class: "f-orange" }, F.layer);
+      out.innerHTML = `Each site: 𝒵<sub>site</sub> = 1 + λe<sup>ε/kT</sup>, so θ = λe<sup>ε/kT</sup>/(1 + λe<sup>ε/kT</sup>) = <b>${th.toFixed(3)}</b>
+        (λ = ${Math.exp(lnl).toExponential(2)}, ε = ${e.toFixed(1)} kT). Half filling at ln λ = −ε/kT = ${(-e).toFixed(1)}. Raising the activity of the gas fills the sites.`;
+    }
+    BK.slider("w-la-l", (v) => { lnl = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("w-la-e", (v) => { e = v; draw(); }, (v) => v.toFixed(1));
+  });
+
+  /* ---------- number fluctuations of a van der Waals fluid ---------- */
+  widget("nfl", () => {
+    const svg = document.querySelector("#w-nfl svg"), out = byId("w-nf-out");
+    let t = 1.2;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.5, 5], y: [-1.5, 2.5], xlabel: "v = V/V_c", ylabel: "log₁₀[N(δN/N)²]", xticks: [1, 2, 3, 4, 5], yticks: [-1, 0, 1, 2], margin: { l: 44, b: 28, t: 10 } });
+      F.plot((v) => { const R = GC.nflRatio(v, t); return R > 0 ? Math.log10(R) : NaN; }, "c-blue", [0.36, 5], 600);
+      F.path([[0.5, 0], [5, 0]], "curve c-muted dashed");
+      BK.el("text", { x: F.sx(4.9), y: F.sy(0.08), "text-anchor": "end", "font-size": 11, class: "muted", text: "ideal gas" }, F.layer);
+      const R1 = GC.nflRatio(1, t);
+      out.innerHTML = `Reduced van der Waals fluid at T = ${t.toFixed(3)} T<sub>c</sub>. At the critical volume, (δN/N̄)² is <b>${R1.toFixed(1)}</b> times the ideal-gas value 1/N̄
+        (δN/N̄ is ${Math.sqrt(R1).toFixed(1)} times larger). ${t < 1.03 ? "<span class='bad'>Near the critical point the compressibility diverges and so do the fluctuations: a pathological case.</span>" : "Far from the critical point the ratio stays of order 1."}`;
+    }
+    BK.slider("w-nf-t", (v) => { t = v; draw(); }, (v) => v.toFixed(3));
+  });
+
+  /* ---------- canonical vs grand Helmholtz function ---------- */
+  widget("equiv", () => {
+    const svg = document.querySelector("#w-equiv svg"), out = byId("w-eq-out");
+    let lg = 3;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 8], y: [-9, 0.5], xlabel: "log₁₀ N", ylabel: "log₁₀ of difference per particle (kT)", xticks: [0, 2, 4, 6, 8], yticks: [-8, -6, -4, -2, 0], margin: { l: 44, b: 28, t: 10 } });
+      F.plot((x) => { const N = Math.pow(10, x); return Math.log10(GC.dF(N) / N); }, "c-blue", [0, 8], 300);
+      F.plot((x) => { const N = Math.pow(10, x); return Math.log10(0.5 * Math.log(2 * Math.PI * N) / N); }, "c-orange dashed", [0, 8], 300);
+      const N = Math.pow(10, lg), d = GC.dF(N);
+      BK.el("circle", { cx: F.sx(lg), cy: F.sy(Math.log10(d / N)), r: 5, class: "f-orange" }, F.layer);
+      out.innerHTML = `N = ${N < 1e5 ? Math.round(N) : N.toExponential(1)}: F<sub>canonical</sub> − (μN − X) = kT[ln N! − N ln N + N] = <b>${d.toFixed(3)} kT</b>
+        (Stirling estimate ½ ln 2πN = ${(0.5 * Math.log(2 * Math.PI * N)).toFixed(3)}, dashed). Per particle: ${(d / N).toExponential(2)} kT, vanishing in the thermodynamic limit.`;
+    }
+    BK.slider("w-eq-n", (v) => { lg = v; draw(); }, (v) => "10^" + v.toFixed(1));
+  });
+
+  /* ---------- trial constants a*_N ---------- */
+  widget("aN", () => {
+    const svg = document.querySelector("#w-aN svg"), out = byId("w-an-out");
+    let s = 1;
+    function draw() {
+      BK.clear(svg);
+      const lt = 1; /* lambda tau = 1 */
+      const f = (V) => GC.lnZtrial(lt * V, s);
+      const Vmax = 6, ymax = f(Vmax) * 1.08 + 0.5;
+      const F = BK.frame(svg, { x: [0, Vmax], y: [0, ymax], xlabel: "V (units 1/λτ)", ylabel: "ln (grand Z)", xticks: [0, 2, 4, 6], margin: { l: 44, b: 28, t: 10 } });
+      F.plot((V) => (V <= 0 ? 0 : f(V)), "c-blue", [0, Vmax], 200);
+      F.plot((V) => V, "c-muted dashed", [0, Vmax]);
+      const e = 1e-3, P1 = (f(1 + e) - f(1 - e)) / (2 * e), P5 = (f(5 + e) - f(5 - e)) / (2 * e);
+      const ok = Math.abs(P1 - P5) < 1e-3;
+      out.innerHTML = `Trial a*<sub>N</sub> = (N!)<sup>−${s.toFixed(2)}</sup>, ideal gas with λτ = 1. Pressure P/kT = ∂ln𝒵/∂V at V = 1: <b>${P1.toFixed(4)}</b>; at V = 5: <b>${P5.toFixed(4)}</b>.
+        ${ok ? "<span class='ok'>Equal: ln 𝒵 is linear in V, so P is intensive. Only 1/N! does this.</span>" : "<span class='bad'>Different: the pressure would depend on the size of the vessel, which is absurd.</span>"} Dashed: the line ln 𝒵 = λτV.`;
+    }
+    BK.slider("w-an-s", (v) => { s = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- volume distribution in the constant-pressure ensemble ---------- */
+  widget("cpe", () => {
+    const svg = document.querySelector("#w-cpe svg"), out = byId("w-cp-out");
+    let lg = 1;
+    function draw() {
+      BK.clear(svg);
+      const N = Math.max(1, Math.round(Math.pow(10, lg)));
+      /* units kT/P = 1: psi(V) ∝ V^N e^{-V}; plot against y = V/N */
+      const lpsi = (y) => N * Math.log(N * y) - N * y, peak = lpsi(1);
+      const F = BK.frame(svg, { x: [0, 3], y: [0, 1.1], xlabel: "V / V̄", ylabel: "ψ (peak = 1)", xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yticks: [0, 0.5, 1], margin: { l: 40, b: 28, t: 10 } });
+      F.plot((y) => (y <= 0 ? 0 : Math.exp(lpsi(y) - peak)), "c-blue", [0, 3], 600);
+      F.plot((y) => Math.exp(-0.5 * N * (y - 1) ** 2), "c-orange dashed", [0, 3], 600);
+      /* numerical r.m.s. width from the exact density: mean (N+1)/N... use moments of Gamma(N+1) */
+      const n = 3000, ys = [], ws = [];
+      for (let i = 1; i <= n; i++) { const y = 4 * i / n; ys.push(y); ws.push(Math.exp(lpsi(y) - peak)); }
+      const Z = ws.reduce((a, b) => a + b, 0), m1 = ys.reduce((a, y, i) => a + y * ws[i], 0) / Z, m2 = ys.reduce((a, y, i) => a + y * y * ws[i], 0) / Z;
+      const rel = Math.sqrt(m2 - m1 * m1) / m1;
+      out.innerHTML = `N = ${N}: ψ(V) ∝ V<sup>N</sup>e<sup>−PV/kT</sup> (blue), peaked at V = NkT/P. Relative r.m.s. width from the curve: <b>${rel.toFixed(4)}</b>;
+        N<sup>−½</sup> = ${(1 / Math.sqrt(N)).toFixed(4)}. Dashed: the Gaussian e<sup>−ΔG/kT</sup> of the phenomenological theory, which the exact curve approaches as N grows.`;
+    }
+    BK.slider("w-cp-n", (v) => { lg = v; draw(); }, (v) => String(Math.max(1, Math.round(Math.pow(10, v)))));
+  });
+
+  /* ---------- figure: Poisson ---------- */
+  widget("fig-poisson", () => {
+    const svg = document.querySelector("#fig-poisson svg");
+    const read = byId("po-read");
+    function draw(lg) {
+      const m = Math.pow(10, lg);
+      BK.clear(svg);
+      const s = 1 / Math.sqrt(m);
+      const ytop = 1.2 * Math.max(1 / (s * Math.sqrt(2 * Math.PI)), m * Math.exp(GC.logPoisson(Math.floor(m), m)));
+      const F = BK.frame(svg, { x: [0, 2.5], y: [0, ytop], xlabel: "N / N̄", ylabel: "N̄ · probability" });
+      const Nmax = Math.ceil(2.5 * m) + 2;
+      let mean = 0, sq = 0, tot = 0;
+      for (let N = 0; N <= Nmax + 10 * Math.sqrt(m) + 10; N++) { const p = Math.exp(GC.logPoisson(N, m)); tot += p; mean += N * p; sq += N * N * p; }
+      mean /= tot; sq /= tot;
+      const sd = Math.sqrt(sq - mean * mean);
+      if (m < 60) {
+        for (let N = 0; N <= Nmax; N++) {
+          const p = Math.exp(GC.logPoisson(N, m)), x = N / m, w = 0.8 / m, h = m * p;
+          BK.el("rect", { x: F.sx(x - w / 2), y: F.sy(h), width: F.sx(w) - F.sx(0), height: F.sy(0) - F.sy(h), class: "f-blue", "fill-opacity": 0.6 }, F.layer);
+        }
+      } else {
+        const pts = [], step = Math.max(1, Math.floor(m / 500));
+        for (let N = 0; N <= Nmax; N += step) pts.push([N / m, m * Math.exp(GC.logPoisson(N, m))]);
+        F.path(pts, "curve c-blue");
+      }
+      F.plot((x) => Math.exp(-0.5 * ((x - 1) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)), "c-orange dashed", [0, 2.5], 600);
+      read.innerHTML = `N̄ = ${m < 100 ? m.toFixed(1) : m.toFixed(0)}. Relative fluctuation δN/N̄ from the distribution: ${(sd / mean).toFixed(4)};
+        N̄<sup>−½</sup> = ${s.toFixed(4)}. Roughly ${Math.max(1, Math.round(2 * sd))} values of N carry most of the weight.`;
+    }
+    BK.slider("po-n", draw, (v) => { const m = Math.pow(10, v); return m < 100 ? m.toFixed(1) : m.toFixed(0); });
+  });
+
+  /* ---------- figure: Gibbs paradox ---------- */
+  widget("fig-gibbs", () => {
+    const [svgBox, svgPlot] = document.querySelectorAll("#fig-gibbs svg");
+    const read2 = byId("gb-read");
+    const same = byId("gb-same"), fact = byId("gb-fact"), partBtn = byId("gb-part");
+    let x = 0.5, partition = true;
+    const NTOT = 120, seeds = [], r = rng(17);
+    for (let i = 0; i < NTOT; i++) seeds.push([r(), r()]);
+    function drawBox() {
+      BK.clear(svgBox);
+      const X0 = 20, Y0 = 20, W = 280, H = 190, n1 = Math.round(x * NTOT), xp = X0 + W * x;
+      BK.el("rect", { x: X0, y: Y0, width: W, height: H, fill: "none", class: "axis", "stroke-width": 2 }, svgBox);
+      seeds.forEach(([u, v], i) => {
+        const g1 = i < n1;
+        let cx = partition ? (g1 ? X0 + 6 + u * (xp - X0 - 12) : xp + 6 + u * (X0 + W - xp - 12)) : X0 + 6 + u * (W - 12);
+        if (!partition) cx = X0 + 6 + ((u + 0.37 * i) % 1) * (W - 12);
+        const cy = Y0 + 6 + v * (H - 12);
+        BK.el("circle", { cx, cy, r: 3.6, class: same.checked ? "f-blue" : (g1 ? "f-blue" : "f-red") }, svgBox);
+      });
+      if (partition) BK.el("line", { x1: xp, x2: xp, y1: Y0, y2: Y0 + H, class: "axis", "stroke-width": 3 }, svgBox);
+      BK.el("text", { x: X0, y: Y0 + H + 22, "font-size": 12, class: "muted", text: partition ? "partition in place" : "partition removed: gases mixed" }, svgBox);
+    }
+    function drawPlot() {
+      BK.clear(svgPlot);
+      const F = BK.frame(svgPlot, { x: [0, 1], y: [0, 0.8], xlabel: "x = N₁/N", ylabel: "ΔS / Nk", xticks: [0, 0.5, 1], yticks: [0, 0.2, 0.4, 0.6, 0.8], margin: { l: 44, r: 12, t: 16, b: 36 } });
+      F.plot((tt) => GC.mix(Math.min(Math.max(tt, 1e-9), 1 - 1e-9)), same.checked && fact.checked ? "c-muted dashed" : "c-red", [0, 1], 300);
+      if (same.checked && fact.checked) F.path([[0, 0.003], [1, 0.003]], "curve c-green");
+      const y = GC.dS(x, same.checked, fact.checked);
+      BK.el("circle", { cx: F.sx(x), cy: F.sy(y), r: 5.5, class: same.checked && fact.checked ? "f-green" : "f-red" }, F.layer);
+    }
+    function update() {
+      drawBox(); drawPlot();
+      const n1 = Math.round(x * NTOT), d = GC.dS(x, same.checked, fact.checked), N = 6.022e23;
+      let msg;
+      if (!same.checked) msg = `Different species: ΔS = −Nk[x ln x + (1−x) ln(1−x)] = ${d.toFixed(4)} Nk > 0. Diffusion is irreversible${fact.checked ? "" : " (the 1/N! factors cancel here, so the answer is the same either way)"}.`;
+      else if (fact.checked) msg = `<span class="ok">Same species with 1/N!: ΔS = 0.</span> Removing a partition between identical gases at equal P and T changes nothing, so entropy must not change. (Exactly, the change is of order ln N, i.e. about ${(0.5 * Math.log(2 * Math.PI * N * x * (1 - x)) / N).toExponential(1)} k per particle for a mole.)`;
+      else msg = `<span class="bad">Same species without 1/N!: ΔS = ${d.toFixed(4)} Nk.</span> Merely lifting a partition between identical gases would raise the entropy, and reinserting it would lower it: the paradox. Entropy is then not extensive.`;
+      read2.innerHTML = `N₁ : N₂ = ${n1} : ${NTOT - n1} (dots). ${partition ? "Before mixing. " : ""}${msg}`;
+    }
+    BK.slider("gb-x", (v) => { x = v; update(); }, (v) => v.toFixed(2));
+    same.addEventListener("change", update); fact.addEventListener("change", update);
+    partBtn.addEventListener("click", () => { partition = !partition; partBtn.textContent = partition ? "Remove partition" : "Insert partition"; update(); });
+  });
+
+  /* ---------- figure: three ensembles ---------- */
+  widget("fig-ensembles", () => {
+    const svg = document.querySelector("#fig-ensembles svg"), read = byId("es-read"), playBtn = byId("es-play");
+    const g = gaussFrom(rng(55)), r = rng(56);
+    const names = ["canonical", "grand canonical", "constant pressure"], qty = ["U", "N", "V"];
+    let st, traces, t;
+    function reset() {
+      st = [0, 0, 0]; traces = [[], [], []]; t = 0;
+      render();
+    }
+    const parts = Array.from({ length: 3 }, () => Array.from({ length: 14 }, () => [r(), r(), 2 * r() - 1, 2 * r() - 1]));
+    function render() {
+      BK.clear(svg);
+      for (let k = 0; k < 3; k++) {
+        const x0 = 20 + k * 210, w = 180, y0 = 30, hBox = 110;
+        BK.el("rect", { x: x0 - 10, y: y0 - 18, width: w + 20, height: hBox + 36, rx: 8, class: "f-orange", "fill-opacity": 0.1 }, svg);
+        BK.el("text", { x: x0 + w / 2, y: y0 - 4, "text-anchor": "middle", "font-size": 12, text: names[k] }, svg);
+        const hh = k === 2 ? hBox * (0.75 + 0.12 * st[2]) : hBox * 0.85, top = y0 + hBox - hh + 6;
+        const dash = k === 1 ? "4 4" : "none";
+        BK.el("rect", { x: x0, y: top, width: w, height: hh, class: "f-surface", style: `stroke:var(--text);stroke-width:1.5;stroke-dasharray:${dash}` }, svg);
+        if (k === 2) BK.el("rect", { x: x0 - 4, y: top - 6, width: w + 8, height: 6, class: "f-text" }, svg);
+        const n = k === 1 ? Math.max(4, Math.min(14, Math.round(10 + 3 * st[1]))) : 10;
+        for (let i = 0; i < n; i++) {
+          const P = parts[k][i];
+          BK.el("circle", { cx: x0 + 6 + P[0] * (w - 12), cy: top + 6 + P[1] * (hh - 12), r: 3.5, class: "f-blue" }, svg);
+        }
+        /* trace */
+        const Fk = BK.frame(svg, { x: [0, 200], y: [-3, 3], xlabel: qty[k] + " (time →)", ylabel: "", xticks: false, yticks: false, margin: { l: 10 + k * 210, r: 640 - (200 + k * 210), t: 180, b: 26 } });
+        if (traces[k].length > 1) Fk.path(traces[k].map((v, i) => [i, Math.max(-3, Math.min(3, v))]), "curve c-blue");
+        Fk.path([[0, 0], [200, 0]], "curve c-muted dashed");
+      }
+      read.innerHTML = `Free quantities: U (left); U and N (middle; N shown); U and V (right; V shown). Potentials: F(V, T), X(V, T, μ), G(P, T). Time steps: ${t}.`;
+    }
+    const anim = BK.animator((dt) => {
+      const h = Math.min(dt, 0.05) * 4;
+      for (let k = 0; k < 3; k++) { st[k] += -st[k] * h + Math.sqrt(2 * h) * g(); traces[k].push(st[k]); if (traces[k].length > 200) traces[k].shift(); }
+      parts.forEach((pk) => pk.forEach((P) => { P[0] += 0.02 * P[2]; P[1] += 0.02 * P[3]; if (P[0] < 0 || P[0] > 1) { P[2] = -P[2]; P[0] = Math.min(1, Math.max(0, P[0])); } if (P[1] < 0 || P[1] > 1) { P[3] = -P[3]; P[1] = Math.min(1, Math.max(0, P[1])); } }));
+      t++;
+      render();
     });
-    if (partition) BK.el("line", { x1: xp, x2: xp, y1: Y0, y2: Y0 + H, class: "axis", "stroke-width": 3 }, svgBox);
-    BK.el("text", { x: X0, y: Y0 + H + 22, "font-size": 12, class: "muted", text: partition ? "partition in place" : "partition removed: gases mixed" }, svgBox);
-  }
-  function drawPlot() {
-    BK.clear(svgPlot);
-    const F = BK.frame(svgPlot, { x: [0, 1], y: [0, 0.8], xlabel: "x = N₁/N", ylabel: "ΔS / Nk", xticks: [0, 0.5, 1], yticks: [0, 0.2, 0.4, 0.6, 0.8], margin: { l: 44, r: 12, t: 16, b: 36 } });
-    F.plot((t) => GC.mix(Math.min(Math.max(t, 1e-9), 1 - 1e-9)), same.checked && fact.checked ? "c-muted dashed" : "c-red", [0, 1], 300);
-    if (same.checked && fact.checked) F.path([[0, 0.003], [1, 0.003]], "curve c-green");
-    const y = GC.dS(x, same.checked, fact.checked);
-    BK.el("circle", { cx: F.sx(x), cy: F.sy(y), r: 5.5, class: same.checked && fact.checked ? "f-green" : "f-red" }, F.layer);
-  }
-  function update() {
-    drawBox(); drawPlot();
-    const n1 = Math.round(x * NTOT), d = GC.dS(x, same.checked, fact.checked), N = 6.022e23;
-    let msg;
-    if (!same.checked) msg = `Different species: ΔS = −Nk[x ln x + (1−x) ln(1−x)] = ${d.toFixed(4)} Nk > 0. Diffusion is irreversible${fact.checked ? "" : " (the 1/N! factors cancel here, so the answer is the same either way)"}.`;
-    else if (fact.checked) msg = `<span class="ok">Same species with 1/N!: ΔS = 0.</span> Removing a partition between identical gases at equal P and T changes nothing, so entropy must not change. (Exactly, the change is of order ln N, i.e. about ${(0.5 * Math.log(2 * Math.PI * N * x * (1 - x)) / N).toExponential(1)} k per particle for a mole.)`;
-    else msg = `<span class="bad">Same species without 1/N!: ΔS = ${d.toFixed(4)} Nk.</span> Merely lifting a partition between identical gases would raise the entropy, and reinserting it would lower it: the paradox. Entropy is then not extensive.`;
-    read2.innerHTML = `N₁ : N₂ = ${n1} : ${NTOT - n1} (dots). ${partition ? "Before mixing. " : ""}${msg}`;
-  }
-  BK.slider("gb-x", (v) => { x = v; update(); }, (v) => v.toFixed(2));
-  same.addEventListener("change", update); fact.addEventListener("change", update);
-  partBtn.addEventListener("click", () => { partition = !partition; partBtn.textContent = partition ? "Remove partition" : "Insert partition"; update(); });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("es-reset").addEventListener("click", reset);
+    reset();
+  });
 });
 </script>
 </body>

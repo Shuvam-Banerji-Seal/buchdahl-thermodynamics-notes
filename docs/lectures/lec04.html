@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 4 · The Second Law. Entropy and the Entropy Principle · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .hit { fill: transparent; }
@@ -28,28 +29,97 @@
   is the second law restated.</p>
 </header>
 
-<h2>Why restrict to adiabatic transitions</h2>
-<p>Irreversibility is taken to be a property of the system itself, not of how it interacts
-with its surroundings. So Buchdahl looks only at the simplest interactions, the mechanical
-ones: from here on in this lecture all transitions are adiabatic.</p>
+<h2 id="sec-why-restrict-to-adiabatic-transitions">Why restrict to adiabatic transitions</h2>
+<p>Irreversibility is taken to be a property of the system itself, not of how it interacts with its
+surroundings. So, as a matter of principle and to keep things transparent, Buchdahl looks only at
+the simplest interactions, the mechanical ones: from here on in this lecture all transitions are
+adiabatic.</p>
 
-<h2>An irreversible transition of the sample system</h2>
-<p>Stir the adiabatically enclosed gas $K_0$ at fixed volume: its pressure rises. To undo
-this we need the original $P$ at the original $V$. Stirring again, in either direction, only
-raises $P$ further. Withdrawing the piston lowers $P$ but changes $V$; pushing it back gives
-the intermediate pressure again (if done slowly) or something higher (if not; compare Problem
-3.1). The initial state cannot be recovered: the transition is irreversible.</p>
-<p>Put the other way round: starting from a state $\mathfrak S=(V,P)$, every state $(V,P')$ with
-$P'&lt;P$ is adiabatically inaccessible, however close $P'$ is to $P$. Two observations,
-confirmed for standard systems of every kind, sum this up:</p>
-<ul>
-  <li>in every neighbourhood of any state there are states inaccessible from it (this is
-  essentially <strong>Carathéodory's principle</strong>, Note 8);</li>
-  <li>if $\mathfrak S'$ is inaccessible from $\mathfrak S$, then $\mathfrak S$ is accessible from
-  $\mathfrak S'$.</li>
-</ul>
+<h2 id="sec-an-irreversible-transition-of-the-sample-system">An irreversible transition of the sample system</h2>
+<p>Stir the adiabatically enclosed gas $K_0$ at fixed volume: its pressure rises, as a plain matter of
+observation. To undo this we need the original $P$ at the original $V$. Stirring again, in either
+direction, fast or slow, only raises $P$ further. Withdrawing the piston lowers $P$ but changes $V$;
+pushing it back gives the intermediate pressure again (if done slowly) or something higher (if not;
+compare Problem 3.1). The initial state cannot be recovered: the transition is irreversible.</p>
 
-<figure class="interactive" id="fig-access">
+<div class="box def" id="def-adiabatic-accessibility" data-term="adiabatically accessible"
+     data-aliases="adiabatically inaccessible|adiabatic accessibility|adiabatic inaccessibility|inaccessible|accessible">
+  <div class="box-title">Adiabatic accessibility</div>
+  <p>A state $\mathfrak S'$ is (adiabatically) <em>accessible</em> from $\mathfrak S$ if some adiabatic
+  transition takes $K_0$ from $\mathfrak S$ to $\mathfrak S'$; otherwise it is <em>inaccessible</em>
+  from $\mathfrak S$. Two states each accessible from the other are <em>mutually accessible</em>.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Accessibility is about possibility, by any adiabatic means at all, quick or slow. In this
+    language a transition $\mathfrak S\to\mathfrak S'$ is reversible exactly when the two states are
+    mutually accessible, irreversible when $\mathfrak S'$ is accessible from $\mathfrak S$ but not
+    conversely, and impossible when $\mathfrak S'$ is inaccessible from $\mathfrak S$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Gas at $\mathfrak S=(V,P)=(1.5,\,1.5)$. The state $(1.5,\,2.0)$ is accessible: stir at fixed
+    volume. The state $(1.5,\,1.4)$ is inaccessible, and so is $(1.5,\,1.499)$: no adiabatic means
+    lowers the pressure at an unchanged volume. Rephrased: from $(V,P)$, every $(V,P')$ with
+    $P'&lt;P$ is inaccessible, however close $P'$ is to $P$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-acc">
+      <svg viewBox="0 0 420 180" role="img" aria-label="States at the same volume as the initial state, with the accessible ones marked"></svg>
+      <div class="controls"><label>Target pressure $P'$ <input type="range" id="w-acc-p" min="0.6" max="2.6" step="0.005" value="1.8"><span class="val"></span></label></div>
+      <div class="readout" id="w-acc-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Two observations, confirmed by innumerable experiments on standard systems of every kind, sum up
+what the sample system shows.</p>
+
+<div class="box quote" id="def-caratheodory" data-kind="Principle" data-term="Carathéodory's principle"
+     data-aliases="principle of Carathéodory|Caratheodory's principle|Carathéodory">
+  <div class="box-title">Inaccessible states nearby (Carathéodory's principle)</div>
+  <p class="q">In any neighbourhood of a given state S of K<sub>0</sub> there are states S′ inaccessible
+  from S.</p>
+  <span class="cite">Buchdahl, Lecture 4</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Any neighbourhood" means however small (Note 5): arbitrarily close to every state there are
+    states you cannot reach adiabatically. This is the principle of Carathéodory (Note 8), largely
+    equivalent to the traditional statements of the second law. Its confirmation is mostly
+    indirect; nobody tests it state by state, as is true of many laws of physics.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the ideal gas the reachable states from $\mathfrak S$ are those with $PV^\gamma$ at least
+    its value at $\mathfrak S$. The boundary $PV^\gamma=$ const is a smooth curve through
+    $\mathfrak S$, so every small diamond around $\mathfrak S$ is cut by it roughly in half: about
+    half of every neighbourhood is inaccessible. A mechanical system, by contrast, can be deformed
+    back and forth at will: every nearby configuration is accessible.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-car">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Points in a shrinking neighbourhood of a state, coloured by whether they are accessible"></svg>
+      <div class="controls"><label>Size $\varepsilon$ (log<sub>10</sub>) <input type="range" id="w-car-e" min="-4" max="0" step="0.05" value="-0.3"><span class="val"></span></label></div>
+      <div class="readout" id="w-car-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box law" id="def-mutual-inaccessibility" data-kind="Observation" data-term="mutually inaccessible"
+     data-aliases="mutual inaccessibility">
+  <div class="box-title">No two states are mutually inaccessible</div>
+  <p>If $\mathfrak S'$ is adiabatically inaccessible from $\mathfrak S$, then $\mathfrak S$ is
+  adiabatically accessible from $\mathfrak S'$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Any two states can be compared: from at least one of them the other can be reached. There
+    is never a pair each of which is out of reach from the other. Together with the previous
+    principle, this is all that is needed to arrange the states in a single order, which is what
+    entropy will do.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>From $\mathfrak S=(1.5,\,1.5)$ the state $\mathfrak S'=(1.5,\,1.2)$ is inaccessible. But from
+    $\mathfrak S'$ we reach $\mathfrak S$ by stirring at fixed volume until $P=1.5$. In general for
+    the gas: whichever of the two states has the smaller $PV^\gamma$, move slowly along its adiabat
+    to the other state's volume, then stir.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-access" data-title="Adiabatically accessible states">
   <svg id="svg-access" viewBox="0 0 640 360" role="img" aria-label="V-P plane of an ideal gas with the adiabatically accessible region shaded"></svg>
   <div class="controls" id="ac-sfun">
     <span>Label states by $s=$</span>
@@ -66,24 +136,55 @@ confirmed for standard systems of every kind, sum this up:</p>
   <figcaption>Problem 4.1. For this gas $PV^\gamma$ stays constant in a reversible adiabatic
   transition. Drag the initial state S₀ (blue) and a second state S₁ (orange). Green: states
   that can be reached from S₀ adiabatically (go along the adiabat to the right volume, then
-  stir); red: those that cannot. The dashed circle is a small neighbourhood of S₀: however
+  stir); red: those that cannot. The dashed diamond is a small neighbourhood of S₀ (Note 5): however
   small you imagine it, it contains red states. Changing the entropy label changes the numbers
   but never the shading.</figcaption>
 </figure>
 
-<h2>From an ordering to a function</h2>
-<p>If $\mathfrak S$ is inaccessible from $\mathfrak S'$, then $\mathfrak S'$ must come later in
-time: the pair carries an arrow. Buchdahl turns this into a picture. Take a selection of states
-$\mathfrak S_1,\mathfrak S_2,\dots$ and represent each by a point on a line, placed so that
+<h2 id="sec-from-an-ordering-to-a-function">From an ordering to a function</h2>
+<p>If $\mathfrak S$ is inaccessible from $\mathfrak S'$ (and so $\mathfrak S'$ accessible from
+$\mathfrak S$), the pair carries a time order: knowing only that $K_0$ was in each state at some time,
+we can say that $\mathfrak S'$ was the later one. Buchdahl turns this into a picture. Take a selection
+of states $\mathfrak S_1,\mathfrak S_2,\dots$ and represent each by a point on a line, placed so that
 $p_k$ lies to the right of $p_j$, to its left, or on it, according as the transition from
-$\mathfrak S_j$ to $\mathfrak S_k$ is irreversible, impossible, or reversible. Then attach numbers
-to the points, increasing from left to right; otherwise the numbers are entirely free.</p>
-<p>That assignment is a function of the state, the <strong>empirical entropy</strong>
-$s(\mathfrak S)=s(x_1,\dots,x_n)$, with the defining property that a transition
-$\mathfrak S_j\to\mathfrak S_k$ is possible if and only if $s_j\le s_k$, equality meaning
-reversibility.</p>
+$\mathfrak S_j$ to $\mathfrak S_k$ is irreversible, impossible, or reversible. Then attach numbers to
+the points, increasing from left to right; apart from that, the numbers are entirely free.</p>
 
-<figure class="interactive" id="fig-line">
+<div class="box quote" id="def-empirical-entropy" data-term="empirical entropy"
+     data-aliases="empirical entropy function|empirical entropies|empirical entropy functions">
+  <div class="box-title">Empirical entropy</div>
+  <p class="q">We call s<sub>j</sub> the empirical entropy of S<sub>j</sub> (or of K in the state
+  S<sub>j</sub>), and s(S<sub>j</sub>) the empirical entropy function of K.</p>
+  <span class="cite">Buchdahl, Lecture 4</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The numbers attached to the points define a function of the state, $s(\mathfrak S)=s(x_1,\dots,x_n)$,
+    with one defining property: a transition $\mathfrak S_j\to\mathfrak S_k$ is possible if and only
+    if $s_j\le s_k$, equality meaning reversible. Entropy, at this stage, is nothing but a numerical
+    label of the accessibility order. At first it is defined only on the chosen discrete set of
+    states, so continuity and derivatives are not yet in question (Note 9).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the ideal gas, $s=PV^\gamma$ is an empirical entropy. Three states with
+    $PV^\gamma=0.8,\ 1.3,\ 1.3$ give points with the last two coinciding (mutually accessible) and the
+    first to their left. Labelling them instead by $\ln(PV^\gamma)=-0.22,\ 0.26,\ 0.26$ changes the
+    numbers but not the order, so it is just as good an empirical entropy.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-rel">
+      <svg viewBox="0 0 420 150" role="img" aria-label="Five states placed on a line by a relabelled entropy"></svg>
+      <div class="controls" id="w-rel-f">
+        <button data-f="0" class="primary">$s$</button>
+        <button data-f="1">$\ln s$</button>
+        <button data-f="2">$s^3$</button>
+        <button data-f="3">$-s$</button>
+        <button data-f="4">$\sin 2s$</button>
+      </div>
+      <div class="readout" id="w-rel-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-line" data-title="States ordered on a line">
   <svg id="svg-line" viewBox="0 0 640 400" role="img" aria-label="Five states in the V-P plane and their representative points on a line ordered by entropy"></svg>
   <div class="controls" id="ln-sfun">
     <span>Numbering:</span>
@@ -100,29 +201,104 @@ reversibility.</p>
   never reorders it. States on one adiabat land on one point.</figcaption>
 </figure>
 
-<h2>The Second Law</h2>
-<p>The states form a continuum, so they cannot literally be enumerated. Buchdahl regards the
-difference between a continuum and a large enough finite selection as physically empty and
-simply postulates that a suitable well-behaved function exists. This is his form of the second
-law:</p>
-<div class="box law"><div class="box-title">Second Law (Buchdahl, Lecture 4)</div>
-There exists an ordering amongst the states of any thermodynamic system K, reflected in the
-existence of a function s of the coordinates of K such that if s′, s″ are the values of s for
-arbitrarily selected states S′, S″ of K, then S″ is adiabatically inaccessible from S′ if and
-only if s″ &lt; s′.
-<span class="cite">Buchdahl, Lecture 4</span></div>
-<p>The function $s$ is far from unique: if $s$ will do, so will $\sigma(s)$ for any
-well-behaved increasing function $\sigma$, exactly as the numbers on the line could be chosen
-freely as long as they increased. Preferred choices exist, but they need the first and zeroth
-laws (Lecture 7). Strictly, one should add that $s$ is not a constant (Problem 4.3), since
-otherwise the ordering is empty.</p>
-<p>The law puts irreversibility first and gives entropy a meaning without any reference to
-energy, heat or temperature. The familiar principle follows at once.</p>
-<div class="box quote"><div class="box-title">Entropy Principle</div>
-the entropy of the final state of an adiabatic transition is never less than that of the
-initial state.
-<span class="cite">Buchdahl, Lecture 4</span></div>
+<h2 id="sec-the-second-law">The Second Law</h2>
+<p>The states form a continuum (Note 10: the discreteness of quantum states is no contradiction, since
+those are not the states meant here), so they cannot literally be enumerated. Buchdahl regards the
+difference between a continuum and a large enough finite selection as physically empty, cuts the
+Gordian knot, and simply postulates that a suitable "good" function exists.</p>
+
+<div class="box def" id="def-good-function" data-term="good function" data-aliases="good functions">
+  <div class="box-title">Good function</div>
+  <p>A function that is single-valued, continuous and sufficiently often differentiable, at least in
+  some finite neighbourhood of each state of interest (Note 11).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Physics routinely assumes its functions are good, since no experiment can test
+    differentiability directly; apparent discontinuities get special treatment when they arise.
+    Buchdahl remarks that from the two observations above one can, with sophisticated arguments,
+    prove a <em>continuous</em> $s$ exists, but not a differentiable one, so the effort gains
+    nothing: better to postulate a good $s$ outright.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>$s=PV^\gamma$ is good wherever $P,V&gt;0$. The function equal to $PV^\gamma$ for
+    $PV^\gamma&lt;1$ and $PV^\gamma+1$ otherwise orders the states just as well, but it jumps
+    across the adiabat $PV^\gamma=1$ and so is not good. A relabelling $\sigma(s)$ is allowed only if
+    $\sigma$ is good and increasing.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-second-law" data-term="second law" data-aliases="second law of thermodynamics">
+  <div class="box-title">The Second Law</div>
+  <p class="q">There exists an ordering amongst the states of any thermodynamic system K, reflected in
+  the existence of a function s of the coordinates of K such that if s′, s″ are the values of s for
+  arbitrarily selected states S′, S″ of K, then S″ is adiabatically inaccessible from S′ if and only
+  if s″ &lt; s′.</p>
+  <span class="cite">Buchdahl, Lecture 4</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The law puts irreversibility first and gives entropy a meaning without any reference to energy,
+    heat or temperature. The function $s$ is far from unique: if $s$ will do, so will $\sigma(s)$ for
+    any good increasing $\sigma$, just as the numbers on the line could be chosen freely as long as
+    they increased. Preferred choices exist, but they need the first and zeroth laws (Lecture 7).
+    Strictly one should add that $s$ is not a constant (Problem 4.3); otherwise the ordering is
+    empty, as it is for a mechanical system (Note 9).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the gas take $s=\ln(PV^{5/3})$. Is $\mathfrak S''=(2,\,0.4)$ reachable adiabatically from
+    $\mathfrak S'=(1,\,1)$? $s'=0$ and $s''=\ln(0.4\times2^{5/3})=\ln1.27=0.24$. Since $s''\ge s'$, it is
+    reachable (expand slowly to $V=2$, reaching $P=0.315$, then stir up to $0.4$). The reverse is
+    impossible because $s'&lt;s''$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-sl">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Two states in the V-P plane, judged by different versions of the law"></svg>
+      <div class="controls" id="w-sl-m">
+        <button data-m="0" class="primary">law as stated</button>
+        <button data-m="1">$s\to-s$, inequality flipped</button>
+        <button data-m="2">$s$ constant</button>
+      </div>
+      <div class="readout" id="w-sl-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>The familiar principle now follows at once.</p>
+
+<div class="box quote" id="def-entropy-principle" data-kind="Principle" data-term="entropy principle"
+     data-aliases="principle of increase of entropy|increase of entropy">
+  <div class="box-title">The Entropy Principle</div>
+  <p class="q">the entropy of the final state of an adiabatic transition is never less than that of the
+  initial state.</p>
+  <span class="cite">Buchdahl, Lecture 4</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>In symbols: for any adiabatic $\mathfrak S'\to\mathfrak S''$, $s''\ge s'$, with equality exactly
+    for reversible transitions. Here it is little more than a rewording of the second law. Note the
+    condition "adiabatic": a system that exchanges heat with its surroundings can perfectly well
+    lose entropy.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A monatomic gas at $(V,P)=(1,\,1)$, $s=\ln(PV^{5/3})=0$, expands suddenly into an evacuated
+    space so that its volume doubles, in a rigid adiabatic enclosure. Its energy is unchanged, so for
+    an ideal gas $PV$ is unchanged and $P$ halves: final state $(2,\,0.5)$ with
+    $s=\ln(0.5\times2^{5/3})=\tfrac23\ln2\approx0.46&gt;0$. The entropy rose, as it must.</p>
+  </details>
+</div>
 $$ \text{adiabatic } \mathfrak S'\to\mathfrak S'':\qquad s'' \ge s' .$$
+
+<figure class="interactive" id="fig-entropy-steps" data-title="Entropy never falls adiabatically">
+  <svg viewBox="0 0 640 300" role="img" aria-label="A sequence of adiabatic operations on a gas, its path in the V-P plane and its entropy step by step"></svg>
+  <div class="controls">
+    <button id="es-exp">Slow expansion</button>
+    <button id="es-comp">Slow compression</button>
+    <button id="es-stir">Stir</button>
+    <button id="es-free">Sudden doubling of volume</button>
+    <button id="es-reset">Reset</button>
+  </div>
+  <div class="readout" id="es-readout"></div>
+  <figcaption>Apply any sequence of adiabatic operations to a monatomic ideal gas. Left: the states
+  visited (dotted where the gas passes through no states). Right: the empirical entropy
+  $s=\ln(PV^{5/3})$ after each step. Slow piston motion leaves $s$ unchanged; stirring and sudden
+  expansion raise it; nothing you can do lowers it. Try to get back to the starting entropy after a
+  stir.</figcaption>
+</figure>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>Could the inequality in the second law be reversed, so that $\mathfrak S''$ is inaccessible
@@ -169,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
       BK.el("polygon", { points: [...curve, [4, 0], [0.2, 0]].map(toPix).join(" "), class: "region-bad" }, dyn);
       const pa = F.path(curve, "curve c-blue"); dyn.appendChild(pa);
       // neighbourhood of S0
-      BK.el("circle", { cx: F.sx(S0[0]), cy: F.sy(S0[1]), r: 22, class: "nb" }, dyn);
+      BK.el("polygon", { points: [[22, 0], [0, 22], [-22, 0], [0, -22]].map(([dx, dy]) => `${(F.sx(S0[0]) + dx).toFixed(1)},${(F.sy(S0[1]) + dy).toFixed(1)}`).join(" "), class: "nb" }, dyn);
       // route: adiabat to V1 then stir
       const c1 = c(S1), acc = c1 >= c0 * (1 - 1e-3);
       if (acc) {
@@ -264,5 +440,193 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WG = (name, fn) => { try { fn(); } catch (e) { console.error("widget " + name, e); } };
+  const G = 5 / 3;
+  const f3 = (v) => (Math.abs(v) >= 1000 || (Math.abs(v) < 0.001 && v !== 0)) ? v.toExponential(2) : v.toFixed(3);
+  const group = (id, attr, cb) => {
+    const bs = document.querySelectorAll("#" + id + " button");
+    bs.forEach((b) => b.addEventListener("click", () => {
+      bs.forEach((x) => x.classList.toggle("primary", x === b));
+      cb(+b.dataset[attr]);
+    }));
+  };
+
+  /* accessibility at fixed volume */
+  WG("w-acc", () => {
+    const svg = document.querySelector("#w-acc svg"), out = document.getElementById("w-acc-out");
+    const P0 = 1.5;
+    BK.slider("w-acc-p", (Pt) => {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.6, 2.6], y: [0, 1], xlabel: "P at V = 1.5", yticks: false, margin: { l: 20, r: 20, t: 40, b: 50 } });
+      BK.el("rect", { x: F.sx(0.6), y: F.sy(1), width: F.sx(P0) - F.sx(0.6), height: F.sy(0) - F.sy(1), class: "region-bad" }, F.layer);
+      BK.el("rect", { x: F.sx(P0), y: F.sy(1), width: F.sx(2.6) - F.sx(P0), height: F.sy(0) - F.sy(1), class: "region-ok" }, F.layer);
+      BK.el("text", { x: F.sx(1.05), y: F.sy(0.8), "text-anchor": "middle", class: "muted", "font-size": 12, text: "inaccessible" }, F.g);
+      BK.el("text", { x: F.sx(2.05), y: F.sy(0.8), "text-anchor": "middle", class: "muted", "font-size": 12, text: "accessible (stir)" }, F.g);
+      BK.el("circle", { cx: F.sx(P0), cy: F.sy(0.4), r: 7, class: "f-blue" }, F.g);
+      BK.el("text", { x: F.sx(P0), y: F.sy(0.4) - 13, "text-anchor": "middle", text: "S" }, F.g);
+      BK.el("circle", { cx: F.sx(Pt), cy: F.sy(0.4), r: 7, class: "f-orange" }, F.g);
+      BK.el("text", { x: F.sx(Pt), y: F.sy(0.4) + 24, "text-anchor": "middle", text: "S′" }, F.g);
+      const d = Pt - P0;
+      out.innerHTML = Math.abs(d) < 0.003
+        ? `S′ coincides with S: the trivial transition, reversible.`
+        : d > 0 ? `<span class="ok">Accessible.</span> Stirring at fixed volume raises the pressure from 1.5 to ${Pt.toFixed(3)}. The way back is closed, so this transition is irreversible.`
+        : `<span class="bad">Inaccessible</span>, although S′ differs from S by only ${(-d).toFixed(3)} in pressure. No adiabatic process lowers $P$ at fixed $V$. Conversely S is accessible from S′.`;
+      BK.renderMath(out);
+    }, (v) => v.toFixed(3));
+  });
+
+  /* Caratheodory: shrinking neighbourhood */
+  WG("w-car", () => {
+    const svg = document.querySelector("#w-car svg"), out = document.getElementById("w-car-out");
+    const V0 = 1.5, P0 = 1.5, c0 = P0 * Math.pow(V0, G);
+    BK.slider("w-car-e", (le) => {
+      const e = Math.pow(10, le);
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-1.1, 1.1], y: [-1.1, 1.1], xlabel: "ΔV / ε", ylabel: "ΔP / ε", xticks: [-1, 0, 1], yticks: [-1, 0, 1], margin: { l: 120, r: 120, t: 12, b: 32 } });
+      BK.el("polygon", { points: [[1, 0], [0, 1], [-1, 0], [0, -1]].map(([a, b]) => `${F.sx(a)},${F.sy(b)}`).join(" "), class: "nb" }, F.layer);
+      let bad = 0, tot = 0;
+      const n = 24;
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+        const a = i / n, b = j / n;
+        if (Math.abs(a) + Math.abs(b) > 1) continue;
+        const V = V0 + a * e, P = P0 + b * e;
+        const ok = V > 0 && P > 0 && P * Math.pow(V, G) >= c0;
+        tot++; if (!ok) bad++;
+        if ((i + j) % 2 === 0) BK.el("circle", { cx: F.sx(a), cy: F.sy(b), r: 2.2, class: ok ? "f-green" : "f-red" }, F.layer);
+      }
+      const pts = BK.num.linspace(-1.1, 1.1, 160).map((a) => { const V = V0 + a * e; return [a, V > 0 ? (c0 * Math.pow(V, -G) - P0) / e : 5]; });
+      F.layer.appendChild(F.path(pts, "curve c-blue"));
+      BK.el("circle", { cx: F.sx(0), cy: F.sy(0), r: 5, class: "f-blue" }, F.g);
+      out.innerHTML = `Neighbourhood of size $\\varepsilon=${f3(e)}$ around $(V,P)=(1.5,1.5)$, shown magnified. ` +
+        `<span class="bad">${(100 * bad / tot).toFixed(1)}%</span> of its points are inaccessible (red, below the adiabat). ` +
+        (e < 0.01 ? `As $\\varepsilon$ shrinks the adiabat straightens and the fraction tends to one half: never zero.` : `Shrink $\\varepsilon$: red points never disappear.`);
+      BK.renderMath(out);
+    }, (v) => v.toFixed(2));
+  });
+
+  /* empirical entropy relabelling */
+  WG("w-rel", () => {
+    const svg = document.querySelector("#w-rel svg"), out = document.getElementById("w-rel-out");
+    const names = ["A", "B", "C", "D", "E"], s = [0.6, 1.0, 1.0, 1.7, 2.5];
+    const cls = ["f-blue", "f-red", "f-green", "f-orange", "f-purple"];
+    const fs = [(x) => x, (x) => Math.log(x), (x) => x * x * x, (x) => -x, (x) => Math.sin(3 * x)];
+    const lab = ["s", "ln s", "s³", "−s", "sin 3s"];
+    function draw(k) {
+      BK.clear(svg);
+      const v = s.map(fs[k]), lo = Math.min(...v), hi = Math.max(...v);
+      const X = (t) => 50 + 320 * (t - lo) / (hi - lo);
+      BK.el("line", { x1: 30, x2: 390, y1: 80, y2: 80, class: "axis" }, svg);
+      BK.el("text", { x: 30, y: 20, class: "muted", "font-size": 12, text: "labels: " + lab[k] }, svg);
+      const placed = [];
+      v.forEach((t, i) => {
+        const off = placed.filter((x) => Math.abs(x - X(t)) < 14).length; placed.push(X(t));
+        BK.el("circle", { cx: X(t), cy: 80, r: 7, class: cls[i] }, svg);
+        BK.el("text", { x: X(t), y: 60 - 16 * off, "text-anchor": "middle", text: names[i] }, svg);
+        BK.el("text", { x: X(t), y: 104 + 13 * (i % 3), "text-anchor": "middle", class: "muted", "font-size": 11, text: t.toFixed(2) }, svg);
+      });
+      let wrong = 0, pairs = 0;
+      for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) {
+        pairs++;
+        const o = Math.sign(s[j] - s[i]), n = Math.abs(v[j] - v[i]) < 1e-9 ? 0 : Math.sign(v[j] - v[i]);
+        if (o !== n) wrong++;
+      }
+      out.innerHTML = wrong === 0
+        ? `<span class="ok">Same order</span>: an increasing relabelling gives an equally valid empirical entropy. B and C stay together (mutually accessible).`
+        : k === 3 ? `<span class="bad">Order reversed</span> in all ${wrong} unequal pairs. With $-s$ the rule "possible iff the entropy does not decrease" would fail; $-s$ is usable only if every inequality is flipped too.`
+        : `<span class="bad">${wrong} of ${pairs} pairs out of order.</span> A non-monotonic relabelling scrambles the ordering: E now sits next to A although E is reachable from A and not the reverse.`;
+      BK.renderMath(out);
+    }
+    group("w-rel-f", "f", draw);
+    draw(0);
+  });
+
+  /* second law, three versions */
+  WG("w-sl", () => {
+    const svg = document.querySelector("#w-sl svg"), out = document.getElementById("w-sl-out");
+    const F = BK.frame(svg, { x: [0.3, 3], y: [0, 2.5], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 12, b: 30 } });
+    const dyn = BK.el("g", {}, F.layer);
+    const A = [1, 1];
+    let B = [2, 0.4], mode = 0;
+    const hA = BK.el("circle", { r: 7, class: "f-blue" }, F.g);
+    BK.el("text", { x: F.sx(1) + 9, y: F.sy(1) - 9, text: "S′" }, F.g);
+    const gB = BK.el("g", {}, F.g);
+    BK.el("circle", { r: 16, class: "hit" }, gB);
+    BK.el("circle", { r: 7, class: "f-orange handle" }, gB);
+    BK.el("text", { x: 9, y: -9, text: "S″" }, gB);
+    hA.setAttribute("cx", F.sx(1)); hA.setAttribute("cy", F.sy(1));
+    const s = (p) => Math.log(p[1] * Math.pow(p[0], G));
+    function draw() {
+      BK.clear(dyn);
+      const curve = BK.num.linspace(0.3, 3, 120).map((V) => [V, Math.min(20, Math.pow(V, -G))]);
+      dyn.appendChild(F.path(curve, "curve c-blue"));
+      gB.setAttribute("transform", `translate(${F.sx(B[0])},${F.sy(B[1])})`);
+      const s1 = s(A), s2 = s(B), real = s2 >= s1 - 1e-3;
+      let txt, pred;
+      if (mode === 0) { pred = !(s2 < s1 - 1e-3); txt = `$s'=${s1.toFixed(3)}$, $s''=${s2.toFixed(3)}$ with $s=\\ln PV^{5/3}$. The law says S″ is inaccessible iff $s''&lt;s'$.`; }
+      else if (mode === 1) { pred = !(-s2 > -s1 + 1e-3); txt = `With $\\tilde s=-s$: $\\tilde s'=${(-s1).toFixed(3)}$, $\\tilde s''=${(-s2).toFixed(3)}$, and the law rewritten as "inaccessible iff $\\tilde s''&gt;\\tilde s'$".`; }
+      else { pred = true; txt = `With $s$ constant, "$s''&lt;s'$" never holds, so the law would declare every state accessible.`; }
+      const verdict = real ? "accessible" : "inaccessible";
+      out.innerHTML = txt + ` Prediction: ${pred ? "accessible" : "inaccessible"}; experiment: ${verdict}. ` +
+        (pred === real ? `<span class="ok">Agree.</span>` : `<span class="bad">Wrong</span>: stirring cannot undo itself, so a constant $s$ fails to describe this system (Problem 4.3).`);
+      BK.renderMath(out);
+    }
+    BK.draggable(gB, svg, F, (x, y) => { B = [BK.num.clamp(x, 0.35, 2.95), BK.num.clamp(y, 0.05, 2.45)]; draw(); });
+    group("w-sl-m", "m", (m) => { mode = m; draw(); });
+    draw();
+  });
+
+  /* figure: entropy step by step */
+  WG("fig-entropy-steps", () => {
+    const svg = document.querySelector("#fig-entropy-steps svg"), out = document.getElementById("es-readout");
+    let hist, last;
+    const reset = () => { hist = [{ V: 1, P: 1, kind: "start" }]; last = "Start at $(V,P)=(1,1)$, $s=0$."; };
+    const s = (st) => Math.log(st.P * Math.pow(st.V, G));
+    function draw() {
+      BK.clear(svg);
+      const Pmax = Math.max(3, ...hist.map((h) => h.P * 1.1));
+      const L = BK.frame(svg, { x: [0, 4.5], y: [0, Pmax], xlabel: "V", ylabel: "P", margin: { l: 44, r: 346, t: 14, b: 34 } });
+      const ss = hist.map(s), smax = Math.max(1, ...ss) + 0.2;
+      const R = BK.frame(svg, { x: [0, 12], y: [-0.2, smax], xlabel: "step", ylabel: "s", xticks: [0, 2, 4, 6, 8, 10, 12], margin: { l: 380, r: 14, t: 14, b: 34 } });
+      const cur = hist[hist.length - 1];
+      L.layer.appendChild(L.path(BK.num.linspace(0.2, 4.5, 120).map((V) => [V, cur.P * Math.pow(cur.V / V, G)]), "curve c-muted dashed"));
+      for (let i = 1; i < hist.length; i++) {
+        const a = hist[i - 1], b = hist[i];
+        let pts, cl = "curve c-blue";
+        if (b.kind === "slow") pts = BK.num.linspace(a.V, b.V, 30).map((V) => [V, a.P * Math.pow(a.V / V, G)]);
+        else if (b.kind === "stir") { pts = [[a.V, a.P], [b.V, b.P]]; cl = "curve c-orange"; }
+        else { pts = [[a.V, a.P], [b.V, b.P]]; cl = "curve c-red dashed"; }
+        L.layer.appendChild(L.path(pts, cl));
+      }
+      hist.forEach((h, i) => BK.el("circle", { cx: L.sx(h.V), cy: L.sy(h.P), r: i === hist.length - 1 ? 6 : 3, class: i === hist.length - 1 ? "f-blue" : "f-text" }, L.layer));
+      R.layer.appendChild(R.path(ss.map((v, i) => [i, v]), "curve c-green"));
+      ss.forEach((v, i) => BK.el("circle", { cx: R.sx(i), cy: R.sy(v), r: 3.5, class: "f-green" }, R.layer));
+      BK.el("line", { x1: R.sx(0), x2: R.sx(12), y1: R.sy(0), y2: R.sy(0), class: "axis dashed" }, R.layer);
+      const sn = ss[ss.length - 1];
+      out.innerHTML = last + ` Now $s=${sn.toFixed(3)}$.` +
+        (sn > 1e-6 ? ` At $V=1$ the lowest pressure you can still reach is $e^{s}=${Math.exp(sn).toFixed(3)}$, not the original 1.` : "");
+      BK.renderMath(out);
+    }
+    function act(kind) {
+      if (hist.length > 12) { last = "Twelve steps taken: press Reset to start again."; draw(); return; }
+      const a = hist[hist.length - 1];
+      let b = null;
+      if (kind === "exp" && a.V * 1.25 <= 4.4) { b = { V: a.V * 1.25, P: a.P * Math.pow(1.25, -G), kind: "slow" }; last = "Slow expansion: along the adiabat, $\\Delta s=0$."; }
+      else if (kind === "comp" && a.V / 1.25 >= 0.25) { b = { V: a.V / 1.25, P: a.P * Math.pow(1.25, G), kind: "slow" }; last = "Slow compression: along the adiabat, $\\Delta s=0$."; }
+      else if (kind === "stir") { b = { V: a.V, P: a.P * 1.15, kind: "stir" }; last = `Stirring: $P$ up 15% at fixed $V$, $\\Delta s=\\ln 1.15=${Math.log(1.15).toFixed(3)}$.`; }
+      else if (kind === "free" && a.V * 2 <= 4.4) { b = { V: a.V * 2, P: a.P / 2, kind: "free" }; last = `Sudden doubling into vacuum: $PV$ unchanged, $\\Delta s=\\tfrac23\\ln 2=${(2 / 3 * Math.log(2)).toFixed(3)}$ (dashed: no states in between).`; }
+      else last = "That step would leave the plotted range; try another.";
+      if (b) hist.push(b);
+      draw();
+    }
+    [["es-exp", "exp"], ["es-comp", "comp"], ["es-stir", "stir"], ["es-free", "free"]].forEach(([id, k]) =>
+      document.getElementById(id).addEventListener("click", () => act(k)));
+    document.getElementById("es-reset").addEventListener("click", () => { reset(); draw(); });
+    reset(); draw();
+  });
+});
+</script>
+
 </body>
 </html>

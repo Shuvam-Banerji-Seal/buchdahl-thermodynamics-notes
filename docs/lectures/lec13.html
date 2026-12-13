@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 13 · Microscopic Structure and Statistical Thermodynamics · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 </head>
 <body data-lecture="13">
@@ -17,66 +18,346 @@
   described by averages over a representative ensemble in phase space.</p>
 </header>
 
-<h2>From fluctuations to atoms</h2>
-<p>The lack of quiescence seen on the phenomenological scale is naturally read as evidence of
-the motion of microscopic parts. We now stop pretending not to know whether matter is
-continuous: it consists of a very large number of particles. A thermodynamic system $K$ is
-then a mechanical system whose detailed history obeys the equations of motion. Solving them is
-out of the question, in practice and in principle (the initial conditions are unknown), so
-we compute <em>averages</em> that correspond to the quantities of the phenomenological
-description.</p>
-<p>The payoff is large. To write down equations of motion we must specify all forces, and this
-extra information lets the theory <em>calculate</em> specific heats, compressibilities and
-virial coefficients, which the phenomenological theory could only relate to each other.</p>
+<h2 id="sec-from-fluctuations-to-atoms">From fluctuations to atoms</h2>
+<p>The restlessness seen on the phenomenological scale is naturally read as evidence of the
+motion of microscopic parts. We now stop being agnostic about whether matter is continuous: it
+consists of a very large number of particles.</p>
 
-<h2>The guiding policy</h2>
-<p>Buchdahl takes the phenomenological laws as primary and unquestioned. Statistical
-thermodynamics is to be the simplest mechanical <em>model</em> consistent with them; it does
-not claim to derive them a priori, and its correctness is finally a matter for experiment.
-Hence we may impose merely <em>sufficient</em> conditions, so long as the generic content of the
-phenomenological theory stays embedded in the formalism.</p>
-<p>In the same spirit, thermodynamic quantities are identified with <strong>ensemble
-averages</strong>, not time averages (which cannot be computed). This sidesteps the ergodic
-problem. The ensemble is fixed by: (i) the thermodynamic state of $K$; (ii) whether $K$ is open
-or closed; (iii) whether it is in diathermic contact or isolated; (iv) its microscopic
-structure, including all forces.</p>
+<div class="box def" id="def-statistical-thermodynamics" data-term="statistical thermodynamics"
+     data-aliases="atomic view|statistical theory">
+  <div class="box-title">Statistical thermodynamics</div>
+  <p>The theory that treats a thermodynamic system $K$ as a mechanical system of very many
+  particles, and identifies its thermodynamic quantities with averages taken over all detailed
+  motions that are consistent with the available macroscopic information.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Solving the equations of motion for $10^{23}$ particles is impossible in practice, and
+    pointless in principle because the initial conditions are never known. So the theory
+    computes averages. In exchange for specifying all the forces inside $K$, it delivers far more
+    than the phenomenological theory: quantities such as specific heats, compressibilities and
+    virial coefficients, which before could only be measured and related to one another, become
+    calculable.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Phenomenology says only that $C_P - C_V = TV\alpha^2/\kappa$ and leaves each heat capacity
+    to experiment. The statistical theory, told that a gas consists of structureless point
+    particles with no forces between them, predicts outright $C_V = \tfrac32Nk$, about
+    $12.5\,$J/K per mole: the measured value for helium and argon near room temperature
+    (Lecture 14 shows how).</p>
+  </details>
+</div>
 
-<h2>Phase space</h2>
-<p>$K$ has $r$ degrees of freedom; for $N$ like particles each with $i$ internal degrees of
-freedom, $r = (i+3)N$. With coordinates $q_k$ and momenta $p_k = \partial L/\partial\dot q_k$
-the motion is governed by the Hamiltonian $H(p,q)$, the total energy:</p>
-$$\dot q_k = \frac{\partial H}{\partial p_k},\qquad \dot p_k = -\frac{\partial H}{\partial q_k}.$$
-<div class="box quote"><div class="box-title">Definition</div>
-… this set of $2r$ values is called the phase (or microstate) of $K$ at time $t$.
-<span class="cite">Buchdahl, Lecture 13</span></div>
-<p>The probability that a randomly chosen member is in the range $(p,q)$ to $(p+dp, q+dq)$ is
-written $\varphi\,d\Gamma$ with $d\Gamma = h^{-r}dp_1dq_1\cdots dp_rdq_r$; the constant $h$ (an
-action, as yet unspecified) makes the <strong>probability in phase</strong> $\varphi$
-dimensionless. Then</p>
-$$\int\varphi\,d\Gamma = 1,\qquad \bar D = \int D\,\varphi\,d\Gamma$$
-<p>for any phase function $D$; every thermodynamic quantity is such a mean.</p>
+<h2 id="sec-the-guiding-principle">The guiding principle</h2>
+<p>Buchdahl fixes the logical status of the new theory at the outset.</p>
 
-<h2>Equilibrium and Liouville's theorem</h2>
+<div class="box quote" id="def-cornerstone" data-kind="Principle" data-term="cornerstone of the statistical theory"
+     data-aliases="guiding principle|simplest mechanical model">
+  <div class="box-title">The cornerstone of the statistical theory</div>
+  <p class="q">The phenomenological laws are to be regarded as primary laws whose validity
+  remains unquestioned, the statistical theory then being the simplest mechanical model which
+  will be consistent with them and, in a sense, account for them.</p>
+  <span class="cite">Buchdahl, Lecture 13</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>No claim is made to derive thermodynamics a priori from mechanics. The statistical theory
+    is a model, judged finally by experiment (computed specific heats must match measured ones).
+    A practical consequence runs through the next lectures: we may impose conditions that are
+    merely sufficient, not necessary, so long as the generic content of the phenomenological
+    theory stays embedded in the formalism. Buchdahl adds that even a “more fundamental” route
+    meets two hard questions (time versus ensemble averages, and irreversibility from reversible
+    laws) and needs extra assumptions too.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>In Lecture 14 the entropy of an ensemble is simply <em>defined</em> as
+    $-k\overline{\ln(\varphi/a)}$ and the temperature identified by comparison with the
+    phenomenological relations. That is legitimate under this principle: the choice is tested by
+    whether it reproduces $dU = T\,dS - P\,dV$ and the measured properties, not by a derivation
+    from Newton's laws.</p>
+  </details>
+</div>
+
+<h2 id="sec-ensembles-and-the-information-that-defines-them">Ensembles and the information that defines them</h2>
+<p>In the same spirit, thermodynamic quantities are laid down to be <strong>ensemble
+averages</strong> over the representative ensemble of Lecture 12, not time averages (which
+cannot be computed anyway). The information that fixes the ensemble is (i) the thermodynamic
+state of $K$; (ii) whether $K$ is open or closed; (iii) whether it is in diathermic contact or
+isolated; (iv) its microscopic structure, including all forces. Only (iv) is new.</p>
+
+<div class="box def" id="def-ergodic-problem" data-term="ergodic problem"
+     data-aliases="ergodic|ergodicity">
+  <div class="box-title">Ergodic problem</div>
+  <p>The problem of proving that the time average of a quantity along the actual motion of one
+  system equals its average over a suitable ensemble. Statistical thermodynamics as presented
+  here sidesteps it by <em>defining</em> thermodynamic quantities as ensemble averages.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A time average equals an average over the whole energy surface only if the trajectory of
+    the single system eventually passes arbitrarily close to every point of that surface. Whether
+    real many-particle systems behave so is very hard to prove, and for some simple systems it is
+    false. By taking ensemble averages as primary, the theory needs no such proof; agreement with
+    experiment is its justification.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two uncoupled oscillators with frequencies in the ratio $1:2$ trace a closed figure-of-eight
+    and revisit the same points for ever; their time average covers only a curve. With an
+    irrational ratio such as $1:\sqrt2$ the path never closes and fills its torus densely, yet it
+    still never changes the energy of each oscillator separately, so it does not explore the full
+    surface of given total energy.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ergodic">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Trajectory of two uncoupled oscillators drawn on the square of their two phase angles"></svg>
+      <div class="controls">
+        <label>Frequency ratio $\omega_2/\omega_1$ <input type="range" id="w-er-r" min="0.5" max="2.5" step="0.001" value="2"><span class="val"></span></label>
+        <label>Time $t\,\omega_1/2\pi$ <input type="range" id="w-er-t" min="1" max="200" step="1" value="20"><span class="val"></span></label>
+        <button id="w-er-gold">ratio = golden mean</button>
+      </div>
+      <div class="readout" id="w-er-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-as-a-dynamical-system">$K$ as a dynamical system</h2>
+
+<div class="box def" id="def-degrees-of-freedom" data-term="mechanical degrees of freedom"
+     data-aliases="internal degrees of freedom">
+  <div class="box-title">Degrees of freedom</div>
+  <p>The number $r$ of independent coordinates needed to fix the configuration of $K$. For $N$
+  like particles, each with $f$ internal degrees of freedom besides the three of its centre of
+  mass,</p>
+  $$r = (f+3)N .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Each degree of freedom carries one coordinate $q_k$ and one momentum $p_k$, so the
+    mechanical state needs $2r$ numbers. A structureless atom has $f = 0$; a rigid diatomic
+    molecule adds two rotation angles ($f = 2$); letting the bond stretch adds a vibration
+    ($f = 3$). In a macroscopic body $r$ is of order $10^{24}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One mole of helium: $r = 3N_A = 1.81\times10^{24}$. One mole of nitrogen treated as rigid
+    dumbbells: $r = 5N_A = 3.01\times10^{24}$, so its phase space has $6.0\times10^{24}$
+    dimensions.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dof">
+      <svg viewBox="0 0 420 200" role="img" aria-label="A molecule with arrows for its translational and internal degrees of freedom"></svg>
+      <div class="controls">
+        <button id="w-dof-0" class="primary">atom</button>
+        <button id="w-dof-2">rigid diatomic</button>
+        <button id="w-dof-3">vibrating diatomic</button>
+        <label>Molecules $N = 10^{x}$ <input type="range" id="w-dof-n" min="0" max="24" step="0.1" value="0"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-dof-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-hamiltonian" data-term="hamiltonian"
+     data-aliases="hamilton's equations|canonical variables|canonical momenta">
+  <div class="box-title">Hamiltonian and Hamilton's equations</div>
+  <p>With coordinates $q_k$ and canonical momenta $p_k = \partial L/\partial\dot q_k$, the
+  Hamiltonian $H(p,q)$ is the total energy of $K$ written in these variables, and the motion
+  obeys</p>
+  $$\dot q_k = \frac{\partial H}{\partial p_k},\qquad \dot p_k = -\frac{\partial H}{\partial q_k}.$$
+  <details class="explain"><summary>What this means</summary>
+    <p>No force depends explicitly on time, so neither does $H$, and it is conserved: each system
+    moves on a surface $H = $ const. All the information about the microstructure of $K$ sits in
+    the one function $H$. A useful property: any change to new canonical variables has Jacobian
+    one, so in integrals the $p$ and $q$ can be treated like Cartesian coordinates.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A ball of mass $m$ at height $q$ in uniform gravity: $H = p^2/2m + mgq$. Hamilton's
+    equations give $\dot q = p/m$ and $\dot p = -mg$, i.e. constant downward acceleration $g$. With
+    $m = 0.1\,$kg thrown up at $p = 0.5\,$kg m/s from $q = 0$, $H = 1.25\,$J, and the top of the
+    flight is at $q = H/mg = 1.27\,$m.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ham">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Phase plane with a draggable phase point, its energy contour and its velocity arrow"></svg>
+      <div class="controls">
+        <button id="w-ham-ho" class="primary">oscillator</button>
+        <button id="w-ham-pe">pendulum</button>
+        <button id="w-ham-play">Play</button>
+      </div>
+      <div class="readout" id="w-ham-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-phase-space">Phase space</h2>
+
+<div class="box quote" id="def-phase" data-term="microstate" data-aliases="phase space|phase point">
+  <div class="box-title">Phase (microstate)</div>
+  <p class="q">At any given time $t$ the coordinates $q$ and the momenta $p$ have certain
+  values, and this set of $2r$ values is called the phase (or microstate) of $K$ at time $t$.</p>
+  <span class="cite">Buchdahl, Lecture 13</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>The phase is pictured as a single point in a $2r$-dimensional phase space $\Gamma$; as time
+    passes it traces a curve on the surface $H = $ const. Every member of the representative
+    ensemble has its own phase, so the ensemble is a cloud of points. (This “phase” has nothing to
+    do with the phases of matter of Lecture 10.)</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Three non-interacting particles of unit mass on a line, at $q = (0.2, 0.5, 0.9)$ with
+    momenta $p = (1, -0.5, 0.3)$, have the phase $(0.2, 0.5, 0.9, 1, -0.5, 0.3)$: one point in a
+    six-dimensional space, with $H = \tfrac12(1 + 0.25 + 0.09) = 0.67$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-phase">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Three particles in a box and their positions and momenta"></svg>
+      <div class="controls">
+        <button id="w-ph-play" class="primary">Play</button>
+        <button id="w-ph-new">New initial phase</button>
+      </div>
+      <div class="readout" id="w-ph-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-probability-in-phase" data-term="probability in phase"
+     data-aliases="extension in phase|element of extension in phase">
+  <div class="box-title">Probability in phase</div>
+  <p>The probability that a randomly chosen member of the ensemble has its phase between $(p,q)$
+  and $(p+dp, q+dq)$ is written $\varphi\,d\Gamma$, where</p>
+  $$d\Gamma = h^{-r}\,dp_1\,dq_1\cdots dp_r\,dq_r ,\qquad \int\varphi\,d\Gamma = 1 .$$
+  <p>$\varphi$ is the probability in phase and $d\Gamma$ the element of extension in phase; $h$ is
+  a constant with the dimensions of action, as yet unspecified.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Each $p_kq_k$ has the dimensions of action whatever the coordinates are, so dividing by
+    $h^r$ makes $d\Gamma$ and $\varphi$ pure numbers. One may picture phase space tiled by cells
+    of extension one, each of size $h$ per degree of freedom; the shape of the cells does not
+    matter, only their size. The normalisation says every member is in some phase. $\varphi$
+    depends on $p, q$ and on the thermodynamic state of $K$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For a harmonic oscillator, $H = p^2/2m + \tfrac12m\omega^2q^2 \le E$ is an ellipse with
+    semi-axes $(2E/m\omega^2)^{1/2}$ and $(2mE)^{1/2}$, of area $2\pi E/\omega$. Its extension is
+    $\Gamma = 2\pi E/h\omega = E/h\nu$. With $E = 10\,h\nu$ the region holds ten cells, whatever
+    their shape.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cells">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Phase cells of area h overlaid on the energy ellipse of an oscillator"></svg>
+      <div class="controls">
+        <label>$E/h\nu$ <input type="range" id="w-ce-e" min="1" max="40" step="0.5" value="10"><span class="val"></span></label>
+        <label>Cell shape $\Delta q/\Delta p$ (log) <input type="range" id="w-ce-a" min="-0.4" max="0.4" step="0.02" value="0"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ce-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-phase-average" data-term="phase average"
+     data-aliases="phase function|phase functions|mean over phase">
+  <div class="box-title">Phase function and its ensemble mean</div>
+  <p>A phase function is any quantity $D(p,q)$ fixed by the phase. Its value for $K$ is its mean
+  over the ensemble,</p>
+  $$\bar D = \int D\,\varphi\,d\Gamma ,$$
+  <p>and every thermodynamic quantity is to be expressed as such a mean.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The energy is the phase function $H$, the force on a wall is a phase function, and so on. The
+    entropy is the exception that needs more thought: it is a mean of $\ln\varphi$, a function that
+    depends on the ensemble itself (Lecture 14).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Spread an ensemble of oscillators uniformly over the ellipse $H \le E$. The area inside
+    $H$ grows in proportion to $H$, so $H$ is uniformly distributed on $[0,E]$ and
+    $\bar H = E/2$. By symmetry of the ellipse the kinetic and potential parts each average $E/4$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-pavg">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Random ensemble members in an energy ellipse and a histogram of their energies"></svg>
+      <div class="controls">
+        <button id="w-pa-add" class="primary">Add 200 members</button>
+        <button id="w-pa-clear">Clear</button>
+      </div>
+      <div class="readout" id="w-pa-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-equilibrium-and-liouville-s-theorem">Equilibrium and Liouville's theorem</h2>
 <p>In equilibrium $\varphi$ cannot depend explicitly on time. Consider $N$ particles in an
-isolated box of volume $V$ with energy at most $E$. The only honest preparation is to represent
-all phases with $H \le E$ equally: $\varphi = \varphi_0$ there and $0$ elsewhere (the
-<strong>quasi-uniform ensemble</strong>). Is that consistent with the motion? The equations of
-motion imply</p>
-<div class="box law"><div class="box-title">Liouville's theorem</div>
-$$\frac{\partial\varphi}{\partial t} + \sum_k\left(\frac{\partial\varphi}{\partial q_k}\frac{\partial H}{\partial p_k} - \frac{\partial\varphi}{\partial p_k}\frac{\partial H}{\partial q_k}\right) = 0 .$$</div>
-<p>The cloud of phase points flows like an incompressible fluid. So a uniform $\varphi$ stays
-uniform: mechanics alone gives the phase points no preference for one part of the region over
-another.</p>
+isolated box of volume $V$ with energy not exceeding $E$. With only this information, the honest
+preparation represents all admissible phases equally.</p>
 
-<figure class="interactive" id="fig-liouville">
+<div class="box def" id="def-quasi-uniform-ensemble" data-term="quasi-uniform ensemble">
+  <div class="box-title">Quasi-uniform ensemble</div>
+  <p>The ensemble with $\varphi = \varphi_0$ (a constant) wherever $H(p,q) \le E$ and
+  $\varphi = 0$ elsewhere. Positions outside the enclosure are excluded automatically, because
+  there the walls make $H$ infinite.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>$\varphi_0$ is fixed by normalisation: it is the reciprocal of the extension of the region
+    $H \le E$. Since $\varphi$ depends on $p,q$ only through $H$, Liouville's theorem below shows
+    it never changes. For many particles almost all of that region lies just below $E$
+    (Figure 13.3), so it is effectively an ensemble of fixed energy.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One helium atom on a 1 cm segment with $E = \tfrac12kT$ at 300 K: the region is a rectangle
+    $0 \le q \le L$, $|p| \le (2mE)^{1/2}$, of extension $2L(2mE)^{1/2}/h \approx 1.6\times10^{8}$. So
+    $\varphi_0 \approx 6\times10^{-9}$. For $N$ free atoms in volume $V$ the same count gives
+    $\varphi_0 = (\tfrac32N)!\,[(2\pi mE/h^2)^{3/2}V]^{-N}$.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-quasi" data-title="The quasi-uniform ensemble on a segment">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Ensemble of particles on a line segment shown as points in the phase plane, with histograms of position and momentum"></svg>
+  <div class="controls">
+    <button id="qu-play" class="primary">Play</button>
+    <button id="qu-uniform">Start quasi-uniform</button>
+    <button id="qu-cluster">Start clustered</button>
+    <label>Energy bound $E$ <input type="range" id="qu-e" min="0.2" max="2" step="0.05" value="1"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="qu-read"></div>
+  <figcaption>Each dot is one ensemble member: a particle bouncing between walls at $q = 0$ and
+  $q = 1$ (units with $m = 1$). The blue rectangle is the region $H \le E$. Press Play. Started
+  quasi-uniform, the cloud stays uniform: points leave every patch as fast as others arrive. Start
+  it clustered instead and the positions soon spread evenly over the box, but every member keeps
+  its own energy, so the momentum histogram stays as narrow as it began. Mechanics alone never
+  turns a cluster into the quasi-uniform ensemble; that ensemble expresses our information.</figcaption>
+</figure>
+
+<p>Is the quasi-uniform ensemble consistent with the motion? The equations of motion alone
+imply the following.</p>
+
+<div class="box law" id="def-liouville" data-kind="Theorem" data-term="liouville's theorem"
+     data-aliases="liouville|liouville theorem">
+  <div class="box-title">Liouville's theorem</div>
+  $$\frac{\partial\varphi}{\partial t} + \sum_k\left(\frac{\partial\varphi}{\partial q_k}\frac{\partial H}{\partial p_k} - \frac{\partial\varphi}{\partial p_k}\frac{\partial H}{\partial q_k}\right) = 0 .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>By Hamilton's equations the sum is $\sum(\dot q_k\,\partial\varphi/\partial q_k +
+    \dot p_k\,\partial\varphi/\partial p_k)$, so the theorem says $d\varphi/dt = 0$ along the motion:
+    the cloud of phase points flows like an incompressible fluid, and a moving region keeps its
+    extension. The proof is the continuity equation for points that are neither created nor
+    destroyed, plus the fact that the phase flow has zero divergence,
+    $\partial\dot q_k/\partial q_k + \partial\dot p_k/\partial p_k = 0$. If $\varphi$ depends on
+    $p,q$ only through $H$, the sum vanishes, so $\partial\varphi/\partial t = 0$: such an ensemble
+    is stationary.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Oscillator with $m = \omega = 1$, $H = \tfrac12(p^2+q^2)$. For $\varphi \propto e^{-H}$ the
+    bracket is $(-q)(p) - (-p)(q) = 0$: stationary. For $\varphi \propto e^{-q^2}$ (all members
+    near $q = 0$, any momentum) one finds $\partial\varphi/\partial t = 2qp\,e^{-q^2}$; at $q = p = 1$
+    this is $0.74$, positive because members with $p > 0$ are carrying density outward from the
+    crowded centre.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-liou">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Map of the rate of change of the probability in phase over the phase plane"></svg>
+      <div class="controls">
+        <button id="w-li-1" class="primary">φ = e<sup>−H</sup></button>
+        <button id="w-li-2">φ = smoothed step at H = 1</button>
+        <button id="w-li-3">φ = e<sup>−q²</sup></button>
+        <button id="w-li-4">φ = off-centre blob</button>
+        <button id="w-li-h">switch H</button>
+      </div>
+      <div class="readout" id="w-li-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-liouville" data-title="Liouville's theorem in the phase plane">
   <svg viewBox="0 0 640 400" role="img" aria-label="A patch of ensemble members flowing in the phase plane"></svg>
   <div class="controls">
-    <label>System
-      <select id="lv-sys">
-        <option value="ho">harmonic oscillator</option>
-        <option value="pend" selected>pendulum</option>
-        <option value="damp">pendulum with friction (not Hamiltonian)</option>
-      </select></label>
+    <button id="lv-ho">harmonic oscillator</button>
+    <button id="lv-pend" class="primary">pendulum</button>
+    <button id="lv-damp">pendulum with friction</button>
     <button id="lv-play" class="primary">Play</button>
     <button id="lv-reset">Reset</button>
   </div>
@@ -85,20 +366,37 @@ another.</p>
   the shaded region is the patch they occupy in the $(q,p)$ plane, with energy contours in grey.
   Press Play. For the oscillator the patch just rotates. For the pendulum it shears and winds
   into a long filament, yet its area (computed from the boundary) stays fixed: that is
-  Liouville's theorem. Drag the patch close to the separatrix (the contour through $q=\pm\pi$)
-  to see strong stretching. Friction is not Hamiltonian, and there the area shrinks like
-  $e^{-\gamma t}$. Units with $m = 1$, $\omega = 1$; the time step is symplectic, so the area is
-  conserved by the numerics too.</figcaption>
+  Liouville's theorem. Drag the orange handle to put the patch near the separatrix (the dashed
+  contour through $q = \pm\pi$) to see strong stretching. Friction is not Hamiltonian, and there
+  the area shrinks like $e^{-\gamma t}$. Units with $m = 1$, $\omega = 1$; the time step is
+  symplectic, so the area is conserved by the numerics too.</figcaption>
 </figure>
 
-<h2>The quasi-uniform ensemble in many dimensions</h2>
-<p>For $N$ free structureless particles the region $H \le E$ is a box of volume $V^N$ in
-position times a $3N$-dimensional ball of radius $(2mE)^{1/2}$ in momentum. The phase volume
-below energy $H$ grows like $H^{3N/2}$, so the fraction of members with energy above $H$ is
-$1-(H/E)^{3N/2}$. For large $N$ almost the whole ensemble has energy extremely close to $E$,
-and the mean energy is $U = E/(1+2/3N) \approx E$.</p>
+<div class="box def" id="def-equal-a-priori" data-kind="Postulate" data-term="equal a priori probabilities"
+     data-aliases="a priori probabilities">
+  <div class="box-title">Equal a priori probabilities</div>
+  <p>Regions of phase space of equal extension, compatible with what is known, are assigned equal
+  probability. The quasi-uniform ensemble is this postulate applied to an isolated system.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Axiomatic treatments put this postulate among the foundations. Liouville's theorem does not
+    prove it, but shows it is consistent with the dynamics: the equations of motion by themselves
+    contain no tendency for phase points to favour one part of an energy region over another, and
+    an extension, once assigned, is carried along unchanged.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>In the oscillator ensemble spread over $H \le E$, the region $H \le E/2$ has half the
+    extension ($\pi E/\omega$ out of $2\pi E/\omega$). So half the members have energy below $E/2$,
+    exactly what the widget in the phase-average box finds by sampling.</p>
+  </details>
+</div>
 
-<figure class="interactive" id="fig-shell">
+<h2 id="sec-the-quasi-uniform-ensemble-in-many-dimensions">The quasi-uniform ensemble in many dimensions</h2>
+<p>For $N$ free structureless particles the region $H \le E$ is a box of volume $V^N$ in position
+times a $3N$-dimensional ball of radius $(2mE)^{1/2}$ in momentum. The phase volume below energy
+$H$ grows like $H^{3N/2}$, so for large $N$ almost the whole ensemble has energy extremely close
+to $E$, and the mean energy is $U = E/(1+2/3N) \approx E$.</p>
+
+<figure class="interactive" id="fig-shell" data-title="Energy shell of the quasi-uniform ensemble">
   <svg viewBox="0 0 640 280" role="img" aria-label="Distribution of energy among members of the quasi-uniform ensemble"></svg>
   <div class="controls">
     <label>Particles $N = 10^{x}$
@@ -107,8 +405,8 @@ and the mean energy is $U = E/(1+2/3N) \approx E$.</p>
   <div class="readout" id="sh-read"></div>
   <figcaption>The distribution of $H/E$ over the members of the quasi-uniform ensemble (density
   proportional to $H^{3N/2-1}$, scaled to unit peak). The shaded strip is the top 1% of the
-  energy range. With one particle the energies are spread out; already for a few hundred
-  particles practically every member lies in the thin shell just below $E$.</figcaption>
+  energy range. Slide $N$: with one particle the energies are spread out; already for a few
+  hundred particles practically every member lies in the thin shell just below $E$.</figcaption>
 </figure>
 
 <div class="box try"><div class="box-title">Try this</div>
@@ -116,15 +414,15 @@ and the mean energy is $U = E/(1+2/3N) \approx E$.</p>
 $T$ by $1/T = \partial S/\partial U$. What is $U(T)$?</p>
 <details><summary>Answer</summary>The phase volume is proportional to $V^N E^{3N/2}$, so
 $S = Nk(\tfrac32\ln U + \ln V) + \text{const}$ and $U = \tfrac32 NkT$: the ideal-gas energy
-emerges from pure counting.</details>
+emerges from pure counting. ($P/T = \partial S/\partial V = Nk/V$ gives the gas law too.)</details>
 </div>
 
 <div class="box result"><div class="box-title">In short</div>
-A thermodynamic system is a mechanical system with $r \sim 10^{23}$ degrees of freedom.
+A thermodynamic system is a mechanical system with $r \sim 10^{24}$ degrees of freedom.
 Thermodynamic quantities are ensemble means $\int D\varphi\,d\Gamma$ in phase space, the
 statistical theory being the simplest model consistent with the phenomenological laws.
-Liouville's theorem makes the phase cloud incompressible, so a uniform $\varphi$ on an energy
-region is stationary.</div>
+Liouville's theorem makes the phase cloud incompressible, so a $\varphi$ that depends only on $H$,
+such as the quasi-uniform ensemble, is stationary.</div>
 </main>
 
 <script>
@@ -155,85 +453,414 @@ const PS = {
   /* quasi-uniform ensemble: density of h=H/E is (n/2) h^(n/2-1), n = 3N */
   meanH(N) { const n = 3 * N; return n / (n + 2); },
   topFrac(N, eps) { return 1 - Math.pow(1 - eps, 1.5 * N); },
+  /* Hamiltonians for the bracket widget (m = omega = 1) */
+  Hs: {
+    ho: { H: (q, p) => 0.5 * (p * p + q * q), Hq: (q) => q, Hp: (p) => p, name: "oscillator H = ½(p² + q²)" },
+    pe: { H: (q, p) => 0.5 * p * p - Math.cos(q), Hq: (q) => Math.sin(q), Hp: (p) => p, name: "pendulum H = ½p² − cos q" },
+  },
+  /* dphi/dt = -(phi_q H_p - phi_p H_q), phi derivatives by central differences */
+  dphidt(phi, Hd, q, p) {
+    const e = 1e-4;
+    const fq = (phi(q + e, p) - phi(q - e, p)) / (2 * e), fp = (phi(q, p + e) - phi(q, p - e)) / (2 * e);
+    return -(fq * Hd.Hp(p) - fp * Hd.Hq(q));
+  },
 };
 /*NUM-END*/
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- figure 1: Liouville ---------- */
-  const svg = document.querySelector("#fig-liouville svg");
-  const read = document.getElementById("lv-read");
-  const sel = document.getElementById("lv-sys"), playBtn = document.getElementById("lv-play");
-  const F = BK.frame(svg, { x: [-3.6, 3.6], y: [-2.6, 2.6], xlabel: "q", ylabel: "p", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-2, -1, 0, 1, 2] });
-  const bg = BK.el("g", {}, F.layer), dyn = BK.el("g", {}, F.layer);
-  let sys = sel.value, center = [1.0, 0.6], R = 0.35, bnd, dots, A0, t = 0;
-  function contours() {
-    BK.clear(bg);
-    const add = (fn, a, b) => { const c = F.plot(fn, "c-muted", [a, b], 400); c.setAttribute("stroke-width", 0.8); c.setAttribute("opacity", 0.55); bg.appendChild(c); };
-    if (sys === "ho") {
-      [0.5, 1, 1.5, 2, 2.5].forEach((rr) => { add((q) => Math.sqrt(rr * rr - q * q), -rr, rr); add((q) => -Math.sqrt(rr * rr - q * q), -rr, rr); });
-    } else {
-      [-0.9, -0.6, -0.2, 0.3, 0.7, 1, 1.5, 2.2].forEach((E) => {
-        const g = (s) => (q) => { const v = 2 * (E + Math.cos(q)); return v >= 0 ? s * Math.sqrt(v) : NaN; };
-        add(g(1), -3.6, 3.6); add(g(-1), -3.6, 3.6);
-      });
-      const sp = F.plot((q) => 2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sp.setAttribute("stroke-width", 1.4); bg.appendChild(sp);
-      const sm = F.plot((q) => -2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sm.setAttribute("stroke-width", 1.4); bg.appendChild(sm);
-    }
-  }
-  function reset() {
-    t = 0; bnd = []; dots = [];
-    for (let i = 0; i < 240; i++) { const a = 2 * Math.PI * i / 240; bnd.push([center[0] + R * Math.cos(a), center[1] + R * Math.sin(a)]); }
-    for (let i = 0; i < 350; i++) { const rr = R * Math.sqrt(Math.random()) * 0.97, a = 2 * Math.PI * Math.random(); dots.push([center[0] + rr * Math.cos(a), center[1] + rr * Math.sin(a)]); }
-    A0 = PS.area(bnd);
-    render();
-  }
-  function render() {
-    BK.clear(dyn);
-    const poly = F.path(bnd, "f-blue", true); poly.setAttribute("fill-opacity", 0.22); dyn.appendChild(poly);
-    const edge = F.path(bnd, "curve c-blue", true); edge.setAttribute("stroke-width", 1.2); dyn.appendChild(edge);
-    let d = "";
-    dots.forEach((P) => { const x = F.sx(P[0]), y = F.sy(P[1]); d += `M${x.toFixed(1)},${y.toFixed(1)}h0.01`; });
-    BK.el("path", { d, class: "c-red", "stroke-width": 3, "stroke-linecap": "round", fill: "none" }, dyn);
-    const A = PS.area(bnd), exp = sys === "damp" ? Math.exp(-PS.gamma * t) : 1;
-    read.innerHTML = `t = ${t.toFixed(1)}. Area of the patch / initial area = <span class="${Math.abs(A / A0 - exp) < 0.02 ? "ok" : "bad"}">${(A / A0).toFixed(4)}</span>
-      (expected ${sys === "damp" ? "e<sup>−γt</sup> = " + exp.toFixed(4) : "1, by Liouville"}). Boundary tracked with ${bnd.length} points.`;
-  }
-  const anim = BK.animator((dt) => {
-    const steps = 4, h = Math.min(dt, 0.05) * 3 / steps;
-    for (let s = 0; s < steps; s++) { PS.step(bnd, sys, h); PS.step(dots, sys, h); t += h; bnd = PS.refine(bnd, 0.04, 8000); }
-    render();
-  });
-  playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
-  document.getElementById("lv-reset").addEventListener("click", reset);
-  sel.addEventListener("change", () => { sys = sel.value; contours(); reset(); });
-  // draggable patch centre
-  const grab = BK.el("circle", { r: 12, class: "f-orange", "fill-opacity": 0.35, style: "stroke:var(--orange);stroke-width:1.5" }, F.g);
-  const placeGrab = () => { grab.setAttribute("cx", F.sx(center[0])); grab.setAttribute("cy", F.sy(center[1])); };
-  BK.draggable(grab, svg, F, (x, y) => {
-    center = [BK.num.clamp(x, -3.0, 3.0), BK.num.clamp(y, -2.2, 2.2)];
-    if (anim.running) { anim.stop(); playBtn.textContent = "Play"; }
-    placeGrab(); reset();
-  });
-  contours(); reset(); placeGrab();
+const byId = (id) => document.getElementById(id);
+function widget(name, fn) { try { fn(); } catch (e) { console.error("widget " + name, e); } }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return (s + 0.5) / 4294967296; }; }
+function setPrimary(ids, on) { ids.forEach((id) => { const b = byId(id); if (b) b.classList.toggle("primary", id === on); }); }
+function dots(F, pts, cls, w, parent) {
+  let d = "";
+  pts.forEach((P) => { d += `M${F.sx(P[0]).toFixed(1)},${F.sy(P[1]).toFixed(1)}h0.01`; });
+  return BK.el("path", { d, class: cls, "stroke-width": w || 3, "stroke-linecap": "round", fill: "none" }, parent || F.layer);
+}
 
-  /* ---------- figure 2: energy shell ---------- */
-  const svg2 = document.querySelector("#fig-shell svg");
-  const read2 = document.getElementById("sh-read");
-  function draw2(lg) {
-    const N = Math.round(Math.pow(10, lg)), n = 3 * N, a = n / 2 - 1;
-    BK.clear(svg2);
-    const F2 = BK.frame(svg2, { x: [0, 1.02], y: [0, 1.1], xlabel: "H / E", ylabel: "density (peak = 1)", xticks: [0, 0.2, 0.4, 0.6, 0.8, 1], yticks: [0, 0.5, 1] });
-    BK.el("rect", { x: F2.sx(0.99), y: F2.sy(1.1), width: F2.sx(1) - F2.sx(0.99), height: F2.sy(0) - F2.sy(1.1), class: "region-ok" }, F2.layer);
-    const pts = [];
-    for (let i = 0; i <= 1500; i++) { const h = Math.pow(i / 1500, 0.35); pts.push([h, a === 0 ? 1 : Math.exp(a * Math.log(Math.max(h, 1e-300)))]); }
-    pts.unshift([0, 0]); pts.push([1, 0]);
-    const ar = F2.path(pts, "f-blue", true); ar.setAttribute("fill-opacity", 0.25);
-    F2.path(pts.slice(1, -1), "curve c-blue");
-    const top = PS.topFrac(N, 0.01);
-    read2.innerHTML = `N = ${N} (${n} momentum components). Mean energy U = E/(1 + 2/3N) = ${PS.meanH(N).toFixed(5)} E.
-      Fraction of members within 1% of E: <span class="${top > 0.99 ? "ok" : ""}">${top > 0.999999 ? "1 − 10<sup>" + (1.5 * N * Math.log10(0.99)).toFixed(0) + "</sup>" : top.toFixed(4)}</span>.`;
-  }
-  BK.slider("sh-n", draw2, (v) => String(Math.round(Math.pow(10, v))));
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- ergodic: torus trajectory ---------- */
+  widget("ergodic", () => {
+    const svg = document.querySelector("#w-ergodic svg"), out = byId("w-er-out");
+    let ratio = 2, T = 20;
+    const rs = byId("w-er-r");
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1], y: [0, 1], xlabel: "θ₁/2π", ylabel: "θ₂/2π", xticks: [0, 0.5, 1], yticks: [0, 0.5, 1], margin: { l: 130, r: 110, t: 10, b: 28 } });
+      const n = 24, seen = new Set(), steps = Math.min(40000, Math.round(T * 200));
+      let d = "", prev = null;
+      for (let i = 0; i <= steps; i++) {
+        const t = T * i / steps, a = t % 1, b = (ratio * t) % 1;
+        seen.add(Math.floor(a * n) + "," + Math.floor(b * n));
+        const x = F.sx(a), y = F.sy(b);
+        d += (prev && Math.abs(prev[0] - a) < 0.5 && Math.abs(prev[1] - b) < 0.5 ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+        prev = [a, b];
+      }
+      BK.el("path", { d, class: "curve c-blue", "stroke-width": 1 }, F.layer);
+      const frac = seen.size / (n * n);
+      const near = [1, 2, 0.5, 1.5, 2.5].some((v) => Math.abs(ratio - v) < 1e-9);
+      out.innerHTML = `ω₂/ω₁ = ${ratio.toFixed(3)}, run for ${T} periods of the first oscillator. Fraction of the ${n}×${n} grid of the torus visited: <b>${(100 * frac).toFixed(1)}%</b>.
+        ${near ? "A simple rational ratio: the orbit closes and the time average covers only a curve." : frac > 0.95 ? "The orbit has visited every cell: it fills the torus densely." : "Increase the time: an irrational ratio fills the torus densely, a rational one with large denominators only after a long wait."}
+        Either way each oscillator keeps its own energy. (Schematic.)`;
+    }
+    BK.slider("w-er-r", (v) => { ratio = v; draw(); }, (v) => v.toFixed(3));
+    BK.slider("w-er-t", (v) => { T = v; draw(); }, (v) => v.toFixed(0));
+    byId("w-er-gold").addEventListener("click", () => { ratio = (1 + Math.sqrt(5)) / 2; rs.value = ratio.toFixed(3); const lab = rs.parentNode || rs.parentElement, v = lab && lab.querySelector ? lab.querySelector(".val") : null; if (v) v.textContent = ratio.toFixed(3); draw(); });
+  });
+
+  /* ---------- degrees of freedom ---------- */
+  widget("dof", () => {
+    const svg = document.querySelector("#w-dof svg"), out = byId("w-dof-out");
+    let f = 0, lg = 0;
+    const ids = ["w-dof-0", "w-dof-2", "w-dof-3"];
+    function arrow(x1, y1, x2, y2, cls) {
+      BK.el("line", { x1, y1, x2, y2, class: "curve " + cls, "stroke-width": 2 }, svg);
+      const a = Math.atan2(y2 - y1, x2 - x1), s = 7;
+      BK.el("path", { d: `M${x2},${y2}L${x2 - s * Math.cos(a - 0.4)},${y2 - s * Math.sin(a - 0.4)}L${x2 - s * Math.cos(a + 0.4)},${y2 - s * Math.sin(a + 0.4)}Z`, class: cls.replace("c-", "f-") }, svg);
+    }
+    function draw() {
+      BK.clear(svg);
+      const cx = 120, cy = 105;
+      if (f === 0) BK.el("circle", { cx, cy, r: 14, class: "f-blue" }, svg);
+      else {
+        BK.el("line", { x1: cx - 26, y1: cy, x2: cx + 26, y2: cy, class: "curve c-muted", "stroke-width": 4 }, svg);
+        if (f === 3) BK.el("path", { d: `M${cx - 14},${cy - 8} l4,16 l4,-16 l4,16 l4,-16 l4,16 l4,-16`, class: "curve c-orange", "stroke-width": 1.5, fill: "none" }, svg);
+        BK.el("circle", { cx: cx - 26, cy, r: 11, class: "f-blue" }, svg);
+        BK.el("circle", { cx: cx + 26, cy, r: 11, class: "f-blue" }, svg);
+      }
+      arrow(cx, cy, cx + 70, cy - 2, "c-red"); arrow(cx, cy, cx, cy - 70, "c-red"); arrow(cx, cy, cx - 45, cy + 45, "c-red");
+      if (f >= 2) {
+        BK.el("path", { d: `M${cx - 40},${cy - 40} A56,56 0 0 1 ${cx + 40},${cy - 40}`, class: "curve c-green", "stroke-width": 2, fill: "none" }, svg);
+        BK.el("path", { d: `M${cx + 46},${cy + 34} A56,20 0 0 1 ${cx - 46},${cy + 34}`, class: "curve c-green", "stroke-width": 2, fill: "none" }, svg);
+      }
+      const labels = [["3 translations", "c-red"]];
+      if (f >= 2) labels.push(["2 rotations", "c-green"]);
+      if (f === 3) labels.push(["1 vibration", "c-orange"]);
+      labels.forEach(([t, c], i) => {
+        BK.el("rect", { x: 250, y: 50 + 26 * i, width: 12, height: 12, class: c.replace("c-", "f-") }, svg);
+        BK.el("text", { x: 270, y: 61 + 26 * i, "font-size": 13, text: t }, svg);
+      });
+      const N = Math.pow(10, lg), r = (f + 3) * N;
+      const fmtN = (x) => x < 1e5 ? String(Math.round(x)) : x.toExponential(2);
+      BK.el("text", { x: 250, y: 150, "font-size": 13, text: "r = (f + 3)N = " + fmtN(r) }, svg);
+      out.innerHTML = `f = ${f} internal degrees of freedom, N = ${fmtN(N)} molecules: r = ${fmtN(r)} coordinates, and the phase needs 2r = <b>${fmtN(2 * r)}</b> numbers.`;
+      setPrimary(ids, "w-dof-" + f);
+    }
+    [0, 2, 3].forEach((v) => byId("w-dof-" + v).addEventListener("click", () => { f = v; draw(); }));
+    BK.slider("w-dof-n", (v) => { lg = v; draw(); }, (v) => "10^" + v.toFixed(1));
+  });
+
+  /* ---------- Hamilton's equations ---------- */
+  widget("ham", () => {
+    const svg = document.querySelector("#w-ham svg"), out = byId("w-ham-out"), playBtn = byId("w-ham-play");
+    let sys = "ho", P = [1.2, 0.5];
+    const F = BK.frame(svg, { x: [-3.6, 3.6], y: [-2.6, 2.6], xlabel: "q", ylabel: "p", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-2, -1, 0, 1, 2], margin: { l: 40, b: 28, t: 10 } });
+    const bg = BK.el("g", {}, F.layer), fg = BK.el("g", {}, F.layer);
+    const Hd = () => PS.Hs[sys];
+    function contourAt(E) {
+      BK.clear(bg);
+      const pl = (s) => (q) => { const v = sys === "ho" ? 2 * E - q * q : 2 * (E + Math.cos(q)); return v >= 0 ? s * Math.sqrt(v) : NaN; };
+      [1, -1].forEach((s) => { const c = F.plot(pl(s), "c-blue", [-3.6, 3.6], 600); bg.appendChild(c); });
+    }
+    const handle = BK.el("circle", { r: 8, class: "f-orange" }, F.g);
+    function render() {
+      const h = Hd(), E = h.H(P[0], P[1]);
+      contourAt(E);
+      BK.clear(fg);
+      const qd = h.Hp(P[1]), pd = -h.Hq(P[0]), s = 0.6;
+      const x1 = F.sx(P[0]), y1 = F.sy(P[1]), x2 = F.sx(P[0] + s * qd), y2 = F.sy(P[1] + s * pd);
+      BK.el("line", { x1, y1, x2, y2, class: "curve c-red", "stroke-width": 2.5 }, fg);
+      BK.el("circle", { cx: x2, cy: y2, r: 3, class: "f-red" }, fg);
+      handle.setAttribute("cx", x1); handle.setAttribute("cy", y1);
+      out.innerHTML = `${h.name}. Phase point (q, p) = (${P[0].toFixed(2)}, ${P[1].toFixed(2)}): H = <b>${E.toFixed(3)}</b>;
+        q̇ = ∂H/∂p = ${qd.toFixed(3)}, ṗ = −∂H/∂q = ${pd.toFixed(3)} (red arrow). The arrow is always tangent to the blue contour H = const. Drag the orange point.`;
+    }
+    BK.draggable(handle, svg, F, (x, y) => { P = [BK.num.clamp(x, -3.5, 3.5), BK.num.clamp(y, -2.5, 2.5)]; render(); });
+    const anim = BK.animator((dt) => {
+      const n = 6, h = Math.min(dt, 0.05) * 2 / n, f = PS.dV[sys === "ho" ? "ho" : "pend"];
+      for (let i = 0; i < n; i++) { P[1] -= 0.5 * h * f(P[0]); P[0] += h * P[1]; P[1] -= 0.5 * h * f(P[0]); }
+      if (P[0] > Math.PI && sys === "pe") P[0] -= 2 * Math.PI;
+      if (P[0] < -Math.PI && sys === "pe") P[0] += 2 * Math.PI;
+      render();
+    });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("w-ham-ho").addEventListener("click", () => { sys = "ho"; setPrimary(["w-ham-ho", "w-ham-pe"], "w-ham-ho"); render(); });
+    byId("w-ham-pe").addEventListener("click", () => { sys = "pe"; setPrimary(["w-ham-ho", "w-ham-pe"], "w-ham-pe"); render(); });
+    render();
+  });
+
+  /* ---------- phase of three particles ---------- */
+  widget("phase", () => {
+    const svg = document.querySelector("#w-phase svg"), out = byId("w-ph-out"), playBtn = byId("w-ph-play");
+    let seed = 3, q, p;
+    function init() {
+      const r = rng(seed);
+      q = [0.2, 0.5, 0.9]; p = [1, -0.5, 0.3];
+      if (seed !== 3) { q = q.map(() => 0.05 + 0.9 * r()); p = p.map(() => 2.4 * r() - 1.2); }
+    }
+    const cols = ["c-blue", "c-red", "c-green"];
+    function render() {
+      BK.clear(svg);
+      const x0 = 40, x1 = 380, yb = 40;
+      BK.el("rect", { x: x0, y: yb - 18, width: x1 - x0, height: 36, rx: 3, class: "f-surface", style: "stroke:var(--border)" }, svg);
+      q.forEach((qq, i) => {
+        const x = x0 + qq * (x1 - x0);
+        BK.el("circle", { cx: x, cy: yb, r: 8, class: cols[i].replace("c-", "f-") }, svg);
+        BK.el("line", { x1: x, y1: yb, x2: x + 30 * p[i], y2: yb, class: "curve " + cols[i], "stroke-width": 2 }, svg);
+      });
+      const F = BK.frame(svg, { x: [0, 1], y: [-1.5, 1.5], xlabel: "q", ylabel: "p", xticks: [0, 0.5, 1], yticks: [-1, 0, 1], margin: { l: 130, r: 110, t: 72, b: 26 } });
+      q.forEach((qq, i) => BK.el("circle", { cx: F.sx(qq), cy: F.sy(p[i]), r: 5, class: cols[i].replace("c-", "f-") }, F.layer));
+      const H = 0.5 * p.reduce((a, b) => a + b * b, 0);
+      out.innerHTML = `Phase = (q₁, q₂, q₃, p₁, p₂, p₃) = (${q.map((v) => v.toFixed(2)).join(", ")}, ${p.map((v) => v.toFixed(2)).join(", ")}): one point in 6-dimensional phase space.
+        The lower plot shows the three particles as three points in a single (q, p) plane; together they make up that one point. H = ${H.toFixed(3)} stays fixed as they bounce.`;
+    }
+    const anim = BK.animator((dt) => {
+      const h = Math.min(dt, 0.05) * 0.5;
+      for (let i = 0; i < 3; i++) {
+        q[i] += p[i] * h;
+        if (q[i] < 0) { q[i] = -q[i]; p[i] = -p[i]; }
+        if (q[i] > 1) { q[i] = 2 - q[i]; p[i] = -p[i]; }
+      }
+      render();
+    });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("w-ph-new").addEventListener("click", () => { seed = (seed * 17 + 5) % 9973; init(); render(); });
+    init(); render();
+  });
+
+  /* ---------- phase cells ---------- */
+  widget("cells", () => {
+    const svg = document.querySelector("#w-cells svg"), out = byId("w-ce-out");
+    let X = 10, la = 0;
+    function draw() {
+      BK.clear(svg);
+      /* units m = omega = h = 1: extension of H <= E is 2 pi E, so X = 2 pi E, circle radius sqrt(2E) */
+      const R = Math.sqrt(X / Math.PI), a = Math.pow(10, la), dq = a, dp = 1 / a;
+      const F = BK.frame(svg, { x: [-4.2, 4.2], y: [-4, 4], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-4, -2, 0, 2, 4], margin: { l: 110, r: 110, t: 10, b: 28 } });
+      let sum = 0, touched = 0, d = "";
+      const nq = Math.ceil(4.3 / dq), np = Math.ceil(4.1 / dp), sub = 8;
+      for (let i = -nq; i < nq; i++) for (let j = -np; j < np; j++) {
+        let c = 0;
+        for (let u = 0; u < sub; u++) for (let v = 0; v < sub; v++) { const qq = (i + (u + 0.5) / sub) * dq, pp = (j + (v + 0.5) / sub) * dp; if (qq * qq + pp * pp <= R * R) c++; }
+        const fr = c / (sub * sub);
+        const x0 = F.sx(i * dq), x1 = F.sx((i + 1) * dq), y0 = F.sy((j + 1) * dp), y1 = F.sy(j * dp);
+        d += `M${x0.toFixed(1)},${y1.toFixed(1)}H${x1.toFixed(1)}V${y0.toFixed(1)}H${x0.toFixed(1)}Z`;
+        if (fr > 0) { sum += fr; touched++; BK.el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, class: "f-blue", "fill-opacity": (0.08 + 0.45 * fr).toFixed(2) }, F.layer); }
+      }
+      BK.el("path", { d, fill: "none", style: "stroke:var(--border);stroke-width:0.6" }, F.layer);
+      F.plot((q) => Math.sqrt(Math.max(0, R * R - q * q)), "c-orange", [-R, R], 300);
+      F.plot((q) => -Math.sqrt(Math.max(0, R * R - q * q)), "c-orange", [-R, R], 300);
+      out.innerHTML = `Units with m = ω = 1 and h = 1, so each cell has Δq·Δp = h. Extension of H ≤ E: Γ = E/hν = <b>${X.toFixed(1)}</b>.
+        Cells touched: ${touched}; their covered fractions add up to <b>${sum.toFixed(2)}</b> cells (shading = fraction covered). Change the cell shape: the total stays equal to Γ, because only the cell size h matters.`;
+    }
+    BK.slider("w-ce-e", (v) => { X = v; draw(); }, (v) => v.toFixed(1));
+    BK.slider("w-ce-a", (v) => { la = v; draw(); }, (v) => Math.pow(10, v).toFixed(2));
+  });
+
+  /* ---------- phase average by sampling ---------- */
+  widget("pavg", () => {
+    const svg = document.querySelector("#w-pavg svg"), out = byId("w-pa-out");
+    const r = rng(77);
+    let pts = [];
+    function draw() {
+      BK.clear(svg);
+      const E = 1, R = Math.sqrt(2 * E);
+      const F = BK.frame(svg, { x: [-1.7, 1.7], y: [-1.6, 1.6], xlabel: "q", ylabel: "p", xticks: [-1, 0, 1], yticks: [-1, 0, 1], margin: { l: 36, r: 230, t: 10, b: 28 } });
+      F.plot((q) => Math.sqrt(Math.max(0, R * R - q * q)), "c-orange", [-R, R]);
+      F.plot((q) => -Math.sqrt(Math.max(0, R * R - q * q)), "c-orange", [-R, R]);
+      dots(F, pts, "c-blue", 2.5);
+      const G = BK.frame(svg, { x: [0, 1], y: [0, 2], xlabel: "H/E", ylabel: "density", xticks: [0, 0.5, 1], yticks: [0, 1, 2], margin: { l: 250, r: 14, t: 10, b: 28 } });
+      const nb = 10, cnt = new Array(nb).fill(0);
+      let sH = 0, sV = 0, low = 0;
+      pts.forEach(([q, p]) => { const H = 0.5 * (q * q + p * p); sH += H; sV += 0.5 * q * q; if (H < 0.5) low++; cnt[Math.min(nb - 1, Math.floor(H * nb))]++; });
+      if (pts.length) cnt.forEach((c, i) => { const hgt = c / (pts.length / nb); BK.el("rect", { x: G.sx(i / nb) + 1, y: G.sy(Math.min(2, hgt)), width: G.sx(1 / nb) - G.sx(0) - 2, height: G.sy(0) - G.sy(Math.min(2, hgt)), class: "f-blue", "fill-opacity": 0.5 }, G.layer); });
+      G.path([[0, 1], [1, 1]], "curve c-orange dashed");
+      const n = pts.length;
+      out.innerHTML = n ? `${n} members spread uniformly over H ≤ E (m = ω = 1, E = 1). Mean energy H̄ = <b>${(sH / n).toFixed(3)}</b> E (exact 0.5);
+        mean potential energy ${(sV / n).toFixed(3)} E (exact 0.25); fraction with H &lt; E/2: ${(low / n).toFixed(3)} (exact 0.5). The histogram of H is flat.` : "Add members to estimate the means of phase functions by sampling.";
+    }
+    byId("w-pa-add").addEventListener("click", () => {
+      for (let i = 0; i < 200; i++) { const rr = Math.sqrt(2) * Math.sqrt(r()), th = 2 * Math.PI * r(); pts.push([rr * Math.cos(th), rr * Math.sin(th)]); }
+      if (pts.length > 6000) pts = pts.slice(-6000);
+      draw();
+    });
+    byId("w-pa-clear").addEventListener("click", () => { pts = []; draw(); });
+    draw();
+  });
+
+  /* ---------- quasi-uniform ensemble on a segment ---------- */
+  widget("fig-quasi", () => {
+    const svg = document.querySelector("#fig-quasi svg"), read = byId("qu-read"), playBtn = byId("qu-play");
+    const r = rng(11);
+    let E = 1, mode = "uniform", pts = [], t = 0;
+    const M = 600;
+    function init() {
+      t = 0; pts = [];
+      const P = Math.sqrt(2 * E);
+      for (let i = 0; i < M; i++) {
+        if (mode === "uniform") pts.push([r(), P * (2 * r() - 1)]);
+        else pts.push([0.15 + 0.1 * r(), 0.55 * P + 0.25 * P * r()]);
+      }
+    }
+    function hist(G, vals, lo, hi, nb, cls) {
+      const cnt = new Array(nb).fill(0), bw = (hi - lo) / nb;
+      vals.forEach((v) => { const i = Math.floor((v - lo) / bw); if (i >= 0 && i < nb) cnt[i]++; });
+      const mx = Math.max(1, ...cnt);
+      cnt.forEach((c, i) => BK.el("rect", { x: G.sx(lo + i * bw) + 0.5, y: G.sy(c / mx), width: G.sx(bw) - G.sx(0) - 1, height: G.sy(0) - G.sy(c / mx), class: cls, "fill-opacity": 0.55 }, G.layer));
+      return cnt;
+    }
+    function render() {
+      BK.clear(svg);
+      const P = Math.sqrt(2 * E), Pm = 2.2;
+      const F = BK.frame(svg, { x: [-0.25, 1.25], y: [-Pm, Pm], xlabel: "q", ylabel: "p", xticks: [0, 0.5, 1], yticks: [-2, -1, 0, 1, 2], margin: { l: 40, r: 300, t: 10, b: 30 } });
+      BK.el("rect", { x: F.sx(-0.25), y: F.sy(Pm), width: F.sx(0) - F.sx(-0.25), height: F.sy(-Pm) - F.sy(Pm), class: "f-text", "fill-opacity": 0.12 }, F.layer);
+      BK.el("rect", { x: F.sx(1), y: F.sy(Pm), width: F.sx(1.25) - F.sx(1), height: F.sy(-Pm) - F.sy(Pm), class: "f-text", "fill-opacity": 0.12 }, F.layer);
+      BK.el("text", { x: F.sx(1.125), y: F.sy(0), "text-anchor": "middle", "font-size": 10, class: "muted", text: "H = ∞" }, F.layer);
+      BK.el("rect", { x: F.sx(0), y: F.sy(P), width: F.sx(1) - F.sx(0), height: F.sy(-P) - F.sy(P), class: "f-blue", "fill-opacity": 0.12, style: "stroke:var(--blue-soft)" }, F.layer);
+      dots(F, pts, "c-red", 2.5);
+      const G1 = BK.frame(svg, { x: [0, 1], y: [0, 1.1], xlabel: "q", ylabel: "members", xticks: [0, 0.5, 1], yticks: false, margin: { l: 370, r: 20, t: 10, b: 168 } });
+      const cq = hist(G1, pts.map((P) => P[0]), 0, 1, 20, "f-orange");
+      const G2 = BK.frame(svg, { x: [-Pm, Pm], y: [0, 1.1], xlabel: "p", ylabel: "members", xticks: [-2, 0, 2], yticks: false, margin: { l: 370, r: 20, t: 160, b: 30 } });
+      hist(G2, pts.map((P) => P[1]), -Pm, Pm, 22, "f-green");
+      const mean = M / 20, chi = cq.reduce((a, c) => a + (c - mean) ** 2 / mean, 0);
+      const ps = pts.map((P) => Math.abs(P[1])), pm = ps.reduce((a, b) => a + b, 0) / M, psd = Math.sqrt(ps.reduce((a, b) => a + (b - pm) ** 2, 0) / M);
+      read.innerHTML = `t = ${t.toFixed(1)}. Unevenness of the position histogram χ² = ${chi.toFixed(0)} (about 19 for a uniform spread of ${M} points).
+        Spread of |p| across members: ${psd.toFixed(3)} (quasi-uniform with this E: ${(P / Math.sqrt(12)).toFixed(3)}). ${mode === "cluster" ? "Positions mix; momenta keep their narrow spread." : "Uniform stays uniform."}`;
+    }
+    const anim = BK.animator((dt) => {
+      const h = Math.min(dt, 0.05);
+      t += h;
+      for (const P of pts) { P[0] += P[1] * h; while (P[0] < 0 || P[0] > 1) { if (P[0] < 0) { P[0] = -P[0]; P[1] = -P[1]; } if (P[0] > 1) { P[0] = 2 - P[0]; P[1] = -P[1]; } } }
+      render();
+    });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("qu-uniform").addEventListener("click", () => { mode = "uniform"; init(); render(); });
+    byId("qu-cluster").addEventListener("click", () => { mode = "cluster"; init(); render(); });
+    BK.slider("qu-e", (v) => { E = v; init(); render(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- Liouville bracket map ---------- */
+  widget("liou", () => {
+    const svg = document.querySelector("#w-liou svg"), out = byId("w-li-out");
+    const phis = {
+      1: { f: (q, p, H) => Math.exp(-H(q, p)), name: "e<sup>−H</sup>", fH: true },
+      2: { f: (q, p, H) => 1 / (1 + Math.exp((H(q, p) - 1) / 0.08)), name: "smoothed step at H = 1", fH: true },
+      3: { f: (q) => Math.exp(-q * q), name: "e<sup>−q²</sup>", fH: false },
+      4: { f: (q, p) => Math.exp(-2 * ((q - 1) ** 2 + (p - 0.5) ** 2)), name: "off-centre blob", fH: false },
+    };
+    let k = 1, hk = "ho";
+    function draw() {
+      BK.clear(svg);
+      const Hd = PS.Hs[hk], ph = phis[k], phi = (q, p) => ph.f(q, p, Hd.H);
+      const F = BK.frame(svg, { x: [-3, 3], y: [-2, 2], xlabel: "q", ylabel: "p", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-2, -1, 0, 1, 2], margin: { l: 40, b: 28, t: 10 } });
+      const nx = 36, ny = 24, vals = [];
+      let mx = 0;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const q = -3 + 6 * (i + 0.5) / nx, p = -2 + 4 * (j + 0.5) / ny, v = PS.dphidt(phi, Hd, q, p);
+        vals.push([i, j, v]); mx = Math.max(mx, Math.abs(v));
+      }
+      const scale = Math.max(mx, 0.05);
+      vals.forEach(([i, j, v]) => {
+        const op = Math.min(1, Math.abs(v) / scale);
+        if (op < 0.03) return;
+        BK.el("rect", { x: F.sx(-3 + 6 * i / nx), y: F.sy(-2 + 4 * (j + 1) / ny), width: F.sx(6 / nx) - F.sx(0) + 0.3, height: F.sy(0) - F.sy(4 / ny) + 0.3, class: v > 0 ? "f-red" : "f-blue", "fill-opacity": (0.85 * op).toFixed(2) }, F.layer);
+      });
+      [0.25, 0.5, 0.75].forEach((lev) => {
+        /* contour of phi by marching squares-lite: draw points where phi crosses lev */
+        let d = "";
+        for (let i = 0; i < 120; i++) for (let j = 0; j < 80; j++) {
+          const q = -3 + 6 * i / 120, p = -2 + 4 * j / 80, a = phi(q, p) - lev, b = phi(q + 0.05, p) - lev, c = phi(q, p + 0.05) - lev;
+          if (a * b < 0 || a * c < 0) d += `M${F.sx(q).toFixed(1)},${F.sy(p).toFixed(1)}h0.01`;
+        }
+        BK.el("path", { d, class: "c-text", "stroke-width": 1.6, "stroke-linecap": "round", fill: "none", opacity: 0.6 }, F.layer);
+      });
+      const stat = mx < 1e-4;
+      out.innerHTML = `${Hd.name}; φ ∝ ${ph.name}. Grey: contours of φ. Colour: ∂φ/∂t from Liouville's equation (red rising, blue falling).
+        Largest |∂φ/∂t| on the grid = <b>${mx.toExponential(2)}</b>. ${stat ? "<span class='ok'>Stationary: φ depends on (p, q) only through H.</span>" : "<span class='bad'>Not stationary: the ensemble will change in time.</span>"}`;
+      setPrimary(["w-li-1", "w-li-2", "w-li-3", "w-li-4"], "w-li-" + k);
+    }
+    [1, 2, 3, 4].forEach((i) => byId("w-li-" + i).addEventListener("click", () => { k = i; draw(); }));
+    byId("w-li-h").addEventListener("click", () => { hk = hk === "ho" ? "pe" : "ho"; draw(); });
+    draw();
+  });
+
+  /* ---------- figure: Liouville ---------- */
+  widget("fig-liouville", () => {
+    const svg = document.querySelector("#fig-liouville svg");
+    const read = byId("lv-read"), playBtn = byId("lv-play");
+    const F = BK.frame(svg, { x: [-3.6, 3.6], y: [-2.6, 2.6], xlabel: "q", ylabel: "p", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-2, -1, 0, 1, 2] });
+    const bg = BK.el("g", {}, F.layer), dyn = BK.el("g", {}, F.layer);
+    let sys = "pend", center = [1.0, 0.6], R = 0.35, bnd, pts, A0, t = 0;
+    const rr = rng(5);
+    function contours() {
+      BK.clear(bg);
+      const add = (fn, a, b) => { const c = F.plot(fn, "c-muted", [a, b], 400); c.setAttribute("stroke-width", 0.8); c.setAttribute("opacity", 0.55); bg.appendChild(c); };
+      if (sys === "ho") {
+        [0.5, 1, 1.5, 2, 2.5].forEach((r0) => { add((q) => Math.sqrt(r0 * r0 - q * q), -r0, r0); add((q) => -Math.sqrt(r0 * r0 - q * q), -r0, r0); });
+      } else {
+        [-0.9, -0.6, -0.2, 0.3, 0.7, 1, 1.5, 2.2].forEach((E) => {
+          const g = (s) => (q) => { const v = 2 * (E + Math.cos(q)); return v >= 0 ? s * Math.sqrt(v) : NaN; };
+          add(g(1), -3.6, 3.6); add(g(-1), -3.6, 3.6);
+        });
+        const sp = F.plot((q) => 2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sp.setAttribute("stroke-width", 1.4); bg.appendChild(sp);
+        const sm = F.plot((q) => -2 * Math.cos(q / 2), "c-muted dashed", [-Math.PI, Math.PI]); sm.setAttribute("stroke-width", 1.4); bg.appendChild(sm);
+      }
+    }
+    function reset() {
+      t = 0; bnd = []; pts = [];
+      for (let i = 0; i < 240; i++) { const a = 2 * Math.PI * i / 240; bnd.push([center[0] + R * Math.cos(a), center[1] + R * Math.sin(a)]); }
+      for (let i = 0; i < 350; i++) { const r0 = R * Math.sqrt(rr()) * 0.97, a = 2 * Math.PI * rr(); pts.push([center[0] + r0 * Math.cos(a), center[1] + r0 * Math.sin(a)]); }
+      A0 = PS.area(bnd);
+      render();
+    }
+    function render() {
+      BK.clear(dyn);
+      const poly = F.path(bnd, "f-blue", true); poly.setAttribute("fill-opacity", 0.22); dyn.appendChild(poly);
+      const edge = F.path(bnd, "curve c-blue", true); edge.setAttribute("stroke-width", 1.2); dyn.appendChild(edge);
+      dots(F, pts, "c-red", 3, dyn);
+      const A = PS.area(bnd), ex = sys === "damp" ? Math.exp(-PS.gamma * t) : 1;
+      read.innerHTML = `t = ${t.toFixed(1)}. Area of the patch / initial area = <span class="${Math.abs(A / A0 - ex) < 0.02 ? "ok" : "bad"}">${(A / A0).toFixed(4)}</span>
+        (expected ${sys === "damp" ? "e<sup>−γt</sup> = " + ex.toFixed(4) : "1, by Liouville"}). Boundary tracked with ${bnd.length} points.`;
+    }
+    const anim = BK.animator((dt) => {
+      const steps = 4, h = Math.min(dt, 0.05) * 3 / steps;
+      for (let s = 0; s < steps; s++) { PS.step(bnd, sys, h); PS.step(pts, sys, h); t += h; bnd = PS.refine(bnd, 0.04, 8000); }
+      render();
+    });
+    playBtn.addEventListener("click", () => { if (anim.running) { anim.stop(); playBtn.textContent = "Play"; } else { anim.start(); playBtn.textContent = "Pause"; } });
+    byId("lv-reset").addEventListener("click", reset);
+    ["ho", "pend", "damp"].forEach((s) => byId("lv-" + s).addEventListener("click", () => {
+      sys = s; setPrimary(["lv-ho", "lv-pend", "lv-damp"], "lv-" + s); contours(); reset();
+    }));
+    const grab = BK.el("circle", { r: 12, class: "f-orange", "fill-opacity": 0.35, style: "stroke:var(--orange);stroke-width:1.5" }, F.g);
+    const placeGrab = () => { grab.setAttribute("cx", F.sx(center[0])); grab.setAttribute("cy", F.sy(center[1])); };
+    BK.draggable(grab, svg, F, (x, y) => {
+      center = [BK.num.clamp(x, -3.0, 3.0), BK.num.clamp(y, -2.2, 2.2)];
+      if (anim.running) { anim.stop(); playBtn.textContent = "Play"; }
+      placeGrab(); reset();
+    });
+    contours(); reset(); placeGrab();
+  });
+
+  /* ---------- figure: energy shell ---------- */
+  widget("fig-shell", () => {
+    const svg2 = document.querySelector("#fig-shell svg");
+    const read2 = byId("sh-read");
+    function draw2(lg) {
+      const N = Math.round(Math.pow(10, lg)), n = 3 * N, a = n / 2 - 1;
+      BK.clear(svg2);
+      const F2 = BK.frame(svg2, { x: [0, 1.02], y: [0, 1.1], xlabel: "H / E", ylabel: "density (peak = 1)", xticks: [0, 0.2, 0.4, 0.6, 0.8, 1], yticks: [0, 0.5, 1] });
+      BK.el("rect", { x: F2.sx(0.99), y: F2.sy(1.1), width: F2.sx(1) - F2.sx(0.99), height: F2.sy(0) - F2.sy(1.1), class: "region-ok" }, F2.layer);
+      const pts = [];
+      for (let i = 0; i <= 1500; i++) { const h = Math.pow(i / 1500, 0.35); pts.push([h, a === 0 ? 1 : Math.exp(a * Math.log(Math.max(h, 1e-300)))]); }
+      pts.unshift([0, 0]); pts.push([1, 0]);
+      const ar = F2.path(pts, "f-blue", true); ar.setAttribute("fill-opacity", 0.25);
+      F2.path(pts.slice(1, -1), "curve c-blue");
+      const top = PS.topFrac(N, 0.01);
+      read2.innerHTML = `N = ${N} (${n} momentum components). Mean energy U = E/(1 + 2/3N) = ${PS.meanH(N).toFixed(5)} E.
+        Fraction of members within 1% of E: <span class="${top > 0.99 ? "ok" : ""}">${top > 0.999999 ? "1 − 10<sup>" + (1.5 * N * Math.log10(0.99)).toFixed(0) + "</sup>" : top.toFixed(4)}</span>.`;
+    }
+    BK.slider("sh-n", draw2, (v) => String(Math.round(Math.pow(10, v))));
+  });
 });
 </script>
 </body>

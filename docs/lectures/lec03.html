@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 3 · States and Transitions. Adiabatic Isolation. Irreversibility · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .wall { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
@@ -16,6 +17,10 @@
   svg .dot { stroke: var(--surface); stroke-width: 2; }
   table.simple td.y { color: var(--green); font-weight: 600; }
   table.simple td.n { color: var(--muted); }
+  svg .hit { fill: transparent; }
+  svg .f-muted { fill: var(--muted); }
+  svg .gauge { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+  svg .ring { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 3 3; }
 </style>
 </head>
 <body data-lecture="3">
@@ -28,31 +33,214 @@
   importantly, by whether they can be undone.</p>
 </header>
 
-<h2>States exist only in equilibrium</h2>
-<p>A <strong>state</strong> of a system $K$ is a set of values of its coordinates, which is why
-these are also called variables of state. But h-coordinates have definite values only in
-equilibrium: a gas in turbulent motion has no single pressure. Buchdahl draws the strict
-consequence that a system out of equilibrium is <em>in no state at all</em>. "Non-equilibrium
-state" is a phrase from other theories (fluid dynamics, for instance), where "state" means
-something else. So thermodynamics can say only qualitative things about what happens
-during non-equilibrium processes.</p>
+<h2 id="sec-states-exist-only-in-equilibrium">States exist only in equilibrium</h2>
+<p>We already know the two kinds of coordinate of a thermodynamic system $K$, d-coordinates and
+h-coordinates. A particular set of their values is a <strong>state</strong> of $K$, which is why the
+coordinates are also called variables of state.</p>
 
-<h2>Kinds of transition</h2>
-<p>A <strong>transition</strong> is a change of $K$ from one state to another. Buchdahl's
-vocabulary, which is finer than most books', is:</p>
-<ul>
-  <li><strong>pseudo-static</strong>: $K$ passes through a continuous sequence of states, which in
-  practice means it proceeds so slowly that no waves or turbulence are noticeable;</li>
-  <li><strong>quasi-static</strong>: pseudo-static, <em>and</em> the only work done is that of the
-  generalized forces $P_k$ (slowly moving a piston is quasi-static; slowly turning a stirrer
-  is pseudo-static but not quasi-static);</li>
-  <li><strong>non-static</strong>: during at least part of it $K$ is not in equilibrium.</li>
-</ul>
-<p>Further labels: <em>isometric</em> (all d-coordinates held fixed throughout), <em>weakly
-isometric</em> (d-coordinates end where they began), and <em>infinitesimal</em> (every state
-visited stays in a small neighbourhood of the first).</p>
+<div class="box quote" id="def-thermodynamic-state" data-term="thermodynamic state"
+     data-aliases="thermodynamic states|variables of state|variable of state">
+  <div class="box-title">State</div>
+  <p class="q">In future we shall call any particular set of values of these a state S of K; for which
+  reason the coordinates themselves are often also called ‘variables of state’.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>A state is nothing more than a list of numbers, one for each coordinate: for the gas, a pair
+    $(V,P)$, a point of the $V$–$P$ plane. Because the coordinates of a thermodynamic system are
+    defined only in equilibrium, a state is an equilibrium notion through and through. Buchdahl
+    writes $\mathfrak S$, $\mathfrak S'$, … for states, and $\mathfrak S'[x']$ when he wants to
+    show the coordinate values.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Helium in the sample system at $V=2.0$ litres and $P=1.5$ bar is in the state
+    $\mathfrak S[2.0,\,1.5]$. Stir it until $P=1.8$ bar at the same volume and it is in a different
+    state, $\mathfrak S'[2.0,\,1.8]$. A brass block with no d-coordinate worth varying would have
+    states labelled by one number (an h-coordinate) alone.</p>
+  </details>
+</div>
 
-<figure class="interactive" id="fig-classify">
+<p>But h-coordinates have definite values only in equilibrium: a gas in turbulent motion has no single
+pressure. Buchdahl draws the strict consequence.</p>
+
+<div class="box law" id="def-no-state" data-kind="Principle" data-term="non-equilibrium state"
+     data-aliases="non-equilibrium states|no state at all">
+  <div class="box-title">No state out of equilibrium</div>
+  <p class="q">A system not in equilibrium is simply in no state at all.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Non-equilibrium state" is a contradiction in Buchdahl's vocabulary. Other theories, fluid
+    dynamics for example, use "state" for something else (a field of local velocities and
+    densities), and there the phrase makes sense (Note 3). Since every quantitative statement of
+    classical thermodynamics is about states, it can say only qualitative things about what happens
+    during a non-equilibrium process.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Pull the piston of the sample system out suddenly. For a moment pressure gauges at the closed
+    end and at the piston might read 1.3 bar and 0.7 bar: there is no "the" pressure, so no point in
+    the $V$–$P$ plane represents the gas. A fraction of a second later the readings agree at, say,
+    0.9 bar, and the gas is again in a state.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ns">
+      <svg viewBox="0 0 420 180" role="img" aria-label="A cylinder with three pressure gauges after the piston is pulled out suddenly"></svg>
+      <div class="controls"><button id="w-ns-pull" class="primary">Pull piston out suddenly</button><button id="w-ns-reset">Reset</button></div>
+      <div class="readout" id="w-ns-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-kinds-of-transition">Kinds of transition</h2>
+
+<div class="box quote" id="def-transition" data-term="transition">
+  <div class="box-title">Transition</div>
+  <p class="q">A change of any system K from one state to another will be called a transition of K.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>A transition is defined by its end states, both of which must be equilibrium states. What
+    happens in between is a separate question: the system may pass through a continuous chain of
+    states, or it may be out of equilibrium (in no state) for part of the time. The classes below
+    sort transitions by exactly this.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Gas at $\mathfrak S[1.0\text{ L},\,2.0\text{ bar}]$ is left to push the piston out against a
+    stop at 1.5 L, and after the sloshing dies down it is at $\mathfrak S'[1.5\text{ L},\,1.2\text{
+    bar}]$. That is a transition from $\mathfrak S$ to $\mathfrak S'$, even though during the
+    sloshing the gas was in no state.</p>
+  </details>
+</div>
+
+<p>During a transition $K$ may or may not stay in equilibrium. Buchdahl's vocabulary for this is finer
+than most books'.</p>
+
+<div class="box def" id="def-pseudo-static" data-term="pseudo-static transition"
+     data-aliases="pseudo-static transitions|pseudo-static|pseudo-statically">
+  <div class="box-title">Pseudo-static transition</div>
+  <p>A transition in which $K$ passes through a continuous sequence of states. In practice it must run
+  so slowly ("at an infinitesimal rate") that no elastic waves, turbulence and the like appear.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Infinitesimal rate" cannot be meant literally, or every such transition would take for ever.
+    Note 4 gives the sensible reading: slow enough that the departures from equilibrium have no
+    observable consequences within experimental error. So "pseudo-static" depends on the system's own
+    relaxation times and on how precisely we measure. Any work may be done, including stirring.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Sound crosses a 10 cm cylinder of air in about 0.3 ms, so pressure differences inside even out on
+    that time scale. Moving the piston at 1 cm/s (a stroke of several seconds) leaves pressure
+    differences of order $\gamma u/c\approx1.4\times0.01/340\approx4\times10^{-5}$ of the pressure, far
+    below a gauge's resolution: pseudo-static. Slamming it at 30 m/s gives about 12 %: not.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ps">
+      <svg viewBox="0 0 420 190" role="img" aria-label="Estimated pressure non-uniformity against piston speed, with the instrument resolution"></svg>
+      <div class="controls">
+        <label>Piston speed (log<sub>10</sub> m/s) <input type="range" id="w-ps-u" min="-4" max="2" step="0.05" value="-2"><span class="val"></span></label>
+        <label>Gauge resolution (log<sub>10</sub>) <input type="range" id="w-ps-r" min="-5" max="-1" step="0.1" value="-3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ps-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-quasi-static" data-term="quasi-static transition"
+     data-aliases="quasi-static transitions|quasi-static|quasi-statically">
+  <div class="box-title">Quasi-static transition</div>
+  <p>A pseudo-static transition in which the only work done is that of the generalized forces $P_k$,
+  that is, work of the form $\sum P_k\,\delta x_k$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Being slow is not enough. Turning the stirrer very slowly takes the gas through states, so it
+    is pseudo-static, but the stirring work is not done by the pressure on the piston, so it is not
+    quasi-static. Moving the piston very slowly, with nothing else going on, is quasi-static. For a
+    quasi-static transition of the gas the work done by it is $\int P\,dV$ along the path of states.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A monatomic gas in an adiabatic cylinder at $V=1$ L, $P=1$ bar is expanded slowly to 2 L. Quasi-
+    statically it follows $PV^{5/3}=$ const and ends at $P=2^{-5/3}\approx0.315$ bar. If the stirrer is
+    also turned slowly during the expansion, the path still consists of states but lies above that
+    curve, and the end pressure is higher: pseudo-static, not quasi-static.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-qs">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Slow paths of an adiabatically enclosed gas with and without stirring"></svg>
+      <div class="controls"><label>Stirring rate during the expansion <input type="range" id="w-qs-s" min="0" max="1.5" step="0.01" value="0"><span class="val"></span></label></div>
+      <div class="readout" id="w-qs-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-non-static" data-term="non-static transition"
+     data-aliases="non-static transitions|non-static">
+  <div class="box-title">Non-static transition</div>
+  <p>A transition during at least part of which $K$ is not in equilibrium, and so in no state.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A non-static transition cannot be drawn as a curve of states, only as two end points with a gap
+    between them (at least for part of the way). Thermodynamics still tells us a great deal about it,
+    because its laws relate the end states; it just says nothing quantitative about the middle.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A gas expands into an evacuated second vessel when a valve is opened. For a few milliseconds
+    the gas streams through the valve and has no single pressure; then it settles. Initial and
+    final states are perfectly well defined ($V$ doubled; for an ideal gas in an adiabatic rigid
+    enclosure, $P$ halved), but the transition between them is non-static.</p>
+  </details>
+</div>
+
+<p>Further labels restrict transitions in other ways.</p>
+
+<div class="box def" id="def-isometric" data-term="isometric transition"
+     data-aliases="isometric transitions|isometric|weakly isometric|weakly isometric transition">
+  <div class="box-title">Isometric and weakly isometric transitions</div>
+  <p>A transition is <em>isometric</em> if all d-coordinates are held fixed throughout, and
+  <em>weakly isometric</em> if they merely end with the values they started with.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Isometric means "no deformation at any time": stirring a gas in a cylinder with the piston
+    clamped. Weakly isometric allows deformation on the way, as long as it is undone by the end: push
+    the piston in and pull it back to the same mark. Every isometric transition is weakly isometric,
+    not conversely. Note that the h-coordinates are free to change in both.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Problem 3.1 (ii): the volume of the gas is doubled by snatching the piston away, then slowly
+    restored. Initial and final volume agree, so the transition is weakly isometric (and non-static),
+    but not isometric. The pressure ends higher than it began (with a monatomic gas, by a factor
+    $2^{2/3}\approx1.59$), as Figure 3.3 shows.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-iso">
+      <svg viewBox="0 0 420 200" role="img" aria-label="A path of states between two states in the V-P plane; points can be dragged"></svg>
+      <div class="controls"><button id="w-iso-weak">Make weakly isometric</button><button id="w-iso-strict">Make isometric</button></div>
+      <div class="readout" id="w-iso-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box def" id="def-infinitesimal-transition" data-term="infinitesimal transition"
+     data-aliases="infinitesimal transitions|neighbourhood|neighbouring states">
+  <div class="box-title">Infinitesimal transition and neighbourhood</div>
+  <p>A transition is <em>infinitesimal</em> if its final state, and for a quasi-static transition
+  every intermediate state, lies in a small neighbourhood of the initial state. An
+  $\varepsilon$-neighbourhood of $\mathfrak S[x_1,\dots,x_n]$ consists of the states with
+  $|x_1'-x_1|+\dots+|x_n'-x_n|&lt;\varepsilon$ (Note 5).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Physicists often use "neighbourhood" intuitively; Note 5 makes it precise once coordinates and
+    units are chosen. With this sum of distances the neighbourhood in a plane is a diamond, not a
+    circle, but any reasonable choice would do. "True in every neighbourhood of $\mathfrak S$" means
+    true however small $\varepsilon$ is chosen; this will be the language of the second law.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>In units of litres and bar, take $\mathfrak S[1.00,\,2.00]$ and $\varepsilon=0.05$. The state
+    $[1.02,\,1.98]$ has distance $0.02+0.02=0.04&lt;0.05$: in the neighbourhood. The state
+    $[1.03,\,2.03]$ has distance $0.06$: outside, although each coordinate alone moved by less than
+    $\varepsilon$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-nb">
+      <svg viewBox="0 0 420 200" role="img" aria-label="The epsilon-neighbourhood of a state, a diamond in the V-P plane; the second state can be dragged"></svg>
+      <div class="controls"><label>$\varepsilon$ <input type="range" id="w-nb-e" min="0.05" max="1" step="0.01" value="0.4"><span class="val"></span></label></div>
+      <div class="readout" id="w-nb-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-classify" data-title="Classifying transitions">
   <div class="controls" id="cl-buttons">
     <button data-k="0" class="primary">Piston moved very slowly</button>
     <button data-k="1">Stirrer turned very slowly</button>
@@ -67,25 +255,116 @@ visited stays in a small neighbourhood of the first).</p>
   cannot be undone.</figcaption>
 </figure>
 
-<h2>Adiabatic enclosures</h2>
-<p>Ice and water in an aluminium can freeze in a refrigerator and melt over a flame within
-minutes. In a good thermos flask the same things happen, but over days. Buchdahl imagines
-better and better flasks, in the limit an enclosure inside which the ice cannot be melted
-merely by changing the surroundings. Then only mechanical means (shaking, stirring, moving
-a piston, passing an electric current) can change the contents.</p>
-<div class="box quote"><div class="box-title">Definition</div>
-An enclosure is called adiabatic if the equilibrium of a system contained within it can only
-be disturbed by mechanical means.
-<span class="cite">Buchdahl, Lecture 3</span></div>
-<p>An enclosure that is not adiabatic is <strong>diathermic</strong>. A system in an adiabatic
-enclosure is <strong>adiabatically isolated</strong>, written $K_0$; its transitions are
-<strong>adiabatic transitions</strong>, whether quasi-static or not. Adiabatic isolation is
-weaker than isolation: $K_0$ can still exchange work with its surroundings, and its
-d-coordinates can be varied at will. So there are two kinds of interaction: <em>mechanical</em>,
-which always involves large-scale observable motion in the surroundings (levers, pistons), and
-<em>thermal</em> (diathermic), which need not.</p>
+<h2 id="sec-adiabatic-enclosures">Adiabatic enclosures</h2>
+<p>Ice and water in an aluminium can freeze in a refrigerator and melt over a flame within minutes. In
+a good thermos flask the same things happen, but over days. Buchdahl imagines better and better
+flasks, in the limit an enclosure inside which the ice cannot be melted merely by changing the
+surroundings. Then only mechanical means (shaking, stirring, moving a piston, passing an electric
+current) can change the contents.</p>
 
-<figure class="interactive" id="fig-walls">
+<div class="box quote" id="def-adiabatic-enclosure" data-term="adiabatic enclosure"
+     data-aliases="adiabatic enclosures|adiabatic wall|adiabatic walls">
+  <div class="box-title">Adiabatic enclosure</div>
+  <p class="q">An enclosure is called adiabatic if the equilibrium of a system contained within it can
+  only be disturbed by mechanical means.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>"Mechanical means" is settled by a list: shaking, stirring, moving a piston (any deformation),
+    passing an electric current. Note that the definition never mentions heat, which has not been
+    defined yet. It is an idealisation (Note 6): no real flask is perfect, and we accept the limit
+    because only a question of time scale seems to be involved, while remembering that what looks
+    reasonable today may need revision tomorrow.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A thermos flask holds a coffee for hours, but put it in a freezer for a week and the coffee
+    freezes. A flask a thousand times better would take a thousand weeks. Buchdahl's adiabatic
+    enclosure is the end of that sequence: put it in the freezer or on a stove, nothing happens to
+    the contents; turn a stirrer inside it and they warm.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-diathermic" data-term="diathermic"
+     data-aliases="diathermic enclosure|diathermic enclosures|diathermic wall|diathermic walls">
+  <div class="box-title">Diathermic enclosure</div>
+  <p>An enclosure that is not adiabatic: through it the surroundings can disturb the system's
+  equilibrium by non-mechanical means as well.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Real walls are all diathermic to some degree; they differ in how fast the surroundings make
+    themselves felt. Metal is very diathermic, a vacuum flask very slightly. The ideal adiabatic wall
+    is the limit of zero coupling, and the widget lets you approach it.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>With the illustrative constants of Figure 3.2, half-melted ice in an aluminium can in a 20 °C
+    room finishes melting in about 6 minutes; in the thermos (2000 times weaker coupling) in about
+    $6\times2000$ minutes, roughly 8.7 days. With coupling zero the time is infinite: adiabatic.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dt">
+      <svg viewBox="0 0 420 190" role="img" aria-label="Time to finish melting the ice against the strength of thermal coupling through the wall"></svg>
+      <div class="controls"><label>Wall coupling (log<sub>10</sub>) <input type="range" id="w-dt-k" min="-9" max="-1" step="0.05" value="-2.4"><span class="val"></span></label></div>
+      <div class="readout" id="w-dt-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box quote" id="def-adiabatic-isolation" data-term="adiabatically isolated"
+     data-aliases="adiabatic transition|adiabatic transitions|adiabatic isolation">
+  <div class="box-title">Adiabatic isolation; adiabatic transitions</div>
+  <p class="q">A system which is contained within an adiabatic enclosure is adiabatically isolated, and
+  we represent it by the symbol K<sub>0</sub>. The transitions of K<sub>0</sub> are adiabatic
+  transitions, whether quasi-static or not.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Adiabatic isolation is <em>weaker</em> than isolation. An isolated system has no interaction
+    at all with its surroundings; $K_0$ can still exchange work with them, and its d-coordinates can
+    be varied at will. "Adiabatic" here says nothing about speed: a slamming piston and a slowly
+    turned stirrer both produce adiabatic transitions, provided the enclosure is adiabatic.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>The sample system in an adiabatic cylinder: (a) slow expansion, (b) slow stirring, (c) sudden
+    withdrawal of the piston. All three are adiabatic transitions; (a) is quasi-static, (b) is
+    pseudo-static but not quasi-static, (c) is non-static. Removing the walls' adiabatic property
+    and warming the gas by a flame would not be adiabatic, however slowly done.</p>
+  </details>
+</div>
+
+<p>There are, then, two kinds of interaction between a system and its surroundings.</p>
+
+<div class="box def" id="def-thermal-interaction" data-term="thermal interaction"
+     data-aliases="thermal interactions|mechanical interaction|mechanical interactions">
+  <div class="box-title">Mechanical and thermal interaction</div>
+  <p><em>Mechanical</em> interaction is the only kind possible for $K_0$; it always involves
+  large-scale, observable motions in the surroundings, such as moving levers and pistons.
+  <em>Thermal</em> (non-mechanical, diathermic) interaction is the other kind, possible only without
+  adiabatic isolation, and needs no such observable motions.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The distinction is made by watching the surroundings, not the system. If something visibly
+    moves out there (a weight falls, a shaft turns, a piston slides) the interaction is mechanical.
+    Note 7 adds a caveat: an electric current counts as mechanical by prescription, but from a
+    battery no large-scale motion occurs, only chemical reactions, so "motions" should read "motions
+    or chemical reactions".</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A gas warmed by a falling weight that turns a paddle: mechanical (the weight moves). The same
+    gas warmed to the same final state by a hot plate under a copper base: thermal; nothing in the
+    surroundings moves on a large scale. Both change the gas in the same way, which is why heat will
+    later be defined by comparing the two (Lecture 5).</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-in">
+      <div class="controls" id="w-in-q">
+        <button data-q="0">piston pushed in</button>
+        <button data-q="1">falling weight turns a paddle</button>
+        <button data-q="2">current from a generator</button>
+        <button data-q="3">current from a battery</button>
+        <button data-q="4">flame under a metal base</button>
+      </div>
+      <div class="readout" id="w-in-out">Classify the interaction.</div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-walls" data-title="Walls: diathermic to adiabatic">
   <svg id="svg-walls" viewBox="0 0 640 300" role="img" aria-label="Ice and water in an enclosure with selectable walls and surroundings"></svg>
   <div class="controls" id="wl-wall">
     <span>Wall:</span>
@@ -113,19 +392,87 @@ which always involves large-scale observable motion in the surroundings (levers,
   (through the wall) and mechanically (by stirring). Heat-flow constants are illustrative.</figcaption>
 </figure>
 
-<h2>Reversible and irreversible</h2>
-<p>For an adiabatic transition from $\mathfrak S$ to $\mathfrak S'$, <em>reversal</em> means a
-later adiabatic transition that brings $K_0$ back to $\mathfrak S$. If no such transition
-exists the original one is <strong>irreversible</strong>; otherwise it is
-<strong>reversible</strong>. Without adiabatic isolation getting $K$ back is always possible
-(let it exchange heat suitably), so reversal must also leave <em>no net change in the
-surroundings</em>. That irreversible transitions exist at all is not obvious; it is a law of
-nature and the subject of the next lecture.</p>
-<p>Quasi-static transitions of a standard system are reversible. The converse, that every
-reversible transition is quasi-static, holds for almost all systems as a matter of experiment;
-"abnormal" exceptions come at the end of the course.</p>
+<h2 id="sec-reversible-and-irreversible">Reversible and irreversible</h2>
+<p>The distinction at the root of thermodynamics is about undoing a transition. Buchdahl first
+considers adiabatic transitions only.</p>
 
-<figure class="interactive" id="fig-expand">
+<div class="box quote" id="def-irreversible-transition" data-term="irreversible transition"
+     data-aliases="irreversible transitions|reversible transition|reversible transitions|irreversible|reversible">
+  <div class="box-title">Reversible and irreversible (adiabatic transitions)</div>
+  <p class="q">The reversal of a transition of K<sub>0</sub> from a state S to a state S′ simply means a
+  subsequent transition which restores the system (adiabatically) to its initial state S. This may
+  turn out to be in fact impossible; in that case the original transition is called irreversible,
+  otherwise it is reversible.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Irreversibility is a statement about what is <em>impossible</em>: no adiabatic transition
+    whatever, fast or slow, clever or simple, leads back. It is not a statement about friction or
+    speed as such. That irreversible transitions exist at all is not obvious; it is a law of nature,
+    the subject of Lecture 4.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Stir the adiabatically enclosed gas at fixed volume: its pressure rises from 1.0 to 1.2 bar.
+    To reverse this, we need 1.0 bar at the original volume. Stirring again only raises $P$;
+    moving the piston out and back slowly returns to 1.2 bar; doing it fast ends higher still. The
+    initial state cannot be regained: the stirring was irreversible. Moving the piston slowly from 1
+    L to 2 L, by contrast, is reversed by moving it slowly back.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-un">
+      <svg viewBox="0 0 420 200" role="img" aria-label="The state of an adiabatically enclosed gas in the V-P plane, with the target initial state"></svg>
+      <div class="controls">
+        <label>Volume, moved slowly <input type="range" id="w-un-v" min="0.5" max="2.5" step="0.01" value="1"><span class="val"></span></label>
+        <button id="w-un-stir">Stir</button>
+        <button id="w-un-reset">Reset</button>
+      </div>
+      <div class="readout" id="w-un-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>Without adiabatic isolation, getting $K$ back to its initial state is always possible: just let it
+interact suitably with its surroundings. So reversal has to demand more.</p>
+
+<div class="box quote" id="def-reversal" data-term="reversal" data-aliases="reversal of a transition">
+  <div class="box-title">Reversal (general case)</div>
+  <p class="q">that after the restoration of K to its initial state no overall changes in the
+  surroundings remain as the result of the process as a whole.</p>
+  <span class="cite">Buchdahl, Lecture 3</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>For a system that can interact thermally, a transition is reversible only if both the system
+    and its surroundings can be put back as they were. For $K_0$ the extra condition is automatically
+    taken care of by the adiabatic definition, since the restoring transition must itself be
+    adiabatic.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A cup of tea cools from 80 °C to 20 °C in a room. Warming it back on a stove restores the tea,
+    but the stove has burnt gas and the room is slightly warmer: overall changes remain, so the
+    cooling was irreversible. Warming a gas very slowly through a wall from surroundings only
+    infinitesimally hotter, and then cooling it just as slowly against surroundings infinitesimally
+    colder, leaves no net change in the limit: reversible.</p>
+  </details>
+</div>
+
+<div class="box law" id="def-quasi-static-reversible" data-kind="Fact" data-term="abnormal system"
+     data-aliases="abnormal systems">
+  <div class="box-title">Quasi-static and reversible</div>
+  <p>Quasi-static transitions of a standard system are reversible. The converse, that every reversible
+  transition is quasi-static, is not obvious; it is an experimental result for the overwhelming
+  majority of systems. The exceptions, "abnormal systems", come at the end of the course.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A quasi-static path runs through states with work only $\sum P_k\,\delta x_k$, and running the
+    $x_k$ back slowly retraces it, returning that work. So quasi-static implies reversible. Whether some
+    clever non-quasi-static process could also be undone is a question for experiment, and in almost
+    every case the answer is no.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Slow adiabatic expansion of the monatomic gas from 1 L to 2 L at 1 bar initially does work
+    $\tfrac32(P_1V_1-P_2V_2)=\tfrac32(100-63)\,\text{J}\approx56$ J on the piston (the gas ends at
+    $2^{-5/3}$ bar, so $P_2V_2=2^{-2/3}\times100$ J $\approx63$ J). Slow compression back costs exactly 56 J and returns the gas to 1 bar: reversible, as Figure 3.3 shows at speed 0.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-expand" data-title="Slow and sudden expansion">
   <svg id="svg-expand" viewBox="0 0 640 320" role="img" aria-label="Gas volume doubled and restored at different speeds, shown in the V-P plane"></svg>
   <div class="controls">
     <label>Speed of the expansion
@@ -322,6 +669,210 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ex-run").addEventListener("click", () => { prog = 0; anim.start(); });
     draw();
   })();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WG = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+  const group = (sel, f) => {
+    const bs = document.querySelectorAll(sel + " button");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.classList.toggle("primary", x === b)); f(b); }));
+  };
+  function handle(parent, cls, label) {
+    const g = BK.el("g", {}, parent);
+    BK.el("circle", { r: 16, class: "hit" }, g);
+    BK.el("circle", { r: 7, class: cls + " dot" }, g);
+    if (label) BK.el("text", { x: 10, y: -9, text: label, "font-weight": 600 }, g);
+    return g;
+  }
+  const place = (h, F, p) => h.setAttribute("transform", `translate(${F.sx(p[0]).toFixed(1)},${F.sy(p[1]).toFixed(1)})`);
+  const fmtMin = (m) => !isFinite(m) ? "for ever" : m < 120 ? m.toPrecision(2) + " min" : m < 2880 ? (m / 60).toPrecision(2) + " h" : m < 525960 ? (m / 1440).toPrecision(2) + " days" : (m / 525960).toPrecision(2) + " years";
+
+  /* ---------- no state out of equilibrium: three gauges ---------- */
+  WG("w-ns", () => {
+    const svg = document.querySelector("#w-ns svg"), out = document.getElementById("w-ns-out");
+    const P0 = 1, V0 = 1, V1 = 1.6, Peq = P0 * V0 / V1, A = 0.35, tau = 0.7, om = 2 * Math.PI * 1.3;
+    const xs = [0.12, 0.5, 0.88];
+    let t = -1;                                        // t < 0: before the pull
+    const Pg = (i) => t < 0 ? P0 : Peq + A * Math.exp(-t / tau) * Math.cos(Math.PI * xs[i]) * Math.cos(om * t);
+    function draw() {
+      BK.clear(svg);
+      const V = t < 0 ? V0 : V1, x0 = 20, L = 360, xp = x0 + (V / 1.8) * (L - 20);
+      BK.el("rect", { x: x0, y: 110, width: L, height: 56, class: "wall" }, svg);
+      BK.el("rect", { x: x0 + 2, y: 112, width: xp - x0 - 2, height: 52, class: "gas" }, svg);
+      BK.el("rect", { x: xp, y: 104, width: 8, height: 68, class: "piston" }, svg);
+      const ps = xs.map((_, i) => Pg(i));
+      xs.forEach((f, i) => {
+        const gx = x0 + 4 + f * (xp - x0 - 8), h = 55 * ps[i];
+        BK.el("line", { x1: gx, x2: gx, y1: 110, y2: 100, class: "axis" }, svg);
+        BK.el("rect", { x: gx - 14, y: 96 - 77, width: 28, height: 77, class: "gauge" }, svg);
+        BK.el("rect", { x: gx - 10, y: 96 - h, width: 20, height: h, class: "f-blue", opacity: 0.8 }, svg);
+        BK.el("text", { x: gx, y: 14, "text-anchor": "middle", "font-size": 11, text: ps[i].toFixed(2) }, svg);
+      });
+      const spread = Math.max(...ps) - Math.min(...ps);
+      out.innerHTML = t < 0 ? `All three gauges read ${P0.toFixed(2)}: the gas is in the state $(V,P)=(1,\\,1)$. Pull the piston.`
+        : spread > 0.01 ? `Gauges disagree by ${spread.toFixed(2)}. <span class="bad">There is no single pressure: the gas is in no state.</span>`
+        : `Gauges agree at ${Peq.toFixed(3)} (within 0.01). <span class="ok">The gas is again in a state</span>, $(V,P)=(${V1},\\,${Peq.toFixed(3)})$ (schematic numbers).`;
+      BK.renderMath(out);
+    }
+    const anim = BK.animator((dt) => { t += dt; draw(); if (t > 7 * tau) anim.stop(); });
+    document.getElementById("w-ns-pull").addEventListener("click", () => { t = 0; anim.start(); });
+    document.getElementById("w-ns-reset").addEventListener("click", () => { anim.stop(); t = -1; draw(); });
+    draw();
+  });
+
+  /* ---------- pseudo-static: speed against relaxation ---------- */
+  WG("w-ps", () => {
+    const svg = document.querySelector("#w-ps svg"), out = document.getElementById("w-ps-out");
+    const g = 1.4, c = 340;
+    let lu = -2, lr = -3;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-4, 2], y: [-7, 0.5], xlabel: "log₁₀ u (m/s)", ylabel: "log₁₀ δP/P", margin: { l: 44, r: 14, t: 14, b: 32 }, yticks: [-6, -4, -2, 0] });
+      BK.el("rect", { x: F.sx(-4), y: F.sy(lr), width: F.sx(2) - F.sx(-4), height: F.sy(-7) - F.sy(lr), class: "region-ok" }, F.layer);
+      BK.el("line", { x1: F.sx(-4), x2: F.sx(2), y1: F.sy(lr), y2: F.sy(lr), class: "curve c-green dashed", "stroke-width": 1.2 }, F.layer);
+      F.plot((x) => Math.log10(g * Math.pow(10, x) / c), "c-blue");
+      const d = g * Math.pow(10, lu) / c;
+      BK.el("circle", { cx: F.sx(lu), cy: F.sy(Math.min(0.5, Math.log10(d))), r: 6, class: "f-orange dot" }, F.layer);
+      const u = Math.pow(10, lu), stroke = 0.1 / u;
+      out.innerHTML = `Piston speed ${u < 0.01 ? (u * 1000).toPrecision(2) + " mm/s" : u.toPrecision(2) + " m/s"}; a 10 cm stroke takes ${stroke < 1 ? (stroke * 1000).toPrecision(2) + " ms" : stroke.toPrecision(2) + " s"}. ` +
+        `Pressure non-uniformity about $\\gamma u/c$ = ${d < 1e-3 ? d.toExponential(1) : d.toPrecision(2)}, gauge resolution ${Math.pow(10, lr).toExponential(0)}. ` +
+        (d < Math.pow(10, lr) ? `<span class="ok">Pseudo-static: the gas behaves as if in equilibrium throughout.</span>` : `<span class="bad">Not pseudo-static: the disequilibrium is observable.</span>`) + ` (Order-of-magnitude estimate.)`;
+      BK.renderMath(out);
+    }
+    BK.slider("w-ps-u", (v) => { lu = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-ps-r", (v) => { lr = v; draw(); }, (v) => v.toFixed(1));
+  });
+
+  /* ---------- quasi-static or merely pseudo-static ---------- */
+  WG("w-qs", () => {
+    const svg = document.querySelector("#w-qs svg"), out = document.getElementById("w-qs-out");
+    const G = 5 / 3;
+    BK.slider("w-qs-s", (s) => {
+      // slow expansion 1 -> 2 with stirring work s per unit volume swept: d(PV) = (G-1)(s - P) dV
+      const pts = [[1, 1]]; let V = 1, P = 1, Wg = 0; const n = 400, dV = 1 / n;
+      for (let i = 0; i < n; i++) { const Pm = P; let PV = P * V + (G - 1) * (s - P) * dV; Wg += Pm * dV; V += dV; P = PV / V; pts.push([V, P]); }
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.9, 2.1], y: [0, 1.6], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 14, b: 32 } });
+      F.plot((v) => Math.pow(v, -G), "c-muted dashed", [0.92, 2.1]).setAttribute("stroke-width", 1.2);
+      F.path(pts, s > 0 ? "curve c-orange" : "curve c-blue");
+      BK.el("circle", { cx: F.sx(1), cy: F.sy(1), r: 5, class: "f-blue dot" }, F.layer);
+      BK.el("circle", { cx: F.sx(2), cy: F.sy(P), r: 6, class: (s > 0 ? "f-orange" : "f-blue") + " dot" }, F.layer);
+      out.innerHTML = `Final pressure ${P.toFixed(3)} (quasi-static value $2^{-5/3}$ = 0.315). Work done by the gas on the piston ${Wg.toFixed(3)}; stirring work done on it ${s.toFixed(2)}. ` +
+        (s === 0 ? `<span class="ok">Quasi-static:</span> through states, and all work is $\\int P\\,dV$.` : `<span class="bad">Pseudo-static only:</span> still a path of states, but some work is not done by the pressure on the piston.`);
+      BK.renderMath(out);
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- isometric / weakly isometric ---------- */
+  WG("w-iso", () => {
+    const svg = document.querySelector("#w-iso svg"), out = document.getElementById("w-iso-out");
+    const F = BK.frame(svg, { x: [0, 3], y: [0, 3], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 14, b: 32 } });
+    const dyn = BK.el("g", {}, F.layer);
+    let S = [1, 0.8], E = [2.2, 2.2], C = [2.4, 0.6];
+    const hS = handle(F.g, "f-blue", "S"), hE = handle(F.g, "f-orange", "S′"), hC = handle(F.g, "f-muted", "");
+    const bez = (t) => [0, 1].map((k) => (1 - t) * (1 - t) * S[k] + 2 * t * (1 - t) * C[k] + t * t * E[k]);
+    function draw() {
+      BK.clear(dyn);
+      dyn.appendChild(F.path(BK.num.linspace(0, 1, 60).map(bez), "curve c-blue"));
+      [[S, C], [C, E]].forEach(([a, b]) => { const l = F.path([a, b], "curve c-muted dashed"); l.setAttribute("stroke-width", 1); dyn.appendChild(l); });
+      place(hS, F, S); place(hE, F, E); place(hC, F, C);
+      const tol = 0.02, weak = Math.abs(E[0] - S[0]) < tol, iso = weak && Math.abs(C[0] - S[0]) < tol;
+      out.innerHTML = `$V$ goes from ${S[0].toFixed(2)} to ${E[0].toFixed(2)}; along the way it ranges over [${Math.min(...BK.num.linspace(0, 1, 50).map((t) => bez(t)[0])).toFixed(2)}, ${Math.max(...BK.num.linspace(0, 1, 50).map((t) => bez(t)[0])).toFixed(2)}]. ` +
+        (iso ? `<span class="ok">Isometric</span> (hence also weakly isometric): the volume never changes; only the h-coordinate does.`
+             : weak ? `<span class="ok">Weakly isometric</span>, not isometric: the volume changes on the way but ends where it began.`
+                    : `Neither: the final volume differs from the initial one.`);
+      BK.renderMath(out);
+    }
+    const cl = (x, y) => [BK.num.clamp(x, 0.1, 2.9), BK.num.clamp(y, 0.1, 2.9)];
+    BK.draggable(hS, svg, F, (x, y) => { S = cl(x, y); draw(); });
+    BK.draggable(hE, svg, F, (x, y) => { E = cl(x, y); draw(); });
+    BK.draggable(hC, svg, F, (x, y) => { C = cl(x, y); draw(); });
+    document.getElementById("w-iso-weak").addEventListener("click", () => { E = [S[0], E[1]]; draw(); });
+    document.getElementById("w-iso-strict").addEventListener("click", () => { E = [S[0], E[1]]; C = [S[0], (S[1] + E[1]) / 2]; draw(); });
+    draw();
+  });
+
+  /* ---------- epsilon-neighbourhood ---------- */
+  WG("w-nb", () => {
+    const svg = document.querySelector("#w-nb svg"), out = document.getElementById("w-nb-out");
+    const F = BK.frame(svg, { x: [0, 3], y: [0, 3], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 14, b: 32 } });
+    const dyn = BK.el("g", {}, F.layer);
+    const S = [1.5, 1.5]; let T = [1.8, 1.65], eps = 0.4;
+    BK.el("circle", { cx: F.sx(S[0]), cy: F.sy(S[1]), r: 6, class: "f-blue dot" }, F.g);
+    BK.el("text", { x: F.sx(S[0]) - 18, y: F.sy(S[1]) - 8, text: "S", "font-weight": 600 }, F.g);
+    const hT = handle(F.g, "f-orange", "S′");
+    function draw() {
+      BK.clear(dyn);
+      const d = Math.abs(T[0] - S[0]) + Math.abs(T[1] - S[1]), inside = d < eps;
+      dyn.appendChild(F.path([[S[0] + eps, S[1]], [S[0], S[1] + eps], [S[0] - eps, S[1]], [S[0], S[1] - eps]], inside ? "region-ok" : "region-bad", true));
+      dyn.appendChild(F.path([[S[0] + eps, S[1]], [S[0], S[1] + eps], [S[0] - eps, S[1]], [S[0], S[1] - eps]], "curve c-text dashed", true));
+      place(hT, F, T);
+      out.innerHTML = `$|V'-V|+|P'-P| = ${Math.abs(T[0] - S[0]).toFixed(2)}+${Math.abs(T[1] - S[1]).toFixed(2)} = ${d.toFixed(2)}$, $\\varepsilon=${eps.toFixed(2)}$. ` +
+        (inside ? `<span class="ok">S′ lies in the ε-neighbourhood of S</span>: a transition to it can count as infinitesimal (if $\\varepsilon$ is small enough for the purpose).` : `<span class="bad">S′ is outside the ε-neighbourhood.</span>`);
+      BK.renderMath(out);
+    }
+    BK.draggable(hT, svg, F, (x, y) => { T = [BK.num.clamp(x, 0.05, 2.95), BK.num.clamp(y, 0.05, 2.95)]; draw(); });
+    BK.slider("w-nb-e", (v) => { eps = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- diathermic coupling ---------- */
+  WG("w-dt", () => {
+    const svg = document.querySelector("#w-dt svg"), out = document.getElementById("w-dt-out");
+    const tmin = (K) => 0.5 / (K * 20);                 // minutes to melt the remaining half of the ice at 20 C (latent-heat units)
+    BK.slider("w-dt-k", (lk) => {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-9, -1], y: [-1, 8], xlabel: "log₁₀ coupling (per °C per min)", ylabel: "log₁₀ minutes", margin: { l: 40, r: 14, t: 14, b: 32 }, yticks: [0, 2, 4, 6, 8] });
+      F.plot((x) => Math.log10(tmin(Math.pow(10, x))), "c-blue");
+      [["aluminium", Math.log10(0.004)], ["thermos", Math.log10(0.004 / 2000)]].forEach(([n, x]) => {
+        BK.el("circle", { cx: F.sx(x), cy: F.sy(Math.log10(tmin(Math.pow(10, x)))), r: 4, class: "f-muted" }, F.layer);
+        BK.el("text", { x: F.sx(x) + (n === "thermos" ? 6 : -6), y: F.sy(Math.log10(tmin(Math.pow(10, x)))) - 6, "text-anchor": n === "thermos" ? "start" : "end", class: "muted", "font-size": 11, text: n }, F.layer);
+      });
+      const K = Math.pow(10, lk), m = tmin(K);
+      BK.el("circle", { cx: F.sx(lk), cy: F.sy(Math.log10(m)), r: 6, class: "f-orange dot" }, F.layer);
+      out.innerHTML = `With this wall the rest of the ice melts in a 20 °C room in about ${fmtMin(m)}. ` +
+        (m > 5e6 ? `<span class="ok">Practically adiabatic</span>; in the limit of zero coupling the surroundings have no effect at all.` : m > 2880 ? `A good flask: slow, but still diathermic.` : `<span class="bad">Strongly diathermic.</span>`) + ` (Illustrative constants, as in Figure 3.2.)`;
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- quiz: mechanical or thermal ---------- */
+  WG("w-in", () => {
+    const out = document.getElementById("w-in-out");
+    const A = [
+      ["Mechanical", "ok", "The piston moves visibly: a large-scale motion in the surroundings."],
+      ["Mechanical", "ok", "The weight falls and the shaft turns: large-scale motions."],
+      ["Mechanical", "ok", "A current counts as mechanical by prescription, and here the generator's shaft visibly turns."],
+      ["Mechanical, by prescription", "ok", "But nothing in the surroundings moves on a large scale; only chemical reactions occur in the battery. That is why Note 7 amends the criterion to 'motions or chemical reactions'."],
+      ["Thermal", "bad", "Nothing in the surroundings moves on a large scale. This is impossible through an adiabatic wall."],
+    ];
+    group("#w-in-q", (b) => { const [v, c, t] = A[+b.dataset.q]; out.innerHTML = `<span class="${c}">${v}.</span> ${t}`; });
+  });
+
+  /* ---------- try to undo a transition ---------- */
+  WG("w-un", () => {
+    const svg = document.querySelector("#w-un svg"), out = document.getElementById("w-un-out");
+    const G = 5 / 3, inp = document.getElementById("w-un-v");
+    let V = 1, c = 1, stirred = 0;
+    function draw() {
+      BK.clear(svg);
+      const P = c * Math.pow(V, -G);
+      const F = BK.frame(svg, { x: [0.4, 2.6], y: [0, 4], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 14, b: 32 } });
+      F.plot((v) => Math.pow(v, -G), "c-muted dashed", [0.45, 2.6]).setAttribute("stroke-width", 1.2);
+      if (c > 1 + 1e-12) F.plot((v) => c * Math.pow(v, -G), "c-orange", [0.45, 2.6]).setAttribute("stroke-width", 1.4);
+      BK.el("circle", { cx: F.sx(1), cy: F.sy(1), r: 8, class: "ring" }, F.layer);
+      BK.el("text", { x: F.sx(1) + 10, y: F.sy(1) + 18, text: "S (start)", class: "muted", "font-size": 12 }, F.layer);
+      BK.el("circle", { cx: F.sx(V), cy: F.sy(Math.min(3.95, P)), r: 6, class: "f-blue dot" }, F.layer);
+      const back = Math.abs(V - 1) < 0.006 && Math.abs(c - 1) < 1e-12;
+      out.innerHTML = `Now $V=${V.toFixed(2)}$, $P=${P.toFixed(3)}$, $PV^{5/3}=${c.toFixed(3)}$ (at S: 1). ` +
+        (back ? `<span class="ok">Back at S.</span> ` + (stirred ? `` : `Slow piston motion alone is reversible.`)
+          : c > 1 + 1e-12 ? `<span class="bad">S can no longer be reached:</span> slow piston motion keeps $PV^{5/3}$ fixed and stirring raises it, so nothing available brings it back to 1. The stirring was irreversible.`
+          : `Move the volume back to 1 and you are at S again.`);
+      BK.renderMath(out);
+    }
+    BK.slider("w-un-v", (v) => { V = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("w-un-stir").addEventListener("click", () => { if (c < 6) { c *= 1.15; stirred++; } draw(); });
+    document.getElementById("w-un-reset").addEventListener("click", () => { c = 1; stirred = 0; inp.value = 1; inp.dispatchEvent(new Event("input")); });
+  });
 });
 </script>
 </body>

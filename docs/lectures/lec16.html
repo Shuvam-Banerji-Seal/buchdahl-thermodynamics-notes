@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 16 · The Entropy Principle. Implications of the Third Law · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
+<style>
+  .mini .controls label { flex-wrap: wrap; }
+  .mini .triples { font-variant-numeric: tabular-nums; color: var(--muted); }
+  details.widget .caption { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+</style>
 </head>
 <body data-lecture="16">
 <main class="wrap">
@@ -18,29 +24,94 @@
   states.</p>
 </header>
 
-<h2>The Entropy Principle in statistical form</h2>
+<h2 id="sec-the-entropy-principle-in-statistical-form">The Entropy Principle in statistical form</h2>
 <p>So far only $T\,\delta S = \delta U + \delta W$ has guided the construction. The Entropy
 Principle has not been used. Phenomenologically, a system at fixed volume in diathermic
 contact has, in every pseudo-state corresponding to a state, a Helmholtz function larger than
 in the state itself. Statistically a pseudo-state is represented by an ensemble that is
 <em>not</em> canonically distributed, and $F^*$ is the mean of $H - Tw$ over it. Is $F^*$
 always larger than $F$?</p>
+
+<div class="box def" id="def-non-canonical-ensemble" data-term="non-canonical ensemble"
+     data-aliases="non-canonical ensembles|non-canonically distributed|non-canonical distribution">
+  <div class="box-title">Non-canonical ensemble</div>
+  <p>An ensemble of copies of a closed system at given volume and temperature whose probability
+  in phase $\varphi^*$ differs from the canonical $\varphi\propto e^{-H/kT}$. It is the
+  statistical stand-in for a pseudo-state: the same coordinates, but not the equilibrium
+  state they define. One writes $\varphi^* = \varphi\,e^{\eta}$ with an arbitrary phase function
+  $\eta(p,q)$, restricted only by $\int\varphi^*d\Gamma = 1$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The canonical ensemble is singled out by the temperature alone; any other spread of
+    the members over phase space describes the system "before it has settled", for instance
+    with a partition still in place or during a large fluctuation. Its Helmholtz function is
+    computed with the same universal entropy function $w = -k\ln(\varphi^*/a)$, so
+    $F^* = \int[H + kT\ln(\varphi^*/a)]\varphi^*d\Gamma$. The function $\eta$ simply records where
+    the ensemble has more members ($\eta>0$) or fewer ($\eta&lt;0$) than the canonical one.
+    Normalisation forces $\eta$ to take both signs unless it vanishes identically.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A gas in a box with a partition, the left half holding a fraction $0.7$ of the
+    molecules. Compared with the canonical ensemble, phases with a given molecule on the left
+    are over-represented and those with it on the right under-represented. For one molecule,
+    $e^\eta = 0.7/0.5 = 1.4$ on the left ($\eta = 0.336$) and $0.3/0.5 = 0.6$ on the right
+    ($\eta = -0.511$), so $\int(e^\eta-1)\varphi\,d\Gamma = \tfrac12(0.4) + \tfrac12(-0.4) = 0$ as
+    normalisation demands. Removing the partition lets the ensemble relax back to $\eta = 0$.</p>
+  </details>
+</div>
+
 <p>Write the non-canonical density as $\varphi^* = \varphi\,e^{\eta}$, with $\eta(p,q)$
 arbitrary apart from normalisation. Using $\ln(\varphi/a) = (F-H)/kT$ and
-$\int(e^\eta - 1)\varphi\,d\Gamma = 0$,</p>
-<div class="box law"><div class="box-title">Statistical extremal property</div>
-$$\Delta F = F^* - F = kT\int\big[(\eta - 1)e^{\eta} + 1\big]\varphi\,d\Gamma \;\ge 0 .$$</div>
+$\int(e^\eta - 1)\varphi\,d\Gamma = 0$, one finds the following.</p>
+
+<div class="box law" id="def-statistical-extremal-property" data-kind="Theorem"
+     data-term="statistical extremal property" data-aliases="extremal property of the Helmholtz function|statistical form of the Entropy Principle">
+  <div class="box-title">Statistical extremal property</div>
+  <p>For every non-canonical ensemble $\varphi^* = \varphi e^\eta$ at the same volume and temperature,
+  $$\Delta F = F^* - F = kT\int\big[(\eta - 1)e^{\eta} + 1\big]\varphi\,d\Gamma \;\ge 0 ,$$
+  with equality only if $\eta\equiv 0$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The Entropy Principle says that a system at fixed $V$ in diathermic contact ends up
+    in the state of least $F$. Here the statistical theory reproduces that without being
+    asked to: the integrand $f(\eta) = (\eta-1)e^\eta + 1$ is non-negative because
+    $f(0) = 0$ and $f'(\eta) = \eta e^\eta$ has the sign of $\eta$. Over-population
+    ($\eta>0$) and under-population ($\eta&lt;0$) both cost free energy. The proof uses only
+    normalisation, so it holds for any departure from the canonical form, however
+    wild. Note the trick: one subtracts $kT\int(e^\eta-1)\varphi\,d\Gamma$, which is zero, and this
+    turns $\eta e^\eta$ (which can be negative) into $f(\eta)$ (which cannot).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Take the partitioned gas of the previous box, one molecule, with $\varphi$ uniform
+    over the two halves. Then $\Delta F/kT = \tfrac12 f(0.336) + \tfrac12 f(-0.511)$.
+    Here $f(0.336) = (0.336-1)(1.4) + 1 = 0.0704$ and $f(-0.511) = (-1.511)(0.6) + 1 = 0.0934$,
+    so $\Delta F = 0.082\,kT$ per molecule. The direct route agrees: the entropy deficit is
+    $k[0.7\ln(0.7/0.5) + 0.3\ln(0.3/0.5)] = 0.082\,k$ and the energy is unchanged.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dF">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Canonical and non-canonical probabilities of four levels"></svg>
+      <div class="controls">
+        <label>$kT/\epsilon$ <input type="range" id="w-dF-t" min="0.3" max="3" step="0.05" value="1"><span class="val"></span></label>
+        <button id="w-dF-reset">Make it canonical</button>
+      </div>
+      <div class="readout" id="w-dF-out"></div>
+    </div>
+    <p class="caption">A discrete version (four states of energy $0,\epsilon,2\epsilon,3\epsilon$; sums
+    for integrals). Dashed outlines: canonical probabilities. Drag the orange tops to build any
+    other distribution (the rest rescale to keep the total 1).</p>
+  </details>
+</div>
+
 <p>The integrand is never negative: it falls from 1 to 0 as $\eta$ runs from $-\infty$ to $0$
 and then rises without bound. So $\Delta F > 0$ unless $\eta \equiv 0$, i.e. unless the
 ensemble is canonical. The phenomenological principle has an exact statistical counterpart.</p>
 
-<figure class="interactive" id="fig-feta">
+<figure class="interactive" id="fig-feta" data-title="The integrand f(η)">
   <svg viewBox="0 0 640 280" role="img" aria-label="The function (eta minus 1) e to the eta plus 1"></svg>
   <div class="readout" id="fe-read"></div>
-  <figcaption>The integrand $f(\eta) = (\eta-1)e^\eta + 1$. Drag the dot. Its slope is
-  $f'(\eta) = \eta e^\eta$, negative for $\eta &lt; 0$ and positive for $\eta > 0$, so the only
-  zero is at $\eta = 0$. Wherever a pseudo-state's ensemble differs from the canonical one, it
-  adds a positive amount to $\Delta F$.</figcaption>
+  <figcaption>The integrand $f(\eta) = (\eta-1)e^\eta + 1$. Drag the dot along the curve and watch
+  the tangent: its slope is $f'(\eta) = \eta e^\eta$, negative for $\eta &lt; 0$ and positive for
+  $\eta > 0$, so the only zero is at $\eta = 0$. Wherever a pseudo-state's ensemble differs from
+  the canonical one, it adds a positive amount to $\Delta F$.</figcaption>
 </figure>
 
 <p>To see this as a competition, take a single oscillator, $H = \tfrac12(p^2+q^2)$, and a
@@ -49,7 +120,7 @@ Writing $x = T_q/T$, $y = T_p/T$, the mean energy changes by $\tfrac12kT(x+y-2)$
 by $\tfrac12k\ln xy$, so</p>
 $$\frac{\Delta F}{kT} = \tfrac12\big[(x - 1 - \ln x) + (y - 1 - \ln y)\big] \ge 0 .$$
 
-<figure class="interactive" id="fig-osc">
+<figure class="interactive" id="fig-osc" data-title="Squeezing an oscillator ensemble">
   <svg viewBox="0 0 640 330" role="img" aria-label="Canonical and non-canonical ensembles of an oscillator in the phase plane"></svg>
   <div class="controls">
     <label>$T_q/T$
@@ -60,41 +131,210 @@ $$\frac{\Delta F}{kT} = \tfrac12\big[(x - 1 - \ln x) + (y - 1 - \ln y)\big] \ge 
   <div class="readout" id="os-read"></div>
   <figcaption>Dots: members of a non-canonical ensemble of oscillators (units $m = \omega = kT = 1$);
   the orange ellipse is its one-standard-deviation contour, the dashed circle that of the
-  canonical ensemble. Squeeze or stretch it (sliders on a log scale). The energy term and the
-  entropy term can each have either sign, but their sum $\Delta F$ is positive except when the
-  ellipse is the circle. The readout also evaluates the integral above numerically on a grid.</figcaption>
+  canonical ensemble. Squeeze or stretch it with the sliders (log scale). Notice that the energy
+  term and the entropy term can each have either sign, but their sum $\Delta F$ is positive except
+  when the ellipse is the circle. The readout also evaluates the integral above numerically on a
+  grid.</figcaption>
 </figure>
 
-<h2>The trouble with specific heats</h2>
+<h2 id="sec-the-trouble-with-specific-heats">The trouble with specific heats</h2>
 <p>A diatomic gas such as nitrogen is nearly ideal. A rigid molecule has five quadratic terms
 in $H$, so equipartition gives $C = \tfrac52Nk$, as observed. But atoms should vibrate:
 two more quadratic terms would give $\tfrac72Nk$, which is reached only at high temperatures.
 And the atoms' own internal motions never show up at all. Apparently degrees of freedom
-<em>freeze out</em> at low temperature. The Third Law demands exactly this: $C\to0$ as
-$T\to0$. Worse, the classical ideal gas has $S$ depending on $V$ through $Nk\ln V$ for all $T$,
-contradicting the Third Law outright. The theory needs a fundamental change.</p>
+<em>freeze out</em> at low temperature.</p>
+
+<div class="box def" id="def-freezing-out" data-term="freezing out"
+     data-aliases="freeze out|freezes out|frozen out|freeze-out">
+  <div class="box-title">Freezing out of a degree of freedom</div>
+  <p>A degree of freedom is said to freeze out when, below some characteristic temperature,
+  it stops contributing its equipartition share ($\tfrac12k$ per quadratic term) to the heat
+  capacity. For a motion whose energy levels are spaced by $\epsilon$, this happens when
+  $kT$ falls well below $\epsilon$; the classical theory, which knows no level spacing, cannot
+  produce it.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Equipartition is a theorem about classical Hamiltonians, and it gives every quadratic
+    term the same share regardless of temperature. Observed heat capacities instead count
+    only some of the terms, and which ones depends on $T$. The Third Law demands more: as
+    $T\to0$ <em>every</em> contribution to $C$ must vanish. So freezing out is not a detail of
+    diatomic gases but a general requirement, and it points at discreteness of the energy
+    spectrum as the missing ingredient.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For nitrogen the vibrational quantum is about $\epsilon/k = 3390$ K. A quantum
+    oscillator has $C/k = x^2e^x/(e^x-1)^2$ with $x = \epsilon/kT$. At 300 K, $x = 11.3$ and
+    $C/k \approx x^2e^{-x} = 128\times 1.24\times10^{-5} = 1.6\times10^{-3}$: the vibration supplies
+    0.16% of its classical share, which is why $C\approx\tfrac52Nk$. At 3000 K, $x = 1.13$ and the
+    share is already 90%.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-freeze">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Heat capacity of one quantised oscillator against temperature"></svg>
+      <div class="controls">
+        <label>$kT/\epsilon$ <input type="range" id="w-fr-t" min="-1.3" max="1.3" step="0.01" value="-0.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-fr-out"></div>
+    </div>
+    <p class="caption">One quantised oscillator with level spacing $\epsilon$ (blue) against the
+    classical value $k$ (dashed). Slide the temperature down through $kT\approx\epsilon$.</p>
+  </details>
+</div>
+
+<p>The Third Law demands exactly this: $C\to0$ as $T\to0$. Worse, the classical ideal gas has
+$S$ depending on $V$ through $Nk\ln V$ for all $T$, contradicting the Third Law outright. The
+theory needs a fundamental change.</p>
 <p>It breaks down precisely when the mean energies become small, which is where classical
 dynamics fails. And the very notion of a phase (exact values of $q$ and $p$) conflicts with the
 uncertainty principle. So the microstate becomes a quantum state, phase space is abandoned, and
 the representative ensemble survives.</p>
 
-<h2>Quantum states and their weights</h2>
+<div class="box def" id="def-quantum-microstate" data-term="quantum microstate"
+     data-aliases="quantum microstates|microstate in the quantum sense">
+  <div class="box-title">Quantum microstate</div>
+  <p>From this lecture on, the microstate of a system is its state in the sense of quantum
+  mechanics, not a point $(q,p)$ in phase space. For the purposes of the course one may think
+  of the stationary states, the eigenstates of the Hamiltonian $H$, labelled $j$, with energies
+  $E_j$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A phase specifies every coordinate and its conjugate momentum exactly, which the
+    uncertainty principle forbids; so the classical microstate was never physically meaningful.
+    What survives is the idea of a representative ensemble: many mental copies of the system,
+    now distributed over quantum states instead of over phase space. Integrals over $d\Gamma$
+    become sums over $j$. There are then two kinds of averaging, the quantum expectation value
+    in a given state and the ensemble mean over states.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>One particle in a cubical box. Classically a microstate is six numbers $(x,y,z,p_x,p_y,p_z)$,
+    a continuum. Quantum mechanically it is a triple of positive integers $(a,b,c)$, e.g.
+    $(1,2,2)$, with energy $\propto a^2+b^2+c^2 = 9$. The states $(1,2,2)$, $(2,1,2)$, $(2,2,1)$
+    are three distinct microstates with the same energy.</p>
+  </details>
+</div>
+
+<h2 id="sec-quantum-states-and-their-weights">Quantum states and their weights</h2>
 <p>To avoid the statistical operator Buchdahl restricts attention to observables that have a
 definite value in each stationary state. Then $\varphi_j$, the probability that a member is in
 its $j$th stationary state (energy $E_j$), replaces $\varphi$, and
 $\bar A = \sum_j A_j\varphi_j$.</p>
-<div class="box quote"><div class="box-title">Definition</div>
-One says that $g_j$ is the multiplicity or weight of the energy level $E_j$.
-<span class="cite">Buchdahl, Lecture 16</span></div>
+
+<div class="box def" id="def-probability-of-state" data-term="probability of state"
+     data-aliases="probabilities of state">
+  <div class="box-title">Probability of state</div>
+  <p>$\varphi_j$ is the probability that a member of the representative ensemble, picked at
+  random, is in its $j$th stationary state. It replaces the classical probability in phase:
+  $\sum_j\varphi_j = 1$, and an observable $A$ with the definite value $A_j$ in state $j$ has the
+  thermodynamic value $\bar A = \sum_jA_j\varphi_j$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The restriction to observables that are sharp in every stationary state (that commute
+    with $H$) is what lets one avoid the full statistical operator: for them, all that matters
+    is how the ensemble is spread over the energy eigenstates. Energy itself, particle number
+    and the like qualify. The sum runs over <em>states</em>, not levels: a level containing $g$
+    states contributes $g$ terms.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A system with three states of energies $0$, $\epsilon$, $\epsilon$ (a ground state and a
+    doubly degenerate level), populated with $\varphi = (0.5, 0.25, 0.25)$. Then
+    $\bar E = 0.25\epsilon + 0.25\epsilon = 0.5\epsilon$, and the probability of finding the energy
+    $\epsilon$ is $0.5$, the sum over the two states of that level.</p>
+  </details>
+</div>
+
+<div class="box def" id="def-statistical-operator" data-term="statistical operator"
+     data-aliases="density operator|density matrix">
+  <div class="box-title">Statistical operator</div>
+  <p>The quantum counterpart of the probability in phase: if a random member is in the state
+  $|n\rangle$ with probability $P_n$, then $\rho = \sum_n|n\rangle P_n\langle n|$, and every
+  thermodynamic mean is $\bar A = \operatorname{tr}(\rho A)$, with $\operatorname{tr}\rho = 1$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The trace does not depend on the basis used, so $\rho$ handles observables that are not
+    sharp in the chosen states. When $\rho$ is a function of $H$ and $A$ commutes with $H$, the
+    trace in the energy basis collapses to $\sum_jA_j\varphi_j$ with $\varphi_j = \langle j|\rho|j\rangle$,
+    which is all Buchdahl needs; he mentions $\rho$ only to say it can be avoided.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A spin-½ ensemble, 80% "up" and 20% "down" along $z$: $\rho = \mathrm{diag}(0.8, 0.2)$.
+    The mean of $\sigma_z$ is $\operatorname{tr}(\rho\sigma_z) = 0.8 - 0.2 = 0.6$, and the mean of
+    $\sigma_x$ is $\operatorname{tr}(\rho\sigma_x) = 0$, since $\sigma_x$ has no diagonal elements.</p>
+  </details>
+</div>
+
+<div class="box quote" id="def-weight-of-an-energy-level" data-term="weight of an energy level"
+     data-aliases="weight of a level|multiplicity of an energy level|weights of the levels">
+  <div class="box-title">Weight of an energy level</div>
+  <p class="q">One says that $g_j$ is the multiplicity or weight of the energy level $E_j$.</p>
+  <span class="cite">Buchdahl, Lecture 16</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>$g_j$ is the number of distinct stationary states sharing the energy $E_j$ (in the
+    language of quantum mechanics, the degeneracy). Because the canonical probability depends
+    on a state only through its energy, all $g_j$ states of a level are equally populated, and
+    the level as a whole carries $g_j$ times the probability of one state. Weights come from
+    symmetry (three equivalent box edges, rotational invariance) or from internal structure
+    such as spin, which multiplies every weight by $2s+1$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Particle in a cube, energies $\propto n = a^2+b^2+c^2$. For $n = 14$ the solutions are the
+    permutations of $(1,2,3)$, six of them, so $g = 6$. For $n = 27$ there are $(3,3,3)$ and
+    the three permutations of $(1,1,5)$, so $g = 4$, an "accidental" degeneracy not explained by
+    permuting the axes. For $n = 7$ there is no solution at all: no level.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-weight">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Weights of the levels of a particle in a cube"></svg>
+      <div class="controls">
+        <label>$n = a^2+b^2+c^2$ <input type="range" id="w-wt-n" min="3" max="60" step="1" value="14"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-wt-out"></div>
+    </div>
+  </details>
+</div>
+
 <p>For a particle in a cubical box of volume $V$, the energies are
 $\varepsilon = (h^2/8m)V^{-2/3}(a^2+b^2+c^2)$ with positive integers $a,b,c$. The number of
 states below $\varepsilon$ is the number of lattice points in an octant of a sphere of radius
 $R = (8m\varepsilon/h^2)^{1/2}V^{1/3}$, approximately $\tfrac16\pi R^3$. Differentiating gives the
-density of states</p>
-$$g(\varepsilon) = 4\pi m h^{-3}V(2m\varepsilon)^{1/2},$$
-<p>multiplied by $\omega = 2s+1$ for a particle of spin $s$.</p>
+density of states.</p>
 
-<figure class="interactive" id="fig-lattice">
+<div class="box def" id="def-density-of-states" data-term="density of states"
+     data-aliases="densities of states|one-particle density of states">
+  <div class="box-title">Density of states</div>
+  <p>$g(\varepsilon)\,d\varepsilon$ is the number of one-particle states with energy between
+  $\varepsilon$ and $\varepsilon + d\varepsilon$. For a free particle of mass $m$ in a box of volume $V$,
+  $$g(\varepsilon) = 4\pi m h^{-3}V(2m\varepsilon)^{1/2},$$
+  multiplied by $\omega = 2s+1$ for a particle of spin $s$. It is the smoothed, continuous
+  version of the weights $g_j$, valid when the levels are dense.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Counting states becomes measuring volume: there is one state per unit cell of the
+    integer lattice, so the number below $\varepsilon$ is the octant volume
+    $\tfrac{\pi}6R^3\propto V\varepsilon^{3/2}$, and its derivative grows like $\varepsilon^{1/2}$. Two
+    features matter later: $g\propto V$ (so the one-particle partition function is proportional
+    to $V$), and the counting fails at the lowest energies, where a handful of lattice points
+    cannot be replaced by a volume. That failure is exactly what forces the ground level to be
+    treated separately in the Bose gas (Lecture 19).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A helium atom ($m = 6.65\times10^{-27}$ kg) in 1 cm³: the number of states below
+    $\varepsilon = kT$ at 300 K is $\tfrac{4\pi}{3}(2m\varepsilon)^{3/2}V/h^3$. Here
+    $(2m\varepsilon)^{1/2} = 7.42\times10^{-24}$ kg m/s, so the count is
+    $4.19\times(4.08\times10^{-70})\times10^{-6}/(2.91\times10^{-100})\approx 5.9\times10^{24}$. With so
+    many states per $kT$, replacing the sum by an integral is excellent.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dos">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Relativistic and non-relativistic density of states"></svg>
+      <div class="controls">
+        <label>$\varepsilon/mc^2$ <input type="range" id="w-dos-e" min="0.01" max="3" step="0.01" value="0.3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-dos-out"></div>
+    </div>
+    <p class="caption">Problem 16.3: the same counting of momentum states with the
+    relativistic energy $\varepsilon = c(m^2c^2+p^2)^{1/2} - mc^2$ gives
+    $g = 4\pi\omega(ch)^{-3}V(\varepsilon^2+2mc^2\varepsilon)^{1/2}(\varepsilon+mc^2)$ (blue), in units of
+    $g_0 = 4\pi\omega V(mc^2)^2/(ch)^3$. Green dashed: the $\varepsilon^{1/2}$ law above; orange dashed:
+    the $\varepsilon^2$ law for $\varepsilon\gg mc^2$.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-lattice" data-title="Counting states with a volume">
   <svg viewBox="0 0 640 380" role="img" aria-label="Lattice points inside a quarter circle"></svg>
   <div class="controls">
     <label>Radius $R$ (energy $\propto R^2$)
@@ -102,17 +342,50 @@ $$g(\varepsilon) = 4\pi m h^{-3}V(2m\varepsilon)^{1/2},$$
   </div>
   <div class="readout" id="lt-read"></div>
   <figcaption>A two-dimensional slice of the counting problem: states with positive integer
-  quantum numbers $(a,b)$ inside radius $R$ (filled dots) against the area $\pi R^2/4$. The
-  readout does the real three-dimensional count against the octant volume $\pi R^3/6$. For small
-  $R$ (low energy) the smooth formula is poor, mainly because the points on the coordinate planes
-  are excluded; as $R$ grows the ratio tends to 1, which is the sense of “granted that
-  $\varepsilon$ is not too small”.</figcaption>
+  quantum numbers $(a,b)$ inside radius $R$ (filled dots) against the area $\pi R^2/4$. Increase
+  the radius and watch the ratios in the panel. The readout does the real three-dimensional count
+  against the octant volume $\pi R^3/6$. For small $R$ (low energy) the smooth formula is poor,
+  mainly because the points on the coordinate planes are excluded; as $R$ grows the ratio tends
+  to 1, which is the sense of “granted that $\varepsilon$ is not too small”.</figcaption>
 </figure>
 
 <p>For many non-interacting identical particles only the single-particle density of states is
-needed, but the wave function must be symmetric (bosons, integral spin) or antisymmetric
-(fermions, half-odd spin) under exchange: a single-fermion state can be occupied at most once,
-a boson state any number of times.</p>
+needed, but the wave function must be symmetric or antisymmetric under exchange.</p>
+
+<div class="box def" id="def-fermion" data-term="fermion"
+     data-aliases="fermions|boson|bosons|Pauli principle">
+  <div class="box-title">Bosons and fermions</div>
+  <p>Identical particles whose many-particle wave functions are symmetric under the exchange
+  of any two of them are <strong>bosons</strong> (integral spin); those whose wave functions are
+  antisymmetric are <strong>fermions</strong> (half-odd-integral spin). Consequently a
+  single-particle state can hold any number of bosons but at most one fermion (the Pauli
+  principle).</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Exchanging two identical particles cannot change anything observable, so it can only
+    multiply $\psi$ by a phase $\lambda$; doing it twice restores $\psi$, so $\lambda = \pm1$, and
+    a three-particle argument shows the sign is the same for every pair. An antisymmetric
+    function of two particles in the same state is identically zero: hence the exclusion
+    principle. In both cases a many-particle state is fixed by <em>how many</em> particles occupy
+    each one-particle state, never by <em>which</em> ones.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two particles, three one-particle states. Distinguishable particles: $3^2 = 9$ states.
+    Bosons: the occupation patterns $(2,0,0)$, $(0,2,0)$, $(0,0,2)$, $(1,1,0)$, $(1,0,1)$, $(0,1,1)$:
+    6 states. Fermions: only the last three, 3 states. The classical recipe $3^2/2! = 4.5$ lies in
+    between; it becomes accurate when the number of available states is much larger than the
+    number of particles, which is the high-temperature limit of Lecture 17.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-count">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Number of many-particle states for bosons, fermions and distinguishable particles"></svg>
+      <div class="controls">
+        <label>particles $N$ <input type="range" id="w-ct-n" min="1" max="6" step="1" value="2"><span class="val"></span></label>
+        <label>one-particle states $M$ <input type="range" id="w-ct-m" min="1" max="40" step="1" value="3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ct-out"></div>
+    </div>
+  </details>
+</div>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>A two-dimensional isotropic oscillator has levels $h\nu(n_1+n_2+1)$. What is the weight of
@@ -146,75 +419,203 @@ const EP = {
     return s;
   },
   count3(R) { let n = 0; const R2 = R * R; for (let a = 1; a <= R; a++) for (let b = 1; b <= R; b++) { const r = R2 - a * a - b * b; if (r >= 1) n += Math.floor(Math.sqrt(r) + 1e-9); } return n; },
+  /* discrete Delta F for state energies E (units eps), kT, trial probabilities ps (gamma = 1) */
+  discrete(E, kT, ps) {
+    const w = E.map((e) => Math.exp(-e / kT)), Z = w.reduce((a, b) => a + b, 0), phi = w.map((x) => x / Z);
+    const F = -kT * Math.log(Z);
+    const Fs = ps.reduce((s, p, i) => s + p * (E[i] + kT * Math.log(p)), 0);
+    const viaF = ps.reduce((s, p, i) => { const eta = Math.log(p / phi[i]); return s + kT * EP.f(eta) * phi[i]; }, 0);
+    return { phi, F, Fs, direct: Fs - F, viaF };
+  },
+  /* heat capacity of one quantum oscillator, units k, x = eps/kT */
+  Cosc(x) { if (x > 700) return 0; const em = Math.expm1(x); return x * x * Math.exp(x) / (em * em); },
+  /* triples of positive integers with a^2+b^2+c^2 = n */
+  triples(n) { const out = []; for (let a = 1; a * a < n; a++) for (let b = 1; a * a + b * b < n; b++) { const r = n - a * a - b * b, c = Math.round(Math.sqrt(r)); if (c >= 1 && c * c === r) out.push([a, b, c]); } return out; },
+  gRel(x) { return Math.sqrt(x * x + 2 * x) * (x + 1); },
+  binom(n, k) { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); },
 };
 /*NUM-END*/
 
 document.addEventListener("DOMContentLoaded", () => {
+  const safe = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
+
   /* ---------- f(eta) ---------- */
-  const svg1 = document.querySelector("#fig-feta svg"), read1 = document.getElementById("fe-read");
-  const F1 = BK.frame(svg1, { x: [-4, 2.5], y: [0, 6], xlabel: "η", ylabel: "f(η)", axisAtZero: true, xticks: [-4, -3, -2, -1, 0, 1, 2], yticks: [0, 1, 2, 3, 4, 5, 6] });
-  F1.plot(EP.f, "c-blue");
-  F1.path([[-4, 1], [2.5, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
-  const tan = BK.el("g", {}, F1.layer);
-  const h1 = BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F1.g);
-  let eta = -1.5;
-  function up1() {
-    const y = EP.f(eta), k = eta * Math.exp(eta);
-    BK.clear(tan);
-    const t = F1.path([[eta - 0.8, y - 0.8 * k], [eta + 0.8, y + 0.8 * k]], "curve c-orange"); t.setAttribute("stroke-width", 1.5); tan.appendChild(t);
-    h1.setAttribute("cx", F1.sx(eta)); h1.setAttribute("cy", F1.sy(Math.min(y, 6)));
-    read1.innerHTML = `η = ${eta.toFixed(2)} (φ*/φ = e<sup>η</sup> = ${Math.exp(eta).toFixed(3)}): f(η) = <b>${y.toFixed(4)}</b> ≥ 0, slope ηe<sup>η</sup> = ${k.toFixed(3)}.
-      ${Math.abs(eta) < 0.03 ? "<span class='ok'>Only here, where φ* = φ, does f vanish.</span>" : eta < 0 ? "Fewer members than canonical here: still a positive contribution." : "More members than canonical here: a positive contribution."}`;
-  }
-  BK.draggable(h1, svg1, F1, (x) => { eta = BK.num.clamp(x, -4, 1.9); up1(); });
-  up1();
+  safe("fig-feta", () => {
+    const svg1 = document.querySelector("#fig-feta svg"), read1 = document.getElementById("fe-read");
+    const F1 = BK.frame(svg1, { x: [-4, 2.5], y: [0, 6], xlabel: "η", ylabel: "f(η)", axisAtZero: true, xticks: [-4, -3, -2, -1, 0, 1, 2], yticks: [0, 1, 2, 3, 4, 5, 6] });
+    F1.plot(EP.f, "c-blue");
+    F1.path([[-4, 1], [2.5, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    const tan = BK.el("g", {}, F1.layer);
+    const h1 = BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F1.g);
+    let eta = -1.5;
+    function up1() {
+      const y = EP.f(eta), k = eta * Math.exp(eta);
+      BK.clear(tan);
+      const t = F1.path([[eta - 0.8, y - 0.8 * k], [eta + 0.8, y + 0.8 * k]], "curve c-orange"); t.setAttribute("stroke-width", 1.5); tan.appendChild(t);
+      h1.setAttribute("cx", F1.sx(eta)); h1.setAttribute("cy", F1.sy(Math.min(y, 6)));
+      read1.innerHTML = `η = ${eta.toFixed(2)} (φ*/φ = e<sup>η</sup> = ${Math.exp(eta).toFixed(3)}): f(η) = <b>${y.toFixed(4)}</b> ≥ 0, slope ηe<sup>η</sup> = ${k.toFixed(3)}.
+        ${Math.abs(eta) < 0.03 ? "<span class='ok'>Only here, where φ* = φ, does f vanish.</span>" : eta < 0 ? "Fewer members than canonical here: still a positive contribution." : "More members than canonical here: a positive contribution."}`;
+    }
+    BK.draggable(h1, svg1, F1, (x) => { eta = BK.num.clamp(x, -4, 1.9); up1(); });
+    up1();
+  });
 
   /* ---------- oscillator ---------- */
-  const svg2 = document.querySelector("#fig-osc svg"), read2 = document.getElementById("os-read");
-  const seeds = []; for (let i = 0; i < 400; i++) { const u = Math.random() || 1e-9, v = Math.random(); const r = Math.sqrt(-2 * Math.log(u)); seeds.push([r * Math.cos(2 * Math.PI * v), r * Math.sin(2 * Math.PI * v)]); }
-  let lx = 0.6, ly = -0.4;
-  function draw2() {
-    const x = Math.pow(2, lx), y = Math.pow(2, ly);
-    BK.clear(svg2);
-    const F = BK.frame(svg2, { x: [-5.2, 5.2], y: [-3.6, 3.6], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-3, -2, -1, 0, 1, 2, 3] });
-    let d = ""; seeds.forEach(([a, b]) => { d += `M${F.sx(a * Math.sqrt(x)).toFixed(1)},${F.sy(b * Math.sqrt(y)).toFixed(1)}h0.01`; });
-    BK.el("path", { d, class: "c-blue", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.7 }, F.layer);
-    const circ = [], ell = [];
-    for (let i = 0; i <= 120; i++) { const a = 2 * Math.PI * i / 120; circ.push([Math.cos(a), Math.sin(a)]); ell.push([Math.sqrt(x) * Math.cos(a), Math.sqrt(y) * Math.sin(a)]); }
-    F.path(circ, "curve c-muted dashed", true);
-    F.path(ell, "curve c-orange", true);
-    const dF = EP.dF(x, y), num = EP.dFnum(x, y), eTerm = 0.5 * (x + y - 2), sTerm = -0.5 * Math.log(x * y);
-    read2.innerHTML = `T<sub>q</sub>/T = ${x.toFixed(2)}, T<sub>p</sub>/T = ${y.toFixed(2)}. Energy term ΔU/kT = ${eTerm >= 0 ? "+" : ""}${eTerm.toFixed(3)};
-      entropy term −TΔS/kT = ${sTerm >= 0 ? "+" : ""}${sTerm.toFixed(3)}; sum ΔF/kT = <span class="${dF < 1e-4 ? "ok" : "bad"}">${dF.toFixed(4)}</span>
-      (numerical integral of f(η)φ: ${num.toFixed(4)}).`;
-  }
-  BK.slider("os-x", (v) => { lx = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
-  BK.slider("os-y", (v) => { ly = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
+  safe("fig-osc", () => {
+    const svg2 = document.querySelector("#fig-osc svg"), read2 = document.getElementById("os-read");
+    const seeds = []; for (let i = 0; i < 400; i++) { const u = Math.random() || 1e-9, v = Math.random(); const r = Math.sqrt(-2 * Math.log(u)); seeds.push([r * Math.cos(2 * Math.PI * v), r * Math.sin(2 * Math.PI * v)]); }
+    let lx = 0.6, ly = -0.4;
+    function draw2() {
+      const x = Math.pow(2, lx), y = Math.pow(2, ly);
+      BK.clear(svg2);
+      const F = BK.frame(svg2, { x: [-5.2, 5.2], y: [-3.6, 3.6], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-3, -2, -1, 0, 1, 2, 3] });
+      let d = ""; seeds.forEach(([a, b]) => { d += `M${F.sx(a * Math.sqrt(x)).toFixed(1)},${F.sy(b * Math.sqrt(y)).toFixed(1)}h0.01`; });
+      BK.el("path", { d, class: "c-blue", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.7 }, F.layer);
+      const circ = [], ell = [];
+      for (let i = 0; i <= 120; i++) { const a = 2 * Math.PI * i / 120; circ.push([Math.cos(a), Math.sin(a)]); ell.push([Math.sqrt(x) * Math.cos(a), Math.sqrt(y) * Math.sin(a)]); }
+      F.path(circ, "curve c-muted dashed", true);
+      F.path(ell, "curve c-orange", true);
+      const dF = EP.dF(x, y), num = EP.dFnum(x, y), eTerm = 0.5 * (x + y - 2), sTerm = -0.5 * Math.log(x * y);
+      read2.innerHTML = `T<sub>q</sub>/T = ${x.toFixed(2)}, T<sub>p</sub>/T = ${y.toFixed(2)}. Energy term ΔU/kT = ${eTerm >= 0 ? "+" : ""}${eTerm.toFixed(3)};
+        entropy term −TΔS/kT = ${sTerm >= 0 ? "+" : ""}${sTerm.toFixed(3)}; sum ΔF/kT = <span class="${dF < 1e-4 ? "ok" : "bad"}">${dF.toFixed(4)}</span>
+        (numerical integral of f(η)φ: ${num.toFixed(4)}).`;
+    }
+    BK.slider("os-x", (v) => { lx = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
+    BK.slider("os-y", (v) => { ly = v; draw2(); }, (v) => Math.pow(2, v).toFixed(2));
+  });
 
   /* ---------- lattice ---------- */
-  const svg3 = document.querySelector("#fig-lattice svg"), read3 = document.getElementById("lt-read");
-  function draw3(R) {
-    BK.clear(svg3);
-    const L = Math.ceil(R) + 1;
-    const F = BK.frame(svg3, { x: [0, L], y: [0, L], xlabel: "a", ylabel: "b", margin: { l: 52, r: 278, t: 16, b: 40 }, grid: false });
-    const q = []; for (let i = 0; i <= 90; i++) { const t = Math.PI / 2 * i / 90; q.push([R * Math.cos(t), R * Math.sin(t)]); }
-    const area = F.path([[0, 0]].concat(q), "f-blue", true); area.setAttribute("fill-opacity", 0.15);
-    F.path(q, "curve c-blue");
-    let n2 = 0; const rad = Math.max(1.2, Math.min(4, 120 / L));
-    for (let a = 1; a <= L; a++) for (let b = 1; b <= L; b++) {
-      const inside = a * a + b * b <= R * R; if (inside) n2++;
-      BK.el("circle", { cx: F.sx(a), cy: F.sy(b), r: rad, class: inside ? "f-red" : "muted", opacity: inside ? 1 : 0.35 }, F.layer);
+  safe("fig-lattice", () => {
+    const svg3 = document.querySelector("#fig-lattice svg"), read3 = document.getElementById("lt-read");
+    function draw3(R) {
+      BK.clear(svg3);
+      const L = Math.ceil(R) + 1;
+      const F = BK.frame(svg3, { x: [0, L], y: [0, L], xlabel: "a", ylabel: "b", margin: { l: 52, r: 278, t: 16, b: 40 }, grid: false });
+      const q = []; for (let i = 0; i <= 90; i++) { const t = Math.PI / 2 * i / 90; q.push([R * Math.cos(t), R * Math.sin(t)]); }
+      const area = F.path([[0, 0]].concat(q), "f-blue", true); area.setAttribute("fill-opacity", 0.15);
+      F.path(q, "curve c-blue");
+      let n2 = 0; const rad = Math.max(1.2, Math.min(4, 120 / L));
+      for (let a = 1; a <= L; a++) for (let b = 1; b <= L; b++) {
+        const inside = a * a + b * b <= R * R; if (inside) n2++;
+        BK.el("circle", { cx: F.sx(a), cy: F.sy(b), r: rad, class: inside ? "f-red" : "muted", opacity: inside ? 1 : 0.35 }, F.layer);
+      }
+      const n3 = EP.count3(R), v3 = Math.PI / 6 * R ** 3, a2 = Math.PI / 4 * R * R;
+      const X = 390;
+      ["2-D slice", `points inside: ${n2}`, `πR²/4 = ${a2.toFixed(1)}`, `ratio ${(n2 / a2).toFixed(3)}`, "",
+       "3-D (the real case)", `states: ${n3}`, `πR³/6 = ${v3.toFixed(0)}`, `ratio ${(n3 / v3).toFixed(4)}`].forEach((s, i) => {
+        BK.el("text", { x: X, y: 40 + 22 * i, "font-size": 14, "font-weight": i === 0 || i === 5 ? 600 : 400, text: s }, svg3);
+      });
+      read3.innerHTML = `R = ${R.toFixed(1)}. Exact number of states in 3-D: ${n3}; smooth estimate πR³/6 = ${v3.toFixed(0)} (ratio ${(n3 / v3).toFixed(4)});
+        ${R >= 5 ? `With the surface correction πR³/6 − 3πR²/8 (the excluded coordinate planes) the ratio is ${(n3 / (v3 - 3 * Math.PI / 8 * R * R)).toFixed(4)}.` : "At such low energies counting cannot be replaced by a volume."}`;
     }
-    const n3 = EP.count3(R), v3 = Math.PI / 6 * R ** 3, a2 = Math.PI / 4 * R * R;
-    const X = 390;
-    [["2-D slice", ""], [`points inside: ${n2}`, ""], [`πR²/4 = ${a2.toFixed(1)}`, ""], [`ratio ${(n2 / a2).toFixed(3)}`, ""], ["", ""],
-     ["3-D (the real case)", ""], [`states: ${n3}`, ""], [`πR³/6 = ${v3.toFixed(0)}`, ""], [`ratio ${(n3 / v3).toFixed(4)}`, ""]].forEach(([s], i) => {
-      BK.el("text", { x: X, y: 40 + 22 * i, "font-size": 14, "font-weight": i === 0 || i === 5 ? 600 : 400, text: s }, svg3);
-    });
-    read3.innerHTML = `R = ${R.toFixed(1)}. Exact number of states in 3-D: ${n3}; smooth estimate πR³/6 = ${v3.toFixed(0)} (ratio ${(n3 / v3).toFixed(4)});
-      ${R >= 5 ? `With the surface correction πR³/6 − 3πR²/8 (the excluded coordinate planes) the ratio is ${(n3 / (v3 - 3 * Math.PI / 8 * R * R)).toFixed(4)}.` : "At such low energies counting cannot be replaced by a volume."}`;
-  }
-  BK.slider("lt-r", draw3, (v) => v.toFixed(1));
+    BK.slider("lt-r", draw3, (v) => v.toFixed(1));
+  });
+
+  /* ================= definition-box widgets ================= */
+
+  /* ---------- discrete Delta F ---------- */
+  safe("w-dF", () => {
+    const svg = document.querySelector("#w-dF svg"), out = document.getElementById("w-dF-out");
+    const E = [0, 1, 2, 3];
+    const F = BK.frame(svg, { x: [-0.6, 3.6], y: [0, 1], xlabel: "state energy / ε", ylabel: "probability", xticks: [0, 1, 2, 3], yticks: [0, 0.25, 0.5, 0.75, 1], margin: { l: 44, r: 12, t: 14, b: 34 } });
+    const layer = BK.el("g", {}, F.layer);
+    let kT = 1, ps = [0.4, 0.3, 0.2, 0.1];
+    const handles = E.map(() => BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, F.g));
+    function draw() {
+      const r = EP.discrete(E, kT, ps);
+      BK.clear(layer);
+      E.forEach((e, i) => {
+        const x0 = F.sx(e - 0.3), w = F.sx(e + 0.3) - x0;
+        BK.el("rect", { x: x0, y: F.sy(ps[i]), width: w, height: F.sy(0) - F.sy(ps[i]), class: "f-orange", "fill-opacity": 0.45 }, layer);
+        BK.el("rect", { x: x0, y: F.sy(r.phi[i]), width: w, height: F.sy(0) - F.sy(r.phi[i]), fill: "none", class: "c-blue dashed", "stroke-width": 2 }, layer);
+        handles[i].setAttribute("cx", F.sx(e)); handles[i].setAttribute("cy", F.sy(ps[i]));
+      });
+      const canon = ps.every((p, i) => Math.abs(p - r.phi[i]) < 0.005);
+      out.innerHTML = `Canonical F = ${r.F.toFixed(4)} ε; trial F* = Σφ*(E + kT ln φ*) = ${r.Fs.toFixed(4)} ε.
+        ΔF = <b>${r.direct.toFixed(4)} ε</b> directly, ${r.viaF.toFixed(4)} ε from kT Σ f(η)φ.
+        ${canon ? "<span class='ok'>Canonical: ΔF = 0, the minimum.</span>" : "Any departure from the dashed bars raises F."}`;
+    }
+    handles.forEach((h, i) => BK.draggable(h, svg, F, (x, y) => {
+      const p = BK.num.clamp(y, 0.005, 0.985), rest = ps.reduce((s, q, k) => s + (k === i ? 0 : q), 0);
+      ps = ps.map((q, k) => (k === i ? p : (rest > 0 ? q * (1 - p) / rest : (1 - p) / 3)));
+      draw();
+    }));
+    BK.slider("w-dF-t", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+    document.getElementById("w-dF-reset").addEventListener("click", () => { ps = EP.discrete(E, kT, ps).phi.slice(); draw(); });
+  });
+
+  /* ---------- freezing out ---------- */
+  safe("w-freeze", () => {
+    const svg = document.querySelector("#w-freeze svg"), out = document.getElementById("w-fr-out");
+    const F = BK.frame(svg, { x: [-1.3, 1.3], y: [0, 1.15], xlabel: "kT/ε (log scale)", ylabel: "C/k", xticks: [-1, 0, 1], xticklabels: false, yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    [[-1, "0.1"], [0, "1"], [1, "10"]].forEach(([u, s]) => BK.el("text", { x: F.sx(u), y: F.sy(0) + 16, "text-anchor": "middle", class: "muted", "font-size": 11, text: s }, F.g));
+    F.path([[-1.3, 1], [1.3, 1]], "curve c-muted dashed").setAttribute("stroke-width", 1.2);
+    BK.el("text", { x: F.sx(-1.25), y: F.sy(1) - 5, "font-size": 11, class: "muted", text: "classical share (equipartition)" }, F.g);
+    F.plot((u) => EP.Cosc(Math.pow(10, -u)), "c-blue");
+    const dot = BK.el("circle", { r: 6, class: "f-orange" }, F.layer);
+    BK.slider("w-fr-t", (u) => {
+      const T = Math.pow(10, u), c = EP.Cosc(1 / T);
+      dot.setAttribute("cx", F.sx(u)); dot.setAttribute("cy", F.sy(c));
+      out.innerHTML = `kT = ${T < 1 ? T.toFixed(3) : T.toFixed(2)} ε: the oscillator contributes C = <b>${c.toFixed(4)} k</b>, ${(100 * c).toFixed(c < 0.01 ? 3 : 1)}% of the classical k.
+        ${c < 0.05 ? "Frozen out: almost every member sits in the ground level." : c > 0.9 ? "Fully active: the level spacing is small next to kT." : "Thawing: only a few levels are populated."}`;
+    }, (u) => Math.pow(10, u).toPrecision(2));
+  });
+
+  /* ---------- level weights in a cube ---------- */
+  safe("w-weight", () => {
+    const svg = document.querySelector("#w-weight svg"), out = document.getElementById("w-wt-out");
+    const NMAX = 60, ws = []; for (let n = 3; n <= NMAX; n++) ws.push([n, EP.triples(n).length]);
+    const F = BK.frame(svg, { x: [2, NMAX + 1], y: [0, 10], xlabel: "n", ylabel: "weight g", xticks: [3, 10, 20, 30, 40, 50, 60], yticks: [0, 3, 6, 9], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    const bars = ws.map(([n, g]) => BK.el("rect", { x: F.sx(n - 0.38), width: F.sx(n + 0.38) - F.sx(n - 0.38), y: F.sy(g), height: F.sy(0) - F.sy(g), class: "f-blue", "fill-opacity": 0.55 }, F.layer));
+    BK.slider("w-wt-n", (v) => {
+      const n = Math.round(v), tr = EP.triples(n);
+      bars.forEach((b, i) => { const on = ws[i][0] === n; b.setAttribute("class", on ? "f-orange" : "f-blue"); b.setAttribute("fill-opacity", on ? 1 : 0.55); });
+      out.innerHTML = `Level n = ${n} (energy ${n} h²/8mV<sup>2/3</sup>): weight g = <b>${tr.length}</b>.
+        ${tr.length ? `<span class="triples">(a,b,c) = ${tr.map((t) => "(" + t.join(",") + ")").join(" ")}</span>` : "No triple of positive integers gives this n: there is no such level."}`;
+    }, (v) => String(Math.round(v)));
+  });
+
+  /* ---------- relativistic density of states ---------- */
+  safe("w-dos", () => {
+    const svg = document.querySelector("#w-dos svg"), out = document.getElementById("w-dos-out");
+    const F = BK.frame(svg, { x: [0, 3], y: [0, 13], xlabel: "ε/mc²", ylabel: "g / g₀", xticks: [0, 1, 2, 3], yticks: [0, 4, 8, 12], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    F.plot((x) => Math.sqrt(2 * x), "c-green dashed");
+    F.plot((x) => x * x, "c-orange dashed");
+    F.plot(EP.gRel, "c-blue");
+    const dot = BK.el("circle", { r: 6, class: "f-blue" }, F.layer);
+    BK.slider("w-dos-e", (x) => {
+      const g = EP.gRel(x), nr = Math.sqrt(2 * x), ur = x * x;
+      dot.setAttribute("cx", F.sx(x)); dot.setAttribute("cy", F.sy(g));
+      out.innerHTML = `ε = ${x.toFixed(2)} mc²: relativistic g = <b>${g.toFixed(3)}</b> g₀; non-relativistic √(2ε/mc²) = ${nr.toFixed(3)} (ratio ${(g / nr).toFixed(3)}); ultra-relativistic (ε/mc²)² = ${ur.toFixed(3)} (ratio ${(g / ur).toFixed(3)}).`;
+    }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- counting for bosons and fermions ---------- */
+  safe("w-count", () => {
+    const svg = document.querySelector("#w-count svg"), out = document.getElementById("w-ct-out");
+    let N = 2, M = 3;
+    const labels = ["distinguishable Mᴺ", "classical Mᴺ/N!", "bosons", "fermions"];
+    const cls = ["f-purple", "f-green", "f-blue", "f-red"];
+    function draw() {
+      BK.clear(svg);
+      let fact = 1; for (let i = 2; i <= N; i++) fact *= i;
+      const vals = [Math.pow(M, N), Math.pow(M, N) / fact, EP.binom(M + N - 1, N), EP.binom(M, N)];
+      const top = Math.max(1, Math.ceil(Math.log10(vals[0] + 1)));
+      const F = BK.frame(svg, { x: [0, top], y: [0, 4], xlabel: "number of states (log scale)", xticks: [...Array(top + 1).keys()], yticks: false, fmt: (v) => "10" + sup(v), margin: { l: 132, r: 30, t: 10, b: 34 } });
+      vals.forEach((v, i) => {
+        const y = 3.5 - i, len = v >= 1 ? Math.log10(v) : 0;
+        BK.el("text", { x: 126, y: F.sy(y) + 4, "text-anchor": "end", "font-size": 12, text: labels[i] }, svg);
+        BK.el("rect", { x: F.sx(0), y: F.sy(y + 0.3), width: Math.max(1.5, F.sx(len) - F.sx(0)), height: F.sy(y - 0.3) - F.sy(y + 0.3), class: cls[i], "fill-opacity": 0.75 }, F.layer);
+        BK.el("text", { x: Math.min(F.sx(len) + 4, 370), y: F.sy(y) + 4, "font-size": 11, text: v < 1e6 ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : v.toExponential(2) }, svg);
+      });
+      const b = vals[2], f = vals[3], c = vals[1];
+      out.innerHTML = `N = ${N} particles in M = ${M} one-particle states: bosons ${b}, fermions ${f}${N > M ? " (more fermions than states is impossible)" : ""}; classical estimate M<sup>N</sup>/N! = ${c.toFixed(2)}.
+        Ratios to the classical estimate: bosons ${(b / c).toFixed(3)}, fermions ${(f / c).toFixed(3)}. ${M >= 10 * N ? "With M ≫ N double occupation is rare and both ratios approach 1." : "Increase M: the two kinds of statistics converge on M<sup>N</sup>/N!."}`;
+    }
+    BK.slider("w-ct-n", (v) => { N = Math.round(v); draw(); }, (v) => String(Math.round(v)));
+    BK.slider("w-ct-m", (v) => { M = Math.round(v); draw(); }, (v) => String(Math.round(v)));
+  });
 });
 </script>
 </body>

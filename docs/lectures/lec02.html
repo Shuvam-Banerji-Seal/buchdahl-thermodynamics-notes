@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 2 · Thermodynamic Systems · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   svg .wall { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
@@ -12,6 +13,16 @@
   svg .piston { fill: var(--muted); }
   svg .paddle { stroke: var(--text); stroke-width: 2; fill: none; }
   svg .dot { stroke: var(--surface); stroke-width: 2; }
+  svg .hit { fill: transparent; }
+  svg .rod { stroke: var(--muted); stroke-linecap: round; }
+  svg .rod.str { stroke: var(--orange); }
+  svg .rod.cmp { stroke: var(--blue-soft); }
+  svg .tablefill { fill: var(--surface-2); }
+  svg .wallpath { fill: none; stroke: var(--text); }
+  svg .wallpath.on, svg .piston.on, svg .paddle.on { stroke: var(--accent); stroke-width: 4; }
+  svg .metal { fill: var(--orange); opacity: .35; }
+  svg .area { fill: var(--blue-soft); opacity: .2; }
+  svg .area-neg { fill: var(--red-soft); opacity: .2; }
 </style>
 </head>
 <body data-lecture="2">
@@ -24,32 +35,164 @@
   Then the restrictions that define a "standard system".</p>
 </header>
 
-<h2>Mechanical systems and d-coordinates</h2>
-<p>Buchdahl starts from a purely mechanical arrangement: particles joined by elastic rods,
-resting on a table. An equilibrium configuration is fixed by a finite set of independent
-variables $x_1,\dots,x_n$ (positions of some particles, lengths of some rods). Every change
-in any of them is a <em>deformation</em>, a displacement of parts relative to each other.
-Variables with this property he calls <strong>d-coordinates</strong>.</p>
-<p>What singles out mechanical systems is that two identically built copies in the same
-configuration cannot be told apart: the d-coordinates carry all there is to know about the
-equilibrium.</p>
-<div class="box quote"><div class="box-title">Definition (mechanical system)</div>
-A system is mechanical if all relevant information about its equilibria is contained merely
-in the values of a set of d-coordinates.
-<span class="cite">Buchdahl, Lecture 2</span></div>
+<h2 id="sec-mechanical-systems-and-d-coordinates">Mechanical systems and d-coordinates</h2>
+<p>To say what a thermodynamic system is, Buchdahl first recalls what a mechanical system is,
+looking only at its equilibria and not at how it moves. His model is a set of particles joined by
+straight elastic rods, resting on a table, the particles that touch the table being held fixed. To
+describe such an arrangement one gives the values of a finite set of independent variables
+$x_1,\dots,x_n$: for instance some Cartesian coordinates of some particles together with the
+lengths of some rods. A set of such values is a <strong>configuration</strong>. Every change from
+one equilibrium configuration to another is a displacement of parts of the system relative to one
+another, that is, a <em>deformation</em>.</p>
 
-<h2>The sample system: a gas in a cylinder</h2>
-<p>The running example of the whole course is a gas in a cylinder closed by a movable
-piston, with a stirrer that can be turned from outside. Only the gas is "the system"; the
-cylinder and stirrer are surroundings. Moving the piston deforms the gas, so there is one
-d-coordinate $x$, for instance the volume $V$, and no second independent one.</p>
-<p>Yet $V$ alone does not fix the equilibrium: at the same piston position the gas may burn
-your fingers one day and not the next. A variable that is not a d-coordinate must be added.
-Buchdahl calls it an <strong>h-coordinate</strong>. For the gas the pressure $P$ will do, but
-nothing forces that choice: any variable that, together with $V$, labels the equilibria
-one-to-one is just as good (for example $1/P$, $\ln P$ or $PV$).</p>
+<div class="box def" id="def-d-coordinate" data-term="d-coordinate"
+     data-aliases="d-coordinates|deformation coordinate|deformation coordinates">
+  <div class="box-title">d-coordinate (deformation coordinate)</div>
+  <p>A variable describing a system's configuration such that every change in its value is a
+  deformation of the system, a displacement of its parts relative to one another. Positions of
+  particles, lengths of rods, the position of a piston and the volume of a gas are
+  d-coordinates.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The "d" is for deformation. The test is geometric: if you can change the variable only by
+    moving bits of the system relative to each other, it is a d-coordinate. Pressure, hotness or
+    magnetisation are not of this kind: they can change while every part stays put. Moving a
+    piston really deforms the gas, not just the cylinder, because portions of the gas are displaced
+    relative to one another (Note 2).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A triangle of three particles joined by elastic rods lies flat on a table with one particle
+    pinned. The free two particles have two position coordinates each, so 4 d-coordinates fix the
+    configuration. The three rod lengths are also d-coordinates, but they are not all independent
+    of the four positions; any 4 independent ones will do. For the gas in a cylinder there is
+    exactly one: the piston position, or equivalently the volume $V$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-dc">
+      <div class="controls" id="w-dc-q">
+        <button data-q="0">length of a rod</button>
+        <button data-q="1">volume of the gas</button>
+        <button data-q="2">pressure of the gas</button>
+        <button data-q="3">height of a particle</button>
+        <button data-q="4">how hot the gas feels</button>
+        <button data-q="5">angle of the stirrer</button>
+      </div>
+      <div class="readout" id="w-dc-out">Click a variable to test whether it is a d-coordinate.</div>
+    </div>
+  </details>
+</div>
 
-<figure class="interactive" id="fig-hcoord">
+<figure class="interactive" id="fig-mechanical" data-title="A mechanical system">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Particles joined by elastic rods on a table; three particles can be dragged"></svg>
+  <div class="controls">
+    <button id="mc-reset">Back to rest shape</button>
+    <button id="mc-copy">Build an identical copy</button>
+  </div>
+  <div class="readout" id="mc-readout"></div>
+  <figcaption>Buchdahl's prototype of a mechanical system. The three dark particles are pinned to the
+  table; drag the three blue ones. Rods turn orange when stretched and blue when compressed relative
+  to their natural length. The readout tracks two possible d-coordinates, the height $x_1$ of the top
+  particle and the length $x_2$ of one rod. "Build an identical copy" places a twin in the same
+  configuration: nothing whatever distinguishes the two, which is what makes the system
+  mechanical.</figcaption>
+</figure>
+
+<p>The decisive property is this: two identically built systems of this kind that happen to be in
+the same configuration cannot be told apart in any respect. Buchdahl makes this the defining
+property of the whole class.</p>
+
+<div class="box quote" id="def-mechanical-system" data-term="mechanical system"
+     data-aliases="mechanical systems">
+  <div class="box-title">Mechanical system</div>
+  <p class="q">a system is mechanical if all relevant information about its equilibria is contained
+  merely in the values of a set of d-coordinates.</p>
+  <span class="cite">Buchdahl, Lecture 2</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Give the configuration and you have said everything there is to say about the equilibrium:
+    forces in the rods, stored elastic energy, all of it follows. The definition is about equilibria
+    only; how the system moves between them (its dynamics) is deliberately left aside. The next
+    section shows a system for which the configuration is not enough.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Two identical steel springs, each stretched to 12 cm from a natural length of 10 cm (and
+    perfectly elastic), pull with the same force and store the same energy; measuring either tells you
+    nothing new about the other. The spring is mechanical with one d-coordinate, its length. Two
+    identical gas cylinders with pistons at the same mark, by contrast, may push with different
+    forces.</p>
+  </details>
+</div>
+
+<h2 id="sec-the-sample-system-a-gas-in-a-cylinder">The sample system: a gas in a cylinder</h2>
+<p>The running example of the whole course is a gas in a cylinder, closed permanently at one end
+and by a movable piston at the other, with a stirrer that can be turned from outside. Only the gas is
+"the system"; the cylinder, piston and stirrer are surroundings. Moving the piston deforms the gas,
+so there is one d-coordinate $x$, for instance the volume $V$, and no second independent one.</p>
+
+<div class="box def" id="def-sample-system" data-term="sample system" data-aliases="sample systems">
+  <div class="box-title">The sample system</div>
+  <p>A gas in a cylinder closed by a movable piston, with a stirrer that can be worked from outside.
+  The gas alone is the system. Its single d-coordinate $x$ fixes the piston position (conveniently
+  $x=V$); the stirrer lets the surroundings do work on the gas without changing $x$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Two features make it the perfect test case. The piston gives a mechanical way to deform the
+    gas; the stirrer gives a mechanical way to do work on it without deforming it. Most of the
+    first half of the course (irreversibility, entropy, energy, heat) is first worked out on this
+    one system and then generalised.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A cylinder of cross-section $20\ \text{cm}^2$ holds gas behind a piston 15 cm from the closed
+    end, so $V=300\ \text{cm}^3$. Pushing the piston in by 3 cm changes $x$ to $V=240\ \text{cm}^3$:
+    a deformation. Turning the stirrer fifty times changes no length at all, so $x$ stays $300\
+    \text{cm}^3$, yet afterwards the cylinder is warmer and the gas pushes harder on the piston.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ss">
+      <svg viewBox="0 0 420 170" role="img" aria-label="The sample system; click a part to see whether it belongs to the system"></svg>
+      <div class="readout" id="w-ss-out">Click a part of the apparatus.</div>
+    </div>
+  </details>
+</div>
+
+<p>Yet $V$ alone does not fix the equilibrium: at the same piston position the cylinder may burn
+your fingers one day and not the next. Two identical sample systems in the same configuration can
+therefore differ, which is exactly what a mechanical system cannot do. A variable of another kind
+must be added.</p>
+
+<div class="box quote" id="def-h-coordinate" data-term="h-coordinate" data-aliases="h-coordinates">
+  <div class="box-title">h-coordinate</div>
+  <p class="q">Clearly at least one other variable which is not a d-coordinate must be introduced. I
+  shall call any such variable an h-coordinate.</p>
+  <span class="cite">Buchdahl, Lecture 2</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>An h-coordinate is defined negatively: it is any variable that is <em>not</em> a deformation
+    coordinate but is needed, with the d-coordinates, to single out the equilibrium. Nothing fixes
+    which variable to use. For the gas the pressure $P$ will do, but so will any variable that
+    together with $V$ labels the equilibria one-to-one (Problem 2.1). Later, once temperature is
+    defined, it is the most familiar choice.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Is $h=PV$ an acceptable h-coordinate for the gas? Given $V=2$ and $h=6$ we recover $P=h/V=3$,
+    and different equilibria at the same $V$ have different $P$ and hence different $h$. Yes. Is
+    $h=(P-3)^2$? At $V=2$ both $P=2$ and $P=4$ give $h=1$, so two different equilibria get the same
+    label. No.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-hc">
+      <svg viewBox="0 0 420 200" role="img" aria-label="A candidate h-coordinate plotted against pressure at fixed volume"></svg>
+      <div class="controls" id="w-hc-f">
+        <button data-f="0" class="primary">$\sqrt P$</button>
+        <button data-f="1">$PV$</button>
+        <button data-f="2">$P-V$</button>
+        <button data-f="3">$(P-3)^2$</button>
+        <button data-f="4">$\sin P$</button>
+        <button data-f="5">$V^2$</button>
+      </div>
+      <div class="controls"><label>Fixed $V$ <input type="range" id="w-hc-v" min="0.5" max="3" step="0.01" value="1.5"><span class="val"></span></label></div>
+      <div class="readout" id="w-hc-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-hcoord" data-title="Same d-coordinate, different states">
   <svg id="svg-hcoord" viewBox="0 0 640 330" role="img" aria-label="Two identical cylinders at the same piston position, and their states plotted in a plane of V against a chosen h-coordinate"></svg>
   <div class="controls">
     <label>Piston position $V$
@@ -74,18 +217,66 @@ one-to-one is just as good (for example $1/P$, $\ln P$ or $PV$).</p>
   the picture is relabelled, but distinct states stay distinct.</figcaption>
 </figure>
 
-<div class="box quote"><div class="box-title">Definition (thermodynamic system)</div>
-A thermodynamic system is a system whose equilibria are specified by the values of a finite
-number n of coordinates (i.e. variables) at least one of which is an h-coordinate.
-<span class="cite">Buchdahl, Lecture 2</span></div>
+<div class="box quote" id="def-thermodynamic-system" data-term="thermodynamic system"
+     data-aliases="thermodynamic systems">
+  <div class="box-title">Thermodynamic system</div>
+  <p class="q">A thermodynamic system is a system whose equilibria are specified by the values of a
+  finite number n of coordinates (i.e. variables) at least one of which is an h-coordinate.</p>
+  <span class="cite">Buchdahl, Lecture 2</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>Two requirements: <em>finitely many</em> coordinates, and <em>at least one</em> that is not a
+    deformation coordinate. The first rules out substances with memory; the second is what separates
+    thermodynamics from mechanics. Like the definition of a mechanical system, it speaks only of
+    equilibria.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A rubber band hanging from a hook: its length $L$ is a d-coordinate, but at the same $L$ it can
+    be cool or warm (stretch it fast and touch it to your lips), and the tension differs. Length and
+    tension together fix its equilibrium, so it is a thermodynamic system with $n=2$, one
+    d-coordinate and one h-coordinate (if, like a good rubber, it shows no noticeable memory of
+    earlier stretching).</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ts">
+      <div class="controls" id="w-ts-q">
+        <button data-q="0">rods and particles</button>
+        <button data-q="1">gas in a cylinder</button>
+        <button data-q="2">rubber band</button>
+        <button data-q="3">magnetised iron</button>
+        <button data-q="4">gas being stirred fast</button>
+      </div>
+      <div class="readout" id="w-ts-out">Pick a system: is it mechanical, thermodynamic, or neither?</div>
+    </div>
+  </details>
+</div>
 
-<h2>What the definition excludes</h2>
-<p>The word <em>finite</em> carries real weight. A substance whose present properties depend
-on its past history cannot be described by finitely many coordinates, because there are
-infinitely many possible histories. Magnetised iron is the classic case (Problem 2.2): at
-one and the same applied field its magnetisation depends on how the field got there.</p>
+<h2 id="sec-what-the-definition-excludes">What the definition excludes</h2>
+<p>The word <em>finite</em> carries real weight. A substance whose present properties depend on its
+past history cannot be described by finitely many coordinates, because there are infinitely many
+possible histories.</p>
 
-<figure class="interactive" id="fig-hyst">
+<div class="box def" id="def-hysteresis" data-term="hysteresis"
+     data-aliases="history dependence|history-dependent|memory effects">
+  <div class="box-title">Hysteresis (history dependence)</div>
+  <p>A substance shows hysteresis if its properties at a given moment depend not only on the present
+  values of its coordinates but on how they got there. Such substances are not thermodynamic
+  systems in Buchdahl's sense.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>To predict a history-dependent sample you would need to know its past, and the possible pasts
+    form an infinite variety; no finite list of coordinates can encode them all. Excluding them is a
+    real restriction, not a technicality: magnets, some plastics and many biological materials fall
+    outside the theory as it stands.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Problem 2.2: a block of iron on which work can be done by compressing it and by an applied
+    magnetic field. Bring the field up to a large value and back to zero and the iron stays
+    magnetised; bring it down to a large negative value and back to zero and it is magnetised the
+    other way. Same field, same volume, different magnetisation: iron is not a thermodynamic system,
+    let alone a standard one.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-hyst" data-title="Hysteresis: history matters">
   <svg id="svg-hyst" viewBox="0 0 640 330" role="img" aria-label="Magnetisation against applied field with hysteresis"></svg>
   <div class="controls">
     <label>Applied field $H$
@@ -102,28 +293,109 @@ one and the same applied field its magnetisation depends on how the field got th
   finite set of companions) does not fix the state.</figcaption>
 </figure>
 
-<h2>Standard systems</h2>
-<p>To keep the theory transparent Buchdahl adds further restrictions, often taken for
-granted silently elsewhere. A <strong>standard system</strong> is a thermodynamic system
-that also satisfies:</p>
-<ul>
-  <li>exactly <em>one</em> of its $n$ coordinates is an h-coordinate, the other $n-1$ being
-  d-coordinates;</li>
-  <li>surface tension is negligible (true for a large enough system);</li>
-  <li>long-range interactions between its parts are negligible (false for, say, a
-  self-gravitating star);</li>
-  <li>when a d-coordinate $x_k$ changes slowly by a small $\delta x_k$, the work done
-  <em>by</em> the system is proportional to it, $\delta W = P_k\,\delta x_k$, with $P_k$ a
-  function of the coordinates alone.</li>
-</ul>
-<p>The functions $P_1,\dots,P_{n-1}$ are the <strong>generalized forces</strong>. For the gas,
-$x=V$ and the force is the pressure, $\delta W = P\,\delta V$. The sample system is a standard
-system with $n=2$. A crude model of a standard system with $n$ coordinates is $n-1$ gas
-cylinders in mutual (metallic) contact: each contributes a d-coordinate, and one pressure
-serves as the single h-coordinate.</p>
-<p>Finally, a gas might be a reacting mixture. The extra variables describing its chemical
-make-up do not enter the way the system interacts with its surroundings, so Buchdahl
-postpones them until Lecture 8.</p>
+<h2 id="sec-standard-systems">Standard systems</h2>
+<p>To keep the theory transparent Buchdahl adds further restrictions, often taken for granted
+silently elsewhere.</p>
+
+<div class="box def" id="def-standard-system" data-term="standard system" data-aliases="standard systems">
+  <div class="box-title">Standard system</div>
+  <p>A thermodynamic system for which, in addition: (i) exactly one of its $n$ coordinates is an
+  h-coordinate, the other $n-1$ being d-coordinates; (ii) surface tension is negligible; (iii)
+  long-range interactions between its parts are negligible; (iv) when a d-coordinate $x_k$ changes
+  slowly by a small amount $\delta x_k$, the work done <em>by</em> the system is
+  $\delta W=P_k\,\delta x_k$, with $P_k$ a function of the coordinates alone.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Each condition removes a complication. One h-coordinate keeps the "thermal" side
+    one-dimensional. No surface tension (true for any large enough sample) means the work does not
+    depend on the shape of the boundary. No long-range forces means parts can be moved about
+    relative to each other without changing anything, so systems can be combined simply. Condition
+    (iv) makes slow work a simple sum of force times displacement. Most systems in elementary
+    thermodynamics are standard, though this is rarely said.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Problem 2.3. Salt water in a cylinder: all four conditions hold, standard. A raindrop: surface
+    tension is essential (fails ii). The moon: self-gravitation matters (fails iii), quite apart
+    from not being in equilibrium. A mixture of hydrogen and oxygen: it depends; if compression can
+    make it react, its state depends on its history, and on a long time scale it is not in
+    equilibrium at all, so only in special circumstances is it standard.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-sd">
+      <div class="controls" id="w-sd-p">
+        <button data-p="0" class="primary">salt water</button>
+        <button data-p="1">raindrop</button>
+        <button data-p="2">the moon</button>
+        <button data-p="3">iron in a field</button>
+        <button data-p="4">two gases, adiabatic walls</button>
+      </div>
+      <div class="controls" id="w-sd-c">
+        <label><input type="checkbox" id="w-sd-0"> thermodynamic system</label>
+        <label><input type="checkbox" id="w-sd-1"> one h-coordinate</label>
+        <label><input type="checkbox" id="w-sd-2"> no surface tension</label>
+        <label><input type="checkbox" id="w-sd-3"> no long-range forces</label>
+        <label><input type="checkbox" id="w-sd-4"> $\delta W=P_k\,\delta x_k$</label>
+      </div>
+      <div class="readout" id="w-sd-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box quote" id="def-generalized-force" data-term="generalized force"
+     data-aliases="generalized forces|generalised force|generalised forces">
+  <div class="box-title">Generalized forces</div>
+  <p class="q">The functions P<sub>1</sub>, …, P<sub>n−1</sub> are called the (generalized) forces of
+  the system.</p>
+  <span class="cite">Buchdahl, Lecture 2</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>$P_k$ is the ratio $\delta W/\delta x_k$ for a slow, small change of the $k$-th d-coordinate, and
+    by condition (iv) it depends only on the present state. It is a "force" in the generalised sense
+    that its product with the displacement $\delta x_k$ is work. If several d-coordinates change
+    together, slowly and by small amounts, the contributions add:
+    $\delta W=\sum_{k=1}^{n-1}P_k\,\delta x_k$. Sign convention: $W$ is work done <em>by</em> the
+    system.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For the gas with $x=V$, the generalized force is the pressure: $\delta W=P\,\delta V$. Gas at
+    $P=2.0\times10^5$ Pa expanding slowly by $\delta V=5\ \text{cm}^3=5\times10^{-6}\ \text{m}^3$ does
+    work $\delta W=1.0$ J on the piston. For a stretched wire with $x=L$ the generalized force is
+    minus the tension: lengthening the wire by $\delta L$ against tension $\tau$ means the wire does
+    work $-\tau\,\delta L$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-gf">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Pressure against volume with the exact work and the linear estimate for a small volume change"></svg>
+      <div class="controls"><label>$\delta V$ <input type="range" id="w-gf-d" min="-0.6" max="0.6" step="0.005" value="0.3"><span class="val"></span></label></div>
+      <div class="readout" id="w-gf-out"></div>
+    </div>
+  </details>
+</div>
+
+<p>The sample system is a standard system with $n=2$. A rough model of a standard system with $n$
+coordinates is $n-1$ sample systems whose metal cylinders touch one another: each contributes a
+d-coordinate, and a single h-coordinate (the pressure in any one cylinder) completes the
+description, because the cylinders in contact are not independent in their non-mechanical
+properties. Sometimes a non-standard system can be reduced to standard ones; allowing for surface
+tension, for instance, is not difficult.</p>
+
+<figure class="interactive" id="fig-standard-model" data-title="A model with n coordinates">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Several gas cylinders, in thermal contact or separated by adiabatic walls; pistons can be dragged"></svg>
+  <div class="controls">
+    <button id="sm-add">Add cylinder</button>
+    <button id="sm-rem">Remove cylinder</button>
+    <button id="sm-stir">Stir cylinder 1</button>
+    <button id="sm-walls" class="primary">Walls: metal, touching</button>
+  </div>
+  <div class="readout" id="sm-readout"></div>
+  <figcaption>Drag the pistons: each cylinder adds one d-coordinate. Then stir cylinder 1. With metal
+  walls in contact the extra "hotness" spreads to every cylinder, so one h-coordinate still fixes the
+  equilibrium. Switch the walls to adiabatic and stir again: now the cylinders warm independently and
+  each needs its own h-coordinate, so the system is not standard (compare Problem 3.5). Colours
+  indicate hotness, schematically.</figcaption>
+</figure>
+
+<p>Finally, a gas might be a reacting mixture, and a chemist would want its equilibrium composition.
+The extra variables describing its chemical make-up do not enter the way the system interacts with
+its surroundings, so Buchdahl postpones them until the foundations are laid.</p>
 
 <div class="box try"><div class="box-title">Try this</div>
 <p>1. For a gas, name an h-coordinate other than $P$.</p>
@@ -287,6 +559,276 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     demag(); trace = [[0, M()]]; draw();
   })();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WG = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+  const group = (sel, f) => {
+    const bs = document.querySelectorAll(sel + " button");
+    bs.forEach((b) => b.addEventListener("click", () => {
+      bs.forEach((x) => x.classList.toggle("primary", x === b));
+      f(b);
+    }));
+  };
+  // drag in raw SVG user coordinates
+  function dragSVG(node, svg, onMove) {
+    let on = false;
+    const pt = (e) => {
+      const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      const q = p.matrixTransform(svg.getScreenCTM().inverse());
+      return [q.x, q.y];
+    };
+    node.classList.add("handle");
+    node.addEventListener("pointerdown", (e) => { on = true; if (node.setPointerCapture) node.setPointerCapture(e.pointerId); e.preventDefault(); });
+    node.addEventListener("pointermove", (e) => { if (on) { const [x, y] = pt(e); onMove(x, y); } });
+    const off = () => { on = false; };
+    node.addEventListener("pointerup", off);
+    node.addEventListener("pointercancel", off);
+  }
+
+  /* ---------- quiz: is it a d-coordinate? ---------- */
+  WG("w-dc", () => {
+    const out = document.getElementById("w-dc-out");
+    const A = [
+      [1, "Yes. Changing a rod's length means moving its end particles relative to each other: a deformation."],
+      [1, "Yes. The volume changes only when the piston moves, and then portions of the gas are displaced relative to one another (Note 2)."],
+      [0, "No. At fixed volume the pressure can be raised by stirring, and when the gas has settled no part of it has been displaced. A variable like this is a candidate h-coordinate."],
+      [1, "Yes. Raising or lowering a free particle moves it relative to the pinned ones."],
+      [0, "No. Hotness can change while the configuration stays exactly the same. Such variables are what Buchdahl calls h-coordinates."],
+      [0, "Neither. The stirrer belongs to the surroundings, so its angle is not a coordinate of the gas at all."],
+    ];
+    group("#w-dc-q", (b) => {
+      const [ok, txt] = A[+b.dataset.q];
+      out.innerHTML = (ok ? `<span class="ok">d-coordinate.</span> ` : `<span class="bad">Not a d-coordinate.</span> `) + txt;
+    });
+  });
+
+  /* ---------- figure: rods and particles ---------- */
+  WG("fig-mechanical", () => {
+    const svg = document.querySelector("#fig-mechanical svg"), read = document.getElementById("mc-readout");
+    const TABLE = 270;
+    const rest = { A: [70, TABLE], B: [230, TABLE], C: [430, TABLE], D: [140, 165], E: [330, 140], F: [235, 55] };
+    let P = JSON.parse(JSON.stringify(rest)), twin = false;
+    const rods = [["A", "D"], ["B", "D"], ["D", "E"], ["B", "E"], ["C", "E"], ["D", "F"], ["E", "F"]];
+    const len = (Q, a, b) => Math.hypot(Q[a][0] - Q[b][0], Q[a][1] - Q[b][1]);
+    const nat = rods.map(([a, b]) => len(rest, a, b));
+    const layer = BK.el("g", {}, svg), twinG = BK.el("g", {}, svg), hG = BK.el("g", {}, svg);
+    const hs = {};
+    ["D", "E", "F"].forEach((k) => {
+      const g = BK.el("g", {}, hG);
+      BK.el("circle", { r: 18, class: "hit" }, g);
+      BK.el("circle", { r: 8, class: "f-blue dot" }, g);
+      BK.el("text", { x: 11, y: -10, text: k, "font-weight": 600 }, g);
+      hs[k] = g;
+      dragSVG(g, svg, (x, y) => { P[k] = [BK.num.clamp(x, 20, 450), BK.num.clamp(y, 20, TABLE - 12)]; draw(); });
+    });
+    function drawFrame(g, Q, s, ox, oy, labels) {
+      const T = (p) => [ox + s * p[0], oy + s * p[1]];
+      BK.el("rect", { x: ox + s * 20, y: oy + s * TABLE, width: s * 440, height: s * 14, class: "tablefill" }, g);
+      BK.el("line", { x1: ox + s * 20, x2: ox + s * 460, y1: oy + s * TABLE, y2: oy + s * TABLE, class: "axis" }, g);
+      rods.forEach(([a, b], i) => {
+        const L = len(Q, a, b), r = L / nat[i];
+        const [x1, y1] = T(Q[a]), [x2, y2] = T(Q[b]);
+        BK.el("line", { x1, y1, x2, y2, class: "rod" + (r > 1.01 ? " str" : r < 0.99 ? " cmp" : ""), "stroke-width": s * 4 }, g);
+      });
+      ["A", "B", "C"].forEach((k) => { const [x, y] = T(Q[k]); BK.el("circle", { cx: x, cy: y, r: s * 7, class: "f-text" }, g); BK.el("circle", { cx: x, cy: y, r: s * 2.5, class: "f-surface" }, g); if (labels) BK.el("text", { x: x - 4, y: y + 22, text: k, class: "muted" }, g); });
+      if (!labels) ["D", "E", "F"].forEach((k) => { const [x, y] = T(Q[k]); BK.el("circle", { cx: x, cy: y, r: s * 8, class: "f-blue" }, g); });
+    }
+    function draw() {
+      BK.clear(layer); BK.clear(twinG);
+      drawFrame(layer, P, 1, 0, 0, true);
+      // coordinate x1: height of F; x2: length of rod D-E
+      BK.el("line", { x1: P.F[0], x2: P.F[0], y1: P.F[1] + 10, y2: TABLE, class: "curve c-purple dashed", "stroke-width": 1.5 }, layer);
+      BK.el("text", { x: P.F[0] + 6, y: TABLE - 12, text: "x₁", class: "f-purple", "font-weight": 600 }, layer);
+      const mx = (P.D[0] + P.E[0]) / 2, my = (P.D[1] + P.E[1]) / 2, dl = Math.max(1, len(P, "D", "E"));
+      const nx = -(P.E[1] - P.D[1]) / dl, ny = (P.E[0] - P.D[0]) / dl;
+      BK.el("text", { x: mx - 16 * nx - 6, y: my - 16 * ny + 5, text: "x₂", "font-weight": 600, class: "f-green" }, layer);
+      Object.keys(hs).forEach((k) => hs[k].setAttribute("transform", `translate(${P[k][0].toFixed(1)},${P[k][1].toFixed(1)})`));
+      if (twin) { drawFrame(twinG, P, 0.36, 462, 70, false); BK.el("text", { x: 470, y: 64, text: "identical copy", class: "muted", "font-size": 12 }, twinG); }
+      const x1 = (TABLE - P.F[1]) / 10, x2 = len(P, "D", "E") / 10;
+      const nStr = rods.filter(([a, b], i) => len(P, a, b) / nat[i] > 1.01).length, nCmp = rods.filter(([a, b], i) => len(P, a, b) / nat[i] < 0.99).length;
+      read.innerHTML = `$x_1=${x1.toFixed(2)}$, $x_2=${x2.toFixed(2)}$ (arbitrary units). Rods stretched: ${nStr}, compressed: ${nCmp}. ` +
+        `Six independent d-coordinates (the two position coordinates of each free particle) fix the configuration, and with it every rod force. ` +
+        (twin ? `<span class="ok">The copy in the same configuration is indistinguishable from the original.</span>` : ``);
+      BK.renderMath(read);
+    }
+    document.getElementById("mc-reset").addEventListener("click", () => { P = JSON.parse(JSON.stringify(rest)); draw(); });
+    document.getElementById("mc-copy").addEventListener("click", (e) => { twin = !twin; e.currentTarget.textContent = twin ? "Remove the copy" : "Build an identical copy"; draw(); });
+    draw();
+  });
+
+  /* ---------- widget: what belongs to the sample system ---------- */
+  WG("w-ss", () => {
+    const svg = document.querySelector("#w-ss svg"), out = document.getElementById("w-ss-out");
+    const info = {
+      gas: [1, "The gas: this, and only this, is the system."],
+      cyl: [0, "The cylinder walls: part of the surroundings. They hold the gas but are not the system."],
+      pis: [0, "The piston: surroundings. Its position is the system's d-coordinate $x$, but the piston itself is not part of the system."],
+      sti: [0, "The stirrer: surroundings. It lets the outside do work on the gas without changing $x$."],
+    };
+    let sel = "";
+    function draw() {
+      BK.clear(svg);
+      const g = (k) => { const e = BK.el("g", { class: "hot" + (sel === k ? " sel" : "") }, svg); e.addEventListener("click", () => { sel = k; draw(); show(); }); return e; };
+      const gg = g("gas"); BK.el("rect", { x: 32, y: 42, width: 228, height: 96, class: "gas", opacity: sel === "gas" ? 0.55 : 0.25 }, gg);
+      const gc = g("cyl"); BK.el("path", { d: "M330,36 L26,36 L26,144 L330,144", class: "wallpath" + (sel === "cyl" ? " on" : ""), "stroke-width": 8 }, gc);
+      const gp = g("pis"); BK.el("rect", { x: 260, y: 40, width: 14, height: 100, class: "piston" + (sel === "pis" ? " on" : "") }, gp); BK.el("rect", { x: 274, y: 82, width: 120, height: 14, class: "piston" + (sel === "pis" ? " on" : "") }, gp);
+      const gs = g("sti"); BK.el("line", { x1: 100, x2: 100, y1: 6, y2: 112, class: "paddle" + (sel === "sti" ? " on" : "") }, gs); BK.el("rect", { x: 74, y: 106, width: 52, height: 12, class: "piston" + (sel === "sti" ? " on" : "") }, gs);
+      BK.el("text", { x: 150, y: 96, text: "gas", class: "muted" }, svg);
+      BK.el("text", { x: 404, y: 94, text: "x", "font-style": "italic" }, svg);
+    }
+    function show() { const [ok, t] = info[sel]; out.innerHTML = (ok ? `<span class="ok">System.</span> ` : `<span class="bad">Not the system.</span> `) + t; BK.renderMath(out); }
+    draw();
+  });
+
+  /* ---------- widget: test a candidate h-coordinate ---------- */
+  WG("w-hc", () => {
+    const svg = document.querySelector("#w-hc svg"), out = document.getElementById("w-hc-out");
+    const C = [
+      { f: (P) => Math.sqrt(P), lab: "√P", y: [0, 2.6] },
+      { f: (P, V) => P * V, lab: "PV", y: [0, 18.5] },
+      { f: (P, V) => P - V, lab: "P − V", y: [-3, 6] },
+      { f: (P) => (P - 3) * (P - 3), lab: "(P − 3)²", y: [0, 9.5] },
+      { f: (P) => Math.sin(P), lab: "sin P", y: [-1.1, 1.1] },
+      { f: (P, V) => V * V, lab: "V²", y: [0, 9.5] },
+    ];
+    let k = 0, V = 1.5;
+    function draw() {
+      const c = C[k];
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 6], y: c.y, xlabel: "P", ylabel: "h = " + c.lab, margin: { l: 44, r: 14, t: 14, b: 32 }, axisAtZero: c.y[0] < 0 });
+      F.plot((P) => c.f(P, V), "c-blue", [0.2, 6]);
+      const Ps = BK.num.linspace(0.2, 6, 400), hs = Ps.map((P) => c.f(P, V));
+      let up = true, dn = true;
+      for (let i = 1; i < hs.length; i++) { if (!(hs[i] > hs[i - 1])) up = false; if (!(hs[i] < hs[i - 1])) dn = false; }
+      const ok = up || dn;
+      let msg;
+      if (ok) msg = `<span class="ok">Acceptable.</span> At $V=${V.toFixed(2)}$ each value of $h$ belongs to exactly one pressure, so $(V,h)$ labels the equilibria one-to-one.`;
+      else {
+        // find two pressures sharing a label
+        let pair = null;
+        for (let i = 0; i < Ps.length && !pair; i++) for (let j = i + 25; j < Ps.length; j++) if (Math.abs(hs[i] - hs[j]) < 0.01) { pair = [Ps[i], Ps[j]]; break; }
+        if (pair) [0, 1].forEach((q) => BK.el("circle", { cx: F.sx(pair[q]), cy: F.sy(c.f(pair[q], V)), r: 6, class: "f-red dot" }, F.layer));
+        msg = `<span class="bad">Not acceptable.</span> ` + (k === 5 ? `$V^2$ does not depend on $P$ at all: it is a function of the d-coordinate and cannot tell equilibria at the same volume apart.`
+          : `Different pressures${pair ? ` (e.g. $P=${pair[0].toFixed(2)}$ and $P=${pair[1].toFixed(2)}$, red)` : ""} get the same label, so two distinct equilibria would be confused.`);
+      }
+      out.innerHTML = msg; BK.renderMath(out);
+    }
+    group("#w-hc-f", (b) => { k = +b.dataset.f; draw(); });
+    BK.slider("w-hc-v", (v) => { V = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- quiz: mechanical, thermodynamic or neither ---------- */
+  WG("w-ts", () => {
+    const out = document.getElementById("w-ts-out");
+    const A = [
+      ["Mechanical", "ok", "Its equilibria are fixed by d-coordinates alone (positions and rod lengths); two copies in the same configuration are indistinguishable. No h-coordinate is needed, so it is not a thermodynamic system."],
+      ["Thermodynamic, $n=2$", "ok", "One d-coordinate ($V$) and one h-coordinate (e.g. $P$)."],
+      ["Thermodynamic, $n=2$", "ok", "Length is the d-coordinate; at the same length it can be warmer or cooler, so an h-coordinate (the tension, say) is needed too."],
+      ["Neither", "bad", "Its magnetisation depends on its history (hysteresis), which no finite set of coordinates can capture."],
+      ["Not in any state", "bad", "A gas in rapid turbulent motion is not in equilibrium, and the definitions speak only of equilibria. Once the stirring stops and it settles, it is the sample system again."],
+    ];
+    group("#w-ts-q", (b) => { const [v, c, t] = A[+b.dataset.q]; out.innerHTML = `<span class="${c}">${v}.</span> ${t}`; BK.renderMath(out); });
+  });
+
+  /* ---------- widget: standard-system checklist ---------- */
+  WG("w-sd", () => {
+    const out = document.getElementById("w-sd-out");
+    const names = ["it is a thermodynamic system at all", "exactly one h-coordinate", "negligible surface tension", "negligible long-range forces", "slow work of the form δW = P_k δx_k"];
+    const pre = [
+      [[1, 1, 1, 1, 1], "Salt water in a cylinder"],
+      [[1, 1, 0, 1, 1], "A raindrop"],
+      [[0, 1, 1, 0, 1], "The moon (not in equilibrium, and self-gravitating)"],
+      [[0, 1, 1, 1, 1], "A block of iron in a magnetic field (hysteresis)"],
+      [[1, 0, 1, 1, 1], "Two gases in separate adiabatic enclosures that touch (two h-coordinates)"],
+    ];
+    const box = [0, 1, 2, 3, 4].map((i) => document.getElementById("w-sd-" + i));
+    let label = pre[0][1];
+    function show() {
+      const v = box.map((b) => b.checked);
+      const fail = v.map((x, i) => (x ? null : names[i])).filter(Boolean);
+      out.innerHTML = `${label}: ` + (fail.length ? `<span class="bad">not a standard system</span>; fails: ${fail.join("; ")}.` : `<span class="ok">a standard system.</span>`);
+    }
+    function set(i) { pre[i][0].forEach((x, j) => { box[j].checked = !!x; }); label = pre[i][1]; show(); }
+    group("#w-sd-p", (b) => set(+b.dataset.p));
+    box.forEach((b) => b.addEventListener("change", () => { label = "Your system"; show(); }));
+    set(0);
+  });
+
+  /* ---------- widget: generalized force, work proportional to dx ---------- */
+  WG("w-gf", () => {
+    const svg = document.querySelector("#w-gf svg"), out = document.getElementById("w-gf-out");
+    const V0 = 1, P0 = 1, Pf = (V) => P0 * V0 / V;           // slow isothermal path, units with P0 V0 = 1
+    BK.slider("w-gf-d", (d) => {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.3, 1.8], y: [0, 2.6], xlabel: "V", ylabel: "P", margin: { l: 40, r: 14, t: 14, b: 32 } });
+      const a = Math.min(V0, V0 + d), b = Math.max(V0, V0 + d);
+      if (Math.abs(d) > 1e-9) {
+        const pts = BK.num.linspace(a, b, 40).map((V) => [V, Pf(V)]);
+        F.path([[a, 0], ...pts, [b, 0]], d > 0 ? "area" : "area-neg", true);
+        F.path([[a, 0], [a, P0], [b, P0], [b, 0]], "curve c-orange dashed", true).setAttribute("stroke-width", 1.4);
+      }
+      F.plot(Pf, "c-blue", [0.32, 1.8]);
+      BK.el("circle", { cx: F.sx(V0), cy: F.sy(P0), r: 6, class: "f-blue dot" }, F.layer);
+      const W = P0 * V0 * Math.log((V0 + d) / V0), est = P0 * d;
+      out.innerHTML = `Exact work done by the gas $W=\\int P\\,dV=${W.toFixed(4)}$; estimate $P\\,\\delta V=${est.toFixed(4)}$ (dashed rectangle). ` +
+        (Math.abs(d) < 1e-9 ? `Choose a non-zero $\\delta V$.` : `Ratio ${(W / est).toFixed(4)}: ` + (Math.abs(W / est - 1) < 0.02 ? `<span class="ok">for small $\\delta V$ the work is proportional to $\\delta V$</span>, with the pressure as the factor.` : `not yet small enough; shrink $\\delta V$.`));
+      BK.renderMath(out);
+    }, (v) => v.toFixed(3));
+  });
+
+  /* ---------- figure: n-1 cylinders model ---------- */
+  WG("fig-standard-model", () => {
+    const svg = document.querySelector("#fig-standard-model svg"), read = document.getElementById("sm-readout");
+    let k = 3, contact = true;
+    let pos = [0.55, 0.75, 0.4, 0.65], th = [1, 1, 1, 1];
+    const X0 = 40, X1 = 380, H = 52, GAP = 16;
+    const yOf = (i) => 18 + i * (H + GAP);
+    const lay = BK.el("g", {}, svg), hg = BK.el("g", {}, svg);
+    let hs = [];
+    function build() {
+      BK.clear(hg); hs = [];
+      for (let i = 0; i < k; i++) {
+        const g = BK.el("g", {}, hg);
+        BK.el("rect", { x: -10, y: 0, width: 26, height: H, class: "hit" }, g);
+        BK.el("rect", { x: 0, y: 0, width: 9, height: H, class: "piston" }, g);
+        dragSVG(g, svg, (x) => { pos[i] = BK.num.clamp((x - X0) / (X1 - X0), 0.2, 0.95); draw(); });
+        hs.push(g);
+      }
+    }
+    function draw() {
+      BK.clear(lay);
+      for (let i = 0; i < k; i++) {
+        const y = yOf(i), xp = X0 + pos[i] * (X1 - X0);
+        const op = BK.num.clamp(0.12 + 0.25 * (th[i] - 0.6), 0.1, 0.9);
+        BK.el("rect", { x: X0, y: y + 2, width: xp - X0, height: H - 4, class: "gas", opacity: op.toFixed(2) }, lay);
+        BK.el("path", { d: `M${X1 + 30},${y} L${X0},${y} L${X0},${y + H} L${X1 + 30},${y + H}`, class: contact ? "wallpath" : "wallpath thick", "stroke-width": contact ? 2.5 : 7 }, lay);
+        BK.el("rect", { x: xp + 9, y: y + H / 2 - 4, width: X1 + 50 - xp, height: 8, class: "piston" }, lay);
+        if (contact && i > 0) BK.el("rect", { x: X0, y: y - GAP + 2, width: X1 - X0 + 30, height: GAP - 4, class: "metal" }, lay);
+        const V = pos[i], P = th[i] / V;
+        BK.el("text", { x: X1 + 70, y: y + H / 2 + 5, text: `x${String.fromCharCode(8321 + i)} = ${V.toFixed(2)}   P = ${P.toFixed(2)}`, "font-size": 13 }, lay);
+        hs[i].setAttribute("transform", `translate(${xp.toFixed(1)},${y})`);
+      }
+      const h = contact ? 1 : k;
+      const std = contact || k === 1;
+      read.innerHTML = `${k} cylinder${k > 1 ? "s" : ""}: ${k} d-coordinate${k > 1 ? "s" : ""} and ${h} h-coordinate${h > 1 ? "s" : ""}, so $n=${k + h}$. ` +
+        (std ? `<span class="ok">A standard system</span>` + (k > 1 ? `: the cylinders share their hotness through the metal, so the pressure in any one cylinder (with the volumes) fixes the rest.` : `.`)
+             : `<span class="bad">Not a standard system</span>: separated by adiabatic walls, each cylinder's hotness is independent, so each needs its own h-coordinate.`);
+      BK.renderMath(read);
+    }
+    const eq = () => { if (contact) { const m = th.slice(0, k).reduce((s, v) => s + v, 0) / k; for (let i = 0; i < k; i++) th[i] = m; } };
+    document.getElementById("sm-add").addEventListener("click", () => { if (k < 4) { k++; th[k - 1] = contact ? th[0] : 1; build(); eq(); draw(); } });
+    document.getElementById("sm-rem").addEventListener("click", () => { if (k > 1) { k--; build(); draw(); } });
+    document.getElementById("sm-stir").addEventListener("click", () => {
+      if (contact) for (let i = 0; i < k; i++) th[i] += 0.4 / k; else th[0] += 0.4;
+      for (let i = 0; i < 4; i++) th[i] = Math.min(th[i], 3.5);
+      draw();
+    });
+    const wb = document.getElementById("sm-walls");
+    wb.addEventListener("click", () => { contact = !contact; wb.textContent = contact ? "Walls: metal, touching" : "Walls: adiabatic, separate"; eq(); draw(); });
+    build(); draw();
+  });
 });
 </script>
 </body>

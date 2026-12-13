@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 14 · The Canonical Ensemble · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 </head>
 <body data-lecture="14">
@@ -17,55 +18,288 @@
   $Z$, energy fluctuations, the equipartition theorem and Maxwell's velocity distribution.</p>
 </header>
 
-<h2>Translating the central relation</h2>
-<p>Consider a closed system $K$ in diathermic equilibrium with its surroundings, its volume (or
-each deformation coordinate) prescribed. The ensemble for this situation is called
-<strong>canonical</strong> (grand canonical if $K$ is open, next lecture). The guide is
-$T\,\delta S = \delta U + \delta W$, the distilled content of the Zeroth, First and Second Laws
-for reversible changes. Each term must become an ensemble mean:</p>
-<ul>
-  <li>$U$ is the mechanical energy, measured after a member is isolated:
-    $U = \bar H = \int H\varphi\,d\Gamma$.</li>
-  <li>In a quasi-static change of the coordinates the work done on a mechanical system equals
-    the change of its Hamiltonian: $\delta W = -\overline{\delta H}$.</li>
-  <li>$S$ cannot be an instantaneous property of one mechanical member; it must characterise the
-    ensemble as a whole. So $S = \bar w$ with $w$ a universal function of $\varphi$ alone.</li>
-</ul>
-<p>Inserting these and making the simplest <em>sufficient</em> assumptions (the bracket in the
-variational condition is independent of $p, q$; $\varphi'/\varphi$ is a constant) one is led
-to $A = F/T$ and, since $\varphi$ must not blow up as $H\to\infty$, to a negative constant,
-written $-1/k$ with $k > 0$, Boltzmann's constant:</p>
-<div class="box law"><div class="box-title">Canonical probability in phase</div>
-$$\varphi = a\,e^{(F-H)/kT},\qquad S = -k\,\overline{\ln(\varphi/a)} .$$</div>
-<p>Normalisation then <em>defines</em> the Helmholtz function through the
-<strong>canonical partition function</strong>:</p>
-$$e^{-F/kT} = a\int e^{-H/kT}\,d\Gamma \equiv Z,\qquad F = -kT\ln Z,$$
-$$P = kT\frac{\partial\ln Z}{\partial V},\qquad S = k\frac{\partial (T\ln Z)}{\partial T},\qquad U = kT^2\frac{\partial\ln Z}{\partial T}.$$
-<p>Given the Hamiltonian, the whole thermodynamics follows (however hard the integral). The
-constant $a$ may depend on the particle numbers; it is fixed in Lecture 15. Since $\varphi$
-depends on $p,q$ only through $H$, it is consistent with Liouville's theorem.</p>
+<h2 id="sec-the-starting-point">The starting point</h2>
+<p>The statistical formalism must contain the phenomenological theory. So the natural starting
+point is the central relation $T\,\delta S = \delta U + \delta W$, which condenses the Zeroth,
+First and Second Laws for reversible changes ($\delta W$ is the work done <em>by</em> $K$). It
+describes $K$ in diathermic equilibrium with its surroundings, its volume (or each deformation
+coordinate) prescribed.</p>
 
-<h2>Energy fluctuations</h2>
-<p>With $\beta = 1/kT$, $U = -\partial\ln Z/\partial\beta$ and
-$\overline{H^2} = Z^{-1}\partial^2 Z/\partial\beta^2$, so</p>
-$$(\delta U)^2 = \overline{H^2} - U^2 = \frac{\partial^2\ln Z}{\partial\beta^2} = kT^2C,$$
-<p>exactly the result of the phenomenological theory of Lecture 12.</p>
+<div class="box quote" id="def-canonical-ensemble" data-term="canonical ensemble"
+     data-aliases="canonical ensembles">
+  <div class="box-title">Canonical ensemble</div>
+  <p class="q">Such an ensemble is called canonical or grand canonical according as $K$ is closed
+  or open.</p>
+  <span class="cite">Buchdahl, Lecture 14</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>“Such an ensemble” is the representative ensemble of a $K$ that exchanges heat with its
+    surroundings at a given temperature, its deformation coordinates fixed. Every member has the
+    same volume and particle numbers but its own energy. This lecture treats the closed case;
+    Lecture 15 lets the particle numbers vary too.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A sealed steel cylinder of argon standing in a room at 293 K: a canonical ensemble. The
+    same cylinder with a porous wall to a large argon reservoir: grand canonical. The same
+    cylinder thermally insulated with a known energy: neither; that situation was modelled by the
+    quasi-uniform ensemble of Lecture 13.</p>
+  </details>
+</div>
 
-<h2>Equipartition</h2>
-<p>Let $x_i, x_j$ be any two dynamical variables, with $H\to\infty$ at both ends of the range
-of $x_j$. Writing $\partial H/\partial x_j\,\varphi = -kT\,\partial\varphi/\partial x_j$ and
-integrating by parts (the boundary term vanishes because $\varphi = 0$ there):</p>
-<div class="box law"><div class="box-title">General theorem of equipartition</div>
-$$\overline{x_i\frac{\partial H}{\partial x_j}} = \delta_{ij}\,kT .$$</div>
-<div class="box quote"><div class="box-title">Equipartition of energy</div>
-… if $x$ is any dynamical variable which enters into $H$ solely through an additive term
-$\tfrac12 g x^2$, where $g$ may depend on the other variables, then there is a corresponding
-contribution $\tfrac12 kT$ to $U$ …
-<span class="cite">Buchdahl, Lecture 14</span></div>
-<p>The general theorem holds for any term; only quadratic terms give exactly $\tfrac12 kT$.
-The next figure separates the two statements.</p>
+<h2 id="sec-energy-and-work-as-ensemble-means">Energy and work as ensemble means</h2>
 
-<figure class="interactive" id="fig-equi">
+<div class="box def" id="def-energy-and-work" data-term="work as an ensemble mean"
+     data-aliases="mechanical energy">
+  <div class="box-title">Energy and work as ensemble means</div>
+  <p>The internal energy is the mean of the Hamiltonian, and the work done by $K$ in a reversible
+  change is minus the mean change of the Hamiltonian:</p>
+  $$U = \bar H = \int H\varphi\,d\Gamma,\qquad \delta W = -\overline{\delta H}
+  = -\int(\delta H)\,\varphi\,d\Gamma .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>$U$ must be the conserved mechanical energy, and a measurement of a member's energy is made
+    after it has been isolated, so it reads $H$. For the work: when the constraints $x_i$ (volume,
+    say) of a mechanical system are varied, the work done on it equals the change of its
+    Hamiltonian, $\delta H = \sum(\partial H/\partial x_i)\delta x_i$, <em>provided</em> the
+    variation is made infinitely slowly. A reversible change is exactly that.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A particle bouncing in a one-dimensional box of length $L$ has energy $E = p^2/2m$ and,
+    for slow changes, $pL$ stays constant, so $E \propto L^{-2}$. Halving $L$ slowly multiplies
+    the energy by 4; the work done on it is $3E_0$. The force on the wall is
+    $-\partial H/\partial L = 2E/L$. Pushed in quickly, it ends with more energy than that: a fast, irreversible compression costs extra work.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-piston">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Mean energy of an ensemble of particles in a box against its length during compression"></svg>
+      <div class="controls">
+        <label>Piston speed / particle speed $=10^{x}$ <input type="range" id="w-pi-w" min="-2.5" max="0.5" step="0.1" value="-2"><span class="val"></span></label>
+        <button id="w-pi-go" class="primary">Compress to half</button>
+      </div>
+      <div class="readout" id="w-pi-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-entropy-as-a-mean-over-the-ensemble">Entropy as a mean over the ensemble</h2>
+
+<div class="box def" id="def-ensemble-entropy" data-term="entropy of an ensemble"
+     data-aliases="universal function of the probability in phase">
+  <div class="box-title">Entropy as the mean of a universal function of $\varphi$</div>
+  <p>The entropy is taken to be the ensemble mean $S = \bar w = \int\varphi\,w(\varphi)\,d\Gamma$
+  of a function $w$ of the probability in phase alone, the same function for every system. The
+  argument below fixes $w = -k\ln(\varphi/a)$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>A purely mechanical system has no instantaneous entropy, so $w$ cannot be a property of one
+    member at one time; it must characterise the ensemble as a whole, and $\varphi$ is what does
+    that. Inserting $U$, $\delta W$ and $S$ into the central relation, the $\delta H$ terms cancel
+    and one is left with $\int[(\varphi w)' - H/T]\,\delta\varphi\,d\Gamma = 0$ (the prime is
+    $d/d\varphi$). Entropy then measures how widely the ensemble is spread over phase space.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>With $a = 1$, an ensemble spread uniformly over an area $A$ of the $(q,p)$ plane has
+    $\varphi = h/A$ there and $S = k\ln(A/h)$; doubling the area adds $k\ln2$. A Gaussian spread
+    with widths $\sigma_q$, $\sigma_p$ has $S = k[1 + \ln(2\pi\sigma_q\sigma_p/h)]$: with
+    $\sigma_q\sigma_p = 10h$ that is $5.14k$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-entropy">
+      <svg viewBox="0 0 420 200" role="img" aria-label="An ensemble spread in the phase plane and its entropy"></svg>
+      <div class="controls">
+        <label>$\sigma_q$ <input type="range" id="w-en-sq" min="0.3" max="2" step="0.05" value="1"><span class="val"></span></label>
+        <label>$\sigma_p$ <input type="range" id="w-en-sp" min="0.3" max="2" step="0.05" value="1"><span class="val"></span></label>
+        <button id="w-en-g" class="primary">Gaussian</button>
+        <button id="w-en-u">uniform rectangle</button>
+      </div>
+      <div class="readout" id="w-en-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-the-canonical-distribution">The canonical distribution</h2>
+<p>Two merely <em>sufficient</em> assumptions finish the job. First, the bracket
+$(\varphi w)' - H/T$ is taken independent of $p,q$, equal to $-A$ say; then $\varphi$ is a function
+of $H/T - A$ alone. Second, the ratio $\varphi'/\varphi$ (derivative with respect to $H/T - A$) is
+taken constant, since otherwise normalisation would add a differential relation that has no
+phenomenological meaning. Comparing what remains with $\delta(F/T) = -\delta W/T - U\,\delta T/T^2$
+identifies $A = F/T$. Since $\varphi$ must not blow up as $H\to\infty$, the constant is negative,
+written $-1/k$:</p>
+
+<div class="box law" id="def-canonical-distribution" data-term="canonical distribution"
+     data-aliases="canonical probability in phase|boltzmann's constant|boltzmann factor">
+  <div class="box-title">Canonical probability in phase</div>
+  $$\varphi = a\,e^{(F-H)/kT},\qquad S = -k\,\overline{\ln(\varphi/a)} ,$$
+  <p>with $k > 0$ a universal constant (Boltzmann's constant) and $a$ a constant that may depend
+  on the particle numbers.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The probability of a phase falls off exponentially with its energy, on the scale $kT$.
+    Averaging $\ln(\varphi/a) = (F - H)/kT$ gives $-k\overline{\ln(\varphi/a)} = (U - F)/T = S$,
+    as it must. Because $\varphi$ depends on $p,q$ only through $H$, it is stationary by
+    Liouville's theorem. Buchdahl stresses that every step rested on a sufficient assumption, so
+    experiment must vindicate the result. (A harmless mismatch by the constant $k$ between
+    $(\varphi w)'$ and $H/T - A$ is absorbed into $A$.)</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At 300 K, $kT = 0.0259\,$eV. Two phases whose energies differ by $0.1\,$eV occur with
+    relative probability $e^{-0.1/0.0259} = 0.021$. For a single oscillator,
+    $\varphi \propto e^{-(p^2+q^2)/2kT}$ (with $m = \omega = 1$) is a round Gaussian cloud of width
+    $(kT)^{1/2}$ in each direction, and $\bar H = kT$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-cloud">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Canonical ensemble of oscillators in the phase plane and the distribution of their energies"></svg>
+      <div class="controls">
+        <label>$kT$ <input type="range" id="w-cl-kt" min="0.1" max="2" step="0.05" value="0.5"><span class="val"></span></label>
+        <button id="w-cl-new">New sample</button>
+      </div>
+      <div class="readout" id="w-cl-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-the-partition-function">The partition function</h2>
+
+<div class="box def" id="def-partition-function" data-term="partition function"
+     data-aliases="canonical partition function|partition functions">
+  <div class="box-title">Canonical partition function</div>
+  <p>Normalisation of $\varphi$ defines the Helmholtz function through</p>
+  $$Z \equiv a\int e^{-H/kT}\,d\Gamma = e^{-F/kT},\qquad F = -kT\ln Z ,$$
+  $$P = kT\frac{\partial\ln Z}{\partial V},\qquad S = k\frac{\partial (T\ln Z)}{\partial T},\qquad U = kT^2\frac{\partial\ln Z}{\partial T}.$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Given the Hamiltonian, which encodes the microscopic structure, the whole thermodynamics
+    follows from one integral, however hard it may be in practice. For other deformation
+    coordinates $P_i = kT\,\partial\ln Z/\partial x_i$. The constant $a$ can depend on the particle
+    numbers; extensivity would suggest $a = (N/\gamma)^{-N}$, but Buchdahl fixes it differently in
+    Lecture 15.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Ideal gas of $N$ atoms in volume $V$: the momentum integrals are Gaussian and the position
+    integrals give $V^N$, so $Z = a[(2\pi mkT/h^2)^{3/2}V]^N$. Then $P = NkT/V$,
+    $U = \tfrac32NkT$ and $C = \tfrac32Nk$. In a tall column under gravity the extra factor
+    $\int_0^L e^{-mgz/kT}dz$ gives a density falling off over $\ell = kT/mg$, about 9.1 km for
+    nitrogen at 300 K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-column">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Density profile of a gas column under gravity and the force on its lid"></svg>
+      <div class="controls">
+        <label>Column height $L/\ell$ <input type="range" id="w-co-l" min="0.05" max="6" step="0.05" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-co-out"></div>
+    </div>
+  </details>
+</div>
+
+<h2 id="sec-energy-fluctuations">Energy fluctuations</h2>
+<p>In a canonical ensemble the energy is the one extensive quantity not fixed from the outset.</p>
+
+<div class="box law" id="def-canonical-energy-fluctuation" data-kind="Result" data-term="canonical energy fluctuation"
+     data-aliases="energy fluctuation in the canonical ensemble">
+  <div class="box-title">Energy fluctuations in the canonical ensemble</div>
+  <p>With $\beta = 1/kT$,</p>
+  $$(\delta U)^2 = \overline{H^2} - U^2 = \frac{\partial^2\ln Z}{\partial\beta^2} = kT^2C .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>Since $Z = a\int e^{-\beta H}d\Gamma$, each $\beta$-derivative of $Z$ brings down a factor
+    $-H$: $U = -Z^{-1}\partial Z/\partial\beta$ and $\overline{H^2} = Z^{-1}\partial^2Z/\partial\beta^2$.
+    The result is exactly the phenomenological $\delta U = (kC)^{1/2}T$ of Lecture 12, now with $k$
+    identified as Boltzmann's constant. As $U$ and $C$ grow with size, $\delta U/U \propto N^{-1/2}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For $N$ monatomic ideal-gas atoms, $C = \tfrac32Nk$ and $U = \tfrac32NkT$, so
+    $\delta U/U = (2/3N)^{1/2}$: 0.082 for 100 atoms, 0.0026 for $10^5$ atoms.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-efl">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Histogram of sampled energies of canonical ensemble members"></svg>
+      <div class="controls">
+        <label>Atoms $N = 10^{x}$ <input type="range" id="w-ef-n" min="0" max="2.5" step="0.05" value="1"><span class="val"></span></label>
+        <button id="w-ef-new">New sample</button>
+      </div>
+      <div class="readout" id="w-ef-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-peak" data-title="Why the canonical energy is sharp">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Density of states, Boltzmann factor and their product against energy"></svg>
+  <div class="controls">
+    <label>Atoms $N = 10^{x}$ <input type="range" id="pk-n" min="0" max="4" step="0.05" value="0.5"><span class="val"></span></label>
+  </div>
+  <div class="readout" id="pk-read"></div>
+  <figcaption>For $N$ free atoms the extension in phase between $E$ and $E + dE$ grows like
+  $E^{3N/2-1}$ (orange), while the canonical weight per unit extension falls like $e^{-E/kT}$
+  (grey). Their product (blue) is the distribution of energies in the canonical ensemble. All
+  three are scaled to unit peak and plotted against $E/\bar U$. Slide $N$ up: a steeply rising and
+  a steeply falling function multiply to a spike at $\bar U = \tfrac32NkT$, of relative width
+  $(2/3N)^{1/2}$, so for large $N$ the canonical and the quasi-uniform ensembles agree.</figcaption>
+</figure>
+
+<h2 id="sec-equipartition">Equipartition</h2>
+<p>Let $\chi_i, \chi_j$ be any two of the dynamical variables, with $H\to\infty$ at both ends of the
+range of $\chi_j$. Since $(\partial H/\partial\chi_j)\varphi = -kT\,\partial\varphi/\partial\chi_j$,
+an integration by parts (the boundary term vanishes because $\varphi = 0$ there) gives:</p>
+
+<div class="box law" id="def-general-equipartition" data-kind="Theorem" data-term="general theorem of equipartition"
+     data-aliases="equipartition theorem">
+  <div class="box-title">General theorem of equipartition</div>
+  $$\overline{\chi_i\frac{\partial H}{\partial\chi_j}} = \delta_{ij}\,kT .$$
+  <details class="explain"><summary>What this means</summary>
+    <p>The theorem holds for any form of $H$, coupled or not, provided $H$ grows without bound at
+    the ends of the range of $\chi_j$. Mixed means ($i \ne j$) vanish. It is a statement about
+    $\chi\,\partial H/\partial\chi$, not directly about energy; only for quadratic terms does it
+    turn into “$\tfrac12kT$ per term”.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A particle in the potential $\lambda q^4$: $q\,\partial H/\partial q = 4\lambda q^4$, so the mean
+    potential energy is $kT/4$, the kinetic energy $kT/2$, and the heat capacity $\tfrac34k$ per
+    particle. For two coupled oscillators
+    $H = \tfrac12(p_1^2+p_2^2+q_1^2+q_2^2) + c\,q_1q_2$ the theorem gives
+    $\overline{q_1^2 + c\,q_1q_2} = kT$ and $\overline{q_1q_2 + c\,q_1^2} = 0$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-geq">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Samples of two coupled coordinates from the canonical distribution"></svg>
+      <div class="controls">
+        <label>Coupling $c$ <input type="range" id="w-gq-c" min="-0.9" max="0.9" step="0.05" value="0.6"><span class="val"></span></label>
+        <label>$kT$ <input type="range" id="w-gq-kt" min="0.2" max="2" step="0.05" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-gq-out"></div>
+    </div>
+  </details>
+</div>
+
+<div class="box quote" id="def-equipartition-of-energy" data-term="equipartition of energy"
+     data-aliases="equipartition">
+  <div class="box-title">Equipartition of energy</div>
+  <p class="q">… if $x$ is any dynamical variable which enters into $H$ solely through an additive
+  term $\tfrac12 g x^2$, where $g$ may depend on the other variables, then there is a
+  corresponding contribution $\tfrac12 kT$ to $U$ …</p>
+  <span class="cite">Buchdahl, Lecture 14</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>For such a term $x\,\partial H/\partial x = gx^2$, twice the term itself, so the general
+    theorem gives it a mean of $\tfrac12kT$. Every kinetic term $p^2/2m$ and every harmonic potential
+    term qualifies. Counting quadratic terms therefore predicts heat capacities; where the
+    prediction fails (low temperatures, frozen vibrations) classical mechanics has failed.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Rigid diatomic gas: 3 translational and 2 rotational kinetic terms give $U = \tfrac52NkT$
+    and a molar $C_V = \tfrac52R = 20.8\,$J/(mol K), as measured for nitrogen at room temperature.
+    A crystal of harmonically bound atoms has 6 quadratic terms per atom, so $C = 3R = 24.9\,$J/(mol K),
+    the law of Dulong and Petit.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-count">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Count of quadratic terms per particle and the predicted heat capacity"></svg>
+      <div class="controls">
+        <button id="w-ct-mono" class="primary">monatomic gas</button>
+        <button id="w-ct-rig">rigid diatomic</button>
+        <button id="w-ct-vib">vibrating diatomic</button>
+        <button id="w-ct-sol">harmonic solid</button>
+      </div>
+      <div class="readout" id="w-ct-out"></div>
+    </div>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-equi" data-title="Equipartition for non-quadratic potentials">
   <svg viewBox="0 0 640 320" role="img" aria-label="A potential |q|^s and the Boltzmann distribution of q"></svg>
   <div class="controls">
     <label>Exponent $s$ in $V = |q|^s$
@@ -82,15 +316,30 @@ The next figure separates the two statements.</p>
   integration, not from the formula.</figcaption>
 </figure>
 
-<h2>Maxwell's distribution</h2>
-<p>For $N$ particles of mass $m$ the centre-of-mass motion of each contributes
-$\tfrac12 m|\mathbf u|^2$ to $H$. Integrating over all other variables, the number of particles
-with velocity in $d^3u$ is</p>
-$$\delta N = N\left(\frac{m}{2\pi kT}\right)^{3/2}\exp\!\left[-\frac{m(u_x^2+u_y^2+u_z^2)}{2kT}\right]\delta u_x\,\delta u_y\,\delta u_z,$$
-<p>whatever the interactions between molecules or with external fields. The distribution of
-speeds is therefore $f(u) = 4\pi u^2 (m/2\pi kT)^{3/2} e^{-mu^2/2kT}$.</p>
+<h2 id="sec-maxwell-s-distribution">Maxwell's distribution</h2>
 
-<figure class="interactive" id="fig-maxwell">
+<div class="box law" id="def-maxwell-distribution" data-term="maxwell's distribution"
+     data-aliases="maxwell distribution|maxwell's distribution law|distribution of velocities">
+  <div class="box-title">Maxwell's distribution of velocities</div>
+  <p>For $N$ particles of mass $m$, the number with centre-of-mass velocity in
+  $du_x\,du_y\,du_z$ is</p>
+  $$dN = N\left(\frac{m}{2\pi kT}\right)^{3/2}\exp\!\left[-\frac{m(u_x^2+u_y^2+u_z^2)}{2kT}\right]du_x\,du_y\,du_z ,$$
+  <p>whatever the interactions between the particles or with external fields.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The centre-of-mass motion of each particle enters $H$ only through the additive term
+    $\tfrac12m|\mathbf u|^2$; integrating $\varphi$ over all other variables only gives a constant
+    factor. Interactions depend on positions, not on momenta, so they drop out. Integrating over
+    directions gives the speed distribution $f(u) = 4\pi u^2(m/2\pi kT)^{3/2}e^{-mu^2/2kT}$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Nitrogen at 300 K: the most probable speed $(2kT/m)^{1/2} = 422\,$m/s, the mean speed
+    $476\,$m/s and the r.m.s. speed $517\,$m/s. About 1.1% of the molecules move faster than
+    1000 m/s. The same numbers hold in liquid nitrogen's vapour or in a gas with strong
+    intermolecular forces at the same temperature.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-maxwell" data-title="Maxwell's speed distribution">
   <svg viewBox="0 0 640 320" role="img" aria-label="Maxwell speed distribution with characteristic speeds marked"></svg>
   <div class="controls">
     <label>Temperature (K)
@@ -111,14 +360,15 @@ speeds is therefore $f(u) = 4\pi u^2 (m/2\pi kT)^{3/2} e^{-mu^2/2kT}$.</p>
 concludes $\overline{q^2 + 3\epsilon q^3} = kT$. What is wrong?</p>
 <details><summary>Answer</summary>The theorem needs $H\to\infty$ at both ends of the range of
 $q$. Here $H\to-\infty$ as $q\to-\infty$, the partition function diverges and there is no
-canonical distribution at all (quantum mechanically, no bound states).</details>
+canonical distribution at all.</details>
 </div>
 
 <div class="box result"><div class="box-title">In short</div>
-Embedding $T\delta S = \delta U + \delta W$ gives $\varphi = a e^{(F-H)/kT}$ and
-$F = -kT\ln Z$, $Z = a\int e^{-H/kT}d\Gamma$. It reproduces $(\delta U)^2 = kT^2C$, yields the
-equipartition theorem $\overline{x_i\partial H/\partial x_j} = \delta_{ij}kT$ (hence $\tfrac12kT$
-per quadratic term), and Maxwell's distribution of velocities.</div>
+Embedding $T\delta S = \delta U + \delta W$, with $U = \bar H$, $\delta W = -\overline{\delta H}$ and
+$S = \overline{w(\varphi)}$, gives $\varphi = a e^{(F-H)/kT}$ and $F = -kT\ln Z$,
+$Z = a\int e^{-H/kT}d\Gamma$. It reproduces $(\delta U)^2 = kT^2C$, yields the equipartition theorem
+$\overline{\chi_i\partial H/\partial\chi_j} = \delta_{ij}kT$ (hence $\tfrac12kT$ per quadratic term), and
+Maxwell's distribution of velocities.</div>
 </main>
 
 <script>
@@ -136,65 +386,311 @@ const CAN = {
     const V = BKint((x) => Math.pow(x ** 4, s) * w(x), 0, xmax, n) / Z;
     return { V, qdH: s * V };
   },
+  /* gas column, x = L/ell, energies in units of kT, force in units of mg */
+  lnZcol(x) { return Math.log(-Math.expm1(-x)); },       /* ln of (1 - e^{-x}) : ln Z up to x-independent terms (units ell) */
+  lidForce(x) { return 1 / Math.expm1(x); },              /* = kT dlnZ/dL / (mg) */
+  potMean(x) { return 1 - x / Math.expm1(x); },           /* mean mgz / kT */
+  /* entropy (units k, h = 1) of a phase-plane spread */
+  Sgauss(sq, sp) { return 1 + Math.log(2 * Math.PI * sq * sp); },
+  Srect(sq, sp) { return Math.log(12 * sq * sp); },
 };
 function BKint(f, a, b, n) { if (n % 2) n++; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
 /*NUM-END*/
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- equipartition ---------- */
-  const svg1 = document.querySelector("#fig-equi svg");
-  const read1 = document.getElementById("eq-read");
-  let s = 2, kT = 1;
-  function draw1() {
-    BK.clear(svg1);
-    const F = BK.frame(svg1, { x: [-3, 3], y: [0, 3.2], xlabel: "q", ylabel: "energy  /  distribution", yticks: [0, 1, 2, 3] });
-    const rho = (q) => Math.exp(-Math.pow(Math.abs(q), s) / kT);
-    const pts = []; for (let i = 0; i <= 600; i++) { const q = -3 + 6 * i / 600; pts.push([q, rho(q)]); }
-    const area = F.path([[-3, 0]].concat(pts, [[3, 0]]), "f-blue", true); area.setAttribute("fill-opacity", 0.2);
-    F.path(pts, "curve c-blue");
-    F.plot((q) => Math.pow(Math.abs(q), s), "c-muted", [-3, 3], 600);
-    const m = CAN.means(s, kT);
-    F.path([[-3, m.V], [3, m.V]], "curve c-green dashed").setAttribute("stroke-width", 1.6);
-    F.path([[-3, kT], [3, kT]], "curve c-muted dashed").setAttribute("stroke-width", 1);
-    BK.el("text", { x: F.sx(2.95), y: F.sy(m.V) - 5, "text-anchor": "end", "font-size": 12, text: "mean V" }, F.layer);
-    BK.el("text", { x: F.sx(-2.95), y: F.sy(kT) - 5, "font-size": 11, class: "muted", text: "kT" }, F.layer);
-    read1.innerHTML = `Computed: mean potential energy = <b>${(m.V / kT).toFixed(4)} kT</b> (formula kT/s = ${(1 / s).toFixed(4)} kT);
-      mean of q ∂H/∂q = <span class="ok">${(m.qdH / kT).toFixed(4)} kT</span>; mean kinetic energy p²/2m = 0.5000 kT.
-      ${Math.abs(s - 2) < 0.05 ? "<span class='ok'>Quadratic term: ½kT, equipartition of energy.</span>" : "Not quadratic: the energy share differs from ½kT, but the general theorem still gives kT."}`;
-  }
-  BK.slider("eq-s", (v) => { s = v; draw1(); }, (v) => v.toFixed(1));
-  BK.slider("eq-kt", (v) => { kT = v; draw1(); }, (v) => v.toFixed(2));
+const byId = (id) => document.getElementById(id);
+function widget(name, fn) { try { fn(); } catch (e) { console.error("widget " + name, e); } }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return (s + 0.5) / 4294967296; }; }
+function gaussFrom(r) { return () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); }
+function setPrimary(ids, on) { ids.forEach((id) => { const b = byId(id); if (b) b.classList.toggle("primary", id === on); }); }
+function dots(F, pts, cls, w) {
+  let d = "";
+  pts.forEach((P) => { d += `M${F.sx(P[0]).toFixed(1)},${F.sy(P[1]).toFixed(1)}h0.01`; });
+  return BK.el("path", { d, class: cls, "stroke-width": w || 3, "stroke-linecap": "round", fill: "none" }, F.layer);
+}
 
-  /* ---------- Maxwell ---------- */
-  const svg2 = document.querySelector("#fig-maxwell svg");
-  const read2 = document.getElementById("mx-read");
-  let T = 300, Mg = 28;
-  function draw2() {
-    const M = Mg / 1000, umax = 3000;
-    const sp = CAN.speeds(T, M), ref = CAN.speeds(300, 0.028);
-    const peak = Math.max(CAN.f(sp.mp, T, M), CAN.f(ref.mp, 300, 0.028));
-    BK.clear(svg2);
-    const ytop = peak * 1.15 * 1000;
-    const F = BK.frame(svg2, { x: [0, umax], y: [0, ytop], xlabel: "speed u (m/s)", ylabel: "f(u)  (per km/s)", xticks: [0, 500, 1000, 1500, 2000, 2500, 3000] });
-    F.plot((u) => 1000 * CAN.f(u, 300, 0.028), "c-muted dashed", [0, umax], 400);
-    F.plot((u) => 1000 * CAN.f(u, T, M), "c-blue", [0, umax], 500);
-    [["most probable", sp.mp, "c-green"], ["mean", sp.mean, "c-orange"], ["rms", sp.rms, "c-red"]].forEach(([lab, u, c], i) => {
-      if (u > umax) return;
-      F.path([[u, 0], [u, 1000 * CAN.f(u, T, M)]], "curve " + c).setAttribute("stroke-width", 1.8);
-      BK.el("text", { x: F.sx(u) + 4, y: F.sy(ytop) + 14 + 14 * i, "font-size": 11, text: lab }, F.layer);
-    });
-    // numerical check of mean and mean square
-    const top = 12 * sp.mp;
-    const n0 = BKint((u) => CAN.f(u, T, M), 0, top, 2000);
-    const u1 = BKint((u) => u * CAN.f(u, T, M), 0, top, 2000);
-    const u2 = BKint((u) => u * u * CAN.f(u, T, M), 0, top, 2000);
-    const ke = 0.5 * M * u2 / (CAN.R * T);
-    read2.innerHTML = `u<sub>mp</sub> = ${sp.mp.toFixed(0)} m/s, ū = ${sp.mean.toFixed(0)} m/s (numerical: ${(u1 / n0).toFixed(0)}),
-      u<sub>rms</sub> = ${sp.rms.toFixed(0)} m/s. Ratios 1 : 1.128 : 1.225 always.
-      Numerically ½m⟨u²⟩ = <span class="ok">${ke.toFixed(4)} kT</span> (equipartition: 3 × ½kT).`;
-  }
-  BK.slider("mx-t", (v) => { T = v; draw2(); }, (v) => v.toFixed(0) + " K");
-  BK.slider("mx-m", (v) => { Mg = v; draw2(); }, (v) => v.toFixed(0));
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- slow and fast compression ---------- */
+  widget("piston", () => {
+    const svg = document.querySelector("#w-piston svg"), out = byId("w-pi-out");
+    let lw = -2, run = null;
+    function simulate(w) {
+      const r = rng(21), M = 60, xs = [], vs = [];
+      for (let i = 0; i < M; i++) { xs.push(r()); vs.push(r() < 0.5 ? 1 : -1); }
+      let L = 1, t = 0;
+      const tEnd = 0.5 / w, dt = Math.min(0.004, tEnd / 50), trace = [[1, 1]];
+      let nextRec = 0.98;
+      while (L > 0.5 + 1e-12) {
+        const h = Math.min(dt, (L - 0.5) / w);
+        L -= w * h; t += h;
+        for (let i = 0; i < M; i++) {
+          xs[i] += vs[i] * h;
+          if (xs[i] < 0) { xs[i] = -xs[i]; vs[i] = -vs[i]; }
+          if (xs[i] > L) { xs[i] = 2 * L - xs[i]; vs[i] = -vs[i] - 2 * w; if (xs[i] < 0) xs[i] = 0; }
+        }
+        if (L <= nextRec || L <= 0.5 + 1e-12) { trace.push([L, vs.reduce((a, v) => a + v * v, 0) / M]); nextRec -= 0.02; }
+      }
+      return trace;
+    }
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0.45, 1.02], y: [0, 4.5], xlabel: "box length L / L₀", ylabel: "mean energy / E₀", xticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], yticks: [0, 1, 2, 3, 4], margin: { l: 40, b: 28, t: 10 } });
+      F.plot((L) => 1 / (L * L), "c-muted dashed", [0.5, 1]);
+      BK.el("text", { x: F.sx(0.62), y: F.sy(3.6), "font-size": 11, class: "muted", text: "dashed: quasi-static, E ∝ L⁻²" }, F.layer);
+      if (run) F.path(run.trace, "curve c-blue").setAttribute("stroke-width", 2.2);
+      const w = Math.pow(10, lw);
+      out.innerHTML = run ? `60 members, piston at ${run.w.toPrecision(2)} × the particle speed. Final mean energy = <b>${run.trace[run.trace.length - 1][1].toFixed(3)}</b> E₀;
+        quasi-static prediction (pL constant) 4.000 E₀. Mean work done on each member = ${(run.trace[run.trace.length - 1][1] - 1).toFixed(3)} E₀.
+        ${run.w < 0.05 ? "<span class='ok'>Slow enough: the work equals the quasi-static change of H̄.</span>" : "<span class='bad'>Too fast: more work than the quasi-static change; the excess is the price of irreversibility.</span>"}`
+        : `Piston speed set to ${w.toPrecision(2)} × particle speed. Press Compress.`;
+    }
+    BK.slider("w-pi-w", (v) => { lw = v; draw(); }, (v) => Math.pow(10, v).toPrecision(2));
+    byId("w-pi-go").addEventListener("click", () => { const w = Math.pow(10, lw); run = { w, trace: simulate(w) }; draw(); });
+  });
+
+  /* ---------- entropy of a spread ---------- */
+  widget("entropy", () => {
+    const svg = document.querySelector("#w-entropy svg"), out = byId("w-en-out");
+    let sq = 1, sp = 1, kind = "g";
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-4.5, 4.5], y: [-4, 4], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-4, -2, 0, 2, 4], margin: { l: 120, r: 120, t: 10, b: 28 } });
+      /* numerical entropy -∫ rho ln(rho) dq dp with h = 1 (a = 1) */
+      const n = 160, Lq = 7 * sq, Lp = 7 * sp, dq = 2 * Lq / n, dp = 2 * Lp / n;
+      const rho = kind === "g"
+        ? (q, p) => Math.exp(-0.5 * (q * q / (sq * sq) + p * p / (sp * sp))) / (2 * Math.PI * sq * sp)
+        : (q, p) => (Math.abs(q) <= Math.sqrt(3) * sq && Math.abs(p) <= Math.sqrt(3) * sp ? 1 / (12 * sq * sp) : 0);
+      let S = 0, norm = 0;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const q = -Lq + (i + 0.5) * dq, p = -Lp + (j + 0.5) * dp, r = rho(q, p);
+        if (r > 0) { S -= r * Math.log(r) * dq * dp; norm += r * dq * dp; }
+      }
+      if (kind === "g") {
+        [1, 2].forEach((m) => {
+          const pts = []; for (let i = 0; i <= 100; i++) { const th = 2 * Math.PI * i / 100; pts.push([m * sq * Math.cos(th), m * sp * Math.sin(th)]); }
+          const e = F.path(pts, "f-blue", true); e.setAttribute("fill-opacity", m === 1 ? 0.3 : 0.15);
+        });
+      } else {
+        const a = Math.sqrt(3) * sq, b = Math.sqrt(3) * sp;
+        const e = F.path([[-a, -b], [a, -b], [a, b], [-a, b]], "f-orange", true); e.setAttribute("fill-opacity", 0.3);
+      }
+      const formula = kind === "g" ? CAN.Sgauss(sq, sp) : CAN.Srect(sq, sp);
+      out.innerHTML = `${kind === "g" ? "Gaussian" : "Uniform rectangle"} with the same variances σ<sub>q</sub> = ${sq.toFixed(2)}, σ<sub>p</sub> = ${sp.toFixed(2)} (units h = 1, a = 1).
+        S/k from numerical integration of −∫φ ln φ dΓ: <b>${(S / norm).toFixed(3)}</b>; formula ${kind === "g" ? "1 + ln(2πσ<sub>q</sub>σ<sub>p</sub>)" : "ln(12σ<sub>q</sub>σ<sub>p</sub>)"} = ${formula.toFixed(3)}.
+        Wider spread, more entropy; for equal variances the Gaussian always has the larger entropy (by ${(CAN.Sgauss(1, 1) - CAN.Srect(1, 1)).toFixed(3)}k).`;
+      setPrimary(["w-en-g", "w-en-u"], kind === "g" ? "w-en-g" : "w-en-u");
+    }
+    BK.slider("w-en-sq", (v) => { sq = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-en-sp", (v) => { sp = v; draw(); }, (v) => v.toFixed(2));
+    byId("w-en-g").addEventListener("click", () => { kind = "g"; draw(); });
+    byId("w-en-u").addEventListener("click", () => { kind = "u"; draw(); });
+  });
+
+  /* ---------- canonical cloud of oscillators ---------- */
+  widget("cloud", () => {
+    const svg = document.querySelector("#w-cloud svg"), out = byId("w-cl-out");
+    let kT = 0.5, seed = 4;
+    function draw() {
+      BK.clear(svg);
+      const g = gaussFrom(rng(seed)), M = 800, s = Math.sqrt(kT), pts = [], Hs = [];
+      for (let i = 0; i < M; i++) { const q = s * g(), p = s * g(); pts.push([q, p]); Hs.push(0.5 * (q * q + p * p)); }
+      const F = BK.frame(svg, { x: [-4, 4], y: [-4, 4], xlabel: "q", ylabel: "p", xticks: [-4, -2, 0, 2, 4], yticks: [-4, -2, 0, 2, 4], margin: { l: 36, r: 236, t: 10, b: 28 } });
+      dots(F, pts, "c-blue", 2.2);
+      const G = BK.frame(svg, { x: [0, 6], y: [0, 2.2], xlabel: "H", ylabel: "density", xticks: [0, 2, 4, 6], yticks: [0, 1, 2], margin: { l: 240, r: 14, t: 10, b: 28 } });
+      const nb = 24, bw = 6 / nb, cnt = new Array(nb).fill(0);
+      Hs.forEach((H) => { const i = Math.floor(H / bw); if (i < nb) cnt[i]++; });
+      cnt.forEach((c, i) => { const h = Math.min(2.2, c / (M * bw)); BK.el("rect", { x: G.sx(i * bw) + 0.5, y: G.sy(h), width: G.sx(bw) - G.sx(0) - 1, height: G.sy(0) - G.sy(h), class: "f-blue", "fill-opacity": 0.5 }, G.layer); });
+      G.plot((H) => Math.exp(-H / kT) / kT, "c-orange", [0, 6]);
+      const Hm = Hs.reduce((a, b) => a + b, 0) / M;
+      const Z = 2 * Math.PI * kT, Fh = -kT * Math.log(Z), S = 1 + Math.log(Z);
+      out.innerHTML = `Oscillators (m = ω = 1, h = 1, a = 1) sampled from φ ∝ e<sup>−H/kT</sup>, kT = ${kT.toFixed(2)}. Sample mean H̄ = <b>${Hm.toFixed(3)}</b>; exact kT = ${kT.toFixed(3)}.
+        Orange: e<sup>−H/kT</sup>/kT. From Z = 2πkT: F = −kT ln Z = ${Fh.toFixed(3)}, S/k = 1 + ln Z = ${S.toFixed(3)}, and (U − F)/kT = ${((kT - Fh) / kT).toFixed(3)}, the same.`;
+    }
+    BK.slider("w-cl-kt", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+    byId("w-cl-new").addEventListener("click", () => { seed = (seed * 13 + 1) % 99991; draw(); });
+  });
+
+  /* ---------- gas column under gravity ---------- */
+  widget("column", () => {
+    const svg = document.querySelector("#w-column svg"), out = byId("w-co-out");
+    let x = 1;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [0, 1.05], y: [0, 6.2], xlabel: "density (bottom = 1)", ylabel: "height z / ℓ", xticks: [0, 0.5, 1], yticks: [0, 2, 4, 6], margin: { l: 44, r: 220, t: 10, b: 36 } });
+      const pts = [[0, 0]]; for (let i = 0; i <= 100; i++) { const z = x * i / 100; pts.push([Math.exp(-z), z]); } pts.push([0, x]);
+      const a = F.path(pts, "f-blue", true); a.setAttribute("fill-opacity", 0.3);
+      F.path(pts.slice(1, -1), "curve c-blue");
+      F.path([[0, x], [1.05, x]], "curve c-red").setAttribute("stroke-width", 3);
+      BK.el("text", { x: F.sx(0.55), y: F.sy(x) - 5, "font-size": 11, text: "lid" }, F.layer);
+      /* numerical derivative of ln Z with respect to L, and of ln Z with respect to beta for the potential energy */
+      const e = 1e-5, dlnZ = (CAN.lnZcol(x + e) - CAN.lnZcol(x - e)) / (2 * e);
+      const lnZb = (b) => Math.log(BKint((z) => Math.exp(-b * z), 0, x, 400));
+      const pot = -(lnZb(1 + e) - lnZb(1 - e)) / (2 * e);
+      BK.el("text", { x: 230, y: 40, "font-size": 12, text: "Lid force / mg" }, svg);
+      BK.el("text", { x: 230, y: 60, "font-size": 12, class: "muted", text: "kT ∂lnZ/∂L: " + dlnZ.toFixed(4) }, svg);
+      BK.el("text", { x: 230, y: 80, "font-size": 12, class: "muted", text: "formula: " + CAN.lidForce(x).toFixed(4) }, svg);
+      BK.el("text", { x: 230, y: 100, "font-size": 12, class: "muted", text: "ideal gas kT/(mgL): " + (1 / x).toFixed(4) }, svg);
+      out.innerHTML = `Column height L = ${x.toFixed(2)} ℓ (ℓ = kT/mg). Per molecule, the lid feels kT ∂lnZ/∂L = mg/(e<sup>L/ℓ</sup> − 1) = <b>${CAN.lidForce(x).toFixed(4)} mg</b>.
+        Mean potential energy from −∂lnZ/∂β: ${pot.toFixed(4)} kT (formula 1 − (L/ℓ)/(e<sup>L/ℓ</sup> − 1) = ${CAN.potMean(x).toFixed(4)}).
+        ${x < 0.2 ? "Short column: gravity negligible, the ideal gas law kT/L returns." : x > 4 ? "Tall column: almost nothing reaches the lid; the potential energy approaches kT." : ""}`;
+    }
+    BK.slider("w-co-l", (v) => { x = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- canonical energy fluctuations ---------- */
+  widget("efl", () => {
+    const svg = document.querySelector("#w-efl svg"), out = byId("w-ef-out");
+    let lg = 1, seed = 9;
+    function draw() {
+      BK.clear(svg);
+      const N = Math.max(1, Math.round(Math.pow(10, lg))), n = 3 * N, M = 1500, g = gaussFrom(rng(seed));
+      const Hs = [];
+      for (let i = 0; i < M; i++) { let H = 0; for (let j = 0; j < n; j++) { const z = g(); H += 0.5 * z * z; } Hs.push(H); }
+      const U = n / 2, mean = Hs.reduce((a, b) => a + b, 0) / M, v = Hs.reduce((a, b) => a + (b - mean) ** 2, 0) / M;
+      const F = BK.frame(svg, { x: [0, 3], y: [0, 1.15], xlabel: "H / Ū", ylabel: "members (peak = 1)", xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yticks: [0, 0.5, 1], margin: { l: 40, b: 28, t: 10 } });
+      const nb = 60, bw = 3 / nb, cnt = new Array(nb).fill(0);
+      Hs.forEach((H) => { const i = Math.floor(H / U / bw); if (i >= 0 && i < nb) cnt[i]++; });
+      const mx = Math.max(...cnt);
+      cnt.forEach((c, i) => { const h = c / mx; BK.el("rect", { x: F.sx(i * bw) + 0.5, y: F.sy(h), width: F.sx(bw) - F.sx(0) - 1, height: F.sy(0) - F.sy(h), class: "f-blue", "fill-opacity": 0.5 }, F.layer); });
+      out.innerHTML = `N = ${N} atoms (${n} quadratic terms), units kT = 1. ${M} members sampled: mean H = ${mean.toFixed(2)} (U = ${U.toFixed(1)}),
+        variance <b>${v.toFixed(2)}</b>; kT²C = 3N/2 = ${U.toFixed(2)}. Relative width δU/U: sample ${(Math.sqrt(v) / mean).toFixed(4)}, (2/3N)<sup>½</sup> = ${Math.sqrt(2 / n).toFixed(4)}.`;
+    }
+    BK.slider("w-ef-n", (v) => { lg = v; draw(); }, (v) => String(Math.max(1, Math.round(Math.pow(10, v)))));
+    byId("w-ef-new").addEventListener("click", () => { seed = (seed * 7 + 3) % 99991; draw(); });
+  });
+
+  /* ---------- figure: density of states x Boltzmann ---------- */
+  widget("fig-peak", () => {
+    const svg = document.querySelector("#fig-peak svg"), read = byId("pk-read");
+    function draw(lg) {
+      BK.clear(svg);
+      const N = Math.max(1, Math.round(Math.pow(10, lg))), m = 1.5 * N; /* g ~ E^(m-1), U = m kT */
+      const F = BK.frame(svg, { x: [0, 3], y: [0, 1.1], xlabel: "E / Ū", ylabel: "scaled to peak 1", xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yticks: [0, 0.5, 1] });
+      /* work with x = E/U, so E/kT = m x */
+      const lg_ = (x) => (m - 1) * Math.log(Math.max(x, 1e-300)), lb = (x) => -m * x;
+      const gmax = lg_(3), bmax = 0, xm = Math.max((m - 1) / m, 1e-9), pmax = lg_(xm) + lb(xm);
+      F.plot((x) => m === 1 ? 1 : Math.exp(lg_(x) - gmax), "c-orange", [0, 3], 600);
+      F.plot((x) => Math.exp(lb(x) - bmax), "c-muted", [0, 3], 600);
+      const pts = []; for (let i = 0; i <= 1200; i++) { const x = 3 * i / 1200; pts.push([x, Math.exp(lg_(x) + lb(x) - pmax)]); }
+      const ar = F.path([[0, 0]].concat(pts, [[3, 0]]), "f-blue", true); ar.setAttribute("fill-opacity", 0.25);
+      F.path(pts, "curve c-blue");
+      const rel = Math.sqrt(2 / (3 * N));
+      read.innerHTML = `N = ${N}: peak of the product at E = (3N/2 − 1)kT = ${(xm).toFixed(4)} Ū; relative width δU/Ū = (2/3N)<sup>½</sup> = ${rel.toFixed(4)}.
+        ${N >= 1000 ? "<span class='ok'>Practically every member has energy Ū: canonical and quasi-uniform ensembles agree.</span>" : ""}`;
+    }
+    BK.slider("pk-n", draw, (v) => String(Math.max(1, Math.round(Math.pow(10, v)))));
+  });
+
+  /* ---------- general equipartition with coupling ---------- */
+  widget("geq", () => {
+    const svg = document.querySelector("#w-geq svg"), out = byId("w-gq-out");
+    let c = 0.6, kT = 1;
+    const g = gaussFrom(rng(31)), base = Array.from({ length: 3000 }, () => [g(), g()]);
+    function draw() {
+      BK.clear(svg);
+      /* covariance of (q1, q2): kT/(1 - c^2) [[1, -c], [-c, 1]] */
+      const s2 = kT / (1 - c * c), L11 = Math.sqrt(s2), L21 = -c * s2 / L11, L22 = Math.sqrt(s2 - L21 * L21);
+      let m11 = 0, m12 = 0, d = "";
+      const F = BK.frame(svg, { x: [-5, 5], y: [-4, 4], xlabel: "q₁", ylabel: "q₂", xticks: [-4, -2, 0, 2, 4], yticks: [-4, -2, 0, 2, 4], margin: { l: 120, r: 120, t: 10, b: 28 } });
+      base.forEach(([z1, z2], i) => {
+        const q1 = L11 * z1, q2 = L21 * z1 + L22 * z2;
+        m11 += q1 * q1 + c * q1 * q2; m12 += q1 * q2 + c * q1 * q1;
+        if (i < 700) d += `M${F.sx(q1).toFixed(1)},${F.sy(q2).toFixed(1)}h0.01`;
+      });
+      BK.el("path", { d, class: "c-blue", "stroke-width": 2.5, "stroke-linecap": "round", fill: "none", opacity: 0.6 }, F.layer);
+      const n = base.length;
+      out.innerHTML = `H = ½(p₁² + p₂² + q₁² + q₂²) + c q₁q₂ with c = ${c.toFixed(2)}, kT = ${kT.toFixed(2)}; ${n} canonical samples.
+        mean of q₁ ∂H/∂q₁ = q₁² + c q₁q₂: <b>${(m11 / n).toFixed(3)}</b> (theorem: kT = ${kT.toFixed(3)});
+        mean of q₁ ∂H/∂q₂ = q₁q₂ + c q₁²: <b>${(m12 / n).toFixed(3)}</b> (theorem: 0). The coordinates are correlated, yet the theorem holds.`;
+    }
+    BK.slider("w-gq-c", (v) => { c = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-gq-kt", (v) => { kT = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- counting quadratic terms ---------- */
+  widget("count", () => {
+    const svg = document.querySelector("#w-count svg"), out = byId("w-ct-out");
+    const sys = {
+      mono: { terms: [["translation (kinetic)", 3, "f-red"]], meas: "1.50 (helium, argon)" },
+      rig: { terms: [["translation (kinetic)", 3, "f-red"], ["rotation (kinetic)", 2, "f-green"]], meas: "2.50 (nitrogen, 300 K)" },
+      vib: { terms: [["translation (kinetic)", 3, "f-red"], ["rotation (kinetic)", 2, "f-green"], ["vibration (kinetic)", 1, "f-orange"], ["vibration (potential)", 1, "f-purple"]], meas: "about 2.5 at 300 K, rising towards 3.5 only when hot: vibration is frozen (a quantum effect)" },
+      sol: { terms: [["vibration (kinetic)", 3, "f-orange"], ["vibration (potential)", 3, "f-purple"]], meas: "2.94 (copper, 300 K)" },
+    };
+    let key = "mono";
+    function draw() {
+      BK.clear(svg);
+      const s = sys[key];
+      let x = 30, tot = 0;
+      BK.el("text", { x: 30, y: 30, "font-size": 12, class: "muted", text: "quadratic terms per particle (each worth ½kT):" }, svg);
+      s.terms.forEach(([lab, n, cls], i) => {
+        for (let j = 0; j < n; j++) { BK.el("rect", { x, y: 44, width: 36, height: 36, rx: 4, class: cls }, svg); x += 42; }
+        BK.el("rect", { x: 30, y: 100 + 20 * i, width: 12, height: 12, class: cls }, svg);
+        BK.el("text", { x: 50, y: 111 + 20 * i, "font-size": 12, text: `${lab}: ${n}` }, svg);
+        tot += n;
+      });
+      out.innerHTML = `${tot} quadratic terms: U = ${tot}/2 · NkT, so C<sub>V</sub>/Nk = <b>${(tot / 2).toFixed(1)}</b> (molar C<sub>V</sub> = ${(tot / 2 * CAN.R).toFixed(1)} J/(mol K)). Measured C<sub>V</sub>/Nk: ${s.meas}.`;
+      setPrimary(["w-ct-mono", "w-ct-rig", "w-ct-vib", "w-ct-sol"], "w-ct-" + key);
+    }
+    ["mono", "rig", "vib", "sol"].forEach((k) => byId("w-ct-" + k).addEventListener("click", () => { key = k; draw(); }));
+    draw();
+  });
+
+  /* ---------- figure: equipartition ---------- */
+  widget("fig-equi", () => {
+    const svg1 = document.querySelector("#fig-equi svg");
+    const read1 = byId("eq-read");
+    let s = 2, kT = 1;
+    function draw1() {
+      BK.clear(svg1);
+      const F = BK.frame(svg1, { x: [-3, 3], y: [0, 3.2], xlabel: "q", ylabel: "energy  /  distribution", yticks: [0, 1, 2, 3] });
+      const rho = (q) => Math.exp(-Math.pow(Math.abs(q), s) / kT);
+      const pts = []; for (let i = 0; i <= 600; i++) { const q = -3 + 6 * i / 600; pts.push([q, rho(q)]); }
+      const area = F.path([[-3, 0]].concat(pts, [[3, 0]]), "f-blue", true); area.setAttribute("fill-opacity", 0.2);
+      F.path(pts, "curve c-blue");
+      F.plot((q) => Math.pow(Math.abs(q), s), "c-muted", [-3, 3], 600);
+      const m = CAN.means(s, kT);
+      F.path([[-3, m.V], [3, m.V]], "curve c-green dashed").setAttribute("stroke-width", 1.6);
+      F.path([[-3, kT], [3, kT]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      BK.el("text", { x: F.sx(2.95), y: F.sy(m.V) - 5, "text-anchor": "end", "font-size": 12, text: "mean V" }, F.layer);
+      BK.el("text", { x: F.sx(-2.95), y: F.sy(kT) - 5, "font-size": 11, class: "muted", text: "kT" }, F.layer);
+      read1.innerHTML = `Computed: mean potential energy = <b>${(m.V / kT).toFixed(4)} kT</b> (formula kT/s = ${(1 / s).toFixed(4)} kT);
+        mean of q ∂H/∂q = <span class="ok">${(m.qdH / kT).toFixed(4)} kT</span>; mean kinetic energy p²/2m = 0.5000 kT.
+        ${Math.abs(s - 2) < 0.05 ? "<span class='ok'>Quadratic term: ½kT, equipartition of energy.</span>" : "Not quadratic: the energy share differs from ½kT, but the general theorem still gives kT."}`;
+    }
+    BK.slider("eq-s", (v) => { s = v; draw1(); }, (v) => v.toFixed(1));
+    BK.slider("eq-kt", (v) => { kT = v; draw1(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- figure: Maxwell ---------- */
+  widget("fig-maxwell", () => {
+    const svg2 = document.querySelector("#fig-maxwell svg");
+    const read2 = byId("mx-read");
+    let T = 300, Mg = 28;
+    function draw2() {
+      const M = Mg / 1000, umax = 3000;
+      const sp = CAN.speeds(T, M), ref = CAN.speeds(300, 0.028);
+      const peak = Math.max(CAN.f(sp.mp, T, M), CAN.f(ref.mp, 300, 0.028));
+      BK.clear(svg2);
+      const ytop = peak * 1.15 * 1000;
+      const F = BK.frame(svg2, { x: [0, umax], y: [0, ytop], xlabel: "speed u (m/s)", ylabel: "f(u)  (per km/s)", xticks: [0, 500, 1000, 1500, 2000, 2500, 3000], fmt: (v) => String(+v.toFixed(3)) });
+      F.plot((u) => 1000 * CAN.f(u, 300, 0.028), "c-muted dashed", [0, umax], 400);
+      F.plot((u) => 1000 * CAN.f(u, T, M), "c-blue", [0, umax], 500);
+      [["most probable", sp.mp, "c-green"], ["mean", sp.mean, "c-orange"], ["rms", sp.rms, "c-red"]].forEach(([lab, u, c], i) => {
+        if (u > umax) return;
+        F.path([[u, 0], [u, 1000 * CAN.f(u, T, M)]], "curve " + c).setAttribute("stroke-width", 1.8);
+        BK.el("text", { x: F.sx(u) + 4, y: F.sy(ytop) + 14 + 14 * i, "font-size": 11, text: lab }, F.layer);
+      });
+      const top = 12 * sp.mp;
+      const n0 = BKint((u) => CAN.f(u, T, M), 0, top, 2000);
+      const u1 = BKint((u) => u * CAN.f(u, T, M), 0, top, 2000);
+      const u2 = BKint((u) => u * u * CAN.f(u, T, M), 0, top, 2000);
+      const ke = 0.5 * M * u2 / (CAN.R * T);
+      read2.innerHTML = `u<sub>mp</sub> = ${sp.mp.toFixed(0)} m/s, ū = ${sp.mean.toFixed(0)} m/s (numerical: ${(u1 / n0).toFixed(0)}),
+        u<sub>rms</sub> = ${sp.rms.toFixed(0)} m/s. Ratios 1 : 1.128 : 1.225 always.
+        Numerically ½m⟨u²⟩ = <span class="ok">${ke.toFixed(4)} kT</span> (equipartition: 3 × ½kT).`;
+    }
+    BK.slider("mx-t", (v) => { T = v; draw2(); }, (v) => v.toFixed(0) + " K");
+    BK.slider("mx-m", (v) => { Mg = v; draw2(); }, (v) => v.toFixed(0));
+  });
 });
 </script>
 </body>

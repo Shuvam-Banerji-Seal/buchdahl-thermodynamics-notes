@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 20 · Historical Remarks. Negative Absolute Temperatures · Buchdahl study notes</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/manifest.js"></script>
 <script src="../assets/common.js"></script>
 <style>
   .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
   @media (max-width: 640px) { .two-up { grid-template-columns: 1fr; } }
+  .mini .controls label { flex-wrap: wrap; }
+  details.widget .caption { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
 </style>
 </head>
 <body data-lecture="20">
@@ -21,52 +24,220 @@
   can be negative: proof that $T$ is not tied to the ideal gas scale.</p>
 </header>
 
-<h2>Historical reminder</h2>
+<h2 id="sec-historical-reminder">Historical reminder</h2>
 <p>The radiation density of states $g(\nu) = 8\pi c^{-3}V\nu^2$ counts standing waves in a
 reflecting cavity. Each is formally an oscillator, and equipartition assigns it $kT$, so the
 total energy $kT\int g(\nu)\,d\nu$ is infinite: unacceptable. Recognising this started quantum
 theory (compare the Rayleigh–Jeans curve in Lecture 19). The course followed an analogous route,
 with the advantage of having quantum mechanics ready to use, and resolved conflicts such as that
 between the Third Law and $PV = RT$.</p>
+
+<div class="box def" id="def-ultraviolet-catastrophe" data-term="ultraviolet catastrophe"
+     data-aliases="Rayleigh–Jeans law|Rayleigh-Jeans law">
+  <div class="box-title">Ultraviolet catastrophe</div>
+  <p>The failure of classical physics for cavity radiation: with $kT$ per standing wave
+  (equipartition) and a number of standing waves per unit frequency growing as $\nu^2$, the
+  spectrum $u(\nu) = 8\pi\nu^2kT/c^3$ (the Rayleigh–Jeans law) has an infinite integral, the
+  divergence coming from high frequencies.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Classically the radiation field has infinitely many degrees of freedom, and in
+    equilibrium each would take its share $kT$; so a cavity could never come to equilibrium with
+    its walls at finite energy. Quantising each mode gives it a mean energy
+    $h\nu/(e^{h\nu/kT}-1)$, which is $kT$ only for $h\nu\ll kT$ and dies off exponentially for
+    $h\nu\gg kT$: modes above about $10kT/h$ are frozen out, exactly like the vibrations of a
+    molecule in Lecture 18.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Count only the modes below a cut-off $\nu_c$ and write $x_c = h\nu_c/kT$. The classical
+    energy is $x_c^3/3$ in units of $(kT)^4/(hc)^3\cdot8\pi$, i.e. $5x_c^3/\pi^4$ times $aT^4$:
+    already $51\,aT^4$ at $x_c = 10$ and growing as $\nu_c^3$. Planck's law gives $0.99\,aT^4$ at
+    $x_c = 10$ and converges to $aT^4$.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-uv">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Energy in modes below a cut-off frequency, classical and quantum"></svg>
+      <div class="controls">
+        <label>cut-off $h\nu_c/kT$ (log) <input type="range" id="w-uv-x" min="-1" max="2" step="0.01" value="1"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-uv-out"></div>
+    </div>
+    <p class="caption">Energy density in the modes below $\nu_c$, in units of $aT^4$, on a
+    logarithmic scale. Dashed: equipartition; blue: Planck.</p>
+  </details>
+</div>
+
 <p>The first application of degenerate fermion gases was astrophysical. White dwarfs are small,
 faint, very dense stars of largely ionised helium at about $10^7$ K, with electron densities near
 $10^{30}\ \mathrm{cm^{-3}}$. The electrons' Fermi temperature, about $10^{10}$ K, far exceeds the
 stellar temperature, so the electron gas is almost completely degenerate and its pressure
 dominates.</p>
 
-<h2>Three assumptions re-examined</h2>
-<p>Earlier lectures assumed: (i) every reversible transition is quasi-static; (ii) any state
-of a system (not adiabatically isolated) can be reached quasi-statically from any other, whence
-$T$ cannot change sign; (iii) the energy can be raised indefinitely by a weakly isometric process
-such as stirring. What if, for special systems, these fail?</p>
+<div class="box def" id="def-white-dwarf" data-term="white dwarf"
+     data-aliases="white dwarfs|white dwarf star">
+  <div class="box-title">White dwarf</div>
+  <p>A small, faint, extremely dense star, roughly a solar mass in a volume like the Earth's,
+  whose material is almost completely ionised and whose electrons form a highly degenerate
+  Fermi gas. The electrons' zero-point (degeneracy) pressure, not thermal pressure, holds the
+  star up against gravity.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>The interior temperature, about $10^7$ K, is enormous by laboratory standards, but at an
+    electron density of about $10^{36}$ m$^{-3}$ the Fermi temperature is far higher still, so the
+    electrons are as degenerate as those in a cold metal. Their pressure then hardly depends on $T$,
+    which is why the star can cool without contracting. At these densities $p_F$ is comparable with
+    $m_ec$, so the electrons are partly relativistic; making them fully relativistic softens the
+    pressure, which is the origin of the Chandrasekhar limit (beyond the course).</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>At $n = 10^{36}$ m$^{-3}$ the non-relativistic formula gives $\varepsilon_F/k = 4.2\times10^9$ K;
+    with the relativistic energy $\sqrt{p^2c^2+m_e^2c^4}-m_ec^2$ the Fermi kinetic energy is
+    $3.3\times10^9\,k$ ($p_F = 1.2\,m_ec$). Buchdahl quotes "about $10^{10}$ K"; either way it is
+    hundreds of times the stellar temperature of $10^7$ K.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-wd">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Electron Fermi temperature against density compared with the stellar temperature"></svg>
+      <div class="controls">
+        <label>$n_e$ (m⁻³, log) <input type="range" id="w-wd-n" min="30" max="38" step="0.01" value="36"><span class="val"></span></label>
+        <label>stellar $T$ (K, log) <input type="range" id="w-wd-t" min="5" max="9" step="0.01" value="7"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-wd-out"></div>
+    </div>
+    <p class="caption">$\log_{10}(\varepsilon_F/k)$ against $\log_{10}n_e$: dashed non-relativistic,
+    blue with the relativistic kinetic energy. Orange line: the stellar temperature.</p>
+  </details>
+</div>
+
+<h2 id="sec-three-assumptions-re-examined">Three assumptions re-examined</h2>
+<p>To end the course Buchdahl returns to the phenomenological theory and re-examines three
+interrelated assumptions made earlier.</p>
+
+<div class="box quote" id="def-three-assumptions" data-term="three assumptions"
+     data-aliases="assumptions under review">
+  <div class="box-title">The assumptions under review</div>
+  <p class="q">(i) that all reversible transitions must be quasi-static …; (ii) that any state of
+  a given system $K$ (not adiabatically isolated) could always be reached quasi-statically from
+  any other, with the conclusion that $T$ cannot be negative; (iii) that the energy of $K$ could
+  be increased indefinitely by some weakly isometric process.</p>
+  <span class="cite">Buchdahl, Lecture 20</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>(i) made "reversible" and "quasi-static" synonyms. (ii) is what fixed the sign of $T$ in
+    Lecture 9: a continuous quasi-static path cannot pass through $1/T = 0$ for ordinary systems,
+    so $T$ keeps one sign, chosen positive. (iii) is the stirring assumption: one can always add
+    energy by doing work on a system without changing its deformation coordinates. A system with a
+    bounded energy spectrum breaks all three at once.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>For nuclear spins in a field, (iii) fails because $U$ cannot exceed $+Nj\gamma B$; (ii)
+    fails because states with $U&lt;0$ and $U>0$ are joined only through $T = \pm\infty$; and (i)
+    fails because the sudden field reversal below is reversible without being quasi-static.</p>
+  </details>
+</div>
+
 <p>The general framework survives. Empirical entropy only records adiabatic accessibility; it
 says nothing about continuous paths. We must now distinguish <em>reversible</em> from
-<em>quasi-static</em>, and <em>non-static</em> from <em>irreversible</em>. For an “abnormal”
-system the states fall into two classes, quasi-statically accessible only within a class; the
-Lecture 9 argument fixes the sign of $T$ within each class only. The ideal gas scale “ending” at
-$T = 0$ is irrelevant: $T$ enters the theory only as an integrating denominator of $dQ$.
-Statistically, nothing fixes the sign of $T$ except convergence of $Z = \sum e^{-E_j/kT}$:
-$T$ must be positive <em>unless the spectrum is finite</em>, and then $U$ is bounded, so (iii)
-fails too.</p>
+<em>quasi-static</em>, and <em>non-static</em> from <em>irreversible</em>.</p>
 
-<h2>A nuclear spin system</h2>
+<div class="box def" id="def-abnormal-system" data-term="abnormal thermodynamic system"
+     data-aliases="abnormal thermodynamic systems">
+  <div class="box-title">Abnormal system</div>
+  <p>A system whose states fall into two classes such that quasi-static transitions connect
+  states only within a class. The argument of Lecture 9 then fixes the sign of the absolute
+  temperature within each class separately, and the two classes may have opposite signs.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>For the ideal gas scale "ending" at $T = 0$ is irrelevant: $T$ enters the theory only as an
+    integrating denominator of $dQ$. Statistically, nothing fixes the sign of $T$ except convergence
+    of $Z = \sum e^{-E_j/kT}$, so $T$ must be positive <em>unless the spectrum is finite</em>, and
+    then $U$ is bounded. The boundary between the two classes is the state of maximum entropy,
+    where $1/T = \partial S/\partial U = 0$; a quasi-static path would have to pass through it, and
+    a system in contact with any real heat bath can never get there.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Spin-$\tfrac12$ nuclei with $U = -0.5U_0$ and $U = +0.5U_0$ have the same entropy but lie in
+    different classes ($T>0$ and $T&lt;0$). No quasi-static process links them, yet a sudden reversal
+    of the field takes one to the other, and reversing again brings it back.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-abn">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Two states on the entropy-energy curve of a spin system"></svg>
+      <div class="controls">
+        <label>state A: $U/U_0$ <input type="range" id="w-ab-a" min="-0.98" max="0.98" step="0.01" value="-0.5"><span class="val"></span></label>
+        <label>state B: $U/U_0$ <input type="range" id="w-ab-b" min="-0.98" max="0.98" step="0.01" value="0.5"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ab-out"></div>
+    </div>
+    <p class="caption">$S(U)$ for spin-$\tfrac12$ nuclei in a field (fixed $B$). Left of the maximum:
+    the class with $T>0$ (green); right: $T&lt;0$ (red).</p>
+  </details>
+</div>
+
+<h2 id="sec-a-nuclear-spin-system">A nuclear spin system</h2>
 <p>Nuclei of spin $j$ on a crystal lattice in a field $B$ have $g = 2j+1$ levels $-m\gamma B$,
-$m = -j,\dots,j$. Weak spin–spin interactions establish equilibrium among the spins in a time
-$\theta_m$ (microseconds), while coupling to the lattice vibrations takes $\theta_l$ (minutes). With
-$\xi = \gamma B/2kT$:</p>
+$m = -j,\dots,j$. With $\xi = \gamma B/2kT$:</p>
 $$z = \frac{\sinh g\xi}{\sinh\xi},\qquad U = -\tfrac12N\gamma B\,(g\coth g\xi - \coth\xi),$$
 $$S = Nk\big\{\ln z - \xi(g\coth g\xi - \coth\xi)\big\},\qquad C = Nk\xi^2\big(\mathrm{cosech}^2\xi - g^2\,\mathrm{cosech}^2 g\xi\big).$$
 <p>As $T$ runs from $0$ to $\infty$, $S$ goes from $0$ to $Nk\ln g$ and $U$ from $-U_0 = -Nj\gamma B$
 (all aligned) to $0$ (all orientations equally populated). No amount of stirring by radio-frequency
 pulses pushes $U$ above zero this way.</p>
-<p>Over times between $\theta_m$ and $\theta_l$ the spins are effectively adiabatically isolated
-from the lattice and have a temperature of their own. Now <strong>reverse the field
-suddenly</strong> (fast compared with $\theta_m$). This is equivalent to reversing every spin: $U$
-changes sign, equilibrium still holds, and so $T'' = -T'$, $U'' = -U'$, $S'' = S'$. The
-transition is non-static yet reversible (reverse the field again), while the two states are
-quasi-statically inaccessible from each other.</p>
 
-<figure class="interactive" id="fig-spin">
+<div class="box def" id="def-nuclear-spin-system" data-term="nuclear spin system"
+     data-aliases="nuclear spin systems|spin temperature">
+  <div class="box-title">Nuclear spin system</div>
+  <p>The nuclear magnetic moments of a crystal, treated as a thermodynamic system of its own.
+  Weak spin–spin interactions bring the spins into equilibrium among themselves in a time
+  $\theta_m$ (microseconds), while energy exchange with the lattice vibrations takes a time
+  $\theta_l$ (minutes). For times between the two the spins are effectively adiabatically
+  isolated and have a temperature of their own, the spin temperature.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>It is the separation $\theta_m\ll\theta_l$ that makes the spins a system at all: on the
+    intermediate time scale they are in internal equilibrium with a well defined $T$, $U$ and $S$,
+    yet do not feel the lattice. Their energy spectrum is finite ($2j+1$ levels per nucleus), so
+    the energy is bounded and nothing forbids negative temperatures. Eventually, after times of
+    order $\theta_l$, spins and lattice reach a common positive temperature.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>In the classic experiment of Purcell and Pound (1951) on lithium fluoride the spin–spin time
+    was of order $10^{-5}$ s and the spin–lattice time about five minutes, leaving a window of
+    some seven orders of magnitude in which the spin system could be observed at negative
+    temperature.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-ns">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Time scales of a nuclear spin system"></svg>
+      <div class="controls">
+        <label>time after a disturbance (s, log) <input type="range" id="w-ns-t" min="-8" max="4" step="0.01" value="-2"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ns-out"></div>
+    </div>
+    <p class="caption">Schematic, with $\theta_m = 10^{-5}$ s and $\theta_l = 300$ s. Blue: how far the
+    spins are from internal equilibrium, $e^{-t/\theta_m}$; red: how far from equilibrium with
+    the lattice, $e^{-t/\theta_l}$, on a logarithmic time axis.</p>
+  </details>
+</div>
+
+<p>Now <strong>reverse the field suddenly</strong>, fast compared with $\theta_m$.</p>
+
+<div class="box def" id="def-sudden-field-reversal" data-term="sudden field reversal"
+     data-aliases="field reversal|reversing the field">
+  <div class="box-title">Sudden field reversal</div>
+  <p>Reversing the magnetic field on a spin system faster than the spins can respond. Each
+  spin keeps its orientation, so the populations stay where they were while the levels swap:
+  $U'' = -U'$, $S'' = S'$, and since equilibrium still holds, $T'' = -T'$.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>Reversing the field is equivalent to reversing every spin in the fixed field. The process is
+    non-static (no sequence of equilibrium states in between), yet reversible: reversing the field
+    once more restores the original state exactly, with no change anywhere else. It connects two
+    states that are quasi-statically inaccessible from each other, so it violates assumptions (i)
+    and (ii) together.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>Spin-$\tfrac12$ nuclei at $kT = \gamma B$ have the upper level populated with probability
+    $1/(1+e) = 0.27$. Immediately after a sudden reversal that same 27% sit in the now lower level
+    and 73% in the upper one: $kT = -\gamma B$, at the same entropy $0.58\,Nk$. Figure 20.1 lets you do
+    this with the button.</p>
+  </details>
+</div>
+
+<figure class="interactive" id="fig-spin" data-title="Reversing the field on a spin system">
   <div class="two-up">
     <svg viewBox="0 0 320 300" role="img" aria-label="Spin levels in a field with their populations"></svg>
     <svg viewBox="0 0 320 300" role="img" aria-label="Energy and entropy of the spin system"></svg>
@@ -87,20 +258,82 @@ quasi-statically inaccessible from each other.</p>
   upper levels are now the more populated ones: $T$ has become $-T$, with the same entropy.</figcaption>
 </figure>
 
-<h2>Hotter than infinitely hot</h2>
+<h2 id="sec-hotter-than-infinitely-hot">Hotter than infinitely hot</h2>
 <p>When $T &lt; 0$ the energy exceeds its value at any positive temperature, and heat flows from
-a system at $T &lt; 0$ to one at $T > 0$. So:</p>
-<div class="box quote"><div class="box-title">Standard empirical temperature</div>
-It is therefore entirely natural to adopt a standard empirical temperature scale $t = -1/T$, for
-then, once and for all, that of two systems is the hotter which has the higher (standard)
-empirical temperature.
-<span class="cite">Buchdahl, Lecture 20</span></div>
+a system at $T &lt; 0$ to one at $T > 0$.</p>
+
+<div class="box def" id="def-negative-absolute-temperature" data-term="negative absolute temperature"
+     data-aliases="negative absolute temperatures|negative temperature|negative temperatures">
+  <div class="box-title">Negative absolute temperature</div>
+  <p>A state of equilibrium in which $1/T = \partial S/\partial U$ is negative: adding energy
+  lowers the entropy. It requires an energy spectrum bounded above, and corresponds to the higher
+  levels being more populated than the lower ones.</p>
+  <details class="explain"><summary>What this means</summary>
+    <p>With Boltzmann populations $\propto e^{-E/kT}$, $T&lt;0$ simply means the populations increase
+    with energy. Such states are not colder than absolute zero: they have more energy than the same
+    system at any positive temperature, and in contact with a positive-temperature system they give
+    up heat. Going from $T>0$ to $T&lt;0$ by heating passes through $T = \pm\infty$ (equal
+    populations), not through $T = 0$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>A two-level system with gap $\varepsilon$ and upper-level fraction $p$ has
+    $kT = \varepsilon/\ln[(1-p)/p]$. For $p = 0.25$: $kT = \varepsilon/\ln3 = 0.910\,\varepsilon$; for
+    $p = 0.5$: $T = \pm\infty$; for $p = 0.75$: $kT = -0.910\,\varepsilon$. A population inversion in a
+    laser medium is a (non-equilibrium) relative of this.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-neg">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Temperature of a two-level system against the upper-level population"></svg>
+      <div class="controls">
+        <label>upper-level fraction $p$ <input type="range" id="w-ng-p" min="0.01" max="0.99" step="0.005" value="0.25"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-ng-out"></div>
+    </div>
+    <p class="caption">Red: $kT/\varepsilon$, which jumps from $+\infty$ to $-\infty$ at $p = \tfrac12$.
+    Blue: $t\varepsilon/k = -\varepsilon/kT = \ln[p/(1-p)]$, smooth and increasing.</p>
+  </details>
+</div>
+
+<div class="box quote" id="def-standard-empirical-temperature" data-term="standard empirical temperature"
+     data-aliases="standard empirical temperature scale|t = −1/T">
+  <div class="box-title">Standard empirical temperature</div>
+  <p class="q">It is therefore entirely natural to adopt a standard empirical temperature scale
+  $t = -1/T$, for then, once and for all, that of two systems is the hotter which has the higher
+  (standard) empirical temperature.</p>
+  <span class="cite">Buchdahl, Lecture 20</span>
+  <details class="explain"><summary>What this means</summary>
+    <p>When energy $dU$ passes from system 1 to system 2 the entropy changes by
+    $dU(1/T_2 - 1/T_1) = dU(t_1 - t_2)$, which must be positive: energy flows from higher to lower
+    $t$, whatever the signs of the $T$s. The order of hotness is
+    $T = 0^+,\dots,+\infty\equiv-\infty,\dots,0^-$, i.e. $t$ running from $-\infty$ through $0$ to
+    $+\infty$. Absolute zero splits into two unattainable ends, $t\to\pm\infty$.</p>
+  </details>
+  <details class="example"><summary>Worked example</summary>
+    <p>$T = 300$ K gives $t = -0.0033$ K$^{-1}$; $T = 10^6$ K gives $t = -10^{-6}$ K$^{-1}$; $T = -300$ K
+    gives $t = +0.0033$ K$^{-1}$. So the system at $-300$ K is hotter than both, and heat flows from
+    it even into the one at a million kelvin.</p>
+  </details>
+  <details class="widget"><summary>Try it</summary>
+    <div class="mini" id="w-t">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Two temperatures placed on the hotness scale"></svg>
+      <div class="controls">
+        <label>system 1: $T$ <input type="range" id="w-t-1" min="-5" max="5" step="0.05" value="2"><span class="val"></span></label>
+        <label>system 2: $T$ <input type="range" id="w-t-2" min="-5" max="5" step="0.05" value="-3"><span class="val"></span></label>
+      </div>
+      <div class="readout" id="w-t-out"></div>
+    </div>
+    <p class="caption">The hotness scale drawn as $\tfrac2\pi\arctan t$ so that it fits: from
+    $T = 0^+$ on the left, through $T = \pm\infty$ in the middle, to $T = 0^-$ on the right.
+    Temperatures in arbitrary units.</p>
+  </details>
+</div>
+
 <p>On this scale $U$ and $S$ depend continuously on $t$: $U$ rises monotonically from $-U_0$ to
 $U_0$ as $t$ goes from $-\infty$ to $\infty$, and $S$ is even in $t$ with maximum $Nk\ln g$ at
 $t = 0$. The Third Law's limit $T\to0$ splits into the two limits $t\to\pm\infty$; in both $S$
 must tend to a finite limit independent of the coordinates.</p>
 
-<figure class="interactive" id="fig-su">
+<figure class="interactive" id="fig-su" data-title="Entropy against energy, and two ways to plot temperature">
   <div class="two-up">
     <svg viewBox="0 0 320 300" role="img" aria-label="Entropy against energy with tangent"></svg>
     <svg viewBox="0 0 320 300" role="img" aria-label="Energy against temperature or empirical temperature"></svg>
@@ -118,7 +351,7 @@ must tend to a finite limit independent of the coordinates.</p>
   infinity.</figcaption>
 </figure>
 
-<figure class="interactive" id="fig-contact">
+<figure class="interactive" id="fig-contact" data-title="Heat flow from negative to positive temperature">
   <svg viewBox="0 0 640 300" role="img" aria-label="Two spin systems exchanging energy"></svg>
   <div class="controls">
     <label>System A: $t_A$
@@ -175,125 +408,279 @@ const SP = {
 /*NUM-END*/
 
 document.addEventListener("DOMContentLoaded", () => {
+  const safe = (name, f) => { try { f(); } catch (e) { console.error(name, e); } };
+
   /* ---------- figure 1 ---------- */
-  const [svgL, svgR] = document.querySelectorAll("#fig-spin svg");
-  const read1 = document.getElementById("sp-read"), selJ = document.getElementById("sp-j"), tIn = document.getElementById("sp-t");
-  let j = 1.5, t = -1.5, field = 1;
-  function draw1() {
-    const x = -t, st = SP.stats(j, x), g = 2 * j + 1;
-    BK.clear(svgL);
-    BK.el("text", { x: 10, y: 18, "font-size": 12, class: "muted", text: "energy ↑   fraction of spins" }, svgL);
-    // field arrow
-    const ax = 290, ay0 = field > 0 ? 250 : 70, ay1 = field > 0 ? 70 : 250;
-    BK.el("line", { x1: ax, x2: ax, y1: ay0, y2: ay1, class: "axis", "stroke-width": 2.5 }, svgL);
-    BK.el("path", { d: `M${ax - 7},${ay1 + (field > 0 ? 12 : -12)} L${ax},${ay1} L${ax + 7},${ay1 + (field > 0 ? 12 : -12)}`, class: "axis", "stroke-width": 2.5 }, svgL);
-    BK.el("text", { x: ax, y: 290, "text-anchor": "middle", "font-size": 12, text: "B" }, svgL);
-    st.ms.forEach((m, i) => {
-      const E = -m * field; // energy in units gamma B
-      const y = 160 - E * (180 / (2 * Math.max(j, 1)));
-      BK.el("line", { x1: 20, x2: 60, y1: y, y2: y, class: "axis" }, svgL);
-      BK.el("text", { x: 64, y: y + 4, "font-size": 11, class: "muted", text: "m=" + (Number.isInteger(m) ? m : (2 * m) + "/2") }, svgL);
-      BK.el("rect", { x: 110, y: y - 8, width: Math.max(0.5, 160 * st.p[i]), height: 16, class: "f-blue", "fill-opacity": 0.75 }, svgL);
+  safe("fig-spin", () => {
+    const [svgL, svgR] = document.querySelectorAll("#fig-spin svg");
+    const read1 = document.getElementById("sp-read"), selJ = document.getElementById("sp-j"), tIn = document.getElementById("sp-t");
+    let j = 1.5, t = -1.5, field = 1;
+    function draw1() {
+      const x = -t, st = SP.stats(j, x), g = 2 * j + 1;
+      BK.clear(svgL);
+      BK.el("text", { x: 10, y: 18, "font-size": 12, class: "muted", text: "energy ↑   fraction of spins" }, svgL);
+      // field arrow
+      const ax = 290, ay0 = field > 0 ? 250 : 70, ay1 = field > 0 ? 70 : 250;
+      BK.el("line", { x1: ax, x2: ax, y1: ay0, y2: ay1, class: "axis", "stroke-width": 2.5 }, svgL);
+      BK.el("path", { d: `M${ax - 7},${ay1 + (field > 0 ? 12 : -12)} L${ax},${ay1} L${ax + 7},${ay1 + (field > 0 ? 12 : -12)}`, class: "axis", "stroke-width": 2.5 }, svgL);
+      BK.el("text", { x: ax, y: 290, "text-anchor": "middle", "font-size": 12, text: "B" }, svgL);
+      st.ms.forEach((m, i) => {
+        const E = -m * field; // energy in units gamma B
+        const y = 160 - E * (180 / (2 * Math.max(j, 1)));
+        BK.el("line", { x1: 20, x2: 60, y1: y, y2: y, class: "axis" }, svgL);
+        BK.el("text", { x: 64, y: y + 4, "font-size": 11, class: "muted", text: "m=" + (Number.isInteger(m) ? m : (2 * m) + "/2") }, svgL);
+        BK.el("rect", { x: 110, y: y - 8, width: Math.max(0.5, 160 * st.p[i]), height: 16, class: "f-blue", "fill-opacity": 0.75 }, svgL);
+      });
+      BK.clear(svgR);
+      const F = BK.frame(svgR, { x: [-6, 6], y: [-1.05, 1.05], xlabel: "t", ylabel: "", axisAtZero: true, xticks: [-6, -3, 0, 3, 6], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 14, b: 34 } });
+      F.plot((tt) => SP.stats(j, -tt).U / j, "c-blue", [-6, 6]);
+      F.plot((tt) => SP.stats(j, -tt).S / Math.log(g), "c-green", [-6, 6]);
+      BK.el("text", { x: F.sx(3.2), y: F.sy(0.82), "font-size": 11, text: "U/U₀" }, F.layer);
+      BK.el("text", { x: F.sx(-5.8), y: F.sy(0.25), "font-size": 11, text: "S/Nk ln g" }, F.layer);
+      const u = st.U / j, s = st.S / Math.log(g);
+      BK.el("circle", { cx: F.sx(t), cy: F.sy(u), r: 5, class: "f-blue" }, F.layer);
+      BK.el("circle", { cx: F.sx(t), cy: F.sy(s), r: 5, class: "f-green" }, F.layer);
+      const Tstr = Math.abs(t) < 1e-9 ? "±∞" : (-1 / t).toFixed(3);
+      read1.innerHTML = `t = ${t.toFixed(2)}, so kT/γB = ${Tstr}. U/U₀ = ${u.toFixed(3)}, S/(Nk ln g) = ${s.toFixed(3)}.
+        ${Math.abs(t) < 0.03 ? "Equal populations: infinite temperature, maximum entropy." : t < 0 ? "<span class='ok'>T &gt; 0</span>: lower levels more populated." : "<span class='bad'>T &lt; 0</span>: upper levels more populated, hotter than any positive temperature."}
+        Field ${field > 0 ? "up" : "reversed"}.`;
+    }
+    selJ.addEventListener("change", () => { j = parseFloat(selJ.value) || 1.5; draw1(); });
+    BK.slider("sp-t", (v) => { t = v; draw1(); }, (v) => v.toFixed(2));
+    document.getElementById("sp-rev").addEventListener("click", () => {
+      field = -field; t = -t; tIn.value = t; tIn.parentElement.querySelector(".val").textContent = t.toFixed(2); draw1();
     });
-    BK.clear(svgR);
-    const F = BK.frame(svgR, { x: [-6, 6], y: [-1.05, 1.05], xlabel: "t", ylabel: "", axisAtZero: true, xticks: [-6, -3, 0, 3, 6], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 14, b: 34 } });
-    F.plot((tt) => SP.stats(j, -tt).U / j, "c-blue", [-6, 6]);
-    F.plot((tt) => SP.stats(j, -tt).S / Math.log(g), "c-green", [-6, 6]);
-    BK.el("text", { x: F.sx(3.2), y: F.sy(0.82), "font-size": 11, text: "U/U₀" }, F.layer);
-    BK.el("text", { x: F.sx(-5.8), y: F.sy(0.25), "font-size": 11, text: "S/Nk ln g" }, F.layer);
-    const u = st.U / j, s = st.S / Math.log(g);
-    BK.el("circle", { cx: F.sx(t), cy: F.sy(u), r: 5, class: "f-blue" }, F.layer);
-    BK.el("circle", { cx: F.sx(t), cy: F.sy(s), r: 5, class: "f-green" }, F.layer);
-    const Tstr = Math.abs(t) < 1e-9 ? "±∞" : (-1 / t).toFixed(3);
-    read1.innerHTML = `t = ${t.toFixed(2)}, so kT/γB = ${Tstr}. U/U₀ = ${u.toFixed(3)}, S/(Nk ln g) = ${s.toFixed(3)}.
-      ${Math.abs(t) < 0.03 ? "Equal populations: infinite temperature, maximum entropy." : t < 0 ? "<span class='ok'>T &gt; 0</span>: lower levels more populated." : "<span class='bad'>T &lt; 0</span>: upper levels more populated, hotter than any positive temperature."}
-      Field ${field > 0 ? "up" : "reversed"}.`;
-  }
-  selJ.addEventListener("change", () => { j = parseFloat(selJ.value); draw1(); });
-  BK.slider("sp-t", (v) => { t = v; draw1(); }, (v) => v.toFixed(2));
-  document.getElementById("sp-rev").addEventListener("click", () => {
-    field = -field; t = -t; tIn.value = t; tIn.parentElement.querySelector(".val").textContent = t.toFixed(2); draw1();
   });
 
   /* ---------- figure 2 ---------- */
-  const [svgS, svgU] = document.querySelectorAll("#fig-su svg");
-  const read2 = document.getElementById("su-read"), axSel = document.getElementById("su-ax");
-  const J2 = 1.5;
-  const FS = BK.frame(svgS, { x: [-1, 1], y: [0, 1.05], xlabel: "U/U₀", ylabel: "S/Nk ln g", xticks: [-1, -0.5, 0, 0.5, 1], yticks: [0, 0.5, 1], margin: { l: 40, r: 10, t: 16, b: 34 } });
-  const curveS = []; for (let i = 1; i < 400; i++) { const u = -1 + 2 * i / 400; curveS.push([u, SP.stats(J2, SP.xOfU(J2, u * J2)).S / Math.log(4)]); }
-  curveS.unshift([-1, 0]); curveS.push([1, 0]);
-  FS.path(curveS, "curve c-green");
-  const tanG = BK.el("g", {}, FS.layer);
-  const hS = BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, FS.g);
-  let uu = -0.5;
-  function draw2() {
-    const x = SP.xOfU(J2, uu * J2), st = SP.stats(J2, x), sN = st.S / Math.log(4);
-    // slope dS/dU in plot units: (dS/d(U)) = x  (per spin, k and gamma B units) -> rescale
-    const slope = x * J2 / Math.log(4);
-    BK.clear(tanG);
-    const d = 0.35, tl = FS.path([[uu - d, sN - slope * d], [uu + d, sN + slope * d]], "curve c-orange"); tl.setAttribute("stroke-width", 1.6); tanG.appendChild(tl);
-    hS.setAttribute("cx", FS.sx(uu)); hS.setAttribute("cy", FS.sy(sN));
-    BK.clear(svgU);
-    const tt = -x;
-    if (axSel.value === "t") {
-      const F = BK.frame(svgU, { x: [-6, 6], y: [-1.05, 1.05], xlabel: "t = −1/T", ylabel: "U/U₀", axisAtZero: true, xticks: [-6, -3, 0, 3, 6], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 16, b: 34 } });
-      F.plot((v) => SP.stats(J2, -v).U / J2, "c-blue", [-6, 6]);
-      if (Math.abs(tt) <= 6) BK.el("circle", { cx: F.sx(tt), cy: F.sy(uu), r: 6, class: "f-orange" }, F.layer);
-    } else {
-      const F = BK.frame(svgU, { x: [-5, 5], y: [-1.05, 1.05], xlabel: "kT/γB", ylabel: "U/U₀", axisAtZero: true, xticks: [-4, -2, 0, 2, 4], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 16, b: 34 } });
-      F.plot((T) => SP.stats(J2, 1 / T).U / J2, "c-blue", [0.01, 5]);
-      F.plot((T) => SP.stats(J2, 1 / T).U / J2, "c-red", [-5, -0.01]);
-      const T = 1 / x;
-      if (Math.abs(T) <= 5) BK.el("circle", { cx: F.sx(T), cy: F.sy(uu), r: 6, class: "f-orange" }, F.layer);
+  safe("fig-su", () => {
+    const [svgS, svgU] = document.querySelectorAll("#fig-su svg");
+    const read2 = document.getElementById("su-read"), axSel = document.getElementById("su-ax");
+    const J2 = 1.5;
+    const FS = BK.frame(svgS, { x: [-1, 1], y: [0, 1.05], xlabel: "U/U₀", ylabel: "S/Nk ln g", xticks: [-1, -0.5, 0, 0.5, 1], yticks: [0, 0.5, 1], margin: { l: 40, r: 10, t: 16, b: 34 } });
+    const curveS = []; for (let i = 1; i < 400; i++) { const u = -1 + 2 * i / 400; curveS.push([u, SP.stats(J2, SP.xOfU(J2, u * J2)).S / Math.log(4)]); }
+    curveS.unshift([-1, 0]); curveS.push([1, 0]);
+    FS.path(curveS, "curve c-green");
+    const tanG = BK.el("g", {}, FS.layer);
+    const hS = BK.el("circle", { r: 8, class: "f-orange", style: "stroke:var(--surface);stroke-width:2" }, FS.g);
+    let uu = -0.5;
+    function draw2() {
+      const x = SP.xOfU(J2, uu * J2), st = SP.stats(J2, x), sN = st.S / Math.log(4);
+      // slope dS/dU in plot units: (dS/d(U)) = x  (per spin, k and gamma B units) -> rescale
+      const slope = x * J2 / Math.log(4);
+      BK.clear(tanG);
+      const d = 0.35, tl = FS.path([[uu - d, sN - slope * d], [uu + d, sN + slope * d]], "curve c-orange"); tl.setAttribute("stroke-width", 1.6); tanG.appendChild(tl);
+      hS.setAttribute("cx", FS.sx(uu)); hS.setAttribute("cy", FS.sy(sN));
+      BK.clear(svgU);
+      const tt = -x;
+      if (axSel.value !== "T") {
+        const F = BK.frame(svgU, { x: [-6, 6], y: [-1.05, 1.05], xlabel: "t = −1/T", ylabel: "U/U₀", axisAtZero: true, xticks: [-6, -3, 0, 3, 6], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 16, b: 34 } });
+        F.plot((v) => SP.stats(J2, -v).U / J2, "c-blue", [-6, 6]);
+        if (Math.abs(tt) <= 6) BK.el("circle", { cx: F.sx(tt), cy: F.sy(uu), r: 6, class: "f-orange" }, F.layer);
+      } else {
+        const F = BK.frame(svgU, { x: [-5, 5], y: [-1.05, 1.05], xlabel: "kT/γB", ylabel: "U/U₀", axisAtZero: true, xticks: [-4, -2, 0, 2, 4], yticks: [-1, -0.5, 0.5, 1], margin: { l: 36, r: 10, t: 16, b: 34 } });
+        F.plot((T) => SP.stats(J2, 1 / T).U / J2, "c-blue", [0.01, 5]);
+        F.plot((T) => SP.stats(J2, 1 / T).U / J2, "c-red", [-5, -0.01]);
+        const T = 1 / x;
+        if (Math.abs(T) <= 5) BK.el("circle", { cx: F.sx(T), cy: F.sy(uu), r: 6, class: "f-orange" }, F.layer);
+      }
+      const Tv = Math.abs(x) < 1e-6 ? "±∞" : (1 / x).toFixed(3);
+      read2.innerHTML = `U/U₀ = ${uu.toFixed(3)}: S/(Nk ln g) = ${sN.toFixed(3)}, slope ∂S/∂U = 1/T gives kT/γB = ${Tv}, t = ${tt.toFixed(3)}.
+        ${uu < -0.01 ? "<span class='ok'>Left branch: S increases with U, T &gt; 0.</span>" : uu > 0.01 ? "<span class='bad'>Right branch: S decreases with U, T &lt; 0.</span>" : "Top of the curve: 1/T = 0."}`;
     }
-    const Tv = Math.abs(x) < 1e-6 ? "±∞" : (1 / x).toFixed(3);
-    read2.innerHTML = `U/U₀ = ${uu.toFixed(3)}: S/(Nk ln g) = ${sN.toFixed(3)}, slope ∂S/∂U = 1/T gives kT/γB = ${Tv}, t = ${tt.toFixed(3)}.
-      ${uu < -0.01 ? "<span class='ok'>Left branch: S increases with U, T &gt; 0.</span>" : uu > 0.01 ? "<span class='bad'>Right branch: S decreases with U, T &lt; 0.</span>" : "Top of the curve: 1/T = 0."}`;
-  }
-  BK.draggable(hS, svgS, FS, (x) => { uu = BK.num.clamp(x, -0.985, 0.985); draw2(); });
-  axSel.addEventListener("change", draw2);
-  draw2();
+    BK.draggable(hS, svgS, FS, (x) => { uu = BK.num.clamp(x, -0.985, 0.985); draw2(); });
+    axSel.addEventListener("change", draw2);
+    draw2();
+  });
 
   /* ---------- figure 3 ---------- */
-  const svg3 = document.querySelector("#fig-contact svg"), read3 = document.getElementById("ct-read"), go = document.getElementById("ct-go");
-  const J3 = 1;
-  let tA = 3, tB = -1, nB = 1, tau = 0;
-  const anim = BK.animator((dt) => { tau += dt * 1.2; if (tau >= 6) { tau = 6; anim.stop(); go.textContent = "Bring into contact"; } draw3(); });
-  function state(tauNow) {
-    const uA0 = SP.stats(J3, -tA).U, uB0 = SP.stats(J3, -tB).U;
-    const uf = (uA0 + nB * uB0) / (1 + nB);
-    const f = Math.exp(-tauNow);
-    const uA = uf + (uA0 - uf) * f, uB = uf + (uB0 - uf) * f; // conserves uA + nB uB
-    const xA = SP.xOfU(J3, uA), xB = SP.xOfU(J3, uB);
-    return { uA, uB, tA: -xA, tB: -xB, S: SP.stats(J3, xA).S + nB * SP.stats(J3, xB).S, uA0, uf };
-  }
-  function draw3() {
-    BK.clear(svg3);
-    const F = BK.frame(svg3, { x: [0, 6], y: [-5.5, 5.5], xlabel: "time (schematic)", ylabel: "t = −1/T", axisAtZero: false, xticks: [0, 1, 2, 3, 4, 5, 6], yticks: [-4, -2, 0, 2, 4], margin: { l: 52, r: 52, t: 16, b: 40 } });
-    const s0 = state(0), sInf = state(40);
-    const ptsA = [], ptsB = [], ptsS = [];
-    const smin = Math.min(s0.S, sInf.S) - 0.02, smax = Math.max(s0.S, sInf.S) + 0.02;
-    const sMap = (S) => -5 + 10 * (S - smin) / (smax - smin || 1);
-    for (let i = 0; i <= 120; i++) { const tt = 6 * i / 120; if (tt > tau + 1e-9) break; const s = state(tt); ptsA.push([tt, s.tA]); ptsB.push([tt, s.tB]); ptsS.push([tt, sMap(s.S)]); }
-    F.path([[0, 0], [6, 0]], "curve c-muted dashed").setAttribute("stroke-width", 0.8);
-    BK.el("text", { x: F.sx(0.05), y: F.sy(0) - 4, "font-size": 10, class: "muted", text: "T = ±∞" }, F.layer);
-    if (ptsA.length > 1) { F.path(ptsA, "curve c-red"); F.path(ptsB, "curve c-blue"); F.path(ptsS, "curve c-green dashed").setAttribute("stroke-width", 1.4); }
-    const cur = state(tau);
-    BK.el("circle", { cx: F.sx(tau), cy: F.sy(cur.tA), r: 5, class: "f-red" }, F.layer);
-    BK.el("circle", { cx: F.sx(tau), cy: F.sy(cur.tB), r: 5, class: "f-blue" }, F.layer);
-    BK.el("text", { x: F.sx(tau) + 8, y: F.sy(cur.tA) + 4, "font-size": 12, text: "A" }, F.layer);
-    BK.el("text", { x: F.sx(tau) + 8, y: F.sy(cur.tB) + 4, "font-size": 12, text: "B" }, F.layer);
-    BK.el("text", { x: 640 - 8, y: 30, "text-anchor": "end", "font-size": 11, class: "muted", text: "S total (dashed)" }, svg3);
-    const flow = (s0.uA0 - s0.uf);
-    const fmtT = (tt) => Math.abs(tt) < 1e-6 ? "±∞" : (-1 / tt).toFixed(2);
-    read3.innerHTML = `Start: t<sub>A</sub> = ${tA.toFixed(1)} (kT/γB = ${fmtT(tA)}), t<sub>B</sub> = ${tB.toFixed(1)} (kT/γB = ${fmtT(tB)}).
-      Heat flows ${Math.abs(flow) < 1e-9 ? "nowhere (equal t)" : flow > 0 ? "from A to B" : "from B to A"}: always from the higher t to the lower.
-      Final common t = ${sInf.tA.toFixed(3)} (kT/γB = ${fmtT(sInf.tA)}). Total entropy change ΔS = <span class="ok">+${(sInf.S - s0.S).toFixed(4)}</span> N<sub>A</sub>k.`;
-  }
-  BK.slider("ct-a", (v) => { tA = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(1));
-  BK.slider("ct-b", (v) => { tB = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(1));
-  BK.slider("ct-n", (v) => { nB = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(2));
-  go.addEventListener("click", () => { if (anim.running) { anim.stop(); go.textContent = "Bring into contact"; } else { if (tau >= 6) tau = 0; anim.start(); go.textContent = "Pause"; } });
+  safe("fig-contact", () => {
+    const svg3 = document.querySelector("#fig-contact svg"), read3 = document.getElementById("ct-read"), go = document.getElementById("ct-go");
+    const J3 = 1;
+    let tA = 3, tB = -1, nB = 1, tau = 0;
+    const anim = BK.animator((dt) => { tau += dt * 1.2; if (tau >= 6) { tau = 6; anim.stop(); go.textContent = "Bring into contact"; } draw3(); });
+    function state(tauNow) {
+      const uA0 = SP.stats(J3, -tA).U, uB0 = SP.stats(J3, -tB).U;
+      const uf = (uA0 + nB * uB0) / (1 + nB);
+      const f = Math.exp(-tauNow);
+      const uA = uf + (uA0 - uf) * f, uB = uf + (uB0 - uf) * f; // conserves uA + nB uB
+      const xA = SP.xOfU(J3, uA), xB = SP.xOfU(J3, uB);
+      return { uA, uB, tA: -xA, tB: -xB, S: SP.stats(J3, xA).S + nB * SP.stats(J3, xB).S, uA0, uf };
+    }
+    function draw3() {
+      BK.clear(svg3);
+      const F = BK.frame(svg3, { x: [0, 6], y: [-5.5, 5.5], xlabel: "time (schematic)", ylabel: "t = −1/T", axisAtZero: false, xticks: [0, 1, 2, 3, 4, 5, 6], yticks: [-4, -2, 0, 2, 4], margin: { l: 52, r: 52, t: 16, b: 40 } });
+      const s0 = state(0), sInf = state(40);
+      const ptsA = [], ptsB = [], ptsS = [];
+      const smin = Math.min(s0.S, sInf.S) - 0.02, smax = Math.max(s0.S, sInf.S) + 0.02;
+      const sMap = (S) => -5 + 10 * (S - smin) / (smax - smin || 1);
+      for (let i = 0; i <= 120; i++) { const tt = 6 * i / 120; if (tt > tau + 1e-9) break; const s = state(tt); ptsA.push([tt, s.tA]); ptsB.push([tt, s.tB]); ptsS.push([tt, sMap(s.S)]); }
+      F.path([[0, 0], [6, 0]], "curve c-muted dashed").setAttribute("stroke-width", 0.8);
+      BK.el("text", { x: F.sx(0.05), y: F.sy(0) - 4, "font-size": 10, class: "muted", text: "T = ±∞" }, F.layer);
+      if (ptsA.length > 1) { F.path(ptsA, "curve c-red"); F.path(ptsB, "curve c-blue"); F.path(ptsS, "curve c-green dashed").setAttribute("stroke-width", 1.4); }
+      const cur = state(tau);
+      BK.el("circle", { cx: F.sx(tau), cy: F.sy(cur.tA), r: 5, class: "f-red" }, F.layer);
+      BK.el("circle", { cx: F.sx(tau), cy: F.sy(cur.tB), r: 5, class: "f-blue" }, F.layer);
+      BK.el("text", { x: F.sx(tau) + 8, y: F.sy(cur.tA) + 4, "font-size": 12, text: "A" }, F.layer);
+      BK.el("text", { x: F.sx(tau) + 8, y: F.sy(cur.tB) + 4, "font-size": 12, text: "B" }, F.layer);
+      BK.el("text", { x: 640 - 8, y: 30, "text-anchor": "end", "font-size": 11, class: "muted", text: "S total (dashed)" }, svg3);
+      const flow = (s0.uA0 - s0.uf);
+      const fmtT = (tt) => Math.abs(tt) < 1e-6 ? "±∞" : (-1 / tt).toFixed(2);
+      read3.innerHTML = `Start: t<sub>A</sub> = ${tA.toFixed(1)} (kT/γB = ${fmtT(tA)}), t<sub>B</sub> = ${tB.toFixed(1)} (kT/γB = ${fmtT(tB)}).
+        Heat flows ${Math.abs(flow) < 1e-9 ? "nowhere (equal t)" : flow > 0 ? "from A to B" : "from B to A"}: always from the higher t to the lower.
+        Final common t = ${sInf.tA.toFixed(3)} (kT/γB = ${fmtT(sInf.tA)}). Total entropy change ΔS = <span class="ok">+${(sInf.S - s0.S).toFixed(4)}</span> N<sub>A</sub>k.`;
+    }
+    BK.slider("ct-a", (v) => { tA = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(1));
+    BK.slider("ct-b", (v) => { tB = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(1));
+    BK.slider("ct-n", (v) => { nB = v; tau = 0; anim.stop(); go.textContent = "Bring into contact"; draw3(); }, (v) => v.toFixed(2));
+    go.addEventListener("click", () => { if (anim.running) { anim.stop(); go.textContent = "Bring into contact"; } else { if (tau >= 6) tau = 0; anim.start(); go.textContent = "Pause"; } });
+  });
+
+
+  /* ================= definition-box widgets ================= */
+
+  /* ---------- ultraviolet catastrophe ---------- */
+  safe("w-uv", () => {
+    const svg = document.querySelector("#w-uv svg"), out = document.getElementById("w-uv-out");
+    const A = Math.PI ** 4 / 15;
+    const cum = (x) => { const n = 600, h = x / n; let s = 0; for (let i = 0; i <= n; i++) { const t = i * h, f = t === 0 ? 0 : t ** 3 / Math.expm1(t); s += f * (i === 0 || i === n ? 1 : (i % 2 ? 4 : 2)); } return s * h / 3 / A; };
+    const F = BK.frame(svg, { x: [-1, 2], y: [-5, 3], xlabel: "log₁₀(hν_c/kT)", ylabel: "log₁₀(energy / aT⁴)", xticks: [-1, 0, 1, 2], yticks: [-4, -2, 0, 2], margin: { l: 44, r: 12, t: 14, b: 34 } });
+    F.path([[-1, 0], [2, 0]], "curve c-muted").setAttribute("stroke-width", 0.8);
+    F.plot((u) => Math.log10(Math.pow(10, 3 * u) / 3 / A), "c-muted dashed", [-1, 2]);
+    F.plot((u) => Math.log10(cum(Math.pow(10, u))), "c-blue", [-1, 2], 160);
+    const d1 = BK.el("circle", { r: 5, class: "f-orange" }, F.layer), d2 = BK.el("circle", { r: 5, class: "f-blue" }, F.layer);
+    BK.slider("w-uv-x", (u) => {
+      const x = Math.pow(10, u), rj = x ** 3 / 3 / A, pl = cum(x);
+      d1.setAttribute("cx", F.sx(u)); d1.setAttribute("cy", F.sy(Math.min(3, Math.log10(rj))));
+      d2.setAttribute("cx", F.sx(u)); d2.setAttribute("cy", F.sy(Math.log10(pl)));
+      out.innerHTML = `Modes up to hν<sub>c</sub> = ${x.toPrecision(3)} kT: equipartition gives <b>${rj.toPrecision(3)} aT⁴</b> (growing as ν<sub>c</sub>³ without limit), Planck gives <b>${pl.toPrecision(4)} aT⁴</b> (converging to 1).`;
+    }, (v) => Math.pow(10, v).toPrecision(3));
+  });
+
+  /* ---------- white dwarf ---------- */
+  safe("w-wd", () => {
+    const svg = document.querySelector("#w-wd svg"), out = document.getElementById("w-wd-out");
+    const h = 6.62607015e-34, k = 1.380649e-23, me = 9.1093837e-31, c = 2.99792458e8;
+    const pF = (n) => h * Math.pow(3 * n / (8 * Math.PI), 1 / 3);
+    const nonrel = (n) => pF(n) ** 2 / (2 * me) / k;
+    const rel = (n) => { const r = pF(n) / (me * c); return me * c * c * (Math.sqrt(1 + r * r) - 1) / k; };
+    let ln = 36, lt = 7;
+    function draw() {
+      BK.clear(svg);
+      const n = Math.pow(10, ln), T = Math.pow(10, lt);
+      const F = BK.frame(svg, { x: [30, 38], y: [4, 12], xlabel: "log₁₀(n_e / m⁻³)", ylabel: "log₁₀(T / K)", xticks: [30, 32, 34, 36, 38], yticks: [4, 6, 8, 10, 12], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      F.plot((u) => Math.log10(nonrel(Math.pow(10, u))), "c-muted dashed", [30, 38]);
+      F.plot((u) => Math.log10(rel(Math.pow(10, u))), "c-blue", [30, 38]);
+      F.path([[30, lt], [38, lt]], "curve c-orange").setAttribute("stroke-width", 1.5);
+      BK.el("circle", { cx: F.sx(ln), cy: F.sy(Math.log10(rel(n))), r: 6, class: "f-blue" }, F.layer);
+      const TF = rel(n), ratio = TF / T, r = pF(n) / (me * c);
+      out.innerHTML = `n<sub>e</sub> = ${n.toExponential(1)} m⁻³ (${(n / 1e6).toExponential(1)} cm⁻³): p<sub>F</sub>/m<sub>e</sub>c = ${r.toPrecision(3)};
+        Fermi kinetic energy / k = <b>${TF.toExponential(2)} K</b> (non-relativistic formula ${nonrel(n).toExponential(2)} K).
+        Stellar T = ${T.toExponential(1)} K, so ε<sub>F</sub>/kT ≈ ${ratio.toPrecision(3)}: ${ratio > 30 ? "<span class='ok'>highly degenerate</span>" : ratio > 1 ? "partly degenerate" : "<span class='bad'>not degenerate</span>"}.`;
+    }
+    BK.slider("w-wd-n", (v) => { ln = v; draw(); }, (v) => "10^" + v.toFixed(2));
+    BK.slider("w-wd-t", (v) => { lt = v; draw(); }, (v) => "10^" + v.toFixed(2));
+  });
+
+  /* ---------- abnormal system: two classes ---------- */
+  safe("w-abn", () => {
+    const svg = document.querySelector("#w-abn svg"), out = document.getElementById("w-ab-out");
+    const S = (u) => { const p = (1 + u) / 2, q = 1 - p; return (-(p > 0 ? p * Math.log(p) : 0) - (q > 0 ? q * Math.log(q) : 0)) / Math.LN2; };
+    /* spin-1/2: U/U0 = u, upper fraction (1+u)/2; S in units Nk ln 2 */
+    let a = -0.5, b = 0.5;
+    function draw() {
+      BK.clear(svg);
+      const F = BK.frame(svg, { x: [-1, 1], y: [0, 1.1], xlabel: "U/U₀", ylabel: "S / Nk ln 2", xticks: [-1, -0.5, 0, 0.5, 1], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+      F.plot(S, "c-green", [-1, 0], 200); F.plot(S, "c-red", [0, 1], 200);
+      F.path([[0, 0], [0, 1.1]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+      [[a, "A"], [b, "B"]].forEach(([u, lab]) => {
+        BK.el("circle", { cx: F.sx(u), cy: F.sy(S(u)), r: 6, class: u < 0 ? "f-green" : "f-red" }, F.layer);
+        BK.el("text", { x: F.sx(u) + 8, y: F.sy(S(u)) + 16, "font-size": 12, text: lab }, F.layer);
+      });
+      const kT = (u) => Math.abs(u) < 1e-9 ? "±∞" : (1 / Math.log((1 - u) / (1 + u))).toFixed(3);
+      const same = (a < 0 && b < 0) || (a > 0 && b > 0);
+      const mirror = Math.abs(a + b) < 0.015;
+      out.innerHTML = `A: kT/γB = ${kT(a)}, S = ${S(a).toFixed(3)}. B: kT/γB = ${kT(b)}, S = ${S(b).toFixed(3)}.
+        ${a === 0 || b === 0 ? "A state at U = 0 sits on the boundary (T = ±∞)." : same ? "<span class='ok'>Same class</span>: a quasi-static path along the curve joins them without crossing T = ±∞." : `<span class='bad'>Different classes</span>: any quasi-static path would have to pass through the maximum, T = ±∞. ${mirror ? "These two have equal entropy and opposite energy: a sudden field reversal links them, reversibly." : "Only a non-static process can link them."}`}`;
+    }
+    BK.slider("w-ab-a", (v) => { a = v; draw(); }, (v) => v.toFixed(2));
+    BK.slider("w-ab-b", (v) => { b = v; draw(); }, (v) => v.toFixed(2));
+  });
+
+  /* ---------- nuclear spin system time scales (schematic) ---------- */
+  safe("w-ns", () => {
+    const svg = document.querySelector("#w-ns svg"), out = document.getElementById("w-ns-out");
+    const tm = 1e-5, tl = 300;
+    const F = BK.frame(svg, { x: [-8, 4], y: [0, 1.1], xlabel: "log₁₀(time / s)", ylabel: "distance from equilibrium", xticks: [-8, -6, -4, -2, 0, 2, 4], yticks: [0, 0.5, 1], margin: { l: 40, r: 12, t: 14, b: 34 } });
+    const win = F.path([[Math.log10(tm) + 0.7, 0], [Math.log10(tl) - 0.7, 0], [Math.log10(tl) - 0.7, 1.1], [Math.log10(tm) + 0.7, 1.1]], "f-green", true); win.setAttribute("fill-opacity", 0.12);
+    F.plot((u) => Math.exp(-Math.pow(10, u) / tm), "c-blue", [-8, 4], 300);
+    F.plot((u) => Math.exp(-Math.pow(10, u) / tl), "c-red", [-8, 4], 300);
+    const line = F.path([[-2, 0], [-2, 1.1]], "curve c-orange"); line.setAttribute("stroke-width", 1.5);
+    BK.slider("w-ns-t", (u) => {
+      const t = Math.pow(10, u);
+      line.setAttribute("d", `M${F.sx(u)},${F.sy(0)}L${F.sx(u)},${F.sy(1.1)}`);
+      const fmt = t < 1e-3 ? (t * 1e6).toPrecision(3) + " µs" : t < 1 ? (t * 1e3).toPrecision(3) + " ms" : t < 120 ? t.toPrecision(3) + " s" : (t / 60).toPrecision(3) + " min";
+      const msg = t < 3 * tm ? "The spins have not yet settled among themselves: no spin temperature is defined yet."
+        : t < tl / 5 ? "<span class='ok'>Window</span>: spins in internal equilibrium, practically isolated from the lattice. They have their own temperature, which may be negative."
+        : t < 5 * tl ? "Spins and lattice are exchanging energy; the spin temperature drifts towards the lattice temperature."
+        : "Spins and lattice share one positive temperature.";
+      out.innerHTML = `t = ${fmt}: e<sup>−t/θ<sub>m</sub></sup> = ${Math.exp(-t / tm).toPrecision(2)}, e<sup>−t/θ<sub>l</sub></sup> = ${Math.exp(-t / tl).toPrecision(3)}. ${msg}`;
+    }, (v) => "10^" + v.toFixed(2));
+  });
+
+  /* ---------- two-level negative temperature ---------- */
+  safe("w-neg", () => {
+    const svg = document.querySelector("#w-neg svg"), out = document.getElementById("w-ng-out");
+    const kT = (p) => 1 / Math.log((1 - p) / p), tt = (p) => Math.log(p / (1 - p));
+    const F = BK.frame(svg, { x: [0, 1], y: [-5, 5], xlabel: "upper-level fraction p", ylabel: "", axisAtZero: true, xticks: [0, 0.25, 0.5, 0.75, 1], yticks: [-4, -2, 2, 4], margin: { l: 36, r: 12, t: 14, b: 34 } });
+    F.plot(kT, "c-red", [0.005, 0.48], 200); F.plot(kT, "c-red", [0.52, 0.995], 200);
+    F.plot(tt, "c-blue", [0.005, 0.995], 200);
+    F.path([[0.5, -5], [0.5, 5]], "curve c-muted dashed").setAttribute("stroke-width", 1);
+    BK.el("text", { x: F.sx(0.05), y: F.sy(4.3), "font-size": 11, class: "muted", text: "kT/ε (red)   tε/k (blue)" }, F.layer);
+    const dR = BK.el("circle", { r: 5, class: "f-red" }, F.layer), dB = BK.el("circle", { r: 5, class: "f-blue" }, F.layer);
+    BK.slider("w-ng-p", (p) => {
+      const T = kT(p), t = tt(p), eq = Math.abs(p - 0.5) < 1e-9;
+      dB.setAttribute("cx", F.sx(p)); dB.setAttribute("cy", F.sy(t));
+      dR.setAttribute("visibility", eq ? "hidden" : "visible");
+      if (!eq) { dR.setAttribute("cx", F.sx(p)); dR.setAttribute("cy", F.sy(Math.max(-5.5, Math.min(5.5, T)))); }
+      const S = -(p * Math.log(p) + (1 - p) * Math.log(1 - p));
+      out.innerHTML = `p = ${p.toFixed(3)}: kT/ε = <b>${eq ? "±∞" : T.toFixed(3)}</b>, tε/k = ${t.toFixed(3)}, energy per particle ${p.toFixed(3)} ε, entropy ${S.toFixed(3)} k (maximum ln 2 = 0.693 at p = ½).
+        ${eq ? "Equal populations: infinite temperature." : p < 0.5 ? "<span class='ok'>T &gt; 0</span>: lower level more populated." : "<span class='bad'>T &lt; 0</span>: population inverted; hotter than any positive temperature."}`;
+    }, (v) => v.toFixed(3));
+  });
+
+  /* ---------- standard empirical temperature ---------- */
+  safe("w-t", () => {
+    const svg = document.querySelector("#w-t svg"), out = document.getElementById("w-t-out");
+    let T1 = 2, T2 = -3;
+    const tOf = (T) => -1 / T, pos = (T) => (2 / Math.PI) * Math.atan(tOf(T));
+    const X = (s) => 30 + (s + 1) * 180; /* s in [-1,1] -> 30..390 */
+    function draw() {
+      BK.clear(svg);
+      const y = 110;
+      BK.el("line", { x1: X(-1), x2: X(1), y1: y, y2: y, class: "axis", "stroke-width": 2 }, svg);
+      [[-1, "T = 0⁺"], [-0.5, "T = 1"], [0, "T = ±∞"], [0.5, "T = −1"], [1, "T = 0⁻"]].forEach(([s, lab]) => {
+        BK.el("line", { x1: X(s), x2: X(s), y1: y - 5, y2: y + 5, class: "axis" }, svg);
+        BK.el("text", { x: X(s), y: y + 22, "text-anchor": "middle", "font-size": 11, class: "muted", text: lab }, svg);
+      });
+      BK.el("text", { x: X(-1), y: 185, "font-size": 12, class: "muted", text: "colder" }, svg);
+      BK.el("text", { x: X(1), y: 185, "text-anchor": "end", "font-size": 12, class: "muted", text: "hotter" }, svg);
+      [[T1, "1", "f-blue", 70], [T2, "2", "f-red", 50]].forEach(([T, lab, cls, yy]) => {
+        const x = X(pos(T));
+        BK.el("line", { x1: x, x2: x, y1: yy + 8, y2: y, class: "curve c-muted" }, svg);
+        BK.el("circle", { cx: x, cy: yy, r: 9, class: cls }, svg);
+        BK.el("text", { x, y: yy + 4, "text-anchor": "middle", "font-size": 11, class: "f-surface", text: lab }, svg);
+      });
+      const t1 = tOf(T1), t2 = tOf(T2);
+      const hot = Math.abs(t1 - t2) < 1e-12 ? 0 : t1 > t2 ? 1 : 2;
+      out.innerHTML = `System 1: T = ${T1.toFixed(2)}, t = ${t1.toFixed(3)}. System 2: T = ${T2.toFixed(2)}, t = ${t2.toFixed(3)}.
+        ${hot === 0 ? "Equal t: in equilibrium, no heat flows." : `System <b>${hot}</b> is hotter: in contact, heat flows from ${hot} to ${3 - hot}${(T1 > 0) !== (T2 > 0) ? " (even though its T is negative)" : ""}.`}`;
+    }
+    const fix = (v) => (Math.abs(v) < 0.025 ? (v < 0 ? -0.05 : 0.05) : v);
+    BK.slider("w-t-1", (v) => { T1 = fix(v); draw(); }, (v) => fix(v).toFixed(2));
+    BK.slider("w-t-2", (v) => { T2 = fix(v); draw(); }, (v) => fix(v).toFixed(2));
+  });
+
 });
 </script>
 </body>
