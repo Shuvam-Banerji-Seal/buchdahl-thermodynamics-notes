@@ -13,3 +13,4 @@ notes/*.synctex.gz
 # never commit the source scan or its text
 *.txt
 uploads/
+__pycache__/
