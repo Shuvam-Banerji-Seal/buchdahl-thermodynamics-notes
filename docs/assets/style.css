@@ -394,3 +394,7 @@ figure.interactive .fig-label .anchor { margin-left: auto; }
 .chips button.order { border-style: dashed; }
 .box .box-title .bnum { margin-right: 8px; }
 @media (max-width: 640px) { .topbar .brand .b1 { max-width: 46vw; } }
+
+/* Phones: wide tables scroll inside their own box instead of widening the page */
+main table { display: block; max-width: 100%; overflow-x: auto; }
+.content { overflow-x: clip; }
