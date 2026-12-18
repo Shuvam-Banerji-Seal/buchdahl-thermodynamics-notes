@@ -11,7 +11,7 @@
 <style>
   body.cover main.wrap { max-width: none; padding: 0; }
   .cover-text .kicker { margin-bottom: 4px; }
-  .cover-text .byline { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: -4px 0 16px; }
+  .cover-text .byline { font-style: italic; font-size: 1.05rem; color: var(--muted); margin: -4px 0 18px; }
   .book svg path { fill: none; stroke: currentColor; }
   #book-art { -webkit-mask-image: linear-gradient(transparent 30%, #000 62%); mask-image: linear-gradient(transparent 30%, #000 62%); }
   .book svg .b-adiabat { stroke-width: 1.2; opacity: .22; }
@@ -21,9 +21,6 @@
   .cover-play { max-width: 1180px; margin: 0 auto; padding: 8px 32px 24px; display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: center; }
   .cover-play figure.interactive { margin: 0; }
-  .cover-play .fig-label { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--orange); margin-bottom: 8px; display: flex; gap: 10px; }
-  .cover-play .fig-label .tap { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
   .cover-play h2 { margin-top: 0; }
   .cover-play p { color: var(--muted); }
   .cover-play p strong { color: var(--text); }
@@ -34,9 +31,9 @@
   .how { max-width: 1180px; margin: 0 auto; padding: 8px 32px 0; }
   .how h2 { margin-top: 1.2em; }
   .features { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px 22px; }
-  .features div { padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .features div { padding: 10px 0 0; border-top: 1px solid var(--rule); }
   .contents .part-intro { color: var(--muted); max-width: var(--measure); margin-top: -.2em; }
-  .card .d { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
   @media (max-width: 980px) {
     .cover-play { grid-template-columns: 1fr; gap: 18px; }
@@ -75,7 +72,7 @@
 
 <section class="cover-play">
   <figure class="interactive" id="cover-fig">
-    <div class="fig-label"><b>Try it</b> · Which states can you reach?<span class="tap" id="cover-tap">drag A and B</span></div>
+    <div class="fig-label"><b>Try it</b><span class="ft">Which states can you reach?</span><span class="tap" id="cover-tap">drag A and B</span></div>
     <svg id="cover-svg" viewBox="0 0 640 380" role="img" aria-label="Adiabats of an ideal monatomic gas in the volume-temperature plane, with two draggable states A and B"></svg>
     <div class="readout" id="cover-readout" aria-live="polite"></div>
   </figure>
@@ -160,7 +157,7 @@
       BK.LECTURES.filter(([k]) => k >= a && k <= b).forEach(([k, title]) => {
         const L = (B.lectures || []).find((x) => x.n === k);
         const meta = L ? [plural((L.sections || []).length, "section"), plural(defs[k] || 0, "definition"), plural((L.figures || []).length, "figure")].join(" · ") : "";
-        h += `<a class="card" href="${BK.lecHref(k)}"><div class="num">LECTURE ${k}</div>` +
+        h += `<a class="card" href="${BK.lecHref(k)}"><div class="num">${k}</div>` +
           `<div class="t">${esc(title)}</div><div class="d">${esc((L && L.lede) || FALLBACK[k] || "")}</div>` +
           (meta ? `<div class="m">${meta}</div>` : "") + `</a>`;
       });

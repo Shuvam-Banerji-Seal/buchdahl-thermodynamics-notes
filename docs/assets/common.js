@@ -112,7 +112,7 @@
       if (!b.id) b.id = uniq("def-" + slug(b.dataset.term || (t ? t.textContent : "d" + d)));
       b.dataset.num = `${n}.${d}`;
       if (t && !t.querySelector(".bnum")) {
-        t.insertAdjacentHTML("afterbegin", `<span class="bnum">${esc(label)} ${n}.${d}</span>`);
+        t.insertAdjacentHTML("afterbegin", `<span class="bnum"><span class="bk">${esc(label)}</span> <span class="bn">${n}.${d}</span></span>`);
         t.insertAdjacentHTML("beforeend", `<a class="anchor" href="#${b.id}" aria-label="Link to this box">#</a>`);
       }
     });
@@ -125,7 +125,7 @@
       fig.dataset.num = `${n}.${f}`;
       if (!fig.querySelector(":scope > .fig-label")) {
         fig.insertAdjacentHTML("afterbegin",
-          `<div class="fig-label"><b>Figure ${n}.${f}</b>${fig.dataset.title ? " · " + esc(fig.dataset.title) : ""}<span class="tap">${touch ? "tap and drag" : "interactive"}</span><a class="anchor" href="#${fig.id}" aria-label="Link to this figure">#</a></div>`);
+          `<div class="fig-label"><b>Figure <span class="fn">${n}.${f}</span></b>${fig.dataset.title ? `<span class="ft">${esc(fig.dataset.title)}</span>` : ""}<span class="tap">${touch ? "tap and drag" : "interactive"}</span><a class="anchor" href="#${fig.id}" aria-label="Link to this figure">#</a></div>`);
       }
     });
   }
