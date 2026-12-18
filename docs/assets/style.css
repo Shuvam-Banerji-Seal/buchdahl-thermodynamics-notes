@@ -398,3 +398,4 @@ figure.interactive .fig-label .anchor { margin-left: auto; }
 /* Phones: wide tables scroll inside their own box instead of widening the page */
 main table { display: block; max-width: 100%; overflow-x: auto; }
 .content { overflow-x: clip; }
+html, body { overflow-x: clip; }
