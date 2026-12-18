@@ -197,8 +197,8 @@ hr::after { content: "\2042"; color: var(--rule); font-size: 1.1rem; }
 .box.def > details, .box.quote > details { margin-left: 1.25rem; }
 .box.quote blockquote, .box.quote .q { margin: 0; font-style: italic; position: relative; }
 .box.quote blockquote::before, .box.quote .q::before {
-  content: "\201C"; position: absolute; left: -.95em; top: -.3em;
-  font-size: 2.5em; line-height: 1; color: var(--rubric); font-style: normal; opacity: .85;
+  content: "\201C"; position: absolute; left: -.62em; top: -.2em;
+  font-size: 1.9em; line-height: 1; color: var(--rubric); font-style: normal; opacity: .85;
 }
 .box.quote .cite {
   display: block; text-align: right; margin-top: .45em; font-family: var(--serif); font-style: normal;
@@ -496,8 +496,8 @@ table.simple tr + tr td { border-top: 1px solid var(--border); }
   figure.interactive { padding: 10px 10px 12px; margin-left: -8px; margin-right: -8px; }
   .two-up { grid-template-columns: 1fr; }
   .controls input[type=range] { width: 130px; }
-  .box.def > :not(.box-title):not(details),
-  .box.quote > :not(.box-title):not(details) { margin-left: .9rem; margin-right: 0; }
+  .box.def > :not(.box-title):not(details) { margin-left: .9rem; margin-right: 0; }
+  .box.quote > :not(.box-title):not(details) { margin-left: 1.3rem; margin-right: 0; }
   .box.def > details, .box.quote > details { margin-left: .9rem; }
   .box.law { padding-left: .4rem; padding-right: .4rem; }
   .box.result, .box.try { padding: 1.05rem .9rem .85rem; }
