@@ -320,7 +320,8 @@ given.</p>
     <p>The Gibbs function now appears in place of $F$, because $P$ and $T$ are given. Integrating out
     the phase, the probability density of the volume is
     $\psi(V) = V_0^{-1}\exp\{[G(P,T) - \mathcal G(V,T)]/kT\}$, with $\mathcal G(V,T) = F(V,T) + PV$ the
-    Gibbs function formally evaluated at the fluctuated volume. Since $\mathcal G \ge G$, this is
+    Gibbs function formally evaluated at the fluctuated volume. Since $\mathcal G$ is least at the equilibrium volume, where it
+    equals $G$ up to a negligible term of order $kT\ln N$, this is
     exactly the phenomenological law $\psi = \kappa e^{-\sigma/k}$ with $\sigma = \Delta G/T$ of
     Lecture 12, provided $k$ there is Boltzmann's constant.</p>
   </details>
@@ -360,7 +361,8 @@ given.</p>
 <p>Use the constant-pressure ensemble to find the r.m.s. volume fluctuation. What is it for an
 ideal gas?</p>
 <details><summary>Answer</summary>$(\delta V)^2 = (kT)^2\,\partial^2\ln\tilde Z/\partial P^2 = -kT\,\partial\bar V/\partial P$.
-For an ideal gas $\partial V/\partial P = -NkT/P^2$, so $\delta V/V = N^{-1/2}$ exactly.</details>
+For an ideal gas $\tilde Z\propto P^{-(N+1)}$, so $\bar V = (N+1)kT/P$ and
+$\delta V/\bar V = (N+1)^{-1/2}$ exactly, which is $N^{-1/2}$ for large $N$.</details>
 </div>
 
 <div class="box result"><div class="box-title">In short</div>
