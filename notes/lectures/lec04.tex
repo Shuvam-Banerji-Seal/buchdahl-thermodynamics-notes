@@ -125,10 +125,13 @@ the transition $\St_j\to\St_k$ is irreversible, impossible or reversible;
 numbers must increase monotonically from left to right (coincident points get
 the same number).
 \end{enumerate}
-That step 3 can always be carried out without contradiction rests on the two
-experimental conclusions above: any two states are comparable, and the
-relation ``accessible from'' behaves consistently, like ``lies not to the left
-of''.
+That step 3 can always be carried out without contradiction rests on two
+things. Any two states are comparable: this is the second of the experimental
+conclusions above. And possible transitions can be carried out one after the
+other: this is a matter of logic, and it makes the relation ``accessible
+from'' behave consistently, like ``lies not to the left of''. The first
+experimental conclusion, that there are inaccessible states in every
+neighbourhood, ensures that the points do not all coincide.
 
 \begin{figure}[ht]
 \centering
@@ -238,8 +241,9 @@ The second statement follows from the first applied in both directions. The
 \term{Second Law} therefore contains both experimental conclusions of
 \cref{sec:4-cara}: of two states with $s''\neq s'$ exactly one is accessible
 from the other, and the reversible adiabatic transitions from $\St$ stay on
-the level set $s=s(\St)$. If $s$ is good with non-vanishing gradient at $\St$
-(i.e.\ not constant, cf.\ Problem~4.3), every neighbourhood of $\St$ contains
+the level set $s=s(\St)$. If $s$ is good and its gradient does not vanish at
+$\St$ (which asks for more than that $s$ is not constant, cf.\ Problem~4.3),
+every neighbourhood of $\St$ contains
 states with $s<s(\St)$, which is Carath\'eodory's statement
 (\cref{fig:4-cara}).
 
@@ -396,7 +400,10 @@ the coordinates. Then the condition ``$s''<s'$'' never holds, no state is
 inaccessible from any other, all states are mutually accessible and the
 ordering is trivial, exactly as for a mechanical (dynamical) system
 (\BNote{9}). The law should therefore state explicitly that $s$ is not
-constant; more precisely, to recover Carath\'eodory's statement in every
-neighbourhood one needs $s$ to have no stationary points, i.e.\ to be
-non-constant in every neighbourhood.
+constant. Even this is not enough to recover Carath\'eodory's statement in
+every neighbourhood of every state. For that it is necessary and sufficient
+that $s$ has no local minimum: at a minimum, such as that of $x^2+y^2$ at the
+origin, $s$ is non-constant in every neighbourhood, and yet no neighbouring
+state has a smaller $s$, so that none of them is inaccessible. A simple
+sufficient condition is that the gradient of $s$ vanishes nowhere.
 \end{solution}
