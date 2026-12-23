@@ -125,15 +125,23 @@ Mechanics}.)
 \end{bnote}
 
 \begin{bnote}{48}{Canonical variables behave like Cartesian coordinates}
-Suppose one passes to new variables $p^*,q^*$ in which the equations of motion
-are again Hamiltonian, with some $H^*$ (for instance by choosing other
-coordinates and building $p^*$ and $H^*$ from the new Lagrangian, or by a more
-general transformation of this kind). The Jacobian of every such
-transformation equals one. Hence an integral $\int f\,\dd p_1\dd q_1\cdots\dd
+Suppose one passes to new variables $p^*,q^*$ by a canonical transformation, so
+that the equations of motion are again Hamiltonian, with some $H^*$ (for
+instance by choosing other coordinates and building $p^*$ and $H^*$ from the new
+Lagrangian). The Jacobian of every such transformation equals one.
+Hence an integral $\int f\,\dd p_1\dd q_1\cdots\dd
 p_r\dd q_r$ becomes $\int f\,\dd p^*_1\dd q^*_1\cdots\dd p^*_r\dd q^*_r$ with no
 extra factor: for integration purposes any set of canonical variables may be
 handled as if it were a set of Cartesian coordinates.
 \end{bnote}
+
+\begin{remark}
+``Canonical'' is meant here in the strict sense. That the equations of motion
+are again Hamiltonian with some $H^*$ is not enough: $q^*=2q$, $p^*=p$,
+$H^*=2H$ satisfies \eqref{eq:13-hamilton}, but its Jacobian is $2^r$. Such
+changes of scale are excluded; they do not arise when $p^*$ is built from the
+new Lagrangian.
+\end{remark}
 
 \section{Phase, phase space and the probability in phase}\label{sec:13-phase}
 \begin{bquote}{Phase (microstate)}{Lecture 13}
