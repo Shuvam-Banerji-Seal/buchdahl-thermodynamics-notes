@@ -160,7 +160,9 @@ Start from a state of an adiabatically isolated system and perform a sequence
 of isometric transitions (e.g.\ by stirring). The energy $U$ grows along the
 sequence (\Lec{5}); at the same time the empirical temperatures form either an
 increasing or a decreasing sequence. We are therefore free to choose $\tau$ so
-that $t$ always increases with $U$. The empirical entropy $s$ also increases
+that $t$ always increases with $U$. (The scale is common to all systems, so
+that only one such choice can be made. That it then serves every system at
+once is a further fact of experience.) The empirical entropy $s$ also increases
 along the same sequence (its transitions are adiabatic and irreversible). So,
 with all d-coordinates held fixed,
 \begin{equation}\label{eq:6-convention}
@@ -169,6 +171,10 @@ with all d-coordinates held fixed,
 \recon{Eq.~\eqref{eq:6-convention}: printed as ``$dU/dt>0$'' (and later
 ``$dU/\delta t>0$''); the derivatives are taken at fixed d-coordinates, as the
 argument via isometric transitions requires.}
+These inequalities presuppose that $t$ changes at all along the sequence. It
+need not where phases coexist: in a rigid vessel containing ice, water and
+water vapour, stirring increases $U$ and $s$ while $t$ stays the same. Such
+exceptional states are left aside here.
 
 With this convention, of two systems the one with the higher temperature is
 also the ``hotter'': if they are brought into diathermic contact but are
@@ -224,8 +230,11 @@ The states of an \term{isothermal} satisfy $\tau(x_1,\dots,x_n)=t$. This
 equation, or any equivalent $\varphi(x_1,\dots,x_n,t)=0$, is called the
 (thermal) \term{equation of state} of $\K$. It is often convenient to use $t$
 itself as the h-coordinate of a standard system: one solves $\tau=t$ for the
-original h-coordinate and eliminates it. Because $\tau$ is good, this is
-always possible.
+original h-coordinate and eliminates it. That $\tau$ is good would not by
+itself make this possible; what is needed is that no two states with the same
+d-coordinates have the same $t$. This is ensured by~\eqref{eq:6-convention}:
+at fixed d-coordinates $t$ increases with $U$ (except where phases coexist, as
+noted above).
 
 \begin{figure}[ht]
 \centering
@@ -323,6 +332,14 @@ $4\,^{\circ}\mathrm{C}$: it is not a good function there. Equivalently, $V$
 does not change monotonically with $U$ in that range, so the
 convention~\eqref{eq:6-convention} cannot be met with $z=V$ (compare
 \BNote{18}).
+
+For the water alone the ambiguous range is that from $0$ to about
+$8\,^{\circ}\mathrm{C}$. What one reads off, however, is the expansion of the
+water less that of the glass. Ordinary glass, with a cubic expansion of about
+$2.5\times10^{-5}$ per kelvin, moves the lowest reading to about
+$5.6\,^{\circ}\mathrm{C}$, and the reading of $0\,^{\circ}\mathrm{C}$ returns
+only near $11\,^{\circ}\mathrm{C}$; hence the ``about
+$10\,^{\circ}\mathrm{C}$'' of the problem.
 \end{solution}
 
 

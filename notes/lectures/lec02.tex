@@ -155,8 +155,10 @@ which is an h-coordinate.
 The definition of a \term{thermodynamic system} looks very general, but it
 already rules some systems out. In particular it excludes any substance whose
 properties at a given time depend on its previous history (hysteresis, memory
-effects): there are infinitely many possible histories, while only a finite
-number of coordinates is allowed.
+effects). A history is a whole curve, the course of some quantity over all
+past times, and the values of a finite number of coordinates do not in general
+fix a curve. (Merely to count the histories would prove nothing: they are
+infinitely many, but so are the values of a single real coordinate.)
 
 \begin{figure}[ht]
 \centering
@@ -315,7 +317,9 @@ the pressure $P$.
 An h-coordinate need only distinguish, together with the d-coordinate $V$,
 all the equilibria of the gas. Any quantity $h$ such that $(V,h)$ and $(V,P)$
 determine one another uniquely will do. At fixed $V$ this requires $h$ to be
-a strictly monotonic function of $P$, e.g.\ $h=\sqrt{P}$ or $h=\ln P$. More
+a one-to-one function of $P$. If $h$ is also to depend continuously on $P$, as
+one will always want, it must be strictly monotonic, e.g.\ $h=\sqrt{P}$ or
+$h=\ln P$. More
 generally one may take a function of both $P$ and $V$ that is monotonic in
 $P$ at each fixed $V$, for example $h=PV$: given $V$ and $PV$ one recovers
 $P$. (Later, once temperature is defined, the temperature of the gas is the
