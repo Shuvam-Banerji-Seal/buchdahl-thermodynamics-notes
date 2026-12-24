@@ -91,8 +91,8 @@ The equation of state follows from $P=kT\,\partial\ln Z_q/\partial V$:
 \frac{PV}{NkT}=1+\frac{2\pi Nw}{V}.
 \end{equation}
 The right-hand side is the beginning of the virial series (\Lec{11});
-including the terms $\sum f_{ij}f_{kl}$ would add a term in $V^{-2}$, and so
-on. Since in the virial expansion $V$ denoted the molar volume, one mole
+including further terms of \eqref{eq:18-Zqexp} would add a term in $V^{-2}$, and
+so on (see the remark below). Since in the virial expansion $V$ denoted the molar volume, one mole
 containing $L$ molecules, the \term{second virial coefficient} is
 \begin{equation}\label{eq:18-B2}
 B_2(T)=2\pi Lw .
@@ -105,6 +105,10 @@ The result \eqref{eq:18-eos} is nevertheless right to first order in the
 density: a more careful counting shows that the pair terms exponentiate,
 $Z_q\simeq V^N\exp(-2\pi N^2w/V)=V^N(1-2\pi Nw/V)^N$ to this order, and both
 forms give the same $\partial\ln Z_q/\partial V$ to first order in $N/V$.
+For the same reason the term in $V^{-2}$ does not come from the products
+$f_{ij}f_{kl}$: their integrals factorise into pair integrals, only supply the
+next term of this exponential, and so cancel in $\ln Z_q$. It comes from the
+products $f_{ij}f_{jk}f_{ik}$, which link three molecules with one another.
 \end{remark}
 
 \begin{figure}[ht]
@@ -183,7 +187,8 @@ linearising the exponential.
 \end{tikzpicture}
 \caption{Second virial coefficient of the rigid-sphere model with weak
 $r^{-6}$ attraction. It is negative at low temperature (attraction wins),
-vanishes at the Boyle temperature ($kT=\varepsilon$ in the linearised form)
+vanishes at the Boyle temperature ($kT=\varepsilon$ in the linearised form,
+$kT\simeq1.17\,\varepsilon$ with the exact $w$)
 and tends to the excluded volume $b=4V_0$ as $T\to\infty$. Linearising
 $1-\e^{-\beta u}$ is accurate only for $kT\gtrsim2\varepsilon$; the exact
 integral (computed numerically) falls faster at low $T$.}
@@ -273,7 +278,9 @@ $\sigma<\tau$: $\frac12p(p-1)=s(2s+1)$ of them.
 
 For fermion nuclei, symmetric nuclear functions must go with antisymmetric
 (odd-$j$) rotational functions and vice versa; for boson nuclei the pairing
-is reversed. Let $\zeta_+$ and $\zeta_-$ be the parts of $\zeta$ with even
+is reversed. (This takes the electronic state to be symmetric under the
+exchange, as it is for H$_2$ and D$_2$; in O$_2$ it is antisymmetric, and even
+and odd $j$ change places.) Let $\zeta_+$ and $\zeta_-$ be the parts of $\zeta$ with even
 and odd $j$, and let $z_{r+}$, $z_{r-}$ refer to bosons and fermions. Then
 \begin{equation}\label{eq:18-zrpm}
 z_{r\pm}=(s+1)(2s+1)\,\zeta_\pm+s(2s+1)\,\zeta_\mp .

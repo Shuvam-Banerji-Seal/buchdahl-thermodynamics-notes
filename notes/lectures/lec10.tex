@@ -293,7 +293,8 @@ in all the phases.
 A state of an \emph{open} system is prepared by adjusting its $n$ external
 coordinates and injecting suitable amounts of each constituent. Any state so
 prepared must satisfy the $z(\varphi-1)$ equations contained in
-\eqref{eq:10-mueq} (for each $j$, $\varphi$ equal values). Altogether
+\eqref{eq:10-mueq} (for each $j$, $\varphi$ equal values), which are taken to
+be independent of one another. Altogether
 $n+z\varphi$ variables (the $x$'s and the $n_{\alpha j}$) describe $\K$.
 Hence only $n+z$ of them can be prescribed at will: in that sense $\K$ has
 $n+z$ degrees of freedom.
@@ -329,8 +330,11 @@ coefficients. Suppose there are $R$ \term{independent reactions} in all,
 \sum_j\nu^{(r)}_{\alpha j}C_j=0\qquad (r=1,\dots,R);
 \end{equation}
 independence means that there are no numbers $\gamma_1,\dots,\gamma_R$, not
-all zero, with $\sum_r\gamma_r\nu^{(r)}_{\alpha j}=0$ simultaneously for all
-$j$ (and $\alpha$). The $r$th reaction on its own changes the mole numbers by
+all zero, with $\sum_r\gamma_r\sum_\alpha\nu^{(r)}_{\alpha j}=0$ simultaneously
+for all $j$. (The sum over the phases is essential. One and the same reaction
+taking place in two phases counts only once, because its two occurrences differ
+merely by a transfer of constituents between the phases.) The
+$r$th reaction on its own changes the mole numbers by
 $\delta n_{\alpha j}=\nu^{(r)}_{\alpha j}\,\delta\xi^{(r)}$, where
 $\xi^{(r)}$ is its degree of advancement. Any $\delta n_{\alpha j}$ is
 therefore the sum of $R$ such contributions and a part
@@ -560,8 +564,9 @@ terms $i=j$ drop out of the right-hand side, so
 \[
 \delta^2G^*=-\frac14\sum_{i\ne j}g_{ij}\,n_in_j\Bigl(\frac{\nu_i}{n_i}-\frac{\nu_j}{n_j}\Bigr)^2(\delta\xi)^2 ,
 \]
-which is positive if every $g_{ij}<0$ ($i\ne j$) (strictly, unless all
-$\nu_i/n_i$ are equal, when the reaction does not alter the composition).
+which is positive if every $g_{ij}<0$ ($i\ne j$). (It cannot vanish, since the
+$\nu_i/n_i$ are never all equal: in a reaction some constituents appear and
+others disappear, so the $\nu_i$ do not all have the same sign.)
 
 The condition is not necessary: what stability requires is only that the
 single number $\sum g_{ij}\nu_i\nu_j$ be positive for the actual

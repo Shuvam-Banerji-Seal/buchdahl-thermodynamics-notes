@@ -217,7 +217,7 @@ $\mathcal Z = \sum_N\sum_j\gamma_N\lambda^Ne^{-E_{Nj}/kT}$.</p>
     particle costs energy but brings the factor $\lambda$. Raising $\mu$ favours members with
     more particles. Summing $\varphi_{Nj}$ over $j$ gives the probability of $N$ itself, and
     $\bar N = \lambda\,\partial\ln\mathcal Z/\partial\lambda$. For an ideal gas the constants
-    $\gamma_N$ turn out to be independent of $N$ and may be set to 1.</p>
+    $\gamma_N$ may be set to 1.</p>
   </details>
   <details class="example"><summary>Worked example</summary>
     <p>A single adsorption site that is either empty ($N=0$, energy $0$) or holds one molecule
@@ -289,8 +289,8 @@ $$Z_N = \frac{z^N}{N!},\qquad z = \int g(\varepsilon)e^{-\varepsilon/kT}d\vareps
     <p>$z$ counts, roughly, how many one-particle states are thermally accessible. When $z$ is
     huge compared with $N$, two particles rarely want the same state, double occupation can be
     ignored, and $Z_N = z^N/N!$. The integral uses $\int_0^\infty\varepsilon^{1/2}e^{-\varepsilon/kT}d\varepsilon
-    = \tfrac12\sqrt\pi(kT)^{3/2}$. Its linearity in $V$ is what makes $\gamma_N$ independent of
-    $N$.</p>
+    = \tfrac12\sqrt\pi(kT)^{3/2}$. Its linearity in $V$ is what fixes $\gamma_N$, up to a
+    factor $b^N$ that only shifts the zero of the entropy per particle.</p>
   </details>
   <details class="example"><summary>Worked example</summary>
     <p>Helium at 300 K: $l = 5.04\times10^{-11}$ m, so in one litre $z = 10^{-3}/(1.28\times10^{-31})
@@ -327,8 +327,8 @@ $$Z_N = \frac{z^N}{N!},\qquad z = \int g(\varepsilon)e^{-\varepsilon/kT}d\vareps
   uses the complete sums, not only the cells shown.</figcaption>
 </figure>
 
-<p>Linearity of $\ln\mathcal Z$ in $V$ makes $\gamma^*$ independent of $N$; all the constants may
-be set to 1. With $\omega = 1$ this is <em>formally identical</em> to the classical result, and we
+<p>Linearity of $\ln\mathcal Z$ in $V$ fixes $\gamma^*_N$ up to a factor $b^N$, which only shifts the
+zero of the entropy per particle; all the constants may be set to 1. With $\omega = 1$ this is <em>formally identical</em> to the classical result, and we
 learn that the classical constant $h$ is Planck's constant. Buchdahl stresses that the $1/N!$
 was already forced in the classical theory (Lecture 15): indistinguishability within a species
 is built into the grand ensemble, and is not purely quantum mechanical. For $N$ distinct

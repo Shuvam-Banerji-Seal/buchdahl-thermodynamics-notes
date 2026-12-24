@@ -68,7 +68,7 @@ between the Third Law and $PV = RT$.</p>
 
 <p>The first application of degenerate fermion gases was astrophysical. White dwarfs are small,
 faint, very dense stars of largely ionised helium at about $10^7$ K, with electron densities near
-$10^{30}\ \mathrm{cm^{-3}}$. The electrons' Fermi temperature, about $10^{10}$ K, far exceeds the
+$10^{30}\ \mathrm{cm^{-3}}$. The electrons' Fermi temperature, some $10^9$ K, far exceeds the
 stellar temperature, so the electron gas is almost completely degenerate and its pressure
 dominates.</p>
 
@@ -148,12 +148,14 @@ says nothing about continuous paths. We must now distinguish <em>reversible</em>
     integrating denominator of $dQ$. Statistically, nothing fixes the sign of $T$ except convergence
     of $Z = \sum e^{-E_j/kT}$, so $T$ must be positive <em>unless the spectrum is finite</em>, and
     then $U$ is bounded. The boundary between the two classes is the state of maximum entropy,
-    where $1/T = \partial S/\partial U = 0$; a quasi-static path would have to pass through it, and
-    a system in contact with any real heat bath can never get there.</p>
+    where $1/T = \partial S/\partial U = 0$; a quasi-static path would have to pass through it. An
+    adiabatic one never does, and no ordinary heat bath can heat the spins across it. In the other
+    direction the word "only" is a little too strong: spins at $T&lt;0$ that slowly give off heat to an
+    ordinary body do pass through it, by equilibrium states, to $T>0$.</p>
   </details>
   <details class="example"><summary>Worked example</summary>
     <p>Spin-$\tfrac12$ nuclei with $U = -0.5U_0$ and $U = +0.5U_0$ have the same entropy but lie in
-    different classes ($T>0$ and $T&lt;0$). No quasi-static process links them, yet a sudden reversal
+    different classes ($T>0$ and $T&lt;0$). No quasi-static adiabatic process links them, yet a sudden reversal
     of the field takes one to the other, and reversing again brings it back.</p>
   </details>
   <details class="widget"><summary>Try it</summary>
@@ -226,7 +228,7 @@ pulses pushes $U$ above zero this way.</p>
     <p>Reversing the field is equivalent to reversing every spin in the fixed field. The process is
     non-static (no sequence of equilibrium states in between), yet reversible: reversing the field
     once more restores the original state exactly, with no change anywhere else. It connects two
-    states that are quasi-statically inaccessible from each other, so it violates assumptions (i)
+    states that no quasi-static adiabatic process connects, so it violates assumptions (i)
     and (ii) together.</p>
   </details>
   <details class="example"><summary>Worked example</summary>

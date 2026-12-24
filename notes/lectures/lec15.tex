@@ -68,7 +68,11 @@ irrelevant), and
 \varphi_N=a^*_N\exp\Bigl[\frac{-X+\mu N-H_N}{kT}\Bigr],\qquad
 w=-k\ln(\varphi_N/a^*_N),
 \end{equation}
-where the $a^*_N$ are constants. Normalisation gives
+where the $a^*_N$ are constants. (They may depend on $N$ although $w$ is one
+universal function: the elements $\dd\Gamma_N$ of phase spaces of different
+dimension have no fixed relative scale, so a constant factor can be shifted
+between $\varphi_N$ and $\dd\Gamma_N$ for each $N$ separately.) Normalisation
+gives
 \begin{equation}\label{eq:15-Zg}
 \e^{X/kT}=\sum_Na^*_N\int\e^{(\mu N-H_N)/kT}\dd\Gamma_N\equiv\Zg ,
 \end{equation}
@@ -357,9 +361,10 @@ function. Writing $Z=\exp[-F(V,T)/kT]$,
 \mathcal G(V,T)\equiv F(V,T)+PV ,
 \end{equation}
 where $\mathcal G$ is the Gibbs potential formally regarded as a function of
-$V$ and $T$ (with $P$ the given external pressure). Since $\mathcal G(V,T)\ge
-G(P,T)$, with equality at the equilibrium volume, this is in complete harmony
-with the earlier result $\psi=\kappa\,\e^{-\sigma/k}$, $\sigma=\Delta G/T$, of
+$V$ and $T$ (with $P$ the given external pressure). Now $\mathcal G(V,T)$ is
+least at the equilibrium volume, where it equals $G(P,T)$ up to a term of order
+$kT\ln N$, which is negligible beside $G$ and only affects the normalising
+constant. So this is in complete harmony with the earlier result $\psi=\kappa\,\e^{-\sigma/k}$, $\sigma=\Delta G/T$, of
 \Lec{12}, granted that the $k$ there is indeed Boltzmann's constant.
 \recon{Eq.~\eqref{eq:15-psiV} and the comparison after it: the scan writes
 the earlier result as ``$\psi(V)=k\,e^{\sigma/k}$'', the minus sign and the
@@ -505,8 +510,9 @@ $\partial^2\tilde Z/\partial P^2=\tilde Z\avg{V^2}/(kT)^2$. Hence
 =(kT)^2\pd{}{P}\Bigl(-\frac{\avg V}{kT}\Bigr)=-kT\pd{\avg V}{P},
 \]
 where $\avg V=\partial G/\partial P=-kT\,\partial\ln\tilde Z/\partial P$ was used.
-For an ideal gas $\partial V/\partial P=-NkT/P^2$, so $(\delta V)^2=N(kT/P)^2$
-and $\delta V/V=N^{-1/2}$ exactly.
+For an ideal gas $\tilde Z\propto\int V^N\e^{-PV/kT}\dd V\propto P^{-(N+1)}$, so
+$\avg V=(N+1)kT/P$ and $(\delta V)^2=(N+1)(kT/P)^2$. Hence
+$\delta V/\avg V=(N+1)^{-1/2}$ exactly, which for large $N$ is $N^{-1/2}$.
 \end{solution}
 
 \begin{problem}

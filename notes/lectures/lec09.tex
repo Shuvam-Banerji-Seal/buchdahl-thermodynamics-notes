@@ -66,7 +66,10 @@ Integrating from a state $\St'$ (temperature $t'$) to a state $\St''$ ($t''$),
 \end{equation}
 The right-hand side is positive, so the absolute temperatures of two
 arbitrarily chosen states have the same sign. Because $T(t)$ is universal, it
-suffices to find the sign of $T$ for one state of one system.
+suffices to find the sign of $T$ for one state of one system. (Where
+$P+U_x=0$, as for water at its density maximum, $P_t$ vanishes too and the
+quotient in \eqref{eq:9-dTdt} is indeterminate. This does no harm: since
+$T(t)$ is universal, another substance may be used there.)
 \recon{Eq.~\eqref{eq:9-ratio}: printed ``$r/r=\exp\int'\,p_t\,\dd t/(p+u_x)$''
 with the primes and limits lost; restored by integrating
 \eqref{eq:9-dTdt}, itself re-derived from the integrability of $\dd S$.}
@@ -156,7 +159,10 @@ phenomena appear on further cooling, an assumption that has repeatedly proved
 dangerous:
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item the specific heat $C$ (\BNote{30}) of a gas such as hydrogen, once thought
-constant, turned out to fall with $T$ below about $100\,^{\circ}$K;
+constant, turned out to fall with $T$ below about $100\,^{\circ}$K (a rough
+figure: the fall begins just below room temperature and is practically complete
+at $50\,^{\circ}$K, $C/R$ being about $2.46$, $2.27$, $1.71$ and $1.5$ at $300$,
+$200$, $100$ and $50\,^{\circ}$K);
 \item better refrigerators revealed the wholly unexpected phenomenon of
 superconductivity, with transition temperatures of many elements between about
 $1$ and $10\,^{\circ}$K;
@@ -294,7 +300,7 @@ limit the entropy is independent both of it and of all d-coordinates.
 \begin{axis}[buch,width=6.0cm,height=5.0cm,xmin=0,xmax=2.3,ymin=0,ymax=2.0,
   xlabel={$T$},ylabel={$S$},xtick=\empty,ytick={0.3},yticklabels={$S_0$},domain=0:2.1,clip=false]
   \addplot[softorange,thick] {0.3+1.0*ln(1+x/0.35)} node[pos=1,right,lbl]{$\xi=0$};
-  \addplot[softgreen!70!black,thick] {0.3+0.85*ln(1+x/0.45)} node[pos=1,right,lbl]{$\xi=\tfrac12$};
+  \addplot[softgreen!70!black,thick] {0.3+0.5*ln(1+x/0.35)+0.35*ln(1+x/0.55)} node[pos=1,right,lbl]{$\xi=\tfrac12$};
   \addplot[softblue,thick] {0.3+0.7*ln(1+x/0.55)} node[pos=1,right,lbl]{$\xi=1$};
   \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0.3)};
 \end{axis}
@@ -303,7 +309,9 @@ limit the entropy is independent both of it and of all d-coordinates.
 \caption{Left: the iron--sulphur system held at a chosen degree of advancement
 $\xi$ by subdividing it. Right: schematic of the experimental finding. The
 entropies of states with different $\xi$ differ at finite $T$ but converge to a
-common value $S_0$ as $T\to0$ (curves illustrative only).}
+common value $S_0$ as $T\to0$ (curves illustrative only). Since the substances
+are kept apart, $S$ is linear in $\xi$ at each $T$, and the curve for
+$\xi=\frac12$ lies half-way between the other two.}
 \label{fig:9-FeS}
 \end{figure}
 

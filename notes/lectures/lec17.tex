@@ -55,7 +55,10 @@ $(\delta H-\delta E_j)\lvert j\rangle+(H-E_j)\,\delta\lvert j\rangle=0$. Take th
 product with $\langle j\rvert$. Because $H$ is hermitian, $\langle j\rvert(H-E_j)=0$, so the
 second term drops out and $\langle j\rvert\delta H\lvert j\rangle=\delta E_j$ (for a
 normalised $\lvert j\rangle$). This is the result now usually called the
-Hellmann--Feynman theorem.
+Hellmann--Feynman theorem. (If the level $E_j$ is degenerate, the states
+$\lvert j\rangle$ belonging to it must be those into which it splits under
+$\delta H$. The sum \eqref{eq:17-work} does not depend on this choice, because
+$\varphi_j$ is the same for all states of one level.)
 \end{bnote}
 
 Multiplying \eqref{eq:17-var} by $T$ and inserting \eqref{eq:17-work},
@@ -106,7 +109,8 @@ $\beta=1/kT$,
 \begin{equation}\label{eq:17-Zlevels}
 Z=\gamma\sum_j g_j\,\e^{-\beta E_j'} .
 \end{equation}
-For sufficiently small $T$ the numbers $\beta E_0',\beta E_1',\dots$ form a
+For sufficiently small $T$ ($kT$ far below $E_1'-E_0'$, a gap that is
+extremely small for a large body) the numbers $\beta E_0',\beta E_1',\dots$ form a
 rapidly increasing sequence, so all terms but the first may be dropped:
 $Z\simeq\gamma g_0\,\e^{-\beta E_0'}$. Then $kT\ln Z\simeq kT\ln(\gamma g_0)-E_0'$
 and
@@ -279,10 +283,12 @@ such states are rare when very many levels are accessible.}
 to $V$, because the density of states $g(\varepsilon)$ is (\Lec{16}). On the
 other hand $\Zg$ must be an exponential function of $V$ ($\ln\Zg=PV/kT$ is
 linear in $V$, as shown in \Lec{15}). The series $\sum_N(\lambda z)^N/N!$ is
-already exponential, so $\gamma^*_N$ must be independent of $N$. Its actual
-value is of no significance; take $\gamma^*_N=1$. Since, as in the classical
-case, the canonical constants $\gamma_N$ satisfy $\gamma^*_N/\gamma_N\to1$
-for $N\to\infty$, take also $\gamma_N=1$. Thus the canonical and grand
+already exponential, so $\gamma^*_N$ can depend on $N$ at most through a factor
+$b^N$, which replaces $\lambda$ by $b\lambda$ and so merely shifts the zero of
+the entropy per particle. The actual values are of no significance; take
+$\gamma^*_N=1$. As in the classical case \eqref{eq:15-lnalpha}, the canonical
+constants $\gamma_N$ satisfy $\ln(\gamma^*_N/\gamma_N)\sim-\frac12\ln N$, which
+is negligible beside $\ln Z_N$ for $N\to\infty$; so take also $\gamma_N=1$. Thus the canonical and grand
 canonical partition functions are simply
 \begin{equation}\label{eq:17-ZN}
 Z_N=\sum_j\e^{-\beta E_{Nj}},\qquad \Zg=\sum_NZ_N\lambda^N .

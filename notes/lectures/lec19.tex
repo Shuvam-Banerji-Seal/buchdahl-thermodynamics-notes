@@ -285,7 +285,10 @@ $N=\omega V\cdot\frac43\pi p_F^3/h^3$.}
 
 \paragraph{Metals and stars.} If the conduction electrons of a metal are
 treated, qualitatively, as a free electron gas, $T_F$ turns out to be
-commonly of order $10^5\,$K. The gas is then completely degenerate at
+commonly of order $10^5\,$K. (Strictly this is the order of $\varepsilon_F/k$;
+with the factor $\frac25$ in \eqref{eq:19-TF}, copper has
+$T_F\simeq3.3\times10^4\,$K against $\varepsilon_F/k\simeq8.2\times10^4\,$K. The
+conclusion is the same.) The gas is then completely degenerate at
 ordinary temperatures and its contribution to the specific heat of the metal
 is negligible. Indeed at, say, $1000\,$K the specific heats of many metals
 are close to the value $3Nk$ predicted by classical equipartition for the
@@ -330,13 +333,15 @@ Since $l^{-3}Va=N'(T/T_B)^{3/2}$, \eqref{eq:19-Nbose} takes the simple form
 $\phi\le1$, the bracket is positive and the right side huge, so $\lambda$ is
 extremely close to $1$; iterating (put $\phi(1)=1$ on the right),
 \begin{equation}\label{eq:19-lamiter}
-\lambda=1-\frac1{N'(1-\tau^{3/2})}+O(N'^{-2}).
+\lambda=1-\frac1{N'(1-\tau^{3/2})}+O(N'^{-3/2}).
 \end{equation}
 \recon{Eq.~\eqref{eq:19-lamiter}: the correction term is garbled in the scan;
-restored by solving \eqref{eq:19-lameq} with $\phi(\lambda)=1+O(1-\lambda)$.}
+restored by solving \eqref{eq:19-lameq} with
+$\phi(\lambda)=1-(2\sqrt\pi/a)(1-\lambda)^{1/2}+\dots$ (the slope of
+$\sum s^{-3/2}\lambda^s$ is infinite at $\lambda=1$, hence the square root).}
 The mean occupation of the ground level (per spin state) is
 $\avg{n}_0=\eta_0/(1-\eta_0)=1/(\lambda^{-1}-1)$, hence
-$\avg{n}_0/N'=1-\tau^{3/2}+O(1/N')$. In the limit $N'\to\infty$:
+$\avg{n}_0/N'=1-\tau^{3/2}+O(N'^{-1/2})$. In the limit $N'\to\infty$:
 \begin{equation}\label{eq:19-cond}
 \lambda=1,\qquad \frac{\avg{n}_0}{N'}=1-\Bigl(\frac T{T_B}\Bigr)^{3/2}\qquad(T<T_B).
 \end{equation}
